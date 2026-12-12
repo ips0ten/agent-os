@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 394" role="img" aria-label="What happens when a billing event arrives twice?"><title>What happens when a billing event arrives twice?</title><rect width="1120" height="394" rx="24" fill="#0c1829"/>
+<text x="40" y="42" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#62e3bf">AGENT OS     /     DELIVERY</text>
+<text x="40" y="87" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="32" fill="#f3f7ff">What happens when a billing event arrives twice?</text>
+<rect x="40" y="122" width="230" height="192" rx="12" fill="#162942"/>
+<text x="58" y="155" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21" fill="#62e3bf">01   Define</text>
+<text x="58" y="202" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19" fill="#f3f7ff">One event ID</text>
+<text x="58" y="230" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19" fill="#f3f7ff">One plan change</text>
+<text x="58" y="286" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="17" fill="#8bbdff">Acceptance rule</text>
+<path d="M274 218h32m-9 -8 9 8 -9 8" stroke="#62e3bf" stroke-width="3" fill="none"/>
+<rect x="310" y="122" width="230" height="192" rx="12" fill="#162942"/>
+<text x="328" y="155" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21" fill="#62e3bf">02   Build</text>
+<text x="328" y="202" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19" fill="#f3f7ff">Handle retries</text>
+<text x="328" y="230" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19" fill="#f3f7ff">in a test tenant</text>
+<text x="328" y="286" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="17" fill="#8bbdff">Candidate fix</text>
+<path d="M544 218h32m-9 -8 9 8 -9 8" stroke="#62e3bf" stroke-width="3" fill="none"/>
+<rect x="580" y="122" width="230" height="192" rx="12" fill="#162942"/>
+<text x="598" y="155" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21" fill="#62e3bf">03   Verify</text>
+<text x="598" y="202" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19" fill="#f3f7ff">Replay the ID</text>
+<text x="598" y="230" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19" fill="#f3f7ff">Count transitions</text>
+<text x="598" y="286" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="17" fill="#8bbdff">Test record</text>
+<path d="M814 218h32m-9 -8 9 8 -9 8" stroke="#62e3bf" stroke-width="3" fill="none"/>
+<rect x="850" y="122" width="230" height="192" rx="12" fill="#162942"/>
+<text x="868" y="155" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21" fill="#ffcd83">04   Hand off</text>
+<text x="868" y="202" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19" fill="#f3f7ff">List unknowns</text>
+<text x="868" y="230" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19" fill="#f3f7ff">Hold deployment</text>
+<text x="868" y="286" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="17" fill="#8bbdff">Release decision</text>
+<text x="40" y="360" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="21" fill="#b9cbe1">Missing evidence? Keep the decision open. A proposed test is not a passing test.</text>
+</svg>

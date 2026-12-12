@@ -1,10 +1,32 @@
-# Agent OS · Guía de instalación
+# Convierte una petición en un resultado que tu equipo pueda verificar y retomar
 
 [العربية](ar.md) · [English](../README.md) · [Español](es.md) · [Français](fr.md) · [简体中文](zh.md) · [Português](pt.md)
 
-Los asistentes consultan las reglas y 46 habilidades desde una sola copia mediante MCP local. La siguiente consulta refleja los cambios. La búsqueda por palabras no requiere un modelo residente ni un puerto de red.
+**Agent OS** ayuda a tus asistentes a definir qué entregar, comprobar el resultado y dejar constancia de lo pendiente. Usa una de las [46 habilidades](../Agent%20OS%20V2/INDEX.md) para una entrega concreta o combina varias etapas con una de las [9 guías de trabajo](../Agent%20OS%20V2/playbooks).
 
-![Agent OS · MCP](assets/agent-os.svg)
+## ¿Cuándo merece la pena?
+
+Pide: «Un reintento de pago parece cambiar el plan dos veces. Prepara una prueba con datos ficticios e indica qué impediría el lanzamiento. No despliegues nada».
+
+![Del criterio de aceptación a la decisión de publicar](assets/journey.svg)
+
+Repite dos veces el mismo evento y comprueba que solo se registre un cambio. Ver el plan correcto en pantalla no basta. Si no puedes consultar el registro, deja el resultado sin verificar y anota la próxima comprobación en el [informe de traspaso](../Agent%20OS%20V2/templates/HANDOFF.md). El siguiente asistente necesita ese archivo, no tu historial privado.
+
+| Objetivo | Resultado que debes pedir |
+| --- | --- |
+| [Investigar un mercado](../Agent%20OS%20V2/playbooks/market-research.md) | Fuentes comparables y datos que refuten la hipótesis |
+| [Preparar un presupuesto](../Agent%20OS%20V2/playbooks/proposal-pricing.md) | Alcance, exclusiones y criterios de aceptación |
+| [Automatizar un proceso](../Agent%20OS%20V2/playbooks/reliable-automation.md) | Prueba de reintento sin efectos duplicados |
+
+## Arquitectura y fuentes
+
+![El asistente selecciona instrucciones y emplea las herramientas del entorno](assets/architecture.svg)
+
+El asistente identifica la entrega, consulta el índice y lee solo la habilidad pertinente. Los archivos Markdown describen los procedimientos y JSON relaciona entregas con habilidades. El entorno conserva los permisos de ejecución. MCP permite leer los archivos, pero no autoriza despliegues.
+
+![De la fuente original al fragmento verificable](assets/sources.svg)
+
+Los archivos JSONL contienen 2.045 registros provisionales con 2.023 huellas de texto distintas. Incluyen estándares, manuales y análisis de incidentes. Compara `quote` con `uri` y `locator`. La huella comprueba el texto, no la conclusión. El [incidente de GitHub](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) explica un retraso concreto, pero no predice cuánto tardaría tu restauración. [Ejemplo detallado en inglés](system.md).
 
 ## Instalación rápida
 

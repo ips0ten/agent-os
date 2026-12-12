@@ -1,10 +1,32 @@
-# Agent OS · Guide d’installation
+# Transformez une demande en un résultat vérifiable que votre équipe peut reprendre
 
 [العربية](ar.md) · [English](../README.md) · [Español](es.md) · [Français](fr.md) · [简体中文](zh.md) · [Português](pt.md)
 
-Grâce au serveur MCP local, vos assistants consultent les mêmes règles et 46 compétences. Chaque modification devient visible à la requête suivante. La recherche textuelle ne nécessite ni modèle résident ni port réseau.
+**Agent OS** donne à vos assistants une méthode commune pour définir le livrable, en vérifier la qualité et transmettre le travail. Choisissez une des [46 compétences](../Agent%20OS%20V2/INDEX.md) pour un livrable ou un des [9 parcours](../Agent%20OS%20V2/playbooks) pour enchaîner plusieurs étapes.
 
-![Agent OS · MCP](assets/agent-os.svg)
+## Quand l’utiliser ?
+
+Demandez : « Une nouvelle tentative de paiement semble modifier deux fois l’abonnement. Prépare un test avec des données fictives et indique ce qui bloquerait la mise en production. Ne déploie rien. »
+
+![Du critère d’acceptation à la décision de déploiement](assets/journey.svg)
+
+Rejouez deux fois le même événement. Le journal ne doit contenir qu’un seul changement. L’affichage de la bonne formule ne suffit pas. Sans accès au journal, notez que le résultat reste à vérifier dans la [fiche de transmission](../Agent%20OS%20V2/templates/HANDOFF.md). Donnez cette fiche au prochain assistant, sans partager vos conversations privées.
+
+| Besoin | Livrable attendu |
+| --- | --- |
+| [Étudier un marché](../Agent%20OS%20V2/playbooks/market-research.md) | Sources comparables et éléments qui contredisent l’hypothèse |
+| [Chiffrer une mission](../Agent%20OS%20V2/playbooks/proposal-pricing.md) | Périmètre, exclusions et critères de réception |
+| [Automatiser un processus](../Agent%20OS%20V2/playbooks/reliable-automation.md) | Essai de reprise sans effet en double |
+
+## Architecture et sources
+
+![L’assistant choisit les consignes, les outils de l’environnement exécutent les actions](assets/architecture.svg)
+
+L’assistant identifie le livrable, consulte le catalogue et lit la compétence concernée. Les procédures sont rédigées en Markdown et les correspondances sont définies en JSON. L’environnement conserve les droits d’exécution. MCP donne accès aux fichiers sans autoriser un déploiement.
+
+![De la source à l’extrait vérifiable](assets/sources.svg)
+
+Les fichiers JSONL regroupent 2 045 entrées provisoires et 2 023 empreintes de texte distinctes, issues notamment de normes, de manuels et de rapports d’incident. Comparez `quote` avec `uri` et `locator`. L’empreinte vérifie le texte, pas la conclusion. Le [rapport de GitHub](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) explique un retard précis, sans prédire votre délai de restauration. [Exemple détaillé en anglais](system.md).
 
 ## Installation rapide
 
