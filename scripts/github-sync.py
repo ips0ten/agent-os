@@ -41,13 +41,14 @@ def sync():
     require(not any(Path('.git',x).exists() for x in ['MERGE_HEAD','CHERRY_PICK_HEAD','REVERT_HEAD','rebase-merge','rebase-apply','index.lock']),'عملية Git أخرى')
     require(not git('diff','--cached','--name-only'),'توجد تغييرات مرحّلة يدويًا')
     before=git('rev-parse','HEAD')
-    if git('status','--porcelain'):
+    tracked = ('-u','--','.',':(exclude).ai/**',':(exclude)**/.ai/**',':(exclude)legacy/**',':(exclude).github/**')
+    if git('diff','--name-only',*tracked[1:]):
         with tempfile.TemporaryDirectory() as d:
             os.environ['GIT_INDEX_FILE']=d+'/index'
-            git('read-tree',before);git('add','-A')
+            git('read-tree',before);git('add',*tracked)
             tree=git('write-tree');scan(tree)
             time.sleep(5)
-            git('add','-A')
+            git('add',*tracked)
             require(tree==git('write-tree'),'التعديلات لا تزال مستمرة')
             del os.environ['GIT_INDEX_FILE']
             lock=Path('.git/index.lock')
@@ -65,7 +66,9 @@ def sync():
     prev=git('for-each-ref','--format=%(objectname)','refs/remotes/origin/main')
     if prev==head or sys.argv[1:]==['--local-only']: return
     require(run('gh','api','user','--jq','.login')=='ips0ten','تحقق من الحساب')
-    require(run('gh','api','repos/'+REPO,'--jq','[.full_name,.private]|@tsv')==REPO+'\ttrue','المستودع ليس خاصاً أو غير متاح')
+    require(run('gh','api','repos/'+REPO,'--jq','.full_name')==REPO,'المستودع غير متاح')
+    require(prev and subprocess.run(['git','merge-base','--is-ancestor',prev,head]).returncode==0,'راجع تباعد الفرعين قبل الرفع')
+    subprocess.run([str(Path.home()/'.local/lib/agent-os/gitleaks'),'git','--redact','--ignore-gitleaks-allow','--max-archive-depth=1','--config',str(Path.home()/'.local/lib/agent-os/gitleaks.toml'),'--log-opts='+prev+'..'+head,'.'],check=True)
     commits=git('rev-list',head,*(['^'+prev] if prev else [])).splitlines()
     for sha in commits: scan(sha)
     git('-c','credential.helper=','-c','credential.helper=!/usr/bin/gh auth git-credential','push','origin',head+':refs/heads/main')

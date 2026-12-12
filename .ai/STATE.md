@@ -19,5 +19,7 @@
 
 - [x] تثبيت MCP عبر `bash install.sh` على Linux دون بيئة المالك. اختبر `bash scripts/test-portable-install.sh` نسخة Git نظيفة وثمانية أوامر عميل وأربعة روابط والتكرار والتراجع، وليس تشغيل كل تطبيق فعليًا.
 
+- [x] اختبار التثبيت من نسخة Git نظيفة بعد إضافة Cursor وWindsurf وVS Code؛ 11 إعدادًا و4 روابط وتراجع ناجح. توثيق بست لغات وفحص 66 رابطًا محليًا وSVG وZIP. اختُبر استثناء الذاكرة والملفات الجديدة من الإضافة التلقائية.
+
 ## Next Concrete Step
 1. Keep `AGENTS.md` under 150 lines and re-run `scripts/doctor.sh .` after any edit to agents or skills.
