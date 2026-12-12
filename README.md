@@ -4,6 +4,8 @@
 
 [العربية](docs/ar.md) · [English](#quick-start) · [Español](docs/es.md) · [Français](docs/fr.md) · [简体中文](docs/zh.md) · [Português](docs/pt.md)
 
+[Try a scenario without installing](https://ips0ten.github.io/agent-os/#example) · [Download a release](https://github.com/ips0ten/agent-os/releases/latest) · [Ask a question](https://github.com/ips0ten/agent-os/discussions)
+
 ## Why use it?
 
 You ask one assistant to fix a billing bug. It changes the code and says “done.” Tomorrow a different assistant has to work out what failed, whether the fix was tested and whether anyone approved a release. Agent OS gives both assistants the same acceptance criteria and a place to record the answers.
