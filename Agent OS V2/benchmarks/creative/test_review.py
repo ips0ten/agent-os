@@ -18,8 +18,14 @@ class ReviewTests(unittest.TestCase):
                     folder = self.root/'source'/arm/f'{case}-{run}'
                     folder.mkdir(parents=True)
                     (folder/'test.txt').write_text(arm)
-        prepare(self.root/'source',self.out)
-        key = json.loads((self.out/'private.json').read_text())
+        self.setup_round()
+
+    def setup_round(self, **options):
+        if options:
+            self.out = self.root/'scoped'
+        prepare(self.root/'source', self.out, **options)
+        key = json.loads((self.out/'private.json').read_text())['key']
+        self.key = key
         self.form = json.loads((self.out/'blind/form.json').read_text())
         self.reports = [self.root/'first',self.root/'second']
         for name,pair in self.form['results'].items():
@@ -56,12 +62,57 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.trial()
 
-    def test_threshold(self):
-        for pair in self.form['results'].values():
+    def test_quality_not_tied_to_budget_or_fixed_threshold(self):
+        for name, pair in self.form['results'].items():
             for letter in 'AB':
-                if pair[letter]['art'] == 95:
-                    pair[letter].update(dict.fromkeys(WEIGHTS,89))
+                candidate = letter == self.key[name]['candidate']
+                pair[letter]['cost'] = 0 if candidate else 100
+                if candidate:
+                    pair[letter].update(dict.fromkeys(WEIGHTS, 89))
+        self.assertTrue(self.trial())
+        report = score(self.out, self.reports)
+        self.assertEqual(report['baseline_candidate']['night'], [80, 89])
+        self.assertEqual(report['budget_fit']['night'], [100, 0])
+
+    def test_guard_tie_and_regression(self):
+        self.setup_round(targets=['night'], guards=['radio'], runs=2)
+        self.assertEqual(len(self.key), 4)
+        for name, pair in self.form['results'].items():
+            if name.startswith('radio-'):
+                pair[self.key[name]['candidate']].update(dict.fromkeys(WEIGHTS, 80))
+        self.assertTrue(self.trial())
+        self.form['results']['radio-1'][self.key['radio-1']['candidate']]['art'] = 50
         self.assertFalse(self.trial())
+        self.assertEqual(score(self.out, self.reports)['regressions'], ['radio'])
+
+    def test_pilot_does_not_qualify(self):
+        self.setup_round(targets=['night'], runs=1)
+        self.assertFalse(self.trial())
+        self.assertEqual(score(self.out, self.reports)['decision'], 'insufficient_evidence')
+
+    def test_identical_cannot_gain_from_review_noise(self):
+        for run in (1, 2):
+            (self.root/'source/candidate'/f'night-{run}'/'test.txt').write_text('baseline')
+        self.setup_round(targets=['night'], runs=2)
+        self.assertFalse(self.trial())
+        self.assertEqual(score(self.out, self.reports)['tied_targets'], ['night'])
+
+    def test_one_outlier_cannot_qualify(self):
+        self.setup_round(targets=['night'], runs=2)
+        self.row.update(dict.fromkeys(WEIGHTS, 80))
+        self.assertFalse(self.trial())
+        result = score(self.out, self.reports)
+        self.assertEqual(result['winning_runs'], {'night': 1})
+        self.assertEqual(result['decision'], 'insufficient_evidence')
+
+    def test_foreign_trial(self):
+        self.form['trial'] = 'different'
+        with self.assertRaises(ValueError):
+            self.trial()
+
+    def test_overlapping_scope(self):
+        with self.assertRaises(ValueError):
+            self.setup_round(targets=['night'], guards=['night'])
 
 
 if __name__ == '__main__':
