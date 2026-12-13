@@ -63,6 +63,7 @@ async def index_staging(*, staging_path: Path, working_dir: Path, workspace: str
                 "grade": rec.get("grade", "unreviewed"),
                 "freshness": rec.get("freshness", date.today().isoformat()),
                 "review_status": rec.get("review_status", "candidate"),
+                **{key: rec[key] for key in ('platform','version','jurisdiction','published_at','valid_from','valid_to','skill','tool','language','source_type') if key in rec},
             }
 
         for start in range(0, len(records), batch_size):

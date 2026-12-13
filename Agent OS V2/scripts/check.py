@@ -270,6 +270,18 @@ def check_rag_config(root=ROOT):
     require(cfg["modes"]["fast"] == "hybrid", "وضع fast في rag.toml يجب أن يكون hybrid")
     require(cfg["modes"]["deep"] == "mix", "وضع deep في rag.toml يجب أن يكون mix")
     require((root / "contracts/query_expert_graph.schema.json").is_file(), "عقد query_expert_graph مفقود")
+    require(cfg['embeddings']['primary_candidate']=='qwen3-embedding:0.6b','النموذج الافتراضي غير متوافق')
+    registry=json.loads((root/'config/domains.json').read_text(),object_pairs_hook=unique_properties)
+    routes=json.loads((root/'config/routes.json').read_text())
+    require(set(registry['skills'])==set(routes.values()),'مهارة بلا مجال أو مجال بلا مهارة')
+    domains=set(registry['skills'].values()) | set(registry['additional'])
+    require(set(registry['aliases'].values())<=domains,'اسم بديل بلا مجال')
+    schema=json.loads((root/'contracts/query_expert_graph.schema.json').read_text())['$defs']
+    require(set(schema['Input']['properties']['domain_hint']['enum'])==domains==set(schema['Output']['properties']['domains']['items']['enum']),'اختلاف عقد المجالات عن السجل')
+    known=domains|set(registry['skills'])|set(registry['aliases'])
+    for path in (root/'rag/corpus').glob('*-staging.jsonl'):
+        for line in path.read_text().splitlines():
+            require(json.loads(line)['domain'] in known,f'مجال غير مسجل: {path.name}')
 
 
 def check_coverage_catalog(owners, root=ROOT):

@@ -35,9 +35,10 @@ def retrieve(query):
     fallback='not_installed'
     if INDEX.is_file() and python.is_file():
         try:
-            p=subprocess.run([str(python),'-I','-B',str(ROOT/'scripts/production_rag.py')],input=' '.join(query.split())+'\n',text=True,capture_output=True,timeout=18,check=True,env={'HOME':str(Path.home()),'PATH':'/usr/bin:/bin','TOKENIZERS_PARALLELISM':'false','OPENBLAS_NUM_THREADS':'1'})
+            cmd=['/usr/bin/flock','-w','15',str(DATA/'agent-os.lock'),'/bin/bash',str(ROOT/'scripts/with_ollama.sh'),'/usr/bin/timeout','40',str(python),'-I','-B',str(ROOT/'scripts/production_rag.py')]
+            p=subprocess.run(cmd,input=' '.join(query.split())+'\n',text=True,capture_output=True,check=True,env={'HOME':str(Path.home()),'PATH':'/usr/bin:/bin','OPENBLAS_NUM_THREADS':'1','LANG':'C.UTF-8'})
             rows=json.loads(p.stdout)
-            return {'mode':'local-e5+terms','evidence':rows,'abstained':not rows}
+            return {'mode':'qwen3-embedding:0.6b+terms','evidence':rows,'abstained':not rows}
         except (OSError,subprocess.SubprocessError,ValueError):fallback='index_error'
     groups=concepts(query)
     hits=[]

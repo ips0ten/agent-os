@@ -39,7 +39,11 @@ async def main():
         brief=await call(c,'brief',request='إعلان فيديو موشن لواجهة تطبيق ١٥ ثانية 9:16',audience='مصممون',assets='واجهة اصطناعية')
         assert brief['status']=='draft' and brief['owner']=='video-production'
         assert brief['retrieval']['evidence']
-        result=await c.call_tool('query_expert_graph',{'query':'clearcoat','domain_hint':'graphics.rendering'})
+        assert brief['retrieval']['mode']=='qwen3-embedding:0.6b+terms'
+        live=await c.call_tool('query_expert_graph',{'query':'course design students','domain_hint':'education.academics','mode':'deep','rerank':True})
+        answer=json.loads(live.content[0].text)
+        assert answer['domains']==['education.academics'] and answer['packets'],answer
+        result=await c.call_tool('query_expert_graph',{'query':'clearcoat','domain_hint':'graphics.rendering','backend':'sqlite'})
         assert json.loads(result.content[0].text)['packets'][0]['evidence_id']=='gfx-clearcoat'
         if 'W0010.json' in brief['tools']['source_files']:
             assert 'W0010' in (await call(c,'reference',name='W0010.json'))['text']

@@ -112,6 +112,8 @@ def process_jsonl(input_path: Path, output_path: Path | None, *, check_only: boo
             rejected.append({"line": line_no, "uri": candidate.uri, "reason": reason})
             continue
         record = build_contextual_record(candidate)
+        for key in ('platform','version','jurisdiction','published_at','valid_from','valid_to','skill','tool','language','source_type'):
+            if key in item and isinstance(item[key],str):record[key]=item[key]
         if record["span_hash"] in seen_hashes:
             rejected.append({"line": line_no, "uri": candidate.uri, "reason": "مقطع مكرر"})
             continue
