@@ -25,6 +25,9 @@ CLIENTS = {
     'opencode':'.config/opencode/opencode.json',
     'antigravity':'.gemini/config/mcp_config.json',
     'gemini-cli':'.gemini/settings.json',
+    'cursor':'.cursor/mcp.json',
+    'windsurf':'.codeium/windsurf/mcp_config.json',
+    'vscode':'.config/Code/User/mcp.json',
 }
 
 
@@ -38,6 +41,9 @@ def config(client, original):
         if client=='opencode':
             existing=data.setdefault('mcp',{}).setdefault('servers',{})
             entry={'type':'local','command':[CMD,'-u',*ARGS]}
+        elif client=='vscode':
+            existing=data.setdefault('servers',{})
+            entry['type']='stdio'
         else:
             existing=data.setdefault('mcpServers',{})
             if client=='pi': entry['exposure']='direct'
@@ -68,10 +74,14 @@ def main():
     group=parser.add_mutually_exclusive_group()
     group.add_argument('--apply',action='store_true')
     group.add_argument('--rollback',type=Path)
-    parser.add_argument('--all',action='store_true',help='تهيئة العملاء الثمانية حتى قبل تشغيلهم لأول مرة')
+    group.add_argument('--stdio',action='store_true',help='عرض إعداد الاتصال اليدوي دون كتابة')
+    parser.add_argument('--all',action='store_true',help='تهيئة العملاء حتى قبل تشغيلهم لأول مرة')
     parser.add_argument('--gateway',action='store_true',help='ربط مهارة البوابة')
     args=parser.parse_args()
     os.umask(0o077)
+    if args.stdio:
+        print(json.dumps({'mcpServers':{NAME:{'command':CMD,'args':ARGS}}},indent=2,ensure_ascii=False))
+        return
     if args.rollback:
         for client,sha in json.loads((args.rollback/'changes.json').read_text()).items():
             path=HOME/CLIENTS[client]
@@ -101,7 +111,10 @@ def main():
             print(client,'تخطي')
             continue
         before=path.read_bytes() if path.exists() else None
-        after=config(client,before or b'')
+        try:
+            after=config(client,before or b'')
+        except (ValueError,AttributeError,TypeError) as error:
+            raise SystemExit(f'تعذّر دمج {path} بأمان. راجع صيغة الملف أو تسجيل {NAME}. لم يُعدّل أي إعداد.') from error
         print(client,'جاهز' if before==after else 'إضافة')
         if before!=after: changes[client]=(path,before,after)
     if not args.apply: return
