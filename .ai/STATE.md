@@ -17,5 +17,7 @@
 - [x] رفع المصدر إلى المستودع الخاص `ips0ten/agent-os` والتحقق من تطابق أول commit على `main`.
 - [x] اختبار إنشاء commit محلي في مستودع مؤقت مع رفض مفتاح خاص واحترام الملفات المرحّلة يدويًا.
 
+- [x] تثبيت MCP عبر `bash install.sh` على Linux دون بيئة المالك. اختبر `bash scripts/test-portable-install.sh` نسخة Git نظيفة وثمانية أوامر عميل وأربعة روابط والتكرار والتراجع، وليس تشغيل كل تطبيق فعليًا.
+
 ## Next Concrete Step
 1. Keep `AGENTS.md` under 150 lines and re-run `scripts/doctor.sh .` after any edit to agents or skills.

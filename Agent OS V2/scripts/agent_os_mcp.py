@@ -70,6 +70,8 @@ def agent_os_search(query: str, semantic: bool = False) -> dict:
     if not 2 <= len(query.strip()) <= 500 or '\x00' in query:
         raise ValueError('يلزم سؤال من 2 إلى 500 حرف')
     if semantic:
+        if not (ROOT/'.expert-graph/field-01/field-01').is_dir():
+            return {'mode':'semantic','evidence':[],'unavailable':'فهرس LightRAG غير مثبت. استخدم semantic=false للبحث النصي.'}
         cmd = ['/usr/bin/flock','-w','8',str(ROOT/'.expert-graph/agent-os.lock'),
                '/bin/bash',str(ROOT/'scripts/with_ollama.sh'),'/usr/bin/timeout','42',sys.executable,
                '-B',str(ROOT/'scripts/field_query.py'),'--',query]

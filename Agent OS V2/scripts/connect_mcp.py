@@ -5,12 +5,18 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import sys
+import subprocess
 import tomllib
 
 HOME = Path.home()
-ROOT = HOME/'agent-os/Agent OS V2'
+ROOT = Path(__file__).resolve().parents[1]
+if (HOME/'agent-os/Agent OS V2').resolve() == ROOT:
+    ROOT = HOME/'agent-os/Agent OS V2'
 NAME = 'agent-os-v2'
 CMD = str(ROOT/'.expert-graph/venv/bin/python')
+if not os.access(CMD,os.X_OK):
+    CMD = sys.executable
 ARGS = ['-I','-B',str(ROOT/'scripts/agent_os_mcp.py')]
 CLIENTS = {
     'pi':'.pi/agent/mcp.json', 'omp':'.omp/agent/mcp.json',
@@ -62,6 +68,8 @@ def main():
     group=parser.add_mutually_exclusive_group()
     group.add_argument('--apply',action='store_true')
     group.add_argument('--rollback',type=Path)
+    parser.add_argument('--all',action='store_true',help='تهيئة العملاء الثمانية حتى قبل تشغيلهم لأول مرة')
+    parser.add_argument('--gateway',action='store_true',help='ربط مهارة البوابة')
     args=parser.parse_args()
     os.umask(0o077)
     if args.rollback:
@@ -74,20 +82,38 @@ def main():
                 continue
             replace(path,now,old.read_bytes() if old.exists() else None)
             print(client,'تراجع')
+        manifest=args.rollback/'gateway.json'
+        if manifest.exists():
+            subprocess.run([sys.executable,'-B',str(ROOT/'scripts/link_v2_gateway.py'),'--rollback','--manifest',str(manifest)],check=True)
         return
     if not Path(CMD).is_file() or not Path(ARGS[-1]).is_file():
         raise SystemExit('المصدر المركزي غير متاح')
+    if args.gateway:
+        calls=[{'jsonrpc':'2.0','id':i,'method':'tools/call','params':{'name':'agent_os_'+name,'arguments':params}} for i,(name,params) in enumerate([('context',{}),('read',{'key':'software-delivery'}),('search',{'query':'GitHub MySQL backups remote storage'})])]
+        probe=subprocess.run([CMD,*ARGS],input=''.join(json.dumps(c)+'\n' for c in calls),capture_output=True,text=True,timeout=30,check=True)
+        ctx,skill,hits=[json.loads(json.loads(line)['result']['content'][0]['text']) for line in probe.stdout.splitlines()]
+        if not ctx['routes'] or not skill['text'] or not hits['evidence']: raise SystemExit('فشل فحص MCP')
+        print('نجح فحص MCP والبحث المحلي، عدد المهارات:',len(ctx['routes']))
     changes={}
     for client,relative in CLIENTS.items():
         path=HOME/relative
-        if path.is_symlink() or not path.parent.is_dir():
+        if path.is_symlink() or (not args.all and not path.parent.is_dir()):
             print(client,'تخطي')
             continue
         before=path.read_bytes() if path.exists() else None
         after=config(client,before or b'')
         print(client,'جاهز' if before==after else 'إضافة')
         if before!=after: changes[client]=(path,before,after)
-    if not args.apply or not changes: return
+    if not args.apply: return
+    gateway=ROOT/'adapters/portable/agent-os-v2'
+    if args.gateway:
+        targets=[HOME/p for p in ('.agents/skills','.claude/skills','.codex/skills','.config/opencode/skills')]
+        for target in targets:
+            link=target/gateway.name
+            if os.path.lexists(link) and not (link.is_symlink() and link.resolve()==gateway.resolve()):
+                raise SystemExit('تعارض في بوابة المهارات: '+str(link))
+        if all((t/gateway.name).is_symlink() for t in targets): args.gateway=False
+    if not changes and not args.gateway: return
     folder=HOME/'.local/state/agent-os-mcp'
     folder.mkdir(exist_ok=True,parents=True)
     backup=Path(tempfile.mkdtemp(dir=folder))
@@ -95,6 +121,11 @@ def main():
     for client,(_,before,_) in changes.items():
         if before is not None: (backup/client).write_bytes(before)
     (backup/'changes.json').write_text(json.dumps({k:hashlib.sha256(v[2]).hexdigest() for k,v in changes.items()}))
-    for path,before,after in changes.values(): replace(path,before,after)
+    for path,before,after in changes.values():
+        path.parent.mkdir(parents=True,exist_ok=True)
+        replace(path,before,after)
+    if args.gateway:
+        for target in targets: target.mkdir(parents=True,exist_ok=True)
+        subprocess.run([sys.executable,'-B',str(ROOT/'scripts/link_v2_gateway.py'),'--manifest',str(backup/'gateway.json')],check=True)
 
 if __name__=='__main__': main()
