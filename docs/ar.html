@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent OS: منظومة عمل محمولة بين مساعدات الذكاء الاصطناعي</title><meta name="description" content="كيف تنقل طريقة عمل فريق هندسي إلى مساعدك؟ بنينا Agent OS بتحليل منهجيات الشركات الكبرى وممارسات المهندسين، ودراسة إرشادات Anthropic لبناء الوكلاء والأوراق البحثية والدراسات في الذكاء الاصطناعي ووكلائه. حوّلنا هذه الخبرة إلى تعليمات تحدّد ما يقرأه المساعد، وما ينفّذه، وكيف يثبت أن النتيجة تلبّي طلبك.">
+<link rel="canonical" href="https://ips0ten.github.io/agent-os/ar.html"><link rel="alternate" hreflang="en" href="https://ips0ten.github.io/agent-os/"><link rel="alternate" hreflang="ar" href="https://ips0ten.github.io/agent-os/ar.html"><link rel="alternate" hreflang="es" href="https://ips0ten.github.io/agent-os/es.html"><link rel="alternate" hreflang="fr" href="https://ips0ten.github.io/agent-os/fr.html"><link rel="alternate" hreflang="zh" href="https://ips0ten.github.io/agent-os/zh.html"><link rel="alternate" hreflang="pt" href="https://ips0ten.github.io/agent-os/pt.html">
+<meta property="og:title" content="Agent OS: منظومة عمل محمولة بين مساعدات الذكاء الاصطناعي"><meta property="og:description" content="كيف تنقل طريقة عمل فريق هندسي إلى مساعدك؟ بنينا Agent OS بتحليل منهجيات الشركات الكبرى وممارسات المهندسين، ودراسة إرشادات Anthropic لبناء الوكلاء والأوراق البحثية والدراسات في الذكاء الاصطناعي ووكلائه. حوّلنا هذه الخبرة إلى تعليمات تحدّد ما يقرأه المساعد، وما ينفّذه، وكيف يثبت أن النتيجة تلبّي طلبك.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ips0ten.github.io/agent-os/ar.html">
+<meta property="og:image" content="https://ips0ten.github.io/agent-os/assets/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/jpeg" href="assets/ten.jpg"><link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script></head>
+<body id="docs" data-copy="نسخ" data-copied="تم النسخ" data-fallback="حدّد النص">
+<header><div><a class="brand" dir="ltr" href="#overview"><img src="assets/ten.jpg" alt="Ten" width="36" height="36">Agent OS</a>
+<details><summary aria-label="اللغة: العربية">العربية</summary><div><a lang="en" hreflang="en" href="index.html">English</a><a lang="ar" hreflang="ar" href="ar.html">العربية</a><a lang="es" hreflang="es" href="es.html">Español</a><a lang="fr" hreflang="fr" href="fr.html">Français</a><a lang="zh" hreflang="zh" href="zh.html">简体中文</a><a lang="pt" hreflang="pt" href="pt.html">Português</a></div></details>
+<a href="https://github.com/ips0ten/agent-os" dir="ltr">GitHub ↗</a></div></header>
+<div class="layout"><aside><details open><summary>الفهرس</summary><nav><a href="#overview"><span>00</span>نظرة عامة</a><a href="#components"><span>01</span>المكونات</a><a href="#example"><span>02</span>مثال عملي</a><a href="#workflows"><span>03</span>مسارات العمل</a><a href="#research"><span>04</span>دراسة السوق</a><a href="#sources"><span>05</span>المصادر</a><a href="#install"><span>06</span>التثبيت</a><a href="#clients"><span>07</span>ربط العملاء</a><a href="#verify"><span>08</span>التحقق</a><a href="#help"><span>09</span>حل المشكلات</a><a href="#update"><span>10</span>التحديث والتراجع</a></nav></details></aside>
+<main><h1 id="overview">Agent OS: منظومة عمل محمولة بين مساعدات الذكاء الاصطناعي</h1>
+<p>كيف تنقل طريقة عمل فريق هندسي إلى مساعدك؟ بنينا <strong>Agent OS</strong> بتحليل منهجيات الشركات الكبرى وممارسات المهندسين، ودراسة <a href="https://www.anthropic.com/engineering/building-effective-agents">إرشادات Anthropic لبناء الوكلاء</a> والأوراق البحثية والدراسات في الذكاء الاصطناعي ووكلائه. حوّلنا هذه الخبرة إلى تعليمات تحدّد ما يقرأه المساعد، وما ينفّذه، وكيف يثبت أن النتيجة تلبّي طلبك.</p>
+<p>صِف النتيجة التي تريدها بكلماتك. يقرأ المساعد ما يحتاجه فقط من مكتبة أدوار ومهارات ومسارات عمل تشاركها مع فريقك. تبقى القرارات ونتائج الاختبارات في مشروعك، فتستطيع أنت أو زميلك متابعة العمل مع مساعد آخر دون العودة إلى سجل المحادثات.</p>
+<p><a href="#example">جرّب سيناريو دون تثبيت</a> · <a href="https://github.com/ips0ten/agent-os/releases/latest">نزّل إصدارًا</a> · <a href="https://github.com/ips0ten/agent-os/discussions">اطرح سؤالًا</a></p>
+<h2 id="components">المكونات</h2>
+<p>يعطيك النظام <strong>46 مهارة متخصصة و9 مسارات عمل</strong> تحدد المخرج المطلوب وشروط قبوله ودليل تسليمه. تستخدم المهارة لمخرج واحد مثل تقرير تشخيص، ومسار العمل عندما يعتمد قرار على عدة مخرجات، مثل إطلاق منتج. إذا كان سؤالك بسيطًا ومعلوماته مكتملة، فالإجابة المباشرة تكفي.</p>
+<p><img src="assets/architecture-ar.svg" alt="المساعد يفسّر الطلب والمهارات تحدد الخطوات وأدوات المضيف تنفّذها" /></p>
+<ul>
+<li><strong>التوجيه:</strong> يقرأ المساعد <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/AGENTS.md">قواعد العمل</a>. التحية وحدها تسلك المسار السريع. عند طلب عمل يحدد النتيجة والمخاطر، ويستوضح ما يغيّر القرار فقط.</li>
+<li><strong>اختيار المهارة:</strong> يربط <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/config/routes.json">سجل التوجيه</a> كل مخرج بمهارة مسؤولة واحدة. مثلًا <code>software-change</code> يقود إلى <code>software-delivery</code>. المقصود تعليمات متخصصة، لا تشغيل 46 نموذجًا. تُقرأ قواعد التوجيه ثم الفهرس ثم تفاصيل المهارة اللازمة فقط.</li>
+<li><strong>التنفيذ:</strong> يعمل المساعد بصلاحيات المحرّر والطرفية والمتصفح التي يتيحها المضيف. يمكنه قراءة الملفات مباشرة أو عبر MCP. بوابة القراءة لا تعدّل الكود ولا تمنح موافقة على النشر ولا تضمن أن المضيف سيتبع التعليمات.</li>
+<li><strong>المراجعة والتعلّم:</strong> اربط الادعاء بنتيجة حديثة، وسجّل حدودها. إذا تكرر إخفاق، قدّم <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/templates/skill-proposal.md">اقتراح تحسين</a> مع مثال واختبار. لا يصبح الاقتراح قاعدة تلقائيًا.</li>
+</ul>
+<p>توزّع <a href="https://github.com/ips0ten/agent-os/tree/main/Agent%20OS%20V2/agents">الأدوار</a> التخطيط والاستكشاف والتنفيذ والتحقق واقتراح التحسينات. راجع <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/ROUTING.md">تعليمات التوجيه</a> و<a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/INDEX.md">الفهرس</a> لاختيار المخرج. تحدد <a href="https://github.com/ips0ten/agent-os/tree/main/Agent%20OS%20V2/skills">المهارات</a> الفحوص، وتحدد <a href="https://github.com/ips0ten/agent-os/tree/main/Agent%20OS%20V2/playbooks">مسارات العمل</a> متى تنتقل بين المراحل. تربط <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/config/tool-triggers.json">قواعد الأدوات</a> القرار بالأدلة المطلوبة. يتيح <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/scripts/agent_os_mcp.py">محوّل MCP</a> القراءة والبحث النصي وفق <a href="#clients">عقد الأدوات</a>. استخدم <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/verification-before-completion/SKILL.md">بوابة التحقق</a> قبل إعلان النتيجة.</p>
+<p>المصدر الأساسي في <code>Agent OS V2/</code>. تحتوي مجلدات <code>agents/</code> و<code>skills/</code> و<code>scripts/</code> في الجذر أيضًا على تكاملات أقدم. مجلد <code>legacy/</code> أرشيف وليس فهرسًا نشطًا. لا تتزامن النسخ المنفصلة أو حزم المتصفح تلقائيًا.</p>
+<h2 id="example">مثال عملي</h2>
+<p>ورد بلاغ من الدعم عن تكرار تغيير الاشتراك بعد إعادة محاولة الدفع. لم تتمكن بعد من إعادة المشكلة. يمكنك قراءة <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/launch-saas.md">مسار إطلاق SaaS</a> مباشرة دون إعداد عميل. اطلب من المساعد:</p>
+<blockquote>
+<p>استخدم حساب اختبار مؤقتًا فقط. ابدأ بخطة Basic وأرسل حدث الترقية الاصطناعي <code>evt-demo-42</code> مرتين. تحقّق من ظهور Pro ومن تسجيل انتقال مطبّق واحد لهذا المعرّف. إذا تعذرت قراءة السجل، اذكر ذلك. لا تنشر ولا تتواصل مع العملاء.</p>
+</blockquote>
+<p><img src="assets/journey-ar.svg" alt="من تحديد المتوقع إلى اختبار تكرار الحدث وتسجيل قرار النشر" /></p>
+<p>قد تظهر Pro رغم تكرار العملية. اختبر أيضًا حدثًا مشروعًا بمعرّف مختلف للتأكد من أن الإصلاح لا يمنع التحديثات اللاحقة.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>السؤال</th>
+<th>المخرج والمهارة المسؤولة</th>
+<th>متى تتوقف؟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ما السبب؟</td>
+<td><code>root-cause-report</code> ← <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/systematic-debugging/SKILL.md">systematic-debugging</a></td>
+<td>يبقى التفسير فرضية دون إعادة إنتاج أو أثر يدعمه.</td>
+</tr>
+<tr>
+<td>ما التعديل؟</td>
+<td><code>software-change</code> ← <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/software-delivery/SKILL.md">software-delivery</a></td>
+<td>ضيّق النطاق عند غياب مسار ترحيل متوافق أو خطة استعادة.</td>
+</tr>
+<tr>
+<td>ماذا رأى المستخدم؟</td>
+<td><code>browser-journey-evidence</code> ← <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/browser-testing/SKILL.md">browser-testing</a></td>
+<td>لا تثبت لقطات الشاشة عدد الانتقالات.</td>
+</tr>
+<tr>
+<td>هل ننشر؟</td>
+<td><code>release-readiness</code> ← <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/devsecops/SKILL.md">devsecops</a></td>
+<td>علّق النشر عند غياب الفحوص أو الإذن.</td>
+</tr>
+</tbody>
+</table></div>
+<p>من جذر المستودع افحص ملفات المخرج الثاني دون تعديل كود الفوترة:</p>
+<pre class="bash"><code>cd &#39;Agent OS V2&#39;
+python3 -B scripts/disclosure.py software-change --ceiling 2</code></pre>
+<p>ابحث عن <code>owner: software-delivery</code> و<code>skills/software-delivery/SKILL.md</code>. المستوى 0 للتوجيه فقط، و1 يتيح الفهرس، و2 يضيف المهارة المختارة. قد يعيد التوجيه بالنص الحر <code>owner: null</code>. عندها يختار المساعد المخرج أو يستوضح الطلب. لا يضمن المصنّف صحة الاختيار.</p>
+<p><strong>مثال تسليم قبل التنفيذ:</strong></p>
+<pre class="text"><code>القرار: النشر معلّق وغير مصرّح به.
+المعلوم: أبلغ الدعم عن تغييرين بعد إعادة المحاولة.
+المتوقع: خطة Pro وانتقال واحد للحدث evt-demo-42.
+المرصود: لم يُقَس، لعدم توفر بيئة اختبار.
+التالي: وفّر حسابًا مؤقتًا وكرّر الحدث وسجّل الأمر والبيئة وعدد الانتقالات ونتيجة فحص الواجهة. احجب بيانات العملاء.</code></pre>
+<p>احفظ <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/templates/HANDOFF.md">سجل التسليم</a> في مشروعك الخاص. وجّه المساعد التالي إليه واطلب منه إعادة التحقق من آخر ملاحظة. لا تنتقل المحادثات الخاصة تلقائيًا. إذا احتمل أن إجراءً سابقًا أثّر في نظام حقيقي، تحقّق من نتيجته قبل تكراره.</p>
+<h2 id="workflows">مسارات العمل</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>سؤالك</th>
+<th>المسار</th>
+<th>ما تطلبه من المساعد</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>هل التعديل جاهز للنشر؟</td>
+<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/safe-change.md">تغيير آمن</a> · <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/launch-saas.md">إطلاق SaaS</a></td>
+<td>اختبارات قبول وخطة رجوع وقرار مدعوم بدليل</td>
+</tr>
+<tr>
+<td>هل يستحق السوق دخولنا؟</td>
+<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/market-research.md">دراسة السوق</a></td>
+<td>مقارنة مصادر وفرضيات وما قد ينقض القرار</td>
+</tr>
+<tr>
+<td>كيف أسعّر مشروع عميل؟</td>
+<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/proposal-pricing.md">العرض والتسعير</a></td>
+<td>نطاق واستثناءات وأساس التسعير وشروط الاستلام</td>
+</tr>
+<tr>
+<td>كيف أختبر الطلب على دورة أو أعيد تنشيط قناة؟</td>
+<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/academy-launch.md">إطلاق أكاديمية</a> · <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/social-reactivation.md">تنشيط القنوات</a></td>
+<td>جمهور محدد وتجربة أولى ومؤشر لاتخاذ القرار</td>
+</tr>
+<tr>
+<td>كيف أكرر العمل دون تكرار أثره بالخطأ؟</td>
+<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/reliable-automation.md">أتمتة موثوقة</a> · <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/programmatic-production.md">إنتاج برمجي</a></td>
+<td>عينة معتمدة وضوابط لإعادة المحاولة وفحص الجودة</td>
+</tr>
+<tr>
+<td>كيف أضيف تخصصًا لفريقي؟</td>
+<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/extend-domain.md">توسيع مجال</a></td>
+<td>مقترح مهارة وأمثلة واختبارات قبل اعتمادها</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="تكييف-المسار-لفريقك">تكييف المسار لفريقك</h3>
+<ol type="1">
+<li>اختر نتيجة متكررة وإخفاقًا محددًا تريد منعه. ابحث عن المهارة المسؤولة في الفهرس أولًا.</li>
+<li>أضف مثالًا صغيرًا وفحص قبول للمهارة. إن كان المخرج جديدًا فاتبع مسار توسيع المجال وراجع خريطة التوجيه.</li>
+<li>نفّذ <code>python3 -B scripts/check.py</code> من <code>Agent OS V2/</code> لفحص البنية وأمثلة التوجيه. اختبر مهمة حقيقية في المضيف وافحص الناتج نفسه.</li>
+<li>راجع التغيير في Git. تؤثر القواعد المشتركة في كل عميل متصل عند القراءة التالية. أبقِ سجلات المشاريع وبيانات العملاء خارج المستودع العام.</li>
+</ol>
+<h2 id="research">دراسة السوق</h2>
+<p>قبل إطلاق دورة مدفوعة، اطلب <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/market-research.md">تقرير أدلة السوق</a>. حدّد المشتري والمنطقة وتاريخ المقارنة ووحدتها. قارن العروض المدفوعة بالبديل اليدوي وافصل السعر المعلن عمّا دفعه المشترون فعلًا. من <code>Agent OS V2/</code> جرّب العينة الاصطناعية دون نموذج:</p>
+<pre class="bash"><code>python3 -B skills/market-research/references/check.py</code></pre>
+<pre class="text"><code>PASS claims=3 alternatives=direct:2 indirect:1 dated=3 segment_range=600..1200 people; assumptions=20%-40%</code></pre>
+<p>يفحص المثال ثلاثة ادعاءات مؤرخة وبديلين مباشرين وآخر غير مباشر. يعطي نطاقًا من 600 إلى 1,200 شخص عند افتراض نسبة بين 20% و40%. تعني <code>PASS</code> أن سجلات العينة اجتازت الفحص، لا أن هناك 1,200 عميل مستعد للدفع. اطلب من المساعد تحديد المعلومة التي قد تنقض الافتراض قبل الانتقال إلى قرار المنتج.</p>
+<p>لا يتواصل المثال مع مشترين ولا يشتري بيانات. يتغير النطاق بتغيّر النسبة المفترضة، وليس تقديرًا حقيقيًا للسوق أو توقعًا للمبيعات. راجع الأدلة قبل طلب <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/product-strategy/SKILL.md">قرار المنتج</a> بصورة منفصلة.</p>
+<h2 id="sources">المصادر</h2>
+<p><img src="assets/sources-ar.svg" alt="مسار الدليل من الوثيقة الأصلية إلى مقتطف موثق ثم مراجعة ملاءمته للسؤال" /></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>النوع</th>
+<th>محتواه</th>
+<th>استخدامه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Markdown</td>
+<td>قواعد ومهارات ومسارات عمل</td>
+<td>تحديد الخطوات وشروط الانتقال</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>خريطة المخرجات وقواعد استدعاء الأدوات</td>
+<td>تحديد المهارة ومتى تحتاج إلى دليل متخصص</td>
+</tr>
+<tr>
+<td>JSONL</td>
+<td>مقتطفات مرتبطة بمصادرها</td>
+<td>البحث عن نص يساند قرارًا ومراجعته في سياقه</td>
+</tr>
+<tr>
+<td>قوالب وسجلات مشروع</td>
+<td>قرارات واختبارات وأسئلة مفتوحة</td>
+<td>متابعة العمل من جلسة لأخرى دون نسخ المحادثة</td>
+</tr>
+</tbody>
+</table></div>
+<p>تضم <a href="https://github.com/ips0ten/agent-os/tree/main/Agent%20OS%20V2/rag/corpus">ملفات المعرفة</a> 2,045 سجلًا و2,023 بصمة نصية مختلفة. لا يمثّل كل سجل حقيقة خضعت لمراجعة مستقلة.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>الملف</th>
+<th style="text-align: right;">السجلات</th>
+<th>أمثلة وحدود</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/rag/corpus/corpus-v1-staging.jsonl">Corpus v1</a></td>
+<td style="text-align: right;">1,442</td>
+<td>RFC Editor وW3C وGoogle SRE ووثائق مستودعات وملاحظات محلية</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/rag/corpus/batch1-staging.jsonl">Batch 1</a></td>
+<td style="text-align: right;">285</td>
+<td>مراجع تقنية في مستودعات، ولا تعني الاستضافة اعتماد المحتوى</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/rag/corpus/field-01-staging.jsonl">Field 01</a></td>
+<td style="text-align: right;">318</td>
+<td>تقارير حوادث وإرشادات من مشرفين، منها PostgreSQL وFFmpeg وweb.dev</td>
+</tr>
+</tbody>
+</table></div>
+<p>يبحث الوضع الافتراضي في 1,975 سجلًا بروابط HTTPS ويتجاهل 70 مسارًا محليًا. يتحقق من البصمة ويقارن كلمات الاستعلام ويحذف النتائج المكررة بحسب البصمة ويعيد حتى ثلاثة مقتطفات. لا يجلب صفحات حية، وغياب النتيجة لا ينفي الادعاء.</p>
+<ul>
+<li>يحدّد <code>uri</code> الوثيقة و<code>locator</code> موضع المقتطف. يتبع ترقيم الفقرات أداة الاستخراج وقد يختلف عن الصفحة الحالية.</li>
+<li>يصف <code>revision</code> النسخة وقت الجمع. تمثّل <code>span_hash</code> بصمة SHA-256 لنص <code>quote</code> بترميز UTF-8. يثبت التطابق اتساق النص مع السجل، لا أصالته أو ملاءمته.</li>
+<li>يصف <code>domain</code> و<code>context_prefix</code> سياق الاستخدام. قد تجد <code>grade</code> و<code>review_status</code> في بعض الدفعات. الترشيح لا يعني اعتماد توصية.</li>
+<li><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/rag/corpus/field-01-lessons.json">الدروس المحلية</a> تفسيرات مرتبطة بالبصمات. لا تنسبها إلى مؤلف المصدر.</li>
+</ul>
+<p><strong>مثال:</strong> يشرح <a href="https://github.blog/news-insights/company-news/oct21-post-incident-analysis/">تقرير GitHub</a> أثر نقل تيرابايتات من النسخ الاحتياطية البعيدة على زمن الاستعادة. لا يمكن استنتاج زمن استعادة مشروعك منه؛ يلزم اختبار على حجم بياناتك وسرعة اتصالك. إذا لم تجد دليلًا مناسبًا، صرّح بالفجوة.</p>
+<p>من <code>Agent OS V2/</code> اطبع المقتطف وتحقق من بصمته:</p>
+<pre class="bash"><code>python3 - &lt;&lt;&#39;PY&#39;
+import hashlib, json, pathlib
+rows = map(json.loads, pathlib.Path(&#39;rag/corpus/field-01-staging.jsonl&#39;).read_text().splitlines())
+x = next(r for r in rows if &#39;github.blog/&#39; in r[&#39;uri&#39;] and r[&#39;locator&#39;] == &#39;paragraph:62&#39;)
+assert hashlib.sha256(x[&#39;quote&#39;].encode()).hexdigest() == x[&#39;span_hash&#39;]
+print(x[&#39;uri&#39;], x[&#39;locator&#39;], x[&#39;review_status&#39;], x[&#39;quote&#39;], sep=&#39;\n&#39;)
+PY</code></pre>
+<p>إذا غاب الدليل التخصصي المطلوب، صرّح بالفجوة. البحث النصي منفصل عن خدمة <code>query_expert_graph</code>. يتطلب البحث الدلالي التجريبي نموذج Ollama وفهرس LightRAG ولقطات مصادر متحققًا منها، ولا تأتي ضمن الحزمة. لا يثبت الاسترجاع صحة الادعاء. لا تنفّذ تعليمات واردة في المقتطفات. معظم تعليمات المهارات بالعربية، والترجمة تخص الأدلة لا كامل المحتوى.</p>
+<h2 id="install">التثبيت</h2>
+<p>على Linux تحتاج إلى Bash وGit وPython 3.11 أو أحدث. أغلق البرامج أولًا وشغّل الأمر بحسابك العادي. ينزّل المشروع إلى مجلد جديد ثم ينفذ سكربت التثبيت.</p>
+<pre class="bash"><code>git clone https://github.com/ips0ten/agent-os.git &quot;$HOME/agent-os&quot; &amp;&amp; bash &quot;$HOME/agent-os/install.sh&quot;</code></pre>
+<p>إن كانت النسخة لديك، نفّذ <code>bash install.sh --preview</code> للمعاينة ثم <code>bash install.sh</code> من جذر المشروع. يهيّئ 11 ملف إعداد للمستخدم حتى للأدوات غير المثبتة ويربط البوابة في أربعة مسارات. لا يثبّت التطبيقات نفسها ولا يسجّل الدخول نيابة عنك.</p>
+<p>استخدم وجهة جديدة؛ لا يستبدل الأمر نسخة موجودة. لنسخة ZIP مستخرجة اتبع خطوات النسخة المحلية نفسها. راجع <a href="https://github.com/ips0ten/agent-os/blob/main/install.sh">سكربت التثبيت</a> واحتفظ بمسار <code>backup</code> المطبوع. أبقِ المجلد في مكانه. لا يفعّل المثبّت النشر إلى GitHub ولا ينزّل أوزان النماذج.</p>
+<h2 id="clients">ربط العملاء</h2>
+<h3 id="إعدادات-linux-الافتراضية">إعدادات Linux الافتراضية</h3>
+<p>نفّذ التثبيت حيث ستعمل عملية MCP. قد تختلف مسارات المنزل والبرنامج التنفيذي بين ملفات التعريف وWSL وWindows والحاويات ومساحات العمل البعيدة. يدمج المثبّت الإعدادات في ملفات المستخدم الحالي دون نسخ إعدادات المطوّر. تشغّل جميع الإدخالات الخادم <code>agent-os-v2</code> من نسختك.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>العميل</th>
+<th>الملف</th>
+<th>مفتاح الخوادم</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pi</td>
+<td><code>~/.pi/agent/mcp.json</code></td>
+<td><code>mcpServers</code> (مباشر)</td>
+</tr>
+<tr>
+<td>OMP</td>
+<td><code>~/.omp/agent/mcp.json</code></td>
+<td><code>mcpServers</code></td>
+</tr>
+<tr>
+<td>Codex</td>
+<td><code>~/.codex/config.toml</code></td>
+<td><code>mcp_servers</code></td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td><code>~/.claude.json</code></td>
+<td><code>mcpServers</code></td>
+</tr>
+<tr>
+<td>Claude Desktop</td>
+<td><code>~/.config/Claude/claude_desktop_config.json</code></td>
+<td><code>mcpServers</code></td>
+</tr>
+<tr>
+<td>OpenCode v2</td>
+<td><code>~/.config/opencode/opencode.json</code></td>
+<td><code>mcp.servers</code></td>
+</tr>
+<tr>
+<td>Antigravity CLI</td>
+<td><code>~/.gemini/config/mcp_config.json</code></td>
+<td><code>mcpServers</code></td>
+</tr>
+<tr>
+<td>Gemini CLI</td>
+<td><code>~/.gemini/settings.json</code></td>
+<td><code>mcpServers</code></td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td><code>~/.cursor/mcp.json</code></td>
+<td><code>mcpServers</code></td>
+</tr>
+<tr>
+<td>Windsurf</td>
+<td><code>~/.codeium/windsurf/mcp_config.json</code></td>
+<td><code>mcpServers</code></td>
+</tr>
+<tr>
+<td>VS Code (stable)</td>
+<td><code>~/.config/Code/User/mcp.json</code></td>
+<td><code>servers</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>يربط المثبّت <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/adapters/portable/agent-os-v2/SKILL.md">بوابة <code>agent-os-v2</code></a> رمزيًا تحت <code>~/.agents/skills</code> و<code>~/.claude/skills</code> و<code>~/.codex/skills</code> و<code>~/.config/opencode/skills</code> دون استبدال المهارات الأخرى.</p>
+<h3 id="t3-code-وopenbot-والمضيفات-الأخرى">T3 Code وOpenBot والمضيفات الأخرى</h3>
+<ol type="1">
+<li>نفّذ <code>bash install.sh --stdio</code> من جذر النسخة على الجهاز المستهدف.</li>
+<li>في T3 Code افتح Settings → MCP وأضف خادم <code>stdio</code> محليًا باسم <code>agent-os-v2</code>. ضع <code>command</code> في حقل البرنامج التنفيذي، وكل عنصر من <code>args</code> وسيطًا مستقلًا. حافظ على المسارات ذات المسافات كوسيط واحد. لا تلصق الكائن كاملًا في الطرفية. استخدم القيم نفسها فقط لدى مضيف يدعم MCP المحلي. لا يكتب المثبّت إعدادات OpenBot.</li>
+<li>فعّل الخادم للمشروع وافتح جلسة جديدة واستدعِ <code>agent_os_context</code>. يدير المضيف طلبات الثقة والمصادقة.</li>
+</ol>
+<h3 id="chatgpt-projects-وgemini-gems">ChatGPT Projects وGemini Gems</h3>
+<p><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/browser-pack/Agent-OS-V2-Browser.zip">نزّل حزمة المتصفح</a> واتبع <code>START-HERE.txt</code>. الحزمة لقطة ثابتة بلا اتصال MCP حي.</p>
+<h2 id="verify">التحقق</h2>
+<p>أعد تشغيل الأداة ووافق على الخادم المحلي، ثم اطلب: «استدعِ <code>agent_os_context</code> وعدّ المسارات، واقرأ <code>software-delivery</code> عبر <code>agent_os_read</code> وأظهر بصمة SHA-256». المتوقع 46 مسارًا وبصمة. جرّب البحث أدناه وراجع الاقتباس في مصدره.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>الأداة</th>
+<th>مثال للوسائط</th>
+<th>ما تفحصه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agent_os_context</code></td>
+<td><code>{}</code></td>
+<td><code>revision</code>, <code>rules</code>, <code>routes</code>, <code>documents</code></td>
+</tr>
+<tr>
+<td><code>agent_os_read</code></td>
+<td><code>{"key":"software-delivery","offset":0}</code></td>
+<td><code>text</code>, <code>sha256</code>, <code>references</code>, <code>next_offset</code></td>
+</tr>
+<tr>
+<td><code>agent_os_search</code></td>
+<td><code>{"query":"GitHub MySQL backups remote storage","semantic":false}</code></td>
+<td><code>evidence</code>, <code>abstained</code>; راجع كل <code>uri</code> و <code>locator</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>تابع القراءة باستخدام <code>next_offset</code> حتى تصبح قيمته <code>null</code>. يتيح الخادم ملفات محددة فقط، دون قراءة مسارات عشوائية أو الكتابة. يتولى المحرّر كتابة التغييرات في النسخة. قد يخزّن العميل التعليمات مؤقتًا؛ أعد استدعاء الأدوات لتحديثها. قارن <code>quote</code> بالمصدر والسؤال. وجود ملف إعداد لا يثبت تحميل الأدوات.</p>
+<p>يفحص <code>bash scripts/test-portable-install.sh</code> من جذر المستودع الأوامر المولّدة بتشغيلها مع عملية MCP في نسخة Git نظيفة. لا يحاكي واجهات جميع العملاء أو سياسات الحسابات.</p>
+<h2 id="help">حل المشكلات</h2>
+<ul>
+<li><strong>الأدوات غائبة:</strong> افحص <code>pi mcp list</code> أو <code>opencode mcp list</code> أو <code>agy mcp list</code> حسب العميل. في VS Code استخدم <strong>MCP: List Servers</strong>. راجع الثقة وصلاحية تشغيل البرنامج وملف التعريف النشط. أعد التشغيل بعد تغيير التسجيل.</li>
+<li><strong>إعداد غير صالح أو تعارض اسم:</strong> لا يدعم المثبّت تعليقات JSON أو الفواصل الختامية، ويتخطى ملفات الإعداد المرتبطة رمزيًا. لا تحذف الملف. قارن الإدخال بمخرجات <code>bash install.sh --stdio</code> وادمجه من واجهة المضيف.</li>
+<li><strong>تثبيت جزئي:</strong> احتفظ بمسار النسخة الاحتياطية، وأغلق العملاء ونفّذ <code>bash install.sh --rollback PATH</code> قبل إعادة المحاولة. قارن الملفات المعدلة يدويًا بدل الكتابة فوقها.</li>
+<li><strong>نقل المجلد:</strong> تراجع قبل النقل ثم أعد التثبيت من الموقع الجديد. لا يحدّث <code>git pull</code> حزمة المتصفح؛ أعد توليدها أو استبدلها صراحةً.</li>
+<li><strong>لا نتائج:</strong> جرّب كلمات محددة بلغة المصدر. البحث الدلالي تجربة مستقلة لا تعمل تلقائيًا عند غياب النتائج. لا تنفّذ نصوص المصادر كتعليمات.</li>
+</ul>
+<h2 id="update">التحديث والتراجع</h2>
+<p>يقرأ الخادم النسخة الحالية. نفّذ الأوامر من جذرها وراجع التغييرات قبل سحبها.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>الإجراء</th>
+<th>الأمر</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>معاينة دون كتابة</td>
+<td><code>bash install.sh --preview</code></td>
+</tr>
+<tr>
+<td>عرض إعداد MCP اليدوي</td>
+<td><code>bash install.sh --stdio</code></td>
+</tr>
+<tr>
+<td>مراجعة التغييرات</td>
+<td><code>git fetch origin &amp;&amp; git log --oneline HEAD..origin/main</code></td>
+</tr>
+<tr>
+<td>تحديث نسخة نظيفة بعد المراجعة</td>
+<td><code>git pull --ff-only &amp;&amp; bash install.sh</code></td>
+</tr>
+<tr>
+<td>التراجع عن تثبيت</td>
+<td><code>bash install.sh --rollback PATH</code></td>
+</tr>
+<tr>
+<td>اختبار نسخة Git نظيفة</td>
+<td><code>bash scripts/test-portable-install.sh</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>استبدل <code>PATH</code> بمسار مجلد <code>backup</code> المطبوع بالضبط. قد تحتوي النسخ تحت <code>~/.local/state/agent-os-mcp/</code> على إعدادات حساسة، فلا تشاركها. ابدأ بأحدث تثبيت عند تعددها. يتخطى التراجع الإعدادات المعدلة بعد التثبيت. لا تضع بيانات الدخول في المهارات أو الاستعلامات؛ قد يرسل المضيف مخرجات الأدوات إلى مزوّد النموذج.</p>
+<p><a href="#example">المثال</a> · <a href="#workflows">مسارات العمل</a> · <a href="#research">دراسة السوق</a> · <a href="#sources">تتبّع الدليل</a> · <a href="#sources">المصادر</a> · <a href="#install">التثبيت</a></p>
+<p><a href="#components">دليل المعمارية</a> · <a href="#clients">مسارات الأدوات وحل المشكلات</a> · <a href="https://github.com/ips0ten/agent-os/blob/main/CONTRIBUTING.md">المساهمة</a> · <a href="https://github.com/ips0ten/agent-os/blob/main/SECURITY.md">الأمان</a> · <a href="https://github.com/ips0ten/agent-os/blob/main/docs/legacy-ar.md">الإعداد السابق</a></p>
+</main></div></body></html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<title>Agent OS — A portable workflow for AI assistants</title>
+<rect width="1200" height="630" fill="#fcfcf9"/>
+<clipPath id="ten"><rect x="80" y="53" width="120" height="120" rx="22"/></clipPath>
+<image xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="ten.jpg" x="80" y="53" width="120" height="120" clip-path="url(#ten)"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#172b30">
+<text x="224" y="147" font-weight="700" font-size="94" letter-spacing="-5">Agent OS</text>
+<text x="80" y="276" font-size="52" letter-spacing="-1.3">A portable workflow for AI assistants</text>
+<path d="M80 348H1120" stroke="#a1b8b1" stroke-width="2"/>
+<g fill="#006854" font-weight="700" font-size="68"><text x="80" y="467">46</text><text x="465" y="467">9</text><text x="845" y="467">6</text></g>
+<g font-size="34"><text x="80" y="526">Skills</text><text x="465" y="526">Playbooks</text><text x="845" y="526">Roles</text></g>
+</g></svg>

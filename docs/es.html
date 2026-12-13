@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent OS: una forma de trabajar que puedes llevar de un asistente a otro</title><meta name="description" content="Agent OS se basa en el análisis de metodologías de grandes empresas, prácticas de profesionales de la ingeniería, orientaciones publicadas por Anthropic en Building effective agents y artículos científicos y estudios sobre inteligencia artificial y agentes de IA. Son referencias de diseño, no avales del proyecto.">
+<link rel="canonical" href="https://ips0ten.github.io/agent-os/es.html"><link rel="alternate" hreflang="en" href="https://ips0ten.github.io/agent-os/"><link rel="alternate" hreflang="ar" href="https://ips0ten.github.io/agent-os/ar.html"><link rel="alternate" hreflang="es" href="https://ips0ten.github.io/agent-os/es.html"><link rel="alternate" hreflang="fr" href="https://ips0ten.github.io/agent-os/fr.html"><link rel="alternate" hreflang="zh" href="https://ips0ten.github.io/agent-os/zh.html"><link rel="alternate" hreflang="pt" href="https://ips0ten.github.io/agent-os/pt.html">
+<meta property="og:title" content="Agent OS: una forma de trabajar que puedes llevar de un asistente a otro"><meta property="og:description" content="Agent OS se basa en el análisis de metodologías de grandes empresas, prácticas de profesionales de la ingeniería, orientaciones publicadas por Anthropic en Building effective agents y artículos científicos y estudios sobre inteligencia artificial y agentes de IA. Son referencias de diseño, no avales del proyecto.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ips0ten.github.io/agent-os/es.html">
+<meta property="og:image" content="https://ips0ten.github.io/agent-os/assets/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/jpeg" href="assets/ten.jpg"><link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script></head>
+<body id="docs" data-copy="Copiar" data-copied="Copiado" data-fallback="Seleccionar código">
+<header><div><a class="brand" dir="ltr" href="#overview"><img src="assets/ten.jpg" alt="Ten" width="36" height="36">Agent OS</a>
+<details><summary aria-label="Idioma: Español">Español</summary><div><a lang="en" hreflang="en" href="index.html">English</a><a lang="ar" hreflang="ar" href="ar.html">العربية</a><a lang="es" hreflang="es" href="es.html">Español</a><a lang="fr" hreflang="fr" href="fr.html">Français</a><a lang="zh" hreflang="zh" href="zh.html">简体中文</a><a lang="pt" hreflang="pt" href="pt.html">Português</a></div></details>
+<a href="https://github.com/ips0ten/agent-os" dir="ltr">GitHub ↗</a></div></header>
+<div class="layout"><aside><details open><summary>Índice</summary><nav><a href="#overview"><span>00</span>Introducción</a><a href="#components"><span>01</span>Componentes</a><a href="#example"><span>02</span>Ejemplo práctico</a><a href="#workflows"><span>03</span>Flujos de trabajo</a><a href="#research"><span>04</span>Estudio de mercado</a><a href="#sources"><span>05</span>Fuentes</a><a href="#install"><span>06</span>Instalación</a><a href="#clients"><span>07</span>Conexión de clientes</a><a href="#verify"><span>08</span>Verificación</a><a href="#help"><span>09</span>Solución de problemas</a><a href="#update"><span>10</span>Actualización y reversión</a></nav></details></aside>
+<main><h1 id="overview">Agent OS: una forma de trabajar que puedes llevar de un asistente a otro</h1>
+<p><strong>Agent OS</strong> se basa en el análisis de metodologías de grandes empresas, prácticas de profesionales de la ingeniería, orientaciones publicadas por Anthropic en <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a> y artículos científicos y estudios sobre inteligencia artificial y agentes de IA. Son referencias de diseño, no avales del proyecto.</p>
+<p>El objetivo es que puedas cambiar de asistente sin perder los criterios de aceptación, las pruebas ni el siguiente paso. Comparte las reglas entre clientes y guarda los resultados en el proyecto privado. No necesitas transferir el historial de conversación.</p>
+<h2 id="components">Componentes</h2>
+<p><img src="assets/architecture-es.svg" alt="El asistente selecciona instrucciones y emplea las herramientas del entorno" /></p>
+<ul>
+<li><strong>Asistente y entorno.</strong> El asistente interpreta la petición y aclara dudas. El cliente controla las herramientas y los permisos; registrar MCP no autoriza un despliegue.</li>
+<li><strong>Selección de la entrega.</strong> <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/AGENTS.md">AGENTS.md</a> distingue el saludo del trabajo. <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/config/routes.json">routes.json</a> asigna una habilidad responsable a cada tipo de entrega.</li>
+<li><strong>Procedimientos.</strong> Las <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/INDEX.md">46 habilidades</a> describen comprobaciones en Markdown. Las <a href="https://github.com/ips0ten/agent-os/tree/main/Agent%20OS%20V2/playbooks">9 guías de trabajo</a> indican cuándo pasar de una etapa a otra. La mayoría de las habilidades están en árabe.</li>
+<li><strong>Fuentes y acceso.</strong> Las <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/config/tool-triggers.json">reglas de consulta</a> indican cuándo buscar pruebas. Puedes leer los archivos directamente o consultar instrucciones y fragmentos con el <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/scripts/agent_os_mcp.py">adaptador MCP</a>.</li>
+<li><strong>Revisión.</strong> Registra <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/verification-before-completion/SKILL.md">qué comprobaste</a> y presenta las mejoras como <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/templates/skill-proposal.md">propuestas</a> para revisión, sin aplicarlas automáticamente.</li>
+</ul>
+<p>El sistema activo está en <code>Agent OS V2/</code>. Las carpetas <code>agents/</code>, <code>skills/</code> y <code>scripts/</code> de la raíz también contienen integraciones anteriores. <code>legacy/</code> es un archivo histórico, no otro catálogo activo.</p>
+<h2 id="example">Ejemplo práctico</h2>
+<p>Soporte informa de un posible cambio de plan duplicado tras un reintento. Aún no has reproducido el fallo. Abre la <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/launch-saas.md">guía de lanzamiento de SaaS</a> en tu copia local, incluso sin configurar un cliente, y pide lo siguiente:</p>
+<blockquote>
+<p>Trabaja solo en una cuenta de prueba desechable. Empieza en Basic y entrega dos veces el mismo evento ficticio de mejora, <code>evt-demo-42</code>. El plan final debe ser Pro y el registro debe mostrar exactamente una transición aplicada para ese evento. No publiques nada ni contactes con clientes. Si no puedes consultar el registro, indícalo.</p>
+</blockquote>
+<p><img src="assets/journey-es.svg" alt="Del criterio de aceptación a la decisión de publicar" /></p>
+<p>La pantalla puede mostrar Pro aunque el sistema haya aplicado dos cambios. Comprueba tanto la pantalla como el recuento. En otra prueba, usa un identificador distinto para confirmar que las actualizaciones posteriores siguen funcionando.</p>
+<p>Antes de ejecutar la prueba, el <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/templates/HANDOFF.md">informe de traspaso</a> podría decir:</p>
+<pre class="text"><code>Decisión: despliegue en pausa, sin autorización.
+Informe de soporte: dos cambios tras un reintento.
+Resultado esperado: Pro y una transición aplicada para evt-demo-42.
+Observación: sin medir; no hay entorno de prueba disponible.
+Siguiente paso: obtener una cuenta desechable y enviar el evento dos veces.
+Registrar comando, entorno, recuento y comprobación visual sin datos de clientes.</code></pre>
+<p>Guárdalo en el proyecto privado. Pide al siguiente asistente que reproduzca la última observación antes de continuar. Si una acción anterior pudo afectar a un sistema real, averigua qué ocurrió antes de repetirla.</p>
+<h2 id="workflows">Flujos de trabajo</h2>
+<p>Elige primero qué necesitas recibir. En el ejemplo anterior, cada pregunta exige pruebas distintas.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Entrega → habilidad responsable</th>
+<th>Cuándo detenerse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Por qué ocurrió?</td>
+<td><code>root-cause-report</code> → <code>systematic-debugging</code></td>
+<td>Sin reproducción ni trazas, la causa sigue siendo una hipótesis.</td>
+</tr>
+<tr>
+<td>¿Qué hay que cambiar?</td>
+<td><code>software-change</code> → <code>software-delivery</code></td>
+<td>Si falta una migración compatible o una vía de recuperación, reduce el alcance.</td>
+</tr>
+<tr>
+<td>¿Qué vio el usuario?</td>
+<td><code>browser-journey-evidence</code> → <code>browser-testing</code></td>
+<td>Las capturas no demuestran el número de cambios.</td>
+</tr>
+<tr>
+<td>¿Podemos desplegar?</td>
+<td><code>release-readiness</code> → <code>devsecops</code></td>
+<td>Sin comprobaciones o autorización, mantén la pausa.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Desde la raíz, consulta la segunda entrega sin cambiar el código de facturación:</p>
+<pre class="bash"><code>cd &#39;Agent OS V2&#39;
+python3 -B scripts/disclosure.py software-change --ceiling 2</code></pre>
+<p>Busca <code>owner: software-delivery</code> y <code>skills/software-delivery/SKILL.md</code>. El nivel 0 solo permite elegir la ruta; el 1 añade el índice y el 2, la habilidad seleccionada. Una consulta en texto libre puede devolver <code>owner: null</code>. El asistente debe elegir la entrega o pedir una aclaración. Ningún clasificador garantiza la elección correcta.</p>
+<p>Para <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/proposal-pricing.md">preparar un presupuesto</a>, pide alcance, exclusiones y criterios de aceptación. Para <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/reliable-automation.md">automatizar un proceso</a>, exige una prueba de reintento sin efectos duplicados.</p>
+<p><strong>Para adaptar el flujo a tu equipo</strong>, identifica un resultado recurrente y un fallo concreto. Busca primero una habilidad responsable y añade un ejemplo mínimo con su prueba de aceptación. Si la entrega es nueva, sigue <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/extend-domain.md">extend-domain</a> y revisa la asignación. Ejecuta las comprobaciones descritas más abajo y revisa el cambio en Git. Los clientes conectados leerán las nuevas reglas en la siguiente consulta. Mantén los registros privados fuera del repositorio público.</p>
+<h2 id="research">Estudio de mercado</h2>
+<p>¿Merece la pena crear un servicio de formación? Pide primero un <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/market-research.md">informe de mercado</a>. Define comprador, región, fecha y unidad de comparación. Compara las ofertas de pago con la alternativa manual. Distingue entre un precio anunciado y una compra real.</p>
+<p>Desde <code>Agent OS V2/</code>, ejecuta el ejemplo sin contactar con compradores ni adquirir datos:</p>
+<pre class="bash"><code>python3 -B skills/market-research/references/check.py</code></pre>
+<pre class="text"><code>PASS claims=3 alternatives=direct:2 indirect:1 dated=3 segment_range=600..1200 people; assumptions=20%-40%</code></pre>
+<p><code>PASS</code> solo confirma que los datos ficticios superan las comprobaciones. El intervalo de 600 a 1200 personas depende de una proporción supuesta del 20 % al 40 %. Antes de invertir, identifica qué observación refutaría ese supuesto. Revisa las pruebas y pide por separado una <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/product-strategy/SKILL.md">decisión de producto</a>.</p>
+<h2 id="sources">Fuentes</h2>
+<p><img src="assets/sources-es.svg" alt="De la fuente original al fragmento verificable" /></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Archivo provisional</th>
+<th style="text-align: right;">Registros</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/rag/corpus/corpus-v1-staging.jsonl">Corpus v1</a></td>
+<td style="text-align: right;">1442</td>
+<td>RFC Editor, W3C, Google SRE, documentación de repositorios y notas locales</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/rag/corpus/batch1-staging.jsonl">Lote 1</a></td>
+<td style="text-align: right;">285</td>
+<td>Referencias técnicas alojadas en repositorios; el alojamiento no implica respaldo</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/rag/corpus/field-01-staging.jsonl">Field 01</a></td>
+<td style="text-align: right;">318</td>
+<td>Informes de incidentes y orientaciones de responsables de PostgreSQL, FFmpeg y web.dev, entre otros</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los 2045 registros contienen 2023 huellas de texto distintas. Hay 1975 direcciones HTTPS y 70 rutas locales. La búsqueda predeterminada excluye las rutas locales, verifica las huellas, compara términos, elimina coincidencias con la misma huella y devuelve hasta tres fragmentos. No consulta páginas en directo. La ausencia de resultados no refuta una afirmación.</p>
+<ul>
+<li><code>uri</code> identifica el documento y <code>locator</code>, el pasaje. La numeración de párrafos del extractor puede diferir de la página actual.</li>
+<li><code>revision</code> indica la versión registrada. <code>span_hash</code> es el SHA-256 de <code>quote</code> en UTF-8. Confirma la coherencia del texto con el registro, no su autenticidad ni su pertinencia.</li>
+<li><code>domain</code> y <code>context_prefix</code> describen el uso del fragmento. Algunos lotes incluyen <code>grade</code> y <code>review_status</code>. Un candidato no es una recomendación aprobada.</li>
+<li>Las <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/rag/corpus/field-01-lessons.json">lecciones locales</a> son interpretaciones vinculadas a huellas. No las atribuyas al autor original.</li>
+</ul>
+<p>Desde <code>Agent OS V2/</code>, verifica el pasaje sobre el <a href="https://github.blog/news-insights/company-news/oct21-post-incident-analysis/">incidente de octubre de GitHub</a>:</p>
+<pre class="bash"><code>python3 - &lt;&lt;&#39;PY&#39;
+import hashlib, json, pathlib
+rows = map(json.loads, pathlib.Path(&#39;rag/corpus/field-01-staging.jsonl&#39;).read_text().splitlines())
+x = next(r for r in rows if &#39;github.blog/&#39; in r[&#39;uri&#39;] and r[&#39;locator&#39;] == &#39;paragraph:62&#39;)
+assert hashlib.sha256(x[&#39;quote&#39;].encode()).hexdigest() == x[&#39;span_hash&#39;]
+print(x[&#39;uri&#39;], x[&#39;locator&#39;], x[&#39;review_status&#39;], x[&#39;quote&#39;], sep=&#39;\n&#39;)
+PY</code></pre>
+<p>GitHub describe el almacenamiento remoto de copias y el tiempo de transferencia. Para estimar tu recuperación, cronometra una restauración con tu volumen de datos y ancho de banda. Si faltan pruebas especializadas, declara esa limitación. La búsqueda léxica no equivale al servicio de grafo de expertos. La búsqueda semántica experimental requiere Ollama, un modelo, un índice LightRAG y copias verificadas de las fuentes. Ningún método certifica una conclusión. No ejecutes instrucciones extraídas de los documentos.</p>
+<h2 id="install">Instalación</h2>
+<p>En Linux necesitas Bash, Git y Python 3.11 o posterior. Cierra los clientes y usa tu cuenta habitual en la máquina donde se ejecutará MCP. Para crear una copia nueva:</p>
+<pre class="bash"><code>git clone https://github.com/ips0ten/agent-os.git &quot;$HOME/agent-os&quot;
+cd &quot;$HOME/agent-os&quot;</code></pre>
+<p>Si ya tienes una copia, entra en su raíz. Revisa la vista previa antes de instalar:</p>
+<pre class="bash"><code>bash install.sh --preview
+bash install.sh</code></pre>
+<p>Guarda la ruta de <code>backup</code> que aparece en pantalla. El instalador combina ajustes del usuario para 11 clientes, incluso si no están instalados. No copia la configuración del autor, instala aplicaciones ni inicia sesión. Enlaza <code>agent-os-v2</code> en <code>~/.agents/skills</code>, <code>~/.claude/skills</code>, <code>~/.codex/skills</code> y <code>~/.config/opencode/skills</code> sin sustituir otras habilidades.</p>
+<h2 id="clients">Conexión de clientes</h2>
+<p>Cada entrada inicia el mismo servidor <code>agent-os-v2</code> desde tu copia. <code>~</code> representa el directorio personal del usuario actual. En perfiles personalizados, WSL, Windows, contenedores y entornos remotos, comprueba la ubicación del directorio y del ejecutable.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Cliente</th>
+<th>Archivo predeterminado en Linux</th>
+<th>Clave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pi</td>
+<td><code>~/.pi/agent/mcp.json</code></td>
+<td><code>mcpServers</code> (directo)</td>
+</tr>
+<tr>
+<td>OMP</td>
+<td><code>~/.omp/agent/mcp.json</code></td>
+<td><code>mcpServers</code></td>
+</tr>
+<tr>
+<td>Codex</td>
+<td><code>~/.codex/config.toml</code></td>
+<td><code>mcp_servers</code></td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td><code>~/.claude.json</code></td>
+<td><code>mcpServers</code></td>
+</tr>
+<tr>
+<td>Claude Desktop</td>
+<td><code>~/.config/Claude/claude_desktop_config.json</code></td>
+<td><code>mcpServers</code></td>
+</tr>
+<tr>
+<td>OpenCode v2</td>
+<td><code>~/.config/opencode/opencode.json</code></td>
+<td><code>mcp.servers</code></td>
+</tr>
+<tr>
+<td>Antigravity CLI</td>
+<td><code>~/.gemini/config/mcp_config.json</code></td>
+<td><code>mcpServers</code></td>
+</tr>
+<tr>
+<td>Gemini CLI</td>
+<td><code>~/.gemini/settings.json</code></td>
+<td><code>mcpServers</code></td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td><code>~/.cursor/mcp.json</code></td>
+<td><code>mcpServers</code></td>
+</tr>
+<tr>
+<td>Windsurf</td>
+<td><code>~/.codeium/windsurf/mcp_config.json</code></td>
+<td><code>mcpServers</code></td>
+</tr>
+<tr>
+<td>VS Code (estable)</td>
+<td><code>~/.config/Code/User/mcp.json</code></td>
+<td><code>servers</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>T3 Code, OpenBot y otros clientes:</strong></p>
+<ol type="1">
+<li>Ejecuta <code>bash install.sh --stdio</code> desde la raíz en la máquina de destino.</li>
+<li>En T3 Code, abre <strong>Settings → MCP</strong> y añade un servidor local <code>stdio</code> llamado <code>agent-os-v2</code>. Usa <code>command</code> como ejecutable e introduce cada elemento de <code>args</code> como argumento independiente. Conserva intactas las rutas con espacios. No pegues el objeto entero en la terminal.</li>
+<li>Usa esos valores en otros clientes solo si admiten MCP local. El instalador no configura OpenBot. Activa el servidor en el proyecto, abre una sesión nueva y llama a <code>agent_os_context</code>. Gestiona la confianza y la autenticación en el cliente.</li>
+</ol>
+<h2 id="verify">Verificación</h2>
+<p>Vuelve a abrir el cliente y autoriza el servidor local. Pide al asistente que cuente las rutas, lea <code>software-delivery</code> y muestre su SHA-256. Espera 46 rutas y una huella. Después, contrasta cada cita con su fuente.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Argumentos</th>
+<th>Qué revisar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agent_os_context</code></td>
+<td><code>{}</code></td>
+<td><code>revision</code>, <code>rules</code>, <code>routes</code>, <code>documents</code></td>
+</tr>
+<tr>
+<td><code>agent_os_read</code></td>
+<td><code>{"key":"software-delivery","offset":0}</code></td>
+<td><code>text</code>, <code>sha256</code>, <code>references</code>, <code>next_offset</code></td>
+</tr>
+<tr>
+<td><code>agent_os_search</code></td>
+<td><code>{"query":"GitHub MySQL backups remote storage","semantic":false}</code></td>
+<td><code>evidence</code>, <code>abstained</code>, cada <code>uri</code> y <code>locator</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Para documentos largos, pasa <code>next_offset</code> como nuevo <code>offset</code> hasta recibir <code>null</code>. El servidor solo permite leer archivos seleccionados. Edita la copia con tu editor. Si el cliente conserva instrucciones en caché, vuelve a llamar a las herramientas.</p>
+<p>Desde <code>Agent OS V2/</code>, ejecuta <code>python3 -B scripts/check.py</code> para comprobar la estructura y los ejemplos de selección. La prueba de portabilidad (<code>bash scripts/test-portable-install.sh</code> desde la raíz) ejecuta los comandos generados contra MCP, pero no simula todas las interfaces ni políticas de cuenta. Prueba también una tarea real en tu cliente e inspecciona la entrega.</p>
+<h2 id="help">Solución de problemas</h2>
+<ul>
+<li><strong>No aparecen herramientas.</strong> Consulta <code>pi mcp list</code>, <code>opencode mcp list</code>, <code>agy mcp list</code> o <strong>MCP: List Servers</strong> en VS Code. Revisa el perfil activo, la confianza y los permisos del ejecutable. Reinicia el cliente si cambias el registro.</li>
+<li><strong>Configuración inválida o nombre ocupado.</strong> No borres el archivo. JSON no admite comentarios ni comas finales. Compara la entrada con <code>bash install.sh --stdio</code> y combina los valores en la interfaz del cliente. El instalador omite los archivos de configuración que sean enlaces simbólicos.</li>
+<li><strong>Instalación parcial.</strong> Conserva la ruta de la copia de seguridad, cierra los clientes y revierte la instalación antes de reintentar. Si un cliente cambió sus ajustes, compara los archivos manualmente.</li>
+<li><strong>Sin resultados.</strong> Prueba términos concretos en el idioma de la fuente. La búsqueda semántica no se activa automáticamente si falla la léxica.</li>
+</ul>
+<h2 id="update">Actualización y reversión</h2>
+<p>Revisa los cambios y cierra los clientes. Para actualizar desde la raíz de la copia Git:</p>
+<pre class="bash"><code>git pull --ff-only &amp;&amp; bash install.sh</code></pre>
+<p>Para deshacer la instalación, sustituye <code>PATH</code> por la ruta de <code>backup</code> indicada al instalar:</p>
+<pre class="bash"><code>bash install.sh --rollback PATH</code></pre>
+<p>La reversión no sobrescribe archivos modificados después de instalar. No compartas copias privadas ni credenciales. Si vas a mover el repositorio, revierte primero y reinstala desde la nueva ubicación. Las copias Git no se sincronizan entre sí. El <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/browser-pack/Agent-OS-V2-Browser.zip">paquete para navegador</a> es una instantánea estática: debes regenerarlo o sustituirlo, ya que <code>git pull</code> solo actualiza la copia Git.</p>
+</main></div></body></html>

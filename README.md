@@ -1,10 +1,12 @@
+<img alt="Ten" src="docs/assets/ten.jpg" width="64">
+
 # Agent OS: a portable workflow for AI assistants
 
-Agent OS draws on practical experience, analysis of how major companies and engineers work, Anthropic’s published guidance in [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), and analysis of research papers and studies on AI and agents. These sources inform how we select and build skills. No endorsement is implied.
+We built **Agent OS** by studying how engineering teams at leading companies work, how [Anthropic recommends building agents](https://www.anthropic.com/engineering/building-effective-agents), and what research papers and empirical studies tell us about AI agents. We turned those lessons into instructions your assistant can use to choose a workflow, check its work and hand it off.
 
-The goal is to carry one way of working across assistants. Keep the rules, roles, skills, playbooks and templates in one checkout. Keep decisions and test results in your private project. When you switch assistants, share the handoff instead of reconstructing the work from chat history.
+Describe the result you want in your own words. Your assistant reads only the instructions it needs from a shared library of roles, skills and playbooks. Decisions and test results stay in your project, so you or a teammate can switch assistants without reconstructing the work from chat history.
 
-[العربية](docs/ar.md) · [English](#installation) · [Español](docs/es.md) · [Français](docs/fr.md) · [简体中文](docs/zh.md) · [Português](docs/pt.md)
+[Read on the website](https://ips0ten.github.io/agent-os/) · [العربية](docs/ar.md) · [English](#installation) · [Español](docs/es.md) · [Français](docs/fr.md) · [简体中文](docs/zh.md) · [Português](docs/pt.md)
 
 [Try a scenario without installing](https://ips0ten.github.io/agent-os/#example) · [Download a release](https://github.com/ips0ten/agent-os/releases/latest) · [Ask a question](https://github.com/ips0ten/agent-os/discussions)
 

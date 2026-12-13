@@ -1,14 +1,16 @@
+<img alt="Ten" src="assets/ten.jpg" width="64">
+
 # Agent OS : d’une demande à un résultat vérifiable
 
 **Agent OS** s’appuie sur l’analyse des méthodes de grandes entreprises, des pratiques d’ingénieurs, des recommandations publiées par Anthropic dans [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) et de travaux de recherche sur l’IA et les agents. Ces références éclairent la conception des compétences sans impliquer l’approbation du projet par leurs auteurs.
 
-[العربية](ar.md) · [English](../README.md) · [Español](es.md) · [Français](fr.md) · [简体中文](zh.md) · [Português](pt.md)
+[Lire sur le site](https://ips0ten.github.io/agent-os/fr.html) · [العربية](ar.md) · [English](../README.md) · [Español](es.md) · [Français](fr.md) · [简体中文](zh.md) · [Português](pt.md)
 
 Vous pouvez changer d’assistant sans redéfinir vos critères de réussite. Agent OS rassemble des règles, [46 compétences](../Agent%20OS%20V2/INDEX.md), [9 parcours](../Agent%20OS%20V2/playbooks), des sources et des modèles de transmission. Le prochain assistant peut reprendre le travail à partir des résultats consignés, sans accéder à vos conversations privées.
 
 ## Composants
 
-![Les règles sont partagées, mais l’application hôte contrôle les actions](assets/architecture.svg)
+![Les règles sont partagées, mais l’application hôte contrôle les actions](assets/architecture-fr.svg)
 
 | Composant | Rôle |
 | --- | --- |
@@ -27,7 +29,7 @@ Le support signale qu’une nouvelle tentative pourrait appliquer deux fois un c
 
 > Travaille uniquement dans un espace de test jetable. Pars de la formule Basic et envoie deux fois le même événement fictif de passage à Pro. Vérifie que la formule finale est Pro et que le journal indique exactement une transition appliquée. Ne publie rien et ne contacte aucun client. Signale tout accès manquant au journal.
 
-![Un événement, une transition attendue et une décision de mise en production](assets/journey.svg)
+![Un événement, une transition attendue et une décision de mise en production](assets/journey-fr.svg)
 
 L’écran peut afficher Pro malgré une opération en double. Vérifiez aussi le nombre de transitions dans le journal. Dans un test distinct, utilisez un nouvel identifiant d’événement pour vérifier que les changements suivants restent possibles.
 
@@ -83,7 +85,7 @@ PASS claims=3 alternatives=direct:2 indirect:1 dated=3 segment_range=600..1200 p
 
 ## Sources
 
-![De la source à l’extrait enregistré, puis à l’examen de sa pertinence](assets/sources.svg)
+![De la source à l’extrait enregistré, puis à l’examen de sa pertinence](assets/sources-fr.svg)
 
 | Fichier provisoire | Entrées | Exemples |
 | --- | ---: | --- |

@@ -1,4 +1,6 @@
-# Field guide: from a request to a reviewable result
+# Agent OS field guide: from request to handoff
+
+Agent OS draws on engineering practices at leading companies, [Anthropic’s guidance on building agents](https://www.anthropic.com/engineering/building-effective-agents), and our analysis of research papers and studies on AI and agents. This guide shows how those ideas shape the way an assistant chooses a task, tests the result and hands it off.
 
 [Home](../README.md) · [الدليل العربي](ar.md) · [Client reference](clients.md) · [All skills](../Agent%20OS%20V2/INDEX.md)
 

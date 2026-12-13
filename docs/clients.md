@@ -1,4 +1,6 @@
-# Client connection reference
+# Connect your assistant to Agent OS
+
+Agent OS brings engineering practices from leading companies, [Anthropic’s published guidance](https://www.anthropic.com/engineering/building-effective-agents) and findings from our review of AI and agent research into a shared set of instructions. Each client still controls its tools and permissions.
 
 [Home](../README.md) · [العربية](ar.md) · [Español](es.md) · [Français](fr.md) · [简体中文](zh.md) · [Português](pt.md)
 

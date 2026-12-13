@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 168" role="img">
+<title>Source · Extrait · Examen</title>
+<rect width="720" height="168" fill="#eff4f2"/>
+<g transform="translate(120 62)"><path d="M0 -17Q-15 -28 -33 -23V21Q-14 16 0 27Q14 16 33 21V-23Q15 -28 0 -17V27" fill="none" stroke="#006854" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="600" fill="#172b30">Source</text></g>
+<path transform="translate(120 62) scale(1 1)" d="M72 0H168L158 -9M168 0L158 9" stroke="#59756f" stroke-width="2" fill="none"/>
+<g transform="translate(360 62)"><path d="M-29 -25H29M-29 -12H9M-29 13H29M-29 26H4 M-29 0H29" fill="none" stroke="#006854" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="600" fill="#172b30">Extrait</text></g>
+<path transform="translate(360 62) scale(1 1)" d="M72 0H168L158 -9M168 0L158 9" stroke="#59756f" stroke-width="2" fill="none"/>
+<g transform="translate(600 62)"><path d="M-7 -27A21 21 0 1 1 -7.1 -27Z M9 9L29 29 M-17 -6L-10 1L3 -12" fill="none" stroke="#006854" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="600" fill="#172b30">Examen</text></g>
+</svg>

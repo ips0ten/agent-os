@@ -1,14 +1,16 @@
+<img alt="Ten" src="assets/ten.jpg" width="64">
+
 # Agent OS: una forma de trabajar que puedes llevar de un asistente a otro
 
 **Agent OS** se basa en el análisis de metodologías de grandes empresas, prácticas de profesionales de la ingeniería, orientaciones publicadas por Anthropic en [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) y artículos científicos y estudios sobre inteligencia artificial y agentes de IA. Son referencias de diseño, no avales del proyecto.
 
 El objetivo es que puedas cambiar de asistente sin perder los criterios de aceptación, las pruebas ni el siguiente paso. Comparte las reglas entre clientes y guarda los resultados en el proyecto privado. No necesitas transferir el historial de conversación.
 
-[العربية](ar.md) · [English](../README.md) · [Español](es.md) · [Français](fr.md) · [简体中文](zh.md) · [Português](pt.md)
+[Leer en el sitio web](https://ips0ten.github.io/agent-os/es.html) · [العربية](ar.md) · [English](../README.md) · [Español](es.md) · [Français](fr.md) · [简体中文](zh.md) · [Português](pt.md)
 
 ## Componentes
 
-![El asistente selecciona instrucciones y emplea las herramientas del entorno](assets/architecture.svg)
+![El asistente selecciona instrucciones y emplea las herramientas del entorno](assets/architecture-es.svg)
 
 - **Asistente y entorno.** El asistente interpreta la petición y aclara dudas. El cliente controla las herramientas y los permisos; registrar MCP no autoriza un despliegue.
 - **Selección de la entrega.** [AGENTS.md](../Agent%20OS%20V2/AGENTS.md) distingue el saludo del trabajo. [routes.json](../Agent%20OS%20V2/config/routes.json) asigna una habilidad responsable a cada tipo de entrega.
@@ -24,7 +26,7 @@ Soporte informa de un posible cambio de plan duplicado tras un reintento. Aún n
 
 > Trabaja solo en una cuenta de prueba desechable. Empieza en Basic y entrega dos veces el mismo evento ficticio de mejora, `evt-demo-42`. El plan final debe ser Pro y el registro debe mostrar exactamente una transición aplicada para ese evento. No publiques nada ni contactes con clientes. Si no puedes consultar el registro, indícalo.
 
-![Del criterio de aceptación a la decisión de publicar](assets/journey.svg)
+![Del criterio de aceptación a la decisión de publicar](assets/journey-es.svg)
 
 La pantalla puede mostrar Pro aunque el sistema haya aplicado dos cambios. Comprueba tanto la pantalla como el recuento. En otra prueba, usa un identificador distinto para confirmar que las actualizaciones posteriores siguen funcionando.
 
@@ -83,7 +85,7 @@ PASS claims=3 alternatives=direct:2 indirect:1 dated=3 segment_range=600..1200 p
 
 ## Fuentes
 
-![De la fuente original al fragmento verificable](assets/sources.svg)
+![De la fuente original al fragmento verificable](assets/sources-es.svg)
 
 | Archivo provisional | Registros | Contenido |
 | --- | ---: | --- |
