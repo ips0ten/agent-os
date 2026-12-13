@@ -20,6 +20,8 @@ Rejouez deux fois le même événement. Le journal ne doit contenir qu’un seul
 
 ## Architecture et sources
 
+Pour choisir des compétences existantes ou en créer de nouvelles, nous nous appuyons sur notre expérience de terrain, analysons les méthodes de travail des grandes entreprises et des ingénieurs et examinons des articles scientifiques et des études sur l’IA et les agents d’IA.
+
 ![L’assistant choisit les consignes, les outils de l’environnement exécutent les actions](assets/architecture.svg)
 
 L’assistant identifie le livrable, consulte le catalogue et lit la compétence concernée. Les procédures sont rédigées en Markdown et les correspondances sont définies en JSON. L’environnement conserve les droits d’exécution. MCP donne accès aux fichiers sans autoriser un déploiement.

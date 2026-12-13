@@ -20,6 +20,8 @@ Repite dos veces el mismo evento y comprueba que solo se registre un cambio. Ver
 
 ## Arquitectura y fuentes
 
+Para elegir habilidades existentes o crear otras nuevas, nos basamos en la experiencia práctica, analizamos los métodos de trabajo de grandes empresas y profesionales de la ingeniería, y revisamos artículos científicos y estudios sobre IA y agentes de IA.
+
 ![El asistente selecciona instrucciones y emplea las herramientas del entorno](assets/architecture.svg)
 
 El asistente identifica la entrega, consulta el índice y lee solo la habilidad pertinente. Los archivos Markdown describen los procedimientos y JSON relaciona entregas con habilidades. El entorno conserva los permisos de ejecución. MCP permite leer los archivos, pero no autoriza despliegues.

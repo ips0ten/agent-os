@@ -20,6 +20,8 @@ Envie o mesmo evento duas vezes. O registro deve mostrar apenas uma mudança de 
 
 ## Arquitetura e fontes
 
+Para selecionar habilidades existentes ou criar novas, recorremos à experiência prática, analisamos os métodos de trabalho de grandes empresas e de profissionais de engenharia e revisamos artigos científicos e estudos sobre IA e agentes de IA.
+
 ![O assistente escolhe as instruções e as ferramentas do ambiente executam as ações](assets/architecture.svg)
 
 O assistente identifica a entrega, consulta o catálogo e lê a habilidade necessária. Markdown descreve procedimentos e JSON associa entregas a habilidades. As permissões continuam no ambiente de execução. O MCP permite consultar os arquivos, mas não autoriza uma publicação.

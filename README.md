@@ -52,6 +52,8 @@ For a one-off question with everything supplied, just ask your assistant. Agent 
 
 ## Where the knowledge comes from
 
+When choosing existing skills or building new ones, we draw on hands-on experience, analyze how leading companies and engineers work, and review research papers and studies on AI and AI agents.
+
 ![Standards, manuals and incident reports become traceable excerpts that still need review](docs/assets/sources.svg)
 
 The repository separates **instructions** (Markdown), **routing and tool rules** (JSON), **source excerpts** (JSONL) and **project records** (templates you fill in). The three staging files contain 2,045 rows and 2,023 distinct text hashes. These are not 2,023 independently reviewed facts. The text search checks HTTPS excerpts against their recorded hashes and returns up to three matches.
