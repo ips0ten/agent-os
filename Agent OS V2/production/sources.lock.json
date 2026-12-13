@@ -1,0 +1,62 @@
+{
+  "SKILL.md": {
+    "url": "https://raw.githubusercontent.com/motionvideohq/motionvideo.xyz/676bf8e2ece890bd94bddc569981580f264ecdd5/.agents/skills/cinematic-shot/SKILL.md",
+    "sha256": "914e472f95cc3a124e7a9349eadeff0d590702bf28d781d8869e833332909ff4",
+    "size": 30820
+  },
+  "look.md": {
+    "url": "https://raw.githubusercontent.com/motionvideohq/motionvideo.xyz/676bf8e2ece890bd94bddc569981580f264ecdd5/.agents/skills/cinematic-shot/references/look.md",
+    "sha256": "65d54b35f9a8aae4a49e2703f87bff8cbfa2fb98d3ddc07cdfb2f615f3be4ebe",
+    "size": 23653
+  },
+  "timing.md": {
+    "url": "https://raw.githubusercontent.com/remotion-dev/skills/95b307d6c8b2de01548b5c8f8a1e396c18c83bbd/skills/remotion-markup/timing.md",
+    "sha256": "48047e758b96aea519916479ede62b832bf51f982924978e091c37f569ab4bac",
+    "size": 3315
+  },
+  "transitions.md": {
+    "url": "https://raw.githubusercontent.com/remotion-dev/skills/95b307d6c8b2de01548b5c8f8a1e396c18c83bbd/skills/remotion-markup/transitions.md",
+    "sha256": "06f8dbc2d5d0d040ee44c1a789d8722be0f66589789bf8fbb996806eee351181",
+    "size": 9152
+  },
+  "3d.md": {
+    "url": "https://raw.githubusercontent.com/remotion-dev/skills/95b307d6c8b2de01548b5c8f8a1e396c18c83bbd/skills/remotion-markup/3d.md",
+    "sha256": "42cef6d68fb4a266ab495d35df0c60e03672b0d85c043f9b567f6aa7ff00dd0d",
+    "size": 2292
+  },
+  "audio.md": {
+    "url": "https://raw.githubusercontent.com/remotion-dev/skills/95b307d6c8b2de01548b5c8f8a1e396c18c83bbd/skills/remotion-markup/audio.md",
+    "sha256": "e4cab9365c92c54dcd281977b9fe7c73dd4c73e96cc08507f07db0312bba6283",
+    "size": 4651
+  },
+  "Cup.txt": {
+    "url": "https://huggingface.co/datasets/YipengGao/3DCodeBench/raw/b9ebb354234efcec00573e31917a07fe11603742/3DCodeBench/Cup_seed0/prompt_description.txt",
+    "sha256": "0a820a4352030cd925b014313c7daac08c4cd6b6e6cad43ba58af30b5887c345",
+    "size": 295
+  },
+  "ArmChair.txt": {
+    "url": "https://huggingface.co/datasets/YipengGao/3DCodeBench/raw/b9ebb354234efcec00573e31917a07fe11603742/3DCodeBench/ArmChair_seed0/prompt_description.txt",
+    "sha256": "5989613fc6b9d9f07a825c8c7e744e6a56731603e0a903a95bcf32179467f5a6",
+    "size": 258
+  },
+  "DeskLamp.txt": {
+    "url": "https://huggingface.co/datasets/YipengGao/3DCodeBench/raw/b9ebb354234efcec00573e31917a07fe11603742/3DCodeBench/DeskLamp_seed0/prompt_description.txt",
+    "sha256": "0d38e946935433ce3b3ba0f861edffe9f542383de19afc6f5dc23667ee43f0e1",
+    "size": 291
+  },
+  "Bottle.txt": {
+    "url": "https://huggingface.co/datasets/YipengGao/3DCodeBench/raw/b9ebb354234efcec00573e31917a07fe11603742/3DCodeBench/Bottle_seed0/prompt_description.txt",
+    "sha256": "453ac4e522af2c499b5ab00188bd447f9c5fad9f6b77da16f36e887f29f0010c",
+    "size": 253
+  },
+  "W0010.json": {
+    "url": "https://huggingface.co/datasets/diaomuxi/vibevideobench/raw/b5e392349d1a4b3f1ebd8c0c4eb813d1d9a9f516/rubrics/W0010.json",
+    "sha256": "45246ba57e2060c1d7bdb513208b2bee5d1fb58ba1de74daf9b435ab2e61f350",
+    "size": 222513
+  },
+  "PA01.json": {
+    "url": "https://huggingface.co/datasets/diaomuxi/vibevideobench/raw/b5e392349d1a4b3f1ebd8c0c4eb813d1d9a9f516/rubrics/PA01.json",
+    "sha256": "c76410405fea614ce15762dd00c3fb142473d662dfe65ebecbeaee80324d4d46",
+    "size": 119903
+  }
+}
