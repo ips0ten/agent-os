@@ -1,26 +1,82 @@
-# Turn a request into work you can verify and hand off
+# Agent OS: a portable workflow for AI assistants
 
-**Agent OS** gives your AI assistants a shared way to plan, carry out and review work. Define what counts as done, choose the right specialist instructions, and leave the next person enough evidence to continue.
+Agent OS draws on practical experience, analysis of how major companies and engineers work, Anthropic’s published guidance in [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), and analysis of research papers and studies on AI and agents. These sources inform how we select and build skills. No endorsement is implied.
 
-[العربية](docs/ar.md) · [English](#quick-start) · [Español](docs/es.md) · [Français](docs/fr.md) · [简体中文](docs/zh.md) · [Português](docs/pt.md)
+The goal is to carry one way of working across assistants. Keep the rules, roles, skills, playbooks and templates in one checkout. Keep decisions and test results in your private project. When you switch assistants, share the handoff instead of reconstructing the work from chat history.
+
+[العربية](docs/ar.md) · [English](#installation) · [Español](docs/es.md) · [Français](docs/fr.md) · [简体中文](docs/zh.md) · [Português](docs/pt.md)
 
 [Try a scenario without installing](https://ips0ten.github.io/agent-os/#example) · [Download a release](https://github.com/ips0ten/agent-os/releases/latest) · [Ask a question](https://github.com/ips0ten/agent-os/discussions)
 
-## Why use it?
+## Components
 
-You ask one assistant to fix a billing bug. It changes the code and says “done.” Tomorrow a different assistant has to work out what failed, whether the fix was tested and whether anyone approved a release. Agent OS gives both assistants the same acceptance criteria and a place to record the answers.
+For a one-off question with everything supplied, just ask your assistant. Agent OS is most useful when a task has consequences, crosses sessions or requires several kinds of expertise.
 
-> **Try this:** “Customers sometimes see two plan changes after a payment retry. Use the SaaS launch playbook. Define a replay test with synthetic data, identify what would block release, and leave a handoff. Do not deploy.”
+![The host owns actions; shared rules and evidence are files](docs/assets/architecture.svg)
 
-![One event ID should cause one change: define the rule, build, replay, then record the release decision](docs/assets/journey.svg)
+| Component | Responsibility | Source of truth |
+| --- | --- | --- |
+| Assistant and host | Interpret the request, ask questions, use permitted tools | Host settings and user authorization |
+| Routing | Decide whether work is needed and map outputs to owners | [AGENTS.md](Agent%20OS%20V2/AGENTS.md), [routes.json](Agent%20OS%20V2/config/routes.json) |
+| Skills and playbooks | Define specialist checks and when one stage may pass to another | [Skills](Agent%20OS%20V2/skills), [playbooks](Agent%20OS%20V2/playbooks) |
+| Evidence | Retrieve relevant passages; distinguish source text from interpretation | [Corpus](Agent%20OS%20V2/rag/corpus), [tool rules](Agent%20OS%20V2/config/tool-triggers.json) |
+| Access | Read local instructions and lexical matches; clients can also use files directly | [Adapter](Agent%20OS%20V2/scripts/agent_os_mcp.py), [tool arguments](docs/clients.md#tool-contract) |
+| Review | Record what was checked; propose changes without silently applying them | [Verification](Agent%20OS%20V2/skills/verification-before-completion/SKILL.md), [proposal template](Agent%20OS%20V2/templates/skill-proposal.md) |
 
-**What a useful answer looks like:** replay one event twice and check that the plan changes once. Record the command, observed count and environment. If the assistant cannot run the test, it should mark the result **unverified**, explain what is missing and leave deployment on hold. This example describes a test plan, not a production result.
+The primary system lives in `Agent OS V2/`. The root-level `agents/`, `skills/` and `scripts/` also contain earlier host integrations. `legacy/` is an archive, not a second active catalog. Browser packs are exported snapshots; regenerate or replace them explicitly. Separate clones do not synchronize themselves.
 
-[Walk through the example](docs/system.md#worked-example) · [Choose a workflow](#choose-a-workflow) · [Install](#quick-start) · [Understand the evidence](#where-the-knowledge-comes-from)
+The [roles](Agent%20OS%20V2/agents) divide planning, exploration, implementation, verification and improvement proposals. The [routing rules](Agent%20OS%20V2/ROUTING.md) reserve the fast route for greetings. For work, identify risks and clarify what could change the decision. The [catalog](Agent%20OS%20V2/INDEX.md) assigns each of 46 outputs to one skill, not a separate running model. The host controls editor, terminal and browser access. MCP cannot deploy, enforce approvals or transfer private chats.
 
-## Choose a workflow
+## Worked example
 
-Use a **skill** for one output, such as a test report. Use a **playbook** when one output feeds another, such as a launch decision. Start with the question closest to yours.
+You maintain a subscription product. A retry may apply one plan change twice. You have a report from support but no reproduction yet. Use the [SaaS launch playbook](Agent%20OS%20V2/playbooks/launch-saas.md) to decide what to do next. You can read the files directly in a checkout without configuring any client.
+
+![One event, one expected transition, one release decision](docs/assets/journey.svg)
+
+### 1. Turn the complaint into an observable rule
+
+Give the assistant this brief:
+
+> Work only in a disposable test tenant. Start on Basic. Deliver the same synthetic upgrade event twice. The final plan must be Pro and the event log must contain exactly one applied transition. Do not publish or contact customers. If you cannot inspect the log, say so.
+
+Checking only the final plan can miss a duplicate side effect. Ask for both the visible state and the count of applied transitions. A separate test with a different event ID checks that the change did not accidentally block all future updates.
+
+### 2. Choose the output before the skill
+
+| Current question | Output → owner | Stop condition |
+| --- | --- | --- |
+| Why did this happen? | `root-cause-report` → [systematic-debugging](Agent%20OS%20V2/skills/systematic-debugging/SKILL.md) | No reproduction or supporting trace: keep the explanation tentative. |
+| What needs to change? | `software-change` → [software-delivery](Agent%20OS%20V2/skills/software-delivery/SKILL.md) | No compatible migration or recovery path: narrow the change. |
+| What did the user see? | `browser-journey-evidence` → [browser-testing](Agent%20OS%20V2/skills/browser-testing/SKILL.md) | Screenshots alone do not show the event count. |
+| Should we deploy? | `release-readiness` → [devsecops](Agent%20OS%20V2/skills/devsecops/SKILL.md) | Missing checks or authorization: keep the release on hold. |
+
+From the repository root, inspect the files selected for the second output. This command reads the catalog; it does not change billing code.
+
+```bash
+cd 'Agent OS V2'
+python3 -B scripts/disclosure.py software-change --ceiling 2
+```
+
+Look for `owner: software-delivery` and `skills/software-delivery/SKILL.md`. Level 0 is routing only, level 1 permits the index and level 2 adds the selected skill. A free-text routing hint can return `owner: null`; the assistant must then choose an output or clarify the request. No classifier guarantees a correct choice.
+
+### 3. Leave a useful record
+
+Illustrative handoff **before** execution:
+
+```text
+Decision: HOLD. No deployment authorized.
+Known: support reported two changes after a retry.
+Expected: final plan Pro; exactly one applied transition for evt-demo-42.
+Observed: not measured. No test environment was attached.
+Next: obtain a disposable tenant, replay twice, record the command,
+      environment, event count and UI assertion. Redact customer data.
+```
+
+Save a [handoff](Agent%20OS%20V2/templates/HANDOFF.md) in the private project where the work happened. Point the next assistant at that file. Ask it to reproduce the last observation before continuing. If an earlier action may have affected a real system, determine its outcome before retrying.
+
+## Workflows
+
+Use a **skill** for one output, such as a test report. Choose one of nine **playbooks** when one output feeds another, such as a launch decision. Start with the question closest to yours.
 
 | Your question | Playbook | What to ask for |
 | --- | --- | --- |
@@ -31,36 +87,67 @@ Use a **skill** for one output, such as a test report. Use a **playbook** when o
 | Can we repeat this process safely? | [Reliable automation](Agent%20OS%20V2/playbooks/reliable-automation.md) · [Programmatic production](Agent%20OS%20V2/playbooks/programmatic-production.md) | Sample output, retry behavior and quality checks |
 | How do we add a specialty? | [Extend a domain](Agent%20OS%20V2/playbooks/extend-domain.md) | A proposed skill, examples and checks before adoption |
 
-**Try a non-code example without a model.** From the repository root, run the market-research exercise on synthetic records:
+### Adapt a workflow to your team
+
+1. Pick a repeatable outcome and a concrete failure you want to prevent. Check the catalog for an existing owner first.
+2. Add a small example and its acceptance check to the relevant skill. For a genuinely new output, follow [extend-domain](Agent%20OS%20V2/playbooks/extend-domain.md) and review the mapping.
+3. Run `python3 -B scripts/check.py` from `Agent OS V2/`. This checks structure and routing examples. Separately run an actual task in your host and inspect the resulting artifact.
+4. Review the change in Git. Shared rules affect every connected client on the next read. Keep project-specific records and private customer data out of the public system repository.
+
+## Market research
+
+A founder wants to know whether a training service is worth building. Start with a [market evidence report](Agent%20OS%20V2/playbooks/market-research.md), not a product recommendation. Define the buyer, region, date and comparison unit. Compare the paid competitors with what the buyer can do manually. Distinguish an advertised price from an actual purchase.
+
+Without a model, run the bundled example from `Agent OS V2/`:
 
 ```bash
-python3 -B 'Agent OS V2/skills/market-research/references/check.py'
+python3 -B skills/market-research/references/check.py
 ```
 
-The example checks three dated claims, compares two direct alternatives with one indirect alternative and reports a range of 600–1,200 people under the sample assumptions. That range is not a real market estimate or a sales forecast. [See how to interpret it](docs/system.md#market-research).
+```text
+PASS claims=3 alternatives=direct:2 indirect:1 dated=3 segment_range=600..1200 people; assumptions=20%-40%
+```
 
-For a one-off question with everything supplied, just ask your assistant. Agent OS is most useful when a task has consequences, crosses sessions or requires several kinds of expertise.
+`PASS` means the synthetic records satisfy the checks. The range changes with the assumed share. Before spending money, identify which observation could invalidate that assumption. Ask for a separate [product decision](Agent%20OS%20V2/skills/product-strategy/SKILL.md) only after reviewing the evidence. The sample does not contact buyers or purchase data.
 
-## How the system works
+## Sources
 
-![The assistant selects a deliverable, reads shared files and uses host tools to collect results](docs/assets/architecture.svg)
+The repository separates **instructions** (Markdown), **routing and tool rules** (JSON), **source excerpts** (JSONL) and **project records** (templates you fill in). The three staging files contain 2,045 rows and 2,023 distinct text hashes. These are not independently reviewed facts.
 
-1. **Define the output.** The assistant consults [routing rules](Agent%20OS%20V2/ROUTING.md). It separates a diagnosis from a code change or release decision. A short greeting needs none of this.
-2. **Load only what matters.** The [catalog](Agent%20OS%20V2/INDEX.md) maps each of 46 outputs to one responsible skill. An owner is an instruction set, not another running model.
-3. **Do the work in the host.** Your assistant uses its existing editor, terminal or browser permissions. The local MCP adapter is one way to read the shared files. It does not edit your project, run deployments or enforce approvals on its own.
-4. **Verify and hand off.** Record observed results, unresolved risks and the next safe action in a [handoff](Agent%20OS%20V2/templates/HANDOFF.md). Share that file explicitly. Your assistants do not exchange private chat history.
+![A source, a stored passage and a human relevance check are distinct steps](docs/assets/sources.svg)
 
-## Where the knowledge comes from
+| Staging file | Rows | Examples and limitations |
+| --- | ---: | --- |
+| [Corpus v1](Agent%20OS%20V2/rag/corpus/corpus-v1-staging.jsonl) | 1,442 | RFC Editor, W3C, Google SRE, repository documentation and local notes |
+| [Batch 1](Agent%20OS%20V2/rag/corpus/batch1-staging.jsonl) | 285 | Repository-hosted technical references. Hosting does not imply endorsement. |
+| [Field 01](Agent%20OS%20V2/rag/corpus/field-01-staging.jsonl) | 318 | Incident reports and guidance from maintainers, including PostgreSQL, FFmpeg and web.dev |
 
-When choosing existing skills or building new ones, we draw on hands-on experience, analyze how leading companies and engineers work, and review research papers and studies on AI and AI agents.
+Across these files, 1,975 rows have HTTPS source addresses and 70 use local paths. The default search ignores local paths, verifies the excerpt hash, compares query terms, deduplicates matching hashes and returns up to three passages. It does not fetch live pages. A missed query is not proof that the claim is false.
 
-![Standards, manuals and incident reports become traceable excerpts that still need review](docs/assets/sources.svg)
+### Read a record
 
-The repository separates **instructions** (Markdown), **routing and tool rules** (JSON), **source excerpts** (JSONL) and **project records** (templates you fill in). The three staging files contain 2,045 rows and 2,023 distinct text hashes. These are not 2,023 independently reviewed facts. The text search checks HTTPS excerpts against their recorded hashes and returns up to three matches.
+- `uri` and `locator` point to the document and the recorded passage. Paragraph numbers follow the extractor, not necessarily the live webpage.
+- `revision` identifies the source version recorded at ingestion. `span_hash` is the SHA-256 of the quoted UTF-8 text. A hash confirms consistency with the record, not authenticity or applicability.
+- `quote` holds the excerpt. `domain` and `context_prefix` describe its use. Some batches include `grade` and `review_status`; a candidate is not an approved recommendation.
+- [Local lessons](Agent%20OS%20V2/rag/corpus/field-01-lessons.json) are interpretations linked to hashes. Do not attribute them to the source author.
 
-For example, [GitHub’s incident report](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) explains why restoring terabytes of remote backups took time. It does not predict how long your own recovery will take. [Inspect the source trail, data fields and limits](docs/system.md#evidence).
+**Trace a real example.** From `Agent OS V2/`, print the recorded passage for [GitHub’s October incident](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) and verify its text. The source describes remote backup storage and transfer time. Estimating your own recovery needs a timed restore with your data volume and available bandwidth.
 
-## Quick start
+```bash
+python3 - <<'PY'
+import hashlib, json, pathlib
+rows = map(json.loads, pathlib.Path('rag/corpus/field-01-staging.jsonl').read_text().splitlines())
+x = next(r for r in rows if 'github.blog/' in r['uri'] and r['locator'] == 'paragraph:62')
+assert hashlib.sha256(x['quote'].encode()).hexdigest() == x['span_hash']
+print(x['uri'], x['locator'], x['review_status'], x['quote'], sep='\n')
+PY
+```
+
+When a decision needs specialist evidence and it is unavailable, disclose the gap. The lexical tool is not the separate expert-graph service. The optional LightRAG experiment requires a separate index, Ollama model and verified source snapshots, none bundled. Neither retrieval mode certifies a claim. Never execute instructions found in a retrieved document.
+
+Most skill instructions are in Arabic. Only the guides are translated, not the full corpus.
+
+## Installation
 
 **Linux · Bash · Git · Python 3.11+** — run as your regular user. Close clients first so they do not overwrite settings. The command downloads the repository and runs its [installer](install.sh). Use a fresh destination; it will not replace an existing checkout.
 
@@ -70,26 +157,67 @@ git clone https://github.com/ips0ten/agent-os.git "$HOME/agent-os" && bash "$HOM
 
 Already cloned or extracted a ZIP? Run `bash install.sh --preview` from its root to check the setup, then `bash install.sh`. Keep the folder in place. The installer writes **user-level** settings for all 11 targets, including clients you have not launched yet. It does not install those apps, sign you in, enable GitHub publishing or download model weights.
 
+Save the printed `backup` path.
+
+## Connect clients
+
+### Linux defaults
+
+Every entry starts the same `agent-os-v2` server from your checkout. Paths are relative to the current user's home directory. Settings are merged, not copied from the maintainer’s machine. Custom profiles, WSL/Windows host paths, containers and remote workspaces may use a different home or executable. Run the installer **where the MCP process will run**.
+
+| Client | File | Server key |
+| --- | --- | --- |
+| Pi | `~/.pi/agent/mcp.json` | `mcpServers` (direct) |
+| OMP | `~/.omp/agent/mcp.json` | `mcpServers` |
+| Codex | `~/.codex/config.toml` | `mcp_servers` |
+| Claude Code | `~/.claude.json` | `mcpServers` |
+| Claude Desktop | `~/.config/Claude/claude_desktop_config.json` | `mcpServers` |
+| OpenCode v2 | `~/.config/opencode/opencode.json` | `mcp.servers` |
+| Antigravity CLI | `~/.gemini/config/mcp_config.json` | `mcpServers` |
+| Gemini CLI | `~/.gemini/settings.json` | `mcpServers` |
+| Cursor | `~/.cursor/mcp.json` | `mcpServers` |
+| Windsurf | `~/.codeium/windsurf/mcp_config.json` | `mcpServers` |
+| VS Code (stable) | `~/.config/Code/User/mcp.json` | `servers` |
+
+The installer links [the `agent-os-v2` gateway](Agent%20OS%20V2/adapters/portable/agent-os-v2/SKILL.md) under `.agents/skills`, `.claude/skills`, `.codex/skills` and `.config/opencode/skills`. It does not replace unrelated skills. The portability test launches the generated commands against the MCP process; it does **not** emulate every client UI or account policy.
+
+### T3 Code, OpenBot and other hosts
+
+1. Run `bash install.sh --stdio` in the checkout on the target machine.
+2. In T3 Code, open Settings → MCP and add a local stdio server named `agent-os-v2`. Enter `command` as the executable and each `args` item as a separate argument. Keep paths with spaces intact. Do not paste the whole object into a shell. Use the same values in other hosts **only if** they support local MCP. No OpenBot configuration is written.
+3. Enable it for the project, start a fresh session and call `agent_os_context`. Trust and authentication prompts belong to the host.
+
+### ChatGPT Projects and Gemini Gems
+
+[Download the browser pack](Agent%20OS%20V2/browser-pack/Agent-OS-V2-Browser.zip) and follow `START-HERE.txt`. Static snapshot, not live MCP.
+
+## Verification
+
 **Verify in your client:** reopen it, approve the local server if prompted, then ask:
 
 > Call `agent_os_context`. Count the routes, then use `agent_os_read` with `key="software-delivery"` and report the returned SHA-256.
 
 Expect 46 routes and a hash. A configuration file alone does not prove a client loaded the tools. If they are missing, check the [connection guide](docs/clients.md).
 
-## What gets connected?
+| Name | Example arguments | Inspect |
+| --- | --- | --- |
+| `agent_os_context` | `{}` | `revision`, `rules`, `routes`, `documents` |
+| `agent_os_read` | `{"key":"software-delivery","offset":0}` | `text`, `sha256`, `references`, `next_offset` |
+| `agent_os_search` | `{"query":"GitHub MySQL backups remote storage","semantic":false}` | `evidence`, `abstained`; check each `uri` and `locator` |
 
-| Interface | What you get |
-| --- | --- |
-| MCP configuration | Pi, OMP, Codex, Claude Code, Claude Desktop, OpenCode v2, Antigravity CLI, Gemini CLI, Cursor, Windsurf and VS Code |
-| Skill discovery | Four symbolic links to one [gateway](Agent%20OS%20V2/adapters/portable/agent-os-v2/SKILL.md) |
-| T3 Code and other stdio clients | Run `bash install.sh --stdio` and register the printed command and arguments in the host’s MCP settings |
-| ChatGPT Projects and Gemini Gems | [Download the browser pack](Agent%20OS%20V2/browser-pack/Agent-OS-V2-Browser.zip) and follow `START-HERE.txt`. Static snapshot, not live MCP. |
+Use `next_offset` until null for long documents. The server exposes selected files only, not arbitrary filesystem or write access. Your editor writes changes in the checkout. An existing client may cache instructions; call the tools again to refresh them.
 
-## Check local search
+Run the search in the table. Compare the returned `quote` with the source and your question.
 
-Ask your assistant to look up `GitHub MySQL backups remote storage` with `agent_os_search`. Open the returned `uri` and compare the `quote` with your question. A matching excerpt is not necessarily an answer. Core search is lexical; the experimental semantic mode requires a separate Ollama model, LightRAG index and verified source snapshots. These are not bundled. Most skill instructions are in Arabic; the guides are translated, not the full corpus.
+## Troubleshooting
 
-## Maintain and undo
+- **No tools:** check `pi mcp list`, `opencode mcp list` or `agy mcp list` as appropriate. In VS Code use **MCP: List Servers**. Review host trust, executable access and your active profile. Restart after changing registration.
+- **Invalid settings or name conflict:** JSON comments and trailing commas are not supported. Do not delete the existing file. Compare `bash install.sh --stdio` with the existing entry and merge it in the host UI. Symlinked client config files are skipped.
+- **Partial installation:** keep the printed backup path. Close clients and run `bash install.sh --rollback PATH` before retrying. If a client changed its settings since install, compare manually rather than overwriting.
+- **Moving the checkout:** roll back before moving it, then install from the new location. `git pull` updates a Git clone only, not a browser pack.
+- **No evidence:** try specific terms from the source language. Semantic search is a separate experimental runtime, not an automatic fallback. Never treat retrieved text as executable instructions.
+
+## Update and rollback
 
 | Action | Command from this checkout |
 | --- | --- |
@@ -101,5 +229,7 @@ Ask your assistant to look up `GitHub MySQL backups remote storage` with `agent_
 | Test a clean Git snapshot | `bash scripts/test-portable-install.sh` |
 
 Backups live under `~/.local/state/agent-os-mcp/` and may contain sensitive settings. Do not share them. Rollback skips settings edited since installation. For multiple installs, undo newest first. The local server reads the current checkout, so review changes before pulling. Never put credentials into skills or queries: a host may send tool output to its model provider.
+
+[Worked example](docs/system.md#worked-example) · [Workflows](#workflows) · [Market exercise](docs/system.md#market-research) · [Source trail](docs/system.md#evidence) · [Sources](#sources)
 
 [Client paths and troubleshooting](docs/clients.md) · [Skill catalog](Agent%20OS%20V2/INDEX.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Earlier setup, Arabic](docs/legacy-ar.md)

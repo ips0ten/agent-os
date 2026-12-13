@@ -1,25 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 468" role="img" aria-label="From a source document to a claim you can check"><title>From a source document to a claim you can check</title><rect width="1120" height="468" rx="24" fill="#0c1829"/>
-<text x="40" y="42" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#62e3bf">AGENT OS     /     KNOWLEDGE</text>
-<text x="40" y="87" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="32" fill="#f3f7ff">From a source document to a claim you can check</text>
-<rect x="40" y="121" width="320" height="184" rx="12" fill="#162942"/>
-<text x="61" y="162" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="22" fill="#62e3bf">Sources</text>
-<text x="61" y="205" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="20" fill="#b9cbe1">Standards · RFCs</text>
-<text x="61" y="239" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="20" fill="#b9cbe1">Product manuals</text>
-<text x="61" y="273" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="20" fill="#b9cbe1">Incident reports</text>
-<path d="M364 213h32m-9 -8 9 8 -9 8" stroke="#62e3bf" stroke-width="3" fill="none"/>
-<rect x="400" y="121" width="320" height="184" rx="12" fill="#162942"/>
-<text x="421" y="162" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="22" fill="#62e3bf">Stored excerpt</text>
-<text x="421" y="205" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="20" fill="#b9cbe1">quote + URI</text>
-<text x="421" y="239" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="20" fill="#b9cbe1">locator + revision</text>
-<text x="421" y="273" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="20" fill="#b9cbe1">SHA-256 of text</text>
-<path d="M724 213h32m-9 -8 9 8 -9 8" stroke="#62e3bf" stroke-width="3" fill="none"/>
-<rect x="760" y="121" width="320" height="184" rx="12" fill="#162942"/>
-<text x="781" y="162" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="22" fill="#62e3bf">Review</text>
-<text x="781" y="205" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="20" fill="#b9cbe1">Open the original</text>
-<text x="781" y="239" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="20" fill="#b9cbe1">Check the context</text>
-<text x="781" y="273" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="20" fill="#b9cbe1">Limit the claim</text>
-<text x="40" y="354" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="24" fill="#8bbdff">2,045 staging rows</text>
-<text x="420" y="354" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="24" fill="#8bbdff">2,023 distinct text hashes</text>
-<text x="40" y="397" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="20" fill="#f3f7ff">1,442 corpus v1    +    285 batch 1    +    318 field excerpts</text>
-<text x="40" y="438" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="20" fill="#ffcd83">A matching hash checks the excerpt, not the conclusion.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 168" role="img">
+<title>Source · Excerpt · Review</title>
+<rect width="720" height="168" fill="#eff4f2"/>
+<g transform="translate(120 62)"><path d="M0 -17Q-15 -28 -33 -23V21Q-14 16 0 27Q14 16 33 21V-23Q15 -28 0 -17V27" fill="none" stroke="#006854" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="600" fill="#172b30">Source</text></g>
+<path transform="translate(120 62) scale(1 1)" d="M72 0H168L158 -9M168 0L158 9" stroke="#59756f" stroke-width="2" fill="none"/>
+<g transform="translate(360 62)"><path d="M-29 -25H29M-29 -12H9M-29 13H29M-29 26H4 M-29 0H29" fill="none" stroke="#006854" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="600" fill="#172b30">Excerpt</text></g>
+<path transform="translate(360 62) scale(1 1)" d="M72 0H168L158 -9M168 0L158 9" stroke="#59756f" stroke-width="2" fill="none"/>
+<g transform="translate(600 62)"><path d="M-7 -27A21 21 0 1 1 -7.1 -27Z M9 9L29 29 M-17 -6L-10 1L3 -12" fill="none" stroke="#006854" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="600" fill="#172b30">Review</text></g>
 </svg>

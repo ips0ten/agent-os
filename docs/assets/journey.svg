@@ -1,28 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 394" role="img" aria-label="What happens when a billing event arrives twice?"><title>What happens when a billing event arrives twice?</title><rect width="1120" height="394" rx="24" fill="#0c1829"/>
-<text x="40" y="42" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#62e3bf">AGENT OS     /     DELIVERY</text>
-<text x="40" y="87" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="32" fill="#f3f7ff">What happens when a billing event arrives twice?</text>
-<rect x="40" y="122" width="230" height="192" rx="12" fill="#162942"/>
-<text x="58" y="155" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21" fill="#62e3bf">01   Define</text>
-<text x="58" y="202" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19" fill="#f3f7ff">One event ID</text>
-<text x="58" y="230" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19" fill="#f3f7ff">One plan change</text>
-<text x="58" y="286" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="17" fill="#8bbdff">Acceptance rule</text>
-<path d="M274 218h32m-9 -8 9 8 -9 8" stroke="#62e3bf" stroke-width="3" fill="none"/>
-<rect x="310" y="122" width="230" height="192" rx="12" fill="#162942"/>
-<text x="328" y="155" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21" fill="#62e3bf">02   Build</text>
-<text x="328" y="202" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19" fill="#f3f7ff">Handle retries</text>
-<text x="328" y="230" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19" fill="#f3f7ff">in a test tenant</text>
-<text x="328" y="286" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="17" fill="#8bbdff">Candidate fix</text>
-<path d="M544 218h32m-9 -8 9 8 -9 8" stroke="#62e3bf" stroke-width="3" fill="none"/>
-<rect x="580" y="122" width="230" height="192" rx="12" fill="#162942"/>
-<text x="598" y="155" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21" fill="#62e3bf">03   Verify</text>
-<text x="598" y="202" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19" fill="#f3f7ff">Replay the ID</text>
-<text x="598" y="230" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19" fill="#f3f7ff">Count transitions</text>
-<text x="598" y="286" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="17" fill="#8bbdff">Test record</text>
-<path d="M814 218h32m-9 -8 9 8 -9 8" stroke="#62e3bf" stroke-width="3" fill="none"/>
-<rect x="850" y="122" width="230" height="192" rx="12" fill="#162942"/>
-<text x="868" y="155" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21" fill="#ffcd83">04   Hand off</text>
-<text x="868" y="202" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19" fill="#f3f7ff">List unknowns</text>
-<text x="868" y="230" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19" fill="#f3f7ff">Hold deployment</text>
-<text x="868" y="286" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="17" fill="#8bbdff">Release decision</text>
-<text x="40" y="360" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="21" fill="#b9cbe1">Missing evidence? Keep the decision open. A proposed test is not a passing test.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 168" role="img">
+<title>One event · Two deliveries · One change</title>
+<rect width="720" height="168" fill="#eff4f2"/>
+<g transform="translate(120 62)"><path d="M-31 -22H31V22H-31Z M-31 -22L0 3L31 -22" fill="none" stroke="#006854" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="600" fill="#172b30">One event</text></g>
+<path transform="translate(120 62) scale(1 1)" d="M72 0H168L158 -9M168 0L158 9" stroke="#59756f" stroke-width="2" fill="none"/>
+<g transform="translate(360 62)"><path d="M-31 -14H29L18 -25M29 -14L18 -3M-31 14H29L18 3M29 14L18 25" fill="none" stroke="#006854" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="600" fill="#172b30">Two deliveries</text></g>
+<path transform="translate(360 62) scale(1 1)" d="M72 0H168L158 -9M168 0L158 9" stroke="#59756f" stroke-width="2" fill="none"/>
+<g transform="translate(600 62)"><path d="M0 -29A29 29 0 1 1 -0.1 -29Z M-14 0L-4 11L15 -10" fill="none" stroke="#006854" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="600" fill="#172b30">One change</text></g>
 </svg>

@@ -1,26 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 505" role="img" aria-label="What makes the decision, and where does the work run?"><title>What makes the decision, and where does the work run?</title><rect width="1120" height="505" rx="24" fill="#0c1829"/>
-<text x="40" y="42" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#62e3bf">AGENT OS     /     ARCHITECTURE</text>
-<text x="40" y="87" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="32" fill="#f3f7ff">What makes the decision, and where does the work run?</text>
-<rect x="40" y="122" width="320" height="146" rx="12" fill="#162942"/>
-<text x="56" y="162" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21" fill="#62e3bf">01   Your assistant</text>
-<text x="56" y="206" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="18" fill="#f3f7ff">Interprets the request</text>
-<text x="56" y="236" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="18" fill="#b9cbe1">Asks for missing constraints</text>
-<path d="M364 193h32m-9 -8 9 8 -9 8" stroke="#62e3bf" stroke-width="3" fill="none"/>
-<rect x="400" y="122" width="320" height="146" rx="12" fill="#162942"/>
-<text x="416" y="162" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21" fill="#62e3bf">02   Shared rules</text>
-<text x="416" y="206" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="18" fill="#f3f7ff">Chooses a deliverable</text>
-<text x="416" y="236" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="18" fill="#b9cbe1">Loads one skill at a time</text>
-<path d="M724 193h32m-9 -8 9 8 -9 8" stroke="#62e3bf" stroke-width="3" fill="none"/>
-<rect x="760" y="122" width="320" height="146" rx="12" fill="#162942"/>
-<text x="776" y="162" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21" fill="#62e3bf">03   Host tools</text>
-<text x="776" y="206" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="18" fill="#f3f7ff">Run tests or inspect files</text>
-<text x="776" y="236" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="18" fill="#b9cbe1">Return observable results</text>
-<path d="M200 268v35" stroke="#8bbdff" stroke-width="2" stroke-dasharray="5 4"/>
-<path d="M560 268v35" stroke="#8bbdff" stroke-width="2" stroke-dasharray="5 4"/>
-<path d="M920 268v35" stroke="#8bbdff" stroke-width="2" stroke-dasharray="5 4"/>
-<rect x="40" y="303" width="1040" height="74" rx="12" fill="#193554"/>
-<text x="61" y="348" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21" fill="#8bbdff">Shared checkout</text>
-<text x="300" y="348" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="20" fill="#f3f7ff">Rules    /    Skill files    /    Playbooks    /    Excerpts    /    Templates</text>
-<text x="40" y="425" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="20" fill="#b9cbe1">Read via files, scripts or a local MCP adapter. The host retains execution permissions.</text>
-<text x="40" y="464" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19" fill="#ffcd83">Private chat history and provider accounts are not shared between assistants.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 168" role="img">
+<title>Request · Skill · Host tools</title>
+<rect width="720" height="168" fill="#eff4f2"/>
+<g transform="translate(120 62)"><path d="M-32 -21H32V18H-9L-23 30V18H-32Z M-19 -7H19M-19 4H5" fill="none" stroke="#006854" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="600" fill="#172b30">Request</text></g>
+<path transform="translate(120 62) scale(1 1)" d="M72 0H168L158 -9M168 0L158 9" stroke="#59756f" stroke-width="2" fill="none"/>
+<g transform="translate(360 62)"><path d="M-22 -28H22V22H-22Z M-13 -16H13M-13 -5H13M-13 6H0M-29 -20V29H14" fill="none" stroke="#006854" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="600" fill="#172b30">Skill</text></g>
+<path transform="translate(360 62) scale(1 1)" d="M72 0H168L158 -9M168 0L158 9" stroke="#59756f" stroke-width="2" fill="none"/>
+<g transform="translate(600 62)"><path d="M-34 -24H34V24H-34Z M-34 -12H34M-22 -3L-13 5L-22 13M-5 13H13" fill="none" stroke="#006854" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="600" fill="#172b30">Host tools</text></g>
 </svg>
