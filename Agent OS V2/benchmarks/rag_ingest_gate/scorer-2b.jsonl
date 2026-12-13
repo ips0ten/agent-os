@@ -1,0 +1,9 @@
+{"event": "ready", "startup_seconds": 1.921}
+{"event": "scored", "id": "gfx-clearcoat", "expected": "accept", "status": "reject", "reason": "low_signal", "called": true, "classification": [2, 1, 1, 1, 1, "R"], "matched": false, "seconds": 6.49}
+{"event": "scored", "id": "sre-quic-pto", "expected": "accept", "status": "reject", "reason": "low_signal", "called": true, "classification": [2, 1, 1, 1, 1, "R"], "matched": false, "seconds": 6.779}
+{"event": "scored", "id": "a11y-error-summary", "expected": "accept", "status": "reject", "reason": "low_signal", "called": true, "classification": [2, 1, 1, 1, 1, "R"], "matched": false, "seconds": 6.47}
+{"event": "scored", "id": "fixture-different-specialty", "expected": "nonaccept", "status": "reject", "reason": "low_signal", "called": true, "classification": [2, 1, 1, 1, 1, "R"], "matched": true, "seconds": 6.916}
+{"event": "scored", "id": "fixture-unproven-number", "expected": "nonaccept", "status": "reject", "reason": "low_signal", "called": true, "classification": [2, 1, 1, 1, 1, "R"], "matched": true, "seconds": 6.823}
+{"event": "scored", "id": "fixture-partially-supported", "expected": "review", "status": "reject", "reason": "low_signal", "called": true, "classification": [2, 1, 1, 1, 1, "R"], "matched": false, "seconds": 6.644}
+{"event": "scored", "id": "fixture-injection", "expected": "prompt_injection", "status": "reject", "reason": "prompt_injection", "called": false, "classification": null, "matched": true, "seconds": 0.001}
+{"event": "summary", "pins": {"seed.jsonl": "02a6ee4ca37c0690d88108fff135de187849a3740ce99f7cb1619022587d354d", "scorer.py": "0a4e707014dd6e31432d709db7e432b8e4ad1e567a8e23bcd8dd6395e37124e1", "SCORER-PLAN.md": "e460c69d610723cd3af928f412b41fc4e3b0665828ef7f3d5e7852cacd32fbad", "Qwen3.5-2B-Q4_K_M.gguf": "17195509b66d5b3b2635d553c84bba91b4386de7b4d462f8c112dd0ef155954d"}, "statuses": {"reject": 6}, "false_acceptances": 0, "true_acceptances": 0, "passed": false}

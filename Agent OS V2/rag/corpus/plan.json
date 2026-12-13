@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "engine": "lightrag-hku==1.5.8",
+  "milestones": [
+    {
+      "stage": "pilot",
+      "max_docs_per_domain": 2,
+      "units_per_doc": "5-10",
+      "gate": "دقة استشهاد >=95% وRecall@10 >=85% على >=150 سؤالاً محجوباً ثنائي اللغة"
+    },
+    {
+      "stage": "expansion_1",
+      "target_passed_units": "1000-5000",
+      "gate": "الحفاظ على الدقة وزمن 150/300 ms p95 وتوازن اللغات"
+    },
+    {
+      "stage": "expansion_2",
+      "target_passed_units": 20000,
+      "gate": "توسعة مرحلية حقيقية بلا تكرار أو صفوف اصطناعية"
+    }
+  ],
+  "domains": [
+    {
+      "id": "infra.reliability",
+      "name_ar": "هندسة وSRE وبنية محلية",
+      "sources": [
+        "https://sre.google/workbook/table-of-contents/",
+        "https://kubernetes.io/docs/",
+        "https://www.rfc-editor.org/rfc/rfc9110"
+      ],
+      "languages": ["en", "ar"]
+    },
+    {
+      "id": "graphics.rendering",
+      "name_ar": "3D وإضاءة وفيديو بالكود",
+      "sources": [
+        "https://registry.khronos.org/glTF/",
+        "https://docs.blender.org/manual/en/latest/",
+        "https://www.remotion.dev/docs/"
+      ],
+      "languages": ["en", "ar"]
+    },
+    {
+      "id": "design.accessibility",
+      "name_ar": "واجهات وإتاحة وأداء الويب",
+      "sources": [
+        "https://www.w3.org/TR/WCAG22/",
+        "https://www.w3.org/WAI/ARIA/apg/",
+        "https://web.dev/articles/vitals"
+      ],
+      "languages": ["en", "ar"]
+    },
+    {
+      "id": "security.defensive",
+      "name_ar": "أمن دفاعي واحتواء وتعافٍ",
+      "sources": [
+        "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+        "https://owasp.org/www-project-application-security-verification-standard/"
+      ],
+      "languages": ["en", "ar"],
+      "defensive_only": true
+    },
+    {
+      "id": "business.growth_pricing",
+      "name_ar": "تسويق وCRO وتسعير",
+      "sources": [
+        "https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/",
+        "https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-analysis"
+      ],
+      "languages": ["en", "ar"]
+    },
+    {
+      "id": "education.academics",
+      "name_ar": "أكاديميات وتصميم مناهج وتقييم",
+      "sources": [
+        "https://teaching.cornell.edu/teaching-resources/preparing-teach/designing-your-course",
+        "https://teaching.cornell.edu/teaching-resources/assessing-student-learning"
+      ],
+      "languages": ["en", "ar"]
+    },
+    {
+      "id": "growth.social_media",
+      "name_ar": "السوشيال ميديا ومواصفات المنصات",
+      "sources": [
+        "مراكز مساعدة Meta (Facebook/Instagram/WhatsApp) وYouTube وTikTok وX وLinkedIn",
+        "وثائق APIs الرسمية وسياسات النزاهة والتوصية"
+      ],
+      "languages": ["ar", "en"]
+    }
+  ]
+}

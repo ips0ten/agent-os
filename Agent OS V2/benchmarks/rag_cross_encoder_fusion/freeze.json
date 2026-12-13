@@ -1,0 +1,30 @@
+{
+  "wave": 1,
+  "status": "frozen-before-transfer",
+  "frozen_sha256": {
+    "PLAN.md": "5264a53a066bd7121715bf83ba3b06e0600514df66cc93c569bc447ee82bdbbb",
+    "fusion.py": "c360825d1d747d077060c699120f4d808a9d49aa7599fd2e9ee207c747210c61",
+    "test_fusion.py": "f4148c4d214e79c8509fc764b374bf7abedf017dc77d0ba083b060bfc06c576b",
+    "replay_transfer.py": "c8f07963d39bab7af2b8d1fcf9d8cfc9d2c7f368cbc973cf04b227cef39855f4",
+    "../rag_cross_encoder/development.json": "0620adac26291b9d2ee237b23a3c184cfd7cc1a8eb075e27878ce1a61b7d8733"
+  },
+  "post_transfer_verification": {
+    "fusion.py_sha256": "45edd920e29525bec6cdad565da74998797156346a40fc09e6b12cfe9880f032",
+    "test_fusion.py_sha256": "d2b088dd5acb3f36e6ac675788d57014220b33bf2c919afd40810cb09e0f1dcf",
+    "note": "mechanically enforced the already-frozen top-four rank gate and added a veto label-immutability assertion. This does not change the one-shot replay output because its report shows DS and scope signals missing for all 140 candidates; the transfer source was not reopened."
+  },
+  "policy": "one-for-one conservative replacement plus separately reported constrained veto",
+  "parameters": {
+    "fusion_weights": {"mmarco_sigmoid": 0.75, "rank": 0.15, "independent_ds": 0.10},
+    "minimum_mmarco_logit": 0.0,
+    "minimum_fusion_margin": 0.05,
+    "maximum_replacements_per_query": 1
+  },
+  "abstention_invariant": "no output when control abstains",
+  "packet_count_invariant": "never exceed control packet count",
+  "missing_independent_ds_or_scope": "fail closed; retain control",
+  "label_use": "labels are excluded from replacement policy; labels are used only to score and constrain the separate veto replay",
+  "historical_source": "Agent OS V2/benchmarks/rag_cross_encoder/development.json",
+  "transfer_source": "Agent OS V2/benchmarks/rag_cross_encoder/results.json; read once after this freeze",
+  "excluded": ["locked sample files", "/tmp/agent-os-* except known model weights directory", "question text and IDs as features"]
+}

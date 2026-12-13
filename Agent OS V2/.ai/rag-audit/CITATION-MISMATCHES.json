@@ -1,0 +1,244 @@
+{
+  "method": "expert_graph.benchmark.query_result -> Retriever.search; read-only SQLite",
+  "questions": 150,
+  "packets": 135,
+  "matching": 114,
+  "mismatches": 21,
+  "independent_packet_total": 135,
+  "mismatch_details": [
+    {
+      "question": "أريد أن أضبط خشونة اللمعة العلوية بمعزل عن سطح المادة المطلي. أين أضع هذه الخاصية؟",
+      "question_id": "gfx-clearcoat-03",
+      "language": "ar",
+      "rank": 1,
+      "returned": "sre-k8s-pdb",
+      "expected": [
+        "gfx-clearcoat"
+      ],
+      "provenance_match": true
+    },
+    {
+      "question": "كيف أجعل اللمعة ممدودة باتجاه الشعيرات على المعدن المصقول بدل بقعة متناظرة في glTF؟",
+      "question_id": "gfx-anisotropy-02",
+      "language": "ar",
+      "rank": 1,
+      "returned": "gfx-specular",
+      "expected": [
+        "gfx-anisotropy"
+      ],
+      "provenance_match": true
+    },
+    {
+      "question": "كيف أمثّل توهج سطح مخملي عند النظر بزاوية حادة في نموذج PBR الخاص بـglTF؟",
+      "question_id": "gfx-sheen-01",
+      "language": "ar",
+      "rank": 1,
+      "returned": "gfx-specular",
+      "expected": [
+        "gfx-sheen"
+      ],
+      "provenance_match": true
+    },
+    {
+      "question": "أريد تقليل انفصال أطوال الموجة في قطعة زجاج ناقل للضوء. أي معامل يحكم هذه الظاهرة في glTF؟",
+      "question_id": "gfx-dispersion-03",
+      "language": "ar",
+      "rank": 1,
+      "returned": "gfx-ior",
+      "expected": [
+        "gfx-dispersion"
+      ],
+      "provenance_match": true
+    },
+    {
+      "question": "لدي بطاقة ملونة يجب ألا تتأثر بشدة إضاءة المشهد. ما نمط مادة glTF المناسب؟",
+      "question_id": "gfx-unlit-02",
+      "language": "ar",
+      "rank": 1,
+      "returned": "gfx-clearcoat",
+      "expected": [
+        "gfx-unlit"
+      ],
+      "provenance_match": true
+    },
+    {
+      "question": "عند إخلاء عقدة Kubernetes للصيانة، أين أضبط الحد الذي يبقي العدد المطلوب من النسخ عامًا أثناء التعطيل الطوعي؟",
+      "question_id": "sre-k8s-pdb-01",
+      "language": "ar",
+      "rank": 1,
+      "returned": "sre-k8s-topology",
+      "expected": [
+        "sre-k8s-pdb"
+      ],
+      "provenance_match": true
+    },
+    {
+      "question": "عند امتلاء قدرة العمال، ما فائدة إسقاط بعض الطلبات بدل خدمة كل الطلبات ببطء؟",
+      "question_id": "sre-sre-overload-03",
+      "language": "ar",
+      "rank": 1,
+      "returned": "sre-sre-cascades",
+      "expected": [
+        "sre-sre-overload"
+      ],
+      "provenance_match": true
+    },
+    {
+      "question": "When may changing keyboard focus among ARIA tabs also activate their panels without an additional keypress?",
+      "question_id": "a11y-tabs-01",
+      "language": "en",
+      "rank": 1,
+      "returned": "a11y-combobox",
+      "expected": [
+        "a11y-tabs"
+      ],
+      "provenance_match": true
+    },
+    {
+      "question": "عند وضع عناصر HTML متداخلة داخل الخيار في listbox، ماذا يصل إلى قارئ الشاشة من دلالة اسم الخيار؟",
+      "question_id": "a11y-listbox-02",
+      "language": "ar",
+      "rank": 1,
+      "returned": "a11y-combobox",
+      "expected": [
+        "a11y-listbox"
+      ],
+      "provenance_match": true
+    },
+    {
+      "question": "لمنشور في glTF أريد تحديد زاوية الانكسار الأساسية وضبط تفريق الألوان مستقلًا. أين أضبط كلا التأثيرين؟",
+      "question_id": "multi-03",
+      "language": "ar",
+      "rank": 1,
+      "returned": "gfx-clearcoat",
+      "expected": [
+        "gfx-dispersion",
+        "gfx-ior"
+      ],
+      "provenance_match": true
+    },
+    {
+      "question": "In a material library, how would you distinguish directional specular orientation for brushed steel from the grazing response of fabric?",
+      "question_id": "multi-04",
+      "language": "en",
+      "rank": 2,
+      "returned": "gfx-clearcoat",
+      "expected": [
+        "gfx-anisotropy",
+        "gfx-sheen"
+      ],
+      "provenance_match": true
+    },
+    {
+      "question": "علامة مضيئة يجب أن تُعرض ألوانها بمعزل عن ضوء المشهد، وأخرى تحتاج خرجًا ذاتيًا أعلى من مجال اللون الأساسي. ما الإعداد المناسب لكل واحدة؟",
+      "question_id": "multi-05",
+      "language": "ar",
+      "rank": 2,
+      "returned": "gfx-iridescence",
+      "expected": [
+        "gfx-emissive-strength",
+        "gfx-unlit"
+      ],
+      "provenance_match": true
+    },
+    {
+      "question": "عندما يزداد زمن الاستجابة في خدمة تابعة، ما ضابط الرفض عند الضغط وما ضابط إعادة المحاولة لتجنب انتقال العطل؟",
+      "question_id": "multi-11",
+      "language": "ar",
+      "rank": 1,
+      "returned": "a11y-button",
+      "expected": [
+        "sre-sre-cascades",
+        "sre-sre-overload"
+      ],
+      "provenance_match": true
+    },
+    {
+      "question": "عندما يزداد زمن الاستجابة في خدمة تابعة، ما ضابط الرفض عند الضغط وما ضابط إعادة المحاولة لتجنب انتقال العطل؟",
+      "question_id": "multi-11",
+      "language": "ar",
+      "rank": 2,
+      "returned": "sre-http-retry-idempotency",
+      "expected": [
+        "sre-sre-cascades",
+        "sre-sre-overload"
+      ],
+      "provenance_match": true
+    },
+    {
+      "question": "How do simple show-more controls and accordion heading buttons expose expanded state and the relationship to their corresponding content?",
+      "question_id": "multi-14",
+      "language": "en",
+      "rank": 1,
+      "returned": "gfx-dispersion",
+      "expected": [
+        "a11y-accordion",
+        "a11y-disclosure"
+      ],
+      "provenance_match": true
+    },
+    {
+      "question": "كيف تختلف إدارة تركيز DOM في grid ذات الخلايا التفاعلية عنها عند إبراز اقتراح داخل combobox؟",
+      "question_id": "multi-15",
+      "language": "ar",
+      "rank": 2,
+      "returned": "a11y-listbox",
+      "expected": [
+        "a11y-combobox",
+        "a11y-grid"
+      ],
+      "provenance_match": true
+    },
+    {
+      "question": "زر كتم قابل للتبديل له تلميح مساعدة. ما الذي يتغير دلاليًا عند التبديل وأين يبقى التركيز عند ظهور التلميح؟",
+      "question_id": "multi-17",
+      "language": "ar",
+      "rank": 1,
+      "returned": "gfx-volume",
+      "expected": [
+        "a11y-button",
+        "a11y-tooltip"
+      ],
+      "provenance_match": true
+    },
+    {
+      "question": "زر كتم قابل للتبديل له تلميح مساعدة. ما الذي يتغير دلاليًا عند التبديل وأين يبقى التركيز عند ظهور التلميح؟",
+      "question_id": "multi-17",
+      "language": "ar",
+      "rank": 2,
+      "returned": "a11y-tabs",
+      "expected": [
+        "a11y-button",
+        "a11y-tooltip"
+      ],
+      "provenance_match": true
+    },
+    {
+      "question": "ما لون الخلفية الافتراضي في آخر ملف Blender عندي؟",
+      "question_id": "negative-gfx-03",
+      "language": "ar",
+      "rank": 1,
+      "returned": "gfx-specular",
+      "expected": [],
+      "provenance_match": true
+    },
+    {
+      "question": "كم عدد الطلبات في بيئة الإنتاج الخاصة بنا صباح اليوم؟",
+      "question_id": "negative-sre-03",
+      "language": "ar",
+      "rank": 1,
+      "returned": "sre-k8s-topology",
+      "expected": [],
+      "provenance_match": true
+    },
+    {
+      "question": "What is the exact expiry date of an unknown TLS certificate from our private inventory?",
+      "question_id": "negative-sre-04",
+      "language": "en",
+      "rank": 1,
+      "returned": "sre-tls-early-data",
+      "expected": [],
+      "provenance_match": true
+    }
+  ]
+}

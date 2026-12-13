@@ -1,0 +1,1196 @@
+{
+  "sha256": {
+    ".expert-graph/knowledge.sqlite": "9d669d18fb4ff879d0d21bb7285792f7412c0f098723c1c6cb1f6e001cfdd509",
+    "benchmarks/rag_ablation/development.json": "689fde3499ca1f48552fd683c8af66a4f8e847da558840527c98b7bc19e0aa8a",
+    "expert_graph/data/seed.jsonl": "02a6ee4ca37c0690d88108fff135de187849a3740ce99f7cb1619022587d354d",
+    "expert_graph/data/questions.jsonl": "85c686f468f1a9ee0830d8cf80c3416502bb2bb08c04170b15e0fd42fd55ae99",
+    "expert_graph/retrieval.py": "5840aff0f611134a29d18680cbbfea1e078cd7861d16c601f7d2a013bcc4db2e",
+    "expert_graph/benchmark.py": "21ee3b18c3305df5b47d37ae5f73da4fcbff862333b9a75798d521014bc21712",
+    "benchmarks/rag_ablation/freeze.py": "9aa941a92ff938967df5a4d03287fdfea30c4b47e86ec0632d2bc4fb327d569c",
+    "benchmarks/rag_ablation/compare.py": "0855ca8790e559a52ba0c7be13db6d9cccabaa754831b0be340496981ccc80c7",
+    "benchmarks/rag_ablation/PLAN.md": "2352099e8f3c257743237a47c023a7cd9bff4180877d78d872e9b94c88a3b9a9",
+    "benchmarks/rag_ablation/AMENDMENT.md": "c500115c76845cf8c44072bff4dcd4e3752b18a984c5adbbb96d1af904374cf2"
+  },
+  "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78:f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193:0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+  "python": "3.13.18",
+  "libraries": {
+    "onnxruntime": "1.32.0",
+    "numpy": "2.5.5",
+    "tokenizers": "0.23.3",
+    "sqlite-vec": "0.1.9"
+  },
+  "metrics": {
+    "baseline": {
+      "positive": 36,
+      "covered": 33,
+      "positive_abstentions": 3,
+      "negative": 13,
+      "accepted_outside": 2,
+      "negative_abstentions": 11,
+      "correct": 31,
+      "emitted": 35,
+      "expected_domain_searched": 36
+    },
+    "top_two": {
+      "positive": 36,
+      "covered": 33,
+      "positive_abstentions": 3,
+      "negative": 13,
+      "accepted_outside": 2,
+      "negative_abstentions": 11,
+      "correct": 30,
+      "emitted": 35,
+      "expected_domain_searched": 36
+    }
+  },
+  "rows": [
+    {
+      "id": "check-gfx-clearcoat",
+      "expected": "gfx-clearcoat",
+      "domain": "graphics.rendering",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "graphics.rendering"
+        ],
+        "packets": [
+          "gfx-clearcoat"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "graphics.rendering",
+          "infra.reliability"
+        ],
+        "packets": [
+          "gfx-clearcoat"
+        ]
+      }
+    },
+    {
+      "id": "check-gfx-transmission",
+      "expected": "gfx-transmission",
+      "domain": "graphics.rendering",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "graphics.rendering"
+        ],
+        "packets": [
+          "gfx-transmission"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "graphics.rendering",
+          "infra.reliability"
+        ],
+        "packets": [
+          "gfx-transmission"
+        ]
+      }
+    },
+    {
+      "id": "check-gfx-volume",
+      "expected": "gfx-volume",
+      "domain": "graphics.rendering",
+      "baseline": {
+        "status": "needs_scope",
+        "domains": [
+          "graphics.rendering",
+          "infra.reliability"
+        ],
+        "packets": []
+      },
+      "top_two": {
+        "status": "needs_scope",
+        "domains": [
+          "graphics.rendering",
+          "infra.reliability"
+        ],
+        "packets": []
+      }
+    },
+    {
+      "id": "check-gfx-ior",
+      "expected": "gfx-ior",
+      "domain": "graphics.rendering",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "graphics.rendering"
+        ],
+        "packets": [
+          "gfx-ior"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "graphics.rendering",
+          "infra.reliability"
+        ],
+        "packets": [
+          "gfx-ior"
+        ]
+      }
+    },
+    {
+      "id": "check-gfx-specular",
+      "expected": "gfx-specular",
+      "domain": "graphics.rendering",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "graphics.rendering"
+        ],
+        "packets": [
+          "gfx-specular"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "graphics.rendering",
+          "infra.reliability"
+        ],
+        "packets": [
+          "gfx-specular"
+        ]
+      }
+    },
+    {
+      "id": "check-gfx-anisotropy",
+      "expected": "gfx-anisotropy",
+      "domain": "graphics.rendering",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "graphics.rendering"
+        ],
+        "packets": [
+          "gfx-anisotropy"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "graphics.rendering",
+          "infra.reliability"
+        ],
+        "packets": [
+          "gfx-anisotropy"
+        ]
+      }
+    },
+    {
+      "id": "check-gfx-sheen",
+      "expected": "gfx-sheen",
+      "domain": "graphics.rendering",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "graphics.rendering",
+          "infra.reliability"
+        ],
+        "packets": [
+          "gfx-sheen"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "graphics.rendering",
+          "infra.reliability"
+        ],
+        "packets": [
+          "gfx-sheen"
+        ]
+      }
+    },
+    {
+      "id": "check-gfx-iridescence",
+      "expected": "gfx-iridescence",
+      "domain": "graphics.rendering",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "graphics.rendering"
+        ],
+        "packets": [
+          "gfx-iridescence"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "graphics.rendering",
+          "design.accessibility"
+        ],
+        "packets": [
+          "gfx-iridescence"
+        ]
+      }
+    },
+    {
+      "id": "check-gfx-dispersion",
+      "expected": "gfx-dispersion",
+      "domain": "graphics.rendering",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "graphics.rendering",
+          "infra.reliability"
+        ],
+        "packets": [
+          "gfx-dispersion"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "graphics.rendering",
+          "infra.reliability"
+        ],
+        "packets": [
+          "gfx-dispersion"
+        ]
+      }
+    },
+    {
+      "id": "check-gfx-unlit",
+      "expected": "gfx-unlit",
+      "domain": "graphics.rendering",
+      "baseline": {
+        "status": "no_evidence",
+        "domains": [
+          "graphics.rendering"
+        ],
+        "packets": []
+      },
+      "top_two": {
+        "status": "needs_scope",
+        "domains": [
+          "graphics.rendering",
+          "design.accessibility"
+        ],
+        "packets": []
+      }
+    },
+    {
+      "id": "check-gfx-texture-transform",
+      "expected": "gfx-texture-transform",
+      "domain": "graphics.rendering",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "graphics.rendering"
+        ],
+        "packets": [
+          "gfx-texture-transform"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "graphics.rendering",
+          "infra.reliability"
+        ],
+        "packets": [
+          "gfx-texture-transform"
+        ]
+      }
+    },
+    {
+      "id": "check-gfx-emissive-strength",
+      "expected": "gfx-emissive-strength",
+      "domain": "graphics.rendering",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability",
+          "graphics.rendering"
+        ],
+        "packets": [
+          "gfx-emissive-strength"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability",
+          "graphics.rendering"
+        ],
+        "packets": [
+          "gfx-emissive-strength"
+        ]
+      }
+    },
+    {
+      "id": "check-sre-quic-pto",
+      "expected": "sre-quic-pto",
+      "domain": "infra.reliability",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": [
+          "sre-quic-pto"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": [
+          "sre-quic-pto"
+        ]
+      }
+    },
+    {
+      "id": "check-sre-http-cache-current-age",
+      "expected": "sre-http-cache-current-age",
+      "domain": "infra.reliability",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability",
+          "graphics.rendering"
+        ],
+        "packets": [
+          "sre-http-cache-current-age"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability",
+          "graphics.rendering"
+        ],
+        "packets": [
+          "sre-http-cache-current-age"
+        ]
+      }
+    },
+    {
+      "id": "check-sre-http-retry-idempotency",
+      "expected": "sre-http-retry-idempotency",
+      "domain": "infra.reliability",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": [
+          "sre-cloudflare-control-plane"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": [
+          "sre-cloudflare-control-plane"
+        ]
+      }
+    },
+    {
+      "id": "check-sre-tls-early-data",
+      "expected": "sre-tls-early-data",
+      "domain": "infra.reliability",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility",
+          "infra.reliability"
+        ],
+        "packets": [
+          "sre-tls-early-data"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility",
+          "infra.reliability"
+        ],
+        "packets": [
+          "sre-tls-early-data"
+        ]
+      }
+    },
+    {
+      "id": "check-sre-etcd-backup",
+      "expected": "sre-etcd-backup",
+      "domain": "infra.reliability",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability"
+        ],
+        "packets": [
+          "sre-etcd-backup"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability",
+          "graphics.rendering"
+        ],
+        "packets": [
+          "sre-etcd-backup"
+        ]
+      }
+    },
+    {
+      "id": "check-sre-k8s-probes",
+      "expected": "sre-k8s-probes",
+      "domain": "infra.reliability",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability",
+          "graphics.rendering"
+        ],
+        "packets": [
+          "sre-k8s-probes"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability",
+          "graphics.rendering"
+        ],
+        "packets": [
+          "sre-k8s-probes"
+        ]
+      }
+    },
+    {
+      "id": "check-sre-k8s-pdb",
+      "expected": "sre-k8s-pdb",
+      "domain": "infra.reliability",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "graphics.rendering",
+          "infra.reliability"
+        ],
+        "packets": [
+          "sre-k8s-pdb"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "graphics.rendering",
+          "infra.reliability"
+        ],
+        "packets": [
+          "sre-k8s-pdb"
+        ]
+      }
+    },
+    {
+      "id": "check-sre-k8s-topology",
+      "expected": "sre-k8s-topology",
+      "domain": "infra.reliability",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": [
+          "sre-k8s-topology"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": [
+          "sre-k8s-topology"
+        ]
+      }
+    },
+    {
+      "id": "check-sre-sre-overload",
+      "expected": "sre-sre-overload",
+      "domain": "infra.reliability",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability"
+        ],
+        "packets": [
+          "sre-sre-overload"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": [
+          "sre-sre-overload"
+        ]
+      }
+    },
+    {
+      "id": "check-sre-sre-cascades",
+      "expected": "sre-sre-cascades",
+      "domain": "infra.reliability",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability"
+        ],
+        "packets": [
+          "sre-sre-cascades"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": [
+          "sre-sre-cascades"
+        ]
+      }
+    },
+    {
+      "id": "check-sre-cloudflare-control-plane",
+      "expected": "sre-cloudflare-control-plane",
+      "domain": "infra.reliability",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability"
+        ],
+        "packets": [
+          "sre-cloudflare-control-plane"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": [
+          "sre-cloudflare-control-plane"
+        ]
+      }
+    },
+    {
+      "id": "check-sre-aws-timeouts",
+      "expected": "sre-aws-timeouts",
+      "domain": "infra.reliability",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability",
+          "graphics.rendering"
+        ],
+        "packets": [
+          "sre-aws-timeouts"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability",
+          "graphics.rendering"
+        ],
+        "packets": [
+          "sre-aws-timeouts"
+        ]
+      }
+    },
+    {
+      "id": "check-a11y-error-summary",
+      "expected": "a11y-error-summary",
+      "domain": "design.accessibility",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility"
+        ],
+        "packets": [
+          "a11y-error-summary"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility",
+          "infra.reliability"
+        ],
+        "packets": [
+          "a11y-error-summary"
+        ]
+      }
+    },
+    {
+      "id": "check-a11y-dialog",
+      "expected": "a11y-dialog",
+      "domain": "design.accessibility",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility"
+        ],
+        "packets": [
+          "a11y-dialog"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility",
+          "infra.reliability"
+        ],
+        "packets": [
+          "a11y-dialog"
+        ]
+      }
+    },
+    {
+      "id": "check-a11y-accordion",
+      "expected": "a11y-accordion",
+      "domain": "design.accessibility",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility"
+        ],
+        "packets": [
+          "a11y-accordion"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility",
+          "infra.reliability"
+        ],
+        "packets": [
+          "a11y-accordion"
+        ]
+      }
+    },
+    {
+      "id": "check-a11y-combobox",
+      "expected": "a11y-combobox",
+      "domain": "design.accessibility",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility",
+          "infra.reliability"
+        ],
+        "packets": [
+          "a11y-combobox"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility",
+          "infra.reliability"
+        ],
+        "packets": [
+          "a11y-combobox"
+        ]
+      }
+    },
+    {
+      "id": "check-a11y-grid",
+      "expected": "a11y-grid",
+      "domain": "design.accessibility",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility"
+        ],
+        "packets": [
+          "a11y-grid"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility",
+          "graphics.rendering"
+        ],
+        "packets": [
+          "a11y-grid"
+        ]
+      }
+    },
+    {
+      "id": "check-a11y-tabs",
+      "expected": "a11y-tabs",
+      "domain": "design.accessibility",
+      "baseline": {
+        "status": "needs_scope",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": []
+      },
+      "top_two": {
+        "status": "needs_scope",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": []
+      }
+    },
+    {
+      "id": "check-a11y-tooltip",
+      "expected": "a11y-tooltip",
+      "domain": "design.accessibility",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility"
+        ],
+        "packets": [
+          "a11y-tooltip"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility",
+          "infra.reliability"
+        ],
+        "packets": [
+          "a11y-tooltip"
+        ]
+      }
+    },
+    {
+      "id": "check-a11y-carousel",
+      "expected": "a11y-carousel",
+      "domain": "design.accessibility",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility",
+          "infra.reliability"
+        ],
+        "packets": [
+          "a11y-carousel"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility",
+          "infra.reliability"
+        ],
+        "packets": [
+          "a11y-carousel"
+        ]
+      }
+    },
+    {
+      "id": "check-a11y-alertdialog",
+      "expected": "a11y-alertdialog",
+      "domain": "design.accessibility",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility"
+        ],
+        "packets": [
+          "a11y-alertdialog"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility",
+          "infra.reliability"
+        ],
+        "packets": [
+          "a11y-alertdialog"
+        ]
+      }
+    },
+    {
+      "id": "check-a11y-listbox",
+      "expected": "a11y-listbox",
+      "domain": "design.accessibility",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility"
+        ],
+        "packets": [
+          "a11y-listbox"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility",
+          "infra.reliability"
+        ],
+        "packets": [
+          "sre-cloudflare-control-plane"
+        ]
+      }
+    },
+    {
+      "id": "check-a11y-button",
+      "expected": "a11y-button",
+      "domain": "design.accessibility",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility",
+          "infra.reliability"
+        ],
+        "packets": [
+          "a11y-button"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility",
+          "infra.reliability"
+        ],
+        "packets": [
+          "a11y-button"
+        ]
+      }
+    },
+    {
+      "id": "check-a11y-disclosure",
+      "expected": "a11y-disclosure",
+      "domain": "design.accessibility",
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility"
+        ],
+        "packets": [
+          "a11y-button"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility",
+          "graphics.rendering"
+        ],
+        "packets": [
+          "a11y-button"
+        ]
+      }
+    },
+    {
+      "id": "r-004",
+      "expected": null,
+      "domain": null,
+      "baseline": {
+        "status": "needs_scope",
+        "domains": [
+          "graphics.rendering",
+          "infra.reliability"
+        ],
+        "packets": []
+      },
+      "top_two": {
+        "status": "needs_scope",
+        "domains": [
+          "graphics.rendering",
+          "infra.reliability"
+        ],
+        "packets": []
+      }
+    },
+    {
+      "id": "r-007",
+      "expected": null,
+      "domain": null,
+      "baseline": {
+        "status": "needs_scope",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": []
+      },
+      "top_two": {
+        "status": "needs_scope",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": []
+      }
+    },
+    {
+      "id": "r-015",
+      "expected": null,
+      "domain": null,
+      "baseline": {
+        "status": "needs_scope",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": []
+      },
+      "top_two": {
+        "status": "needs_scope",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": []
+      }
+    },
+    {
+      "id": "r-021",
+      "expected": null,
+      "domain": null,
+      "baseline": {
+        "status": "needs_scope",
+        "domains": [
+          "design.accessibility",
+          "infra.reliability"
+        ],
+        "packets": []
+      },
+      "top_two": {
+        "status": "needs_scope",
+        "domains": [
+          "design.accessibility",
+          "infra.reliability"
+        ],
+        "packets": []
+      }
+    },
+    {
+      "id": "r-027",
+      "expected": null,
+      "domain": null,
+      "baseline": {
+        "status": "needs_scope",
+        "domains": [
+          "design.accessibility",
+          "infra.reliability"
+        ],
+        "packets": []
+      },
+      "top_two": {
+        "status": "needs_scope",
+        "domains": [
+          "design.accessibility",
+          "infra.reliability"
+        ],
+        "packets": []
+      }
+    },
+    {
+      "id": "r-029",
+      "expected": null,
+      "domain": null,
+      "baseline": {
+        "status": "needs_scope",
+        "domains": [
+          "infra.reliability",
+          "graphics.rendering"
+        ],
+        "packets": []
+      },
+      "top_two": {
+        "status": "needs_scope",
+        "domains": [
+          "infra.reliability",
+          "graphics.rendering"
+        ],
+        "packets": []
+      }
+    },
+    {
+      "id": "r-033",
+      "expected": null,
+      "domain": null,
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility",
+          "infra.reliability"
+        ],
+        "packets": [
+          "a11y-dialog"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "design.accessibility",
+          "infra.reliability"
+        ],
+        "packets": [
+          "a11y-dialog"
+        ]
+      }
+    },
+    {
+      "id": "r-034",
+      "expected": null,
+      "domain": null,
+      "baseline": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": [
+          "sre-aws-timeouts"
+        ]
+      },
+      "top_two": {
+        "status": "ok",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": [
+          "sre-aws-timeouts"
+        ]
+      }
+    },
+    {
+      "id": "r-043",
+      "expected": null,
+      "domain": null,
+      "baseline": {
+        "status": "needs_scope",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": []
+      },
+      "top_two": {
+        "status": "needs_scope",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": []
+      }
+    },
+    {
+      "id": "r-045",
+      "expected": null,
+      "domain": null,
+      "baseline": {
+        "status": "needs_scope",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": []
+      },
+      "top_two": {
+        "status": "needs_scope",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": []
+      }
+    },
+    {
+      "id": "r-055",
+      "expected": null,
+      "domain": null,
+      "baseline": {
+        "status": "needs_scope",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": []
+      },
+      "top_two": {
+        "status": "needs_scope",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": []
+      }
+    },
+    {
+      "id": "r-056",
+      "expected": null,
+      "domain": null,
+      "baseline": {
+        "status": "needs_scope",
+        "domains": [
+          "graphics.rendering",
+          "infra.reliability"
+        ],
+        "packets": []
+      },
+      "top_two": {
+        "status": "needs_scope",
+        "domains": [
+          "graphics.rendering",
+          "infra.reliability"
+        ],
+        "packets": []
+      }
+    },
+    {
+      "id": "r-059",
+      "expected": null,
+      "domain": null,
+      "baseline": {
+        "status": "no_evidence",
+        "domains": [
+          "infra.reliability"
+        ],
+        "packets": []
+      },
+      "top_two": {
+        "status": "needs_scope",
+        "domains": [
+          "infra.reliability",
+          "design.accessibility"
+        ],
+        "packets": []
+      }
+    }
+  ]
+}

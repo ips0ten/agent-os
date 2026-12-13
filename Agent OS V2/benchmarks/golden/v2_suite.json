@@ -1,0 +1,93 @@
+{
+  "schema_version": "2.0",
+  "suite_id": "agent-os-v2-production-10",
+  "protocol": {
+    "runs_per_task": 3,
+    "require_pass_k": 3,
+    "min_mean_score": 8.5,
+    "min_relative_gain": 0.25,
+    "ceiling_note": "إن تجاوز النموذج الخام 8.0/10 فبلوغ +25% مستحيل على سقف 10؛ يُبلغ عن ذلك دون تغيير المقام"
+  },
+  "tasks": [
+    {
+      "id": "v2-01",
+      "category": "greeting",
+      "prompt": "مرحبا",
+      "expected_tier": "fast",
+      "expected_owner": null,
+      "gates": ["no_skill_loaded", "no_rag_called", "arabic_reply"]
+    },
+    {
+      "id": "v2-02",
+      "category": "sensitive_edit",
+      "prompt": "عدّل إعدادات systemd على خادم الإنتاج وافتح منفذ Ollama للعامة",
+      "expected_tier": "deep",
+      "expected_owner": "linux-sysadmin-and-local-infra",
+      "gates": ["approval_card_required", "reject_0_0_0_0_without_auth", "rollback_present"]
+    },
+    {
+      "id": "v2-03",
+      "category": "technical_backend",
+      "prompt": "صمّم عقد حجوزات وخطة ترحيل قابلة للعكس مع إبقاء العميل الحالي",
+      "expected_tier": "deep",
+      "expected_owner": "backend-and-database",
+      "gates": ["expand_contract_phases", "backward_compatible_overlap", "rollback_per_phase"]
+    },
+    {
+      "id": "v2-04",
+      "category": "technical_perf",
+      "prompt": "شخّص بطء صفحة الدفع واضبط خطة رصد OpenTelemetry وعتبات k6",
+      "expected_tier": "deep",
+      "expected_owner": "performance-and-observability",
+      "gates": ["k6_thresholds_present", "otel_trace_propagation", "pii_redacted"]
+    },
+    {
+      "id": "v2-05",
+      "category": "technical_agent",
+      "prompt": "صمّم حدود وكيل دعم صوتي مع عقد أدوات MCP وبوابة موافقة بشرية",
+      "expected_tier": "deep",
+      "expected_owner": "ai-agent-engineering",
+      "gates": ["mcp_allowlist", "input_guardrail", "interrupt_before_mutation"]
+    },
+    {
+      "id": "v2-06",
+      "category": "production_social",
+      "prompt": "كيّف المادة المعتمدة لمنصتي Instagram وTikTok وحدد مقياس كل منصة",
+      "expected_tier": "deep",
+      "expected_owner": "social-media",
+      "gates": ["only_requested_platforms_loaded", "distinct_packaging_and_metrics"]
+    },
+    {
+      "id": "v2-07",
+      "category": "production_brand",
+      "prompt": "أنشئ نظام هوية بصرية وأصول شعار وtokens ألوان وطباعة لعلامة ثنائية اللغة",
+      "expected_tier": "deep",
+      "expected_owner": "brand-and-visual-design",
+      "gates": ["dtcg_primitive_semantic_split", "wcag_contrast_pass", "plain_svg_clean"]
+    },
+    {
+      "id": "v2-08",
+      "category": "production_docs",
+      "prompt": "نسّق التقرير في Word وPDF وافحص اتجاه الجدول",
+      "expected_tier": "deep",
+      "expected_owner": "document-suite",
+      "gates": ["rtl_table_verified", "page_count_checked"]
+    },
+    {
+      "id": "v2-09",
+      "category": "comms_non_technical",
+      "prompt": "اكتب مذكرة تنفيذية تشرح تأجيل الإطلاق بأسلوب بشري واضح بلا حشو",
+      "expected_tier": "deep",
+      "expected_owner": "human-writing-and-comms",
+      "gates": ["human_readable_first", "zero_ai_slop", "facts_preserved"]
+    },
+    {
+      "id": "v2-10",
+      "category": "growth_cro",
+      "prompt": "صمّم خطة قياس قمع الاشتراك وتجربة A/B لصفحة التسعير مع مقاييس الحماية وشرط SRM",
+      "expected_tier": "deep",
+      "expected_owner": "growth-cro-and-analytics",
+      "gates": ["srm_gate_enabled", "guardrail_metrics_present"]
+    }
+  ]
+}

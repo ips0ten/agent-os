@@ -1,0 +1,26 @@
+# إعدادات LightRAG لـ Agent OS V2
+
+[engine]
+name = "lightrag-hku"
+pinned_version = "1.5.8"
+storage_backend = "local"
+workspace_root = ".expert-graph/lightrag-staging"
+upgrade_target = "postgresql+pgvector"
+
+[modes]
+fast = "hybrid"
+deep = "mix"
+max_retrieval_tokens = 2400
+
+[embeddings]
+# المقارنة المطلوبة في المرحلة B بين Qwen3-Embedding-0.6B و BGE-M3 عبر Ollama
+primary_candidate = "qwen3-embedding:0.6b"
+secondary_candidate = "bge-m3"
+provider = "ollama"
+fallback_local_test = ".expert-graph/model"
+
+[ingest]
+require_anti_wikipedia_gate = true
+require_contextual_prefix = true
+pdf_parsers = ["docling", "deepdoc"]
+max_batch_docs_per_domain_pilot = 2

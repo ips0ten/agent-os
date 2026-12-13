@@ -1,0 +1,2040 @@
+{
+  "phase": "transfer",
+  "versions": {
+    "python": "3.13.18",
+    "sqlite": "3.54.1",
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0",
+    "sqlite-vec": "0.1.9",
+    "tokenizers": "0.23.3",
+    "jsonschema": "4.26.0"
+  },
+  "common_inputs_sha256": {
+    "expert_graph/data/questions.jsonl": "85c686f468f1a9ee0830d8cf80c3416502bb2bb08c04170b15e0fd42fd55ae99",
+    "expert_graph/data/seed.jsonl": "02a6ee4ca37c0690d88108fff135de187849a3740ce99f7cb1619022587d354d",
+    ".expert-graph/knowledge.sqlite": "9d669d18fb4ff879d0d21bb7285792f7412c0f098723c1c6cb1f6e001cfdd509",
+    "benchmarks/rag_calibration/PLAN.md": "6645a0723f2707283389adbabbdff4cc7e2fb78d30423d1edff2ab60173a9196",
+    "benchmarks/rag_calibration/compare.py": "e8e30a9f5a3c4560ea93594503b323f15e54961d5cfea5c654fba9779fe419d2",
+    "benchmarks/rag_calibration/calibration.py": "b382ce7a8045644124d657907572f1904965f6b9520b72638beb401d0b31f9c6",
+    ".expert-graph/model/tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+    ".expert-graph/model/onnx/model_quantized.onnx": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+    "expert_graph/retrieval.py": "8bfd997d2e7c99800c0d37da3521876541e7995bcf2602f23384d010e5f91ae5",
+    "expert_graph/db.py": "f355e1913aad5027c37b98a8f248c1ba5e81af69bdaa3a46752a176e8f48f6d2",
+    "expert_graph/model.py": "7924f4c76344a69e0dea31bf91a7eb4ac9ff29c3411850dfb1e72552b99a22f6",
+    "expert_graph/contract.py": "07902b811e88b15b67c59114a6904f519ff42972ee9624359065579ee1d7deb9",
+    "contracts/query_expert_graph.schema.json": "5214c81eceeea9e38fb1080fdebf48f7ff27bd22f38f6a0bfa5bb1039686840e"
+  },
+  "transfer_inputs_sha256": {
+    "benchmarks/rag_support_ablation/cases.tsv": "5e41ca9c03d3a8ca35690a7b70e7ff8013b5b1522e301dbbb7ab2dd8ec048a90",
+    "benchmarks/rag_ranking_ablation/cases.tsv": "e39abd2e4b9860b6ea7ee7202a96ccd43f133c7cd8d6626f6f1621a0f839c60f"
+  },
+  "threshold": 0.25,
+  "groups": {
+    "rag_support_ablation": {
+      "metrics": {
+        "control": {
+          "correct": 16,
+          "positive_emitted": 12,
+          "any_correct": 12,
+          "complete": 10,
+          "wrong": 6,
+          "negative_accepted": 3,
+          "positive": 12,
+          "negative": 6,
+          "expected": 18,
+          "abstained": 3,
+          "n": 18,
+          "emitted": 22,
+          "precision": 0.7272727272727273,
+          "recall": 0.8888888888888888,
+          "complete_rate": 0.8333333333333334,
+          "negative_accept_rate": 0.5
+        },
+        "calibrated": {
+          "correct": 15,
+          "positive_emitted": 12,
+          "any_correct": 12,
+          "complete": 9,
+          "wrong": 7,
+          "negative_accepted": 4,
+          "positive": 12,
+          "negative": 6,
+          "expected": 18,
+          "abstained": 2,
+          "n": 18,
+          "emitted": 22,
+          "precision": 0.6818181818181818,
+          "recall": 0.8333333333333334,
+          "complete_rate": 0.75,
+          "negative_accept_rate": 0.6666666666666666
+        },
+        "rank10": {
+          "correct": 18,
+          "positive_emitted": 12,
+          "any_correct": 12,
+          "complete": 12,
+          "wrong": 162,
+          "negative_accepted": 6,
+          "positive": 12,
+          "negative": 6,
+          "expected": 18,
+          "abstained": 0,
+          "n": 18,
+          "emitted": 180,
+          "precision": 0.1,
+          "recall": 1.0,
+          "complete_rate": 1.0,
+          "negative_accept_rate": 1.0
+        },
+        "pool": {
+          "correct": 16,
+          "positive_emitted": 12,
+          "any_correct": 12,
+          "complete": 10,
+          "wrong": 56,
+          "negative_accepted": 6,
+          "positive": 12,
+          "negative": 6,
+          "expected": 18,
+          "abstained": 0,
+          "n": 18,
+          "emitted": 72,
+          "precision": 0.2222222222222222,
+          "recall": 0.8888888888888888,
+          "complete_rate": 0.8333333333333334,
+          "negative_accept_rate": 1.0
+        },
+        "regressions": [
+          "correct",
+          "complete",
+          "wrong",
+          "negative_accepted"
+        ]
+      },
+      "paired_changes": [
+        {
+          "dataset": "rag_support_ablation",
+          "id": "d09",
+          "lost": [
+            "a11y-error-summary"
+          ],
+          "gained": [],
+          "control_emitted": true,
+          "calibrated_emitted": true
+        },
+        {
+          "dataset": "rag_support_ablation",
+          "id": "d18",
+          "lost": [],
+          "gained": [],
+          "control_emitted": false,
+          "calibrated_emitted": true
+        }
+      ],
+      "timing": {
+        "arms": {
+          "control": {
+            "n": 18,
+            "p50": 22.3716,
+            "p95": 26.47,
+            "min": 16.1521,
+            "max": 26.47
+          },
+          "calibrated": {
+            "n": 18,
+            "p50": 23.5403,
+            "p95": 26.8467,
+            "min": 20.4132,
+            "max": 26.8467
+          }
+        },
+        "gate": {
+          "n": 18,
+          "p50": 1.2915,
+          "p95": 1.4792,
+          "min": 1.131,
+          "max": 1.4792
+        },
+        "gate_calls": 18,
+        "classified_candidates": 72,
+        "operational_errors": 0
+      }
+    },
+    "rag_ranking_ablation": {
+      "metrics": {
+        "control": {
+          "correct": 14,
+          "positive_emitted": 12,
+          "any_correct": 12,
+          "complete": 9,
+          "wrong": 4,
+          "negative_accepted": 0,
+          "positive": 12,
+          "negative": 6,
+          "expected": 17,
+          "abstained": 6,
+          "n": 18,
+          "emitted": 18,
+          "precision": 0.7777777777777778,
+          "recall": 0.8235294117647058,
+          "complete_rate": 0.75,
+          "negative_accept_rate": 0.0
+        },
+        "calibrated": {
+          "correct": 14,
+          "positive_emitted": 12,
+          "any_correct": 12,
+          "complete": 9,
+          "wrong": 2,
+          "negative_accepted": 1,
+          "positive": 12,
+          "negative": 6,
+          "expected": 17,
+          "abstained": 5,
+          "n": 18,
+          "emitted": 16,
+          "precision": 0.875,
+          "recall": 0.8235294117647058,
+          "complete_rate": 0.75,
+          "negative_accept_rate": 0.16666666666666666
+        },
+        "rank10": {
+          "correct": 17,
+          "positive_emitted": 12,
+          "any_correct": 12,
+          "complete": 12,
+          "wrong": 153,
+          "negative_accepted": 5,
+          "positive": 12,
+          "negative": 6,
+          "expected": 17,
+          "abstained": 1,
+          "n": 18,
+          "emitted": 170,
+          "precision": 0.1,
+          "recall": 1.0,
+          "complete_rate": 1.0,
+          "negative_accept_rate": 0.8333333333333334
+        },
+        "pool": {
+          "correct": 16,
+          "positive_emitted": 12,
+          "any_correct": 12,
+          "complete": 11,
+          "wrong": 52,
+          "negative_accepted": 5,
+          "positive": 12,
+          "negative": 6,
+          "expected": 17,
+          "abstained": 1,
+          "n": 18,
+          "emitted": 68,
+          "precision": 0.23529411764705882,
+          "recall": 0.9411764705882353,
+          "complete_rate": 0.9166666666666666,
+          "negative_accept_rate": 0.8333333333333334
+        },
+        "regressions": [
+          "negative_accepted"
+        ]
+      },
+      "paired_changes": [
+        {
+          "dataset": "rag_ranking_ablation",
+          "id": "r18",
+          "lost": [],
+          "gained": [],
+          "control_emitted": false,
+          "calibrated_emitted": true
+        }
+      ],
+      "timing": {
+        "arms": {
+          "control": {
+            "n": 18,
+            "p50": 20.2305,
+            "p95": 24.6204,
+            "min": 0.2189,
+            "max": 24.6204
+          },
+          "calibrated": {
+            "n": 18,
+            "p50": 21.5015,
+            "p95": 25.5565,
+            "min": 0.2531,
+            "max": 25.5565
+          }
+        },
+        "gate": {
+          "n": 17,
+          "p50": 1.2745,
+          "p95": 1.9466,
+          "min": 1.0866,
+          "max": 1.9466
+        },
+        "gate_calls": 17,
+        "classified_candidates": 68,
+        "operational_errors": 0
+      }
+    },
+    "all": {
+      "metrics": {
+        "control": {
+          "correct": 30,
+          "positive_emitted": 24,
+          "any_correct": 24,
+          "complete": 19,
+          "wrong": 10,
+          "negative_accepted": 3,
+          "positive": 24,
+          "negative": 12,
+          "expected": 35,
+          "abstained": 9,
+          "n": 36,
+          "emitted": 40,
+          "precision": 0.75,
+          "recall": 0.8571428571428571,
+          "complete_rate": 0.7916666666666666,
+          "negative_accept_rate": 0.25
+        },
+        "calibrated": {
+          "correct": 29,
+          "positive_emitted": 24,
+          "any_correct": 24,
+          "complete": 18,
+          "wrong": 9,
+          "negative_accepted": 5,
+          "positive": 24,
+          "negative": 12,
+          "expected": 35,
+          "abstained": 7,
+          "n": 36,
+          "emitted": 38,
+          "precision": 0.7631578947368421,
+          "recall": 0.8285714285714286,
+          "complete_rate": 0.75,
+          "negative_accept_rate": 0.4166666666666667
+        },
+        "rank10": {
+          "correct": 35,
+          "positive_emitted": 24,
+          "any_correct": 24,
+          "complete": 24,
+          "wrong": 315,
+          "negative_accepted": 11,
+          "positive": 24,
+          "negative": 12,
+          "expected": 35,
+          "abstained": 1,
+          "n": 36,
+          "emitted": 350,
+          "precision": 0.1,
+          "recall": 1.0,
+          "complete_rate": 1.0,
+          "negative_accept_rate": 0.9166666666666666
+        },
+        "pool": {
+          "correct": 32,
+          "positive_emitted": 24,
+          "any_correct": 24,
+          "complete": 21,
+          "wrong": 108,
+          "negative_accepted": 11,
+          "positive": 24,
+          "negative": 12,
+          "expected": 35,
+          "abstained": 1,
+          "n": 36,
+          "emitted": 140,
+          "precision": 0.22857142857142856,
+          "recall": 0.9142857142857143,
+          "complete_rate": 0.875,
+          "negative_accept_rate": 0.9166666666666666
+        },
+        "regressions": [
+          "correct",
+          "complete",
+          "negative_accepted"
+        ]
+      },
+      "paired_changes": [
+        {
+          "dataset": "rag_support_ablation",
+          "id": "d09",
+          "lost": [
+            "a11y-error-summary"
+          ],
+          "gained": [],
+          "control_emitted": true,
+          "calibrated_emitted": true
+        },
+        {
+          "dataset": "rag_support_ablation",
+          "id": "d18",
+          "lost": [],
+          "gained": [],
+          "control_emitted": false,
+          "calibrated_emitted": true
+        },
+        {
+          "dataset": "rag_ranking_ablation",
+          "id": "r18",
+          "lost": [],
+          "gained": [],
+          "control_emitted": false,
+          "calibrated_emitted": true
+        }
+      ]
+    },
+    "ar": {
+      "metrics": {
+        "control": {
+          "correct": 14,
+          "positive_emitted": 12,
+          "any_correct": 12,
+          "complete": 10,
+          "wrong": 6,
+          "negative_accepted": 2,
+          "positive": 12,
+          "negative": 6,
+          "expected": 16,
+          "abstained": 4,
+          "n": 18,
+          "emitted": 20,
+          "precision": 0.7,
+          "recall": 0.875,
+          "complete_rate": 0.8333333333333334,
+          "negative_accept_rate": 0.3333333333333333
+        },
+        "calibrated": {
+          "correct": 13,
+          "positive_emitted": 12,
+          "any_correct": 12,
+          "complete": 9,
+          "wrong": 4,
+          "negative_accepted": 2,
+          "positive": 12,
+          "negative": 6,
+          "expected": 16,
+          "abstained": 4,
+          "n": 18,
+          "emitted": 17,
+          "precision": 0.7647058823529411,
+          "recall": 0.8125,
+          "complete_rate": 0.75,
+          "negative_accept_rate": 0.3333333333333333
+        },
+        "rank10": {
+          "correct": 16,
+          "positive_emitted": 12,
+          "any_correct": 12,
+          "complete": 12,
+          "wrong": 164,
+          "negative_accepted": 6,
+          "positive": 12,
+          "negative": 6,
+          "expected": 16,
+          "abstained": 0,
+          "n": 18,
+          "emitted": 180,
+          "precision": 0.08888888888888889,
+          "recall": 1.0,
+          "complete_rate": 1.0,
+          "negative_accept_rate": 1.0
+        },
+        "pool": {
+          "correct": 14,
+          "positive_emitted": 12,
+          "any_correct": 12,
+          "complete": 10,
+          "wrong": 58,
+          "negative_accepted": 6,
+          "positive": 12,
+          "negative": 6,
+          "expected": 16,
+          "abstained": 0,
+          "n": 18,
+          "emitted": 72,
+          "precision": 0.19444444444444445,
+          "recall": 0.875,
+          "complete_rate": 0.8333333333333334,
+          "negative_accept_rate": 1.0
+        },
+        "regressions": [
+          "correct",
+          "complete"
+        ]
+      },
+      "paired_changes": [
+        {
+          "dataset": "rag_support_ablation",
+          "id": "d09",
+          "lost": [
+            "a11y-error-summary"
+          ],
+          "gained": [],
+          "control_emitted": true,
+          "calibrated_emitted": true
+        }
+      ]
+    },
+    "en": {
+      "metrics": {
+        "control": {
+          "correct": 16,
+          "positive_emitted": 12,
+          "any_correct": 12,
+          "complete": 9,
+          "wrong": 4,
+          "negative_accepted": 1,
+          "positive": 12,
+          "negative": 6,
+          "expected": 19,
+          "abstained": 5,
+          "n": 18,
+          "emitted": 20,
+          "precision": 0.8,
+          "recall": 0.8421052631578947,
+          "complete_rate": 0.75,
+          "negative_accept_rate": 0.16666666666666666
+        },
+        "calibrated": {
+          "correct": 16,
+          "positive_emitted": 12,
+          "any_correct": 12,
+          "complete": 9,
+          "wrong": 5,
+          "negative_accepted": 3,
+          "positive": 12,
+          "negative": 6,
+          "expected": 19,
+          "abstained": 3,
+          "n": 18,
+          "emitted": 21,
+          "precision": 0.7619047619047619,
+          "recall": 0.8421052631578947,
+          "complete_rate": 0.75,
+          "negative_accept_rate": 0.5
+        },
+        "rank10": {
+          "correct": 19,
+          "positive_emitted": 12,
+          "any_correct": 12,
+          "complete": 12,
+          "wrong": 151,
+          "negative_accepted": 5,
+          "positive": 12,
+          "negative": 6,
+          "expected": 19,
+          "abstained": 1,
+          "n": 18,
+          "emitted": 170,
+          "precision": 0.11176470588235295,
+          "recall": 1.0,
+          "complete_rate": 1.0,
+          "negative_accept_rate": 0.8333333333333334
+        },
+        "pool": {
+          "correct": 18,
+          "positive_emitted": 12,
+          "any_correct": 12,
+          "complete": 11,
+          "wrong": 50,
+          "negative_accepted": 5,
+          "positive": 12,
+          "negative": 6,
+          "expected": 19,
+          "abstained": 1,
+          "n": 18,
+          "emitted": 68,
+          "precision": 0.2647058823529412,
+          "recall": 0.9473684210526315,
+          "complete_rate": 0.9166666666666666,
+          "negative_accept_rate": 0.8333333333333334
+        },
+        "regressions": [
+          "wrong",
+          "negative_accepted"
+        ]
+      },
+      "paired_changes": [
+        {
+          "dataset": "rag_support_ablation",
+          "id": "d18",
+          "lost": [],
+          "gained": [],
+          "control_emitted": false,
+          "calibrated_emitted": true
+        },
+        {
+          "dataset": "rag_ranking_ablation",
+          "id": "r18",
+          "lost": [],
+          "gained": [],
+          "control_emitted": false,
+          "calibrated_emitted": true
+        }
+      ]
+    },
+    "multi": {
+      "metrics": {
+        "control": {
+          "correct": 17,
+          "positive_emitted": 11,
+          "any_correct": 11,
+          "complete": 6,
+          "wrong": 0,
+          "negative_accepted": 0,
+          "positive": 11,
+          "negative": 0,
+          "expected": 22,
+          "abstained": 0,
+          "n": 11,
+          "emitted": 17,
+          "precision": 1.0,
+          "recall": 0.7727272727272727,
+          "complete_rate": 0.5454545454545454,
+          "negative_accept_rate": null
+        },
+        "calibrated": {
+          "correct": 16,
+          "positive_emitted": 11,
+          "any_correct": 11,
+          "complete": 5,
+          "wrong": 0,
+          "negative_accepted": 0,
+          "positive": 11,
+          "negative": 0,
+          "expected": 22,
+          "abstained": 0,
+          "n": 11,
+          "emitted": 16,
+          "precision": 1.0,
+          "recall": 0.7272727272727273,
+          "complete_rate": 0.45454545454545453,
+          "negative_accept_rate": null
+        },
+        "rank10": {
+          "correct": 22,
+          "positive_emitted": 11,
+          "any_correct": 11,
+          "complete": 11,
+          "wrong": 88,
+          "negative_accepted": 0,
+          "positive": 11,
+          "negative": 0,
+          "expected": 22,
+          "abstained": 0,
+          "n": 11,
+          "emitted": 110,
+          "precision": 0.2,
+          "recall": 1.0,
+          "complete_rate": 1.0,
+          "negative_accept_rate": null
+        },
+        "pool": {
+          "correct": 19,
+          "positive_emitted": 11,
+          "any_correct": 11,
+          "complete": 8,
+          "wrong": 25,
+          "negative_accepted": 0,
+          "positive": 11,
+          "negative": 0,
+          "expected": 22,
+          "abstained": 0,
+          "n": 11,
+          "emitted": 44,
+          "precision": 0.4318181818181818,
+          "recall": 0.8636363636363636,
+          "complete_rate": 0.7272727272727273,
+          "negative_accept_rate": null
+        },
+        "regressions": [
+          "correct",
+          "complete"
+        ]
+      },
+      "paired_changes": [
+        {
+          "dataset": "rag_support_ablation",
+          "id": "d09",
+          "lost": [
+            "a11y-error-summary"
+          ],
+          "gained": [],
+          "control_emitted": true,
+          "calibrated_emitted": true
+        }
+      ]
+    }
+  },
+  "timing": {
+    "arms": {
+      "control": {
+        "n": 36,
+        "p50": 21.27,
+        "p95": 24.6588,
+        "min": 0.2189,
+        "max": 26.47
+      },
+      "calibrated": {
+        "n": 36,
+        "p50": 22.7836,
+        "p95": 25.7872,
+        "min": 0.2531,
+        "max": 26.8467
+      }
+    },
+    "gate": {
+      "n": 35,
+      "p50": 1.2839,
+      "p95": 1.9175,
+      "min": 1.0866,
+      "max": 1.9466
+    },
+    "gate_calls": 35,
+    "classified_candidates": 140,
+    "operational_errors": 0
+  },
+  "decision": {
+    "development_eligible": false,
+    "precision_increased": true,
+    "no_slice_regressions": false,
+    "no_paired_loss": false,
+    "within_initial_serial_latency": true
+  },
+  "advance": false,
+  "rows": [
+    {
+      "id": "d01",
+      "language": "ar",
+      "expected": [
+        "gfx-sheen"
+      ],
+      "rank10": [
+        "gfx-ior",
+        "gfx-clearcoat",
+        "gfx-sheen",
+        "gfx-specular",
+        "gfx-dispersion",
+        "gfx-emissive-strength",
+        "gfx-volume",
+        "gfx-iridescence",
+        "gfx-unlit",
+        "gfx-transmission"
+      ],
+      "pool": [
+        "gfx-ior",
+        "gfx-clearcoat",
+        "gfx-sheen",
+        "gfx-specular"
+      ],
+      "control": [
+        "gfx-clearcoat",
+        "gfx-sheen"
+      ],
+      "calibrated": [
+        "gfx-clearcoat",
+        "gfx-sheen"
+      ],
+      "elapsed_ms": {
+        "control": 24.632747,
+        "calibrated": 23.567349
+      },
+      "judge_ms": 1.28361,
+      "judged": 4,
+      "dataset": "rag_support_ablation"
+    },
+    {
+      "id": "d02",
+      "language": "ar",
+      "expected": [
+        "sre-k8s-pdb"
+      ],
+      "rank10": [
+        "sre-k8s-pdb",
+        "sre-k8s-probes",
+        "sre-k8s-topology",
+        "sre-etcd-backup",
+        "sre-sre-cascades",
+        "sre-cloudflare-control-plane",
+        "sre-quic-pto",
+        "sre-aws-timeouts",
+        "sre-sre-overload",
+        "sre-tls-early-data"
+      ],
+      "pool": [
+        "sre-k8s-pdb",
+        "sre-k8s-probes",
+        "sre-k8s-topology",
+        "sre-etcd-backup"
+      ],
+      "calibrated": [
+        "sre-k8s-pdb",
+        "sre-k8s-probes"
+      ],
+      "control": [
+        "sre-k8s-pdb",
+        "sre-k8s-probes"
+      ],
+      "elapsed_ms": {
+        "calibrated": 26.846667,
+        "control": 23.14861
+      },
+      "judge_ms": 1.4277,
+      "judged": 4,
+      "dataset": "rag_support_ablation"
+    },
+    {
+      "id": "d03",
+      "language": "ar",
+      "expected": [
+        "a11y-combobox"
+      ],
+      "rank10": [
+        "a11y-combobox",
+        "a11y-accordion",
+        "a11y-tabs",
+        "a11y-tooltip",
+        "a11y-carousel",
+        "a11y-error-summary",
+        "a11y-disclosure",
+        "a11y-listbox",
+        "a11y-dialog",
+        "a11y-button"
+      ],
+      "pool": [
+        "a11y-combobox",
+        "a11y-accordion",
+        "a11y-tabs",
+        "a11y-tooltip"
+      ],
+      "control": [
+        "a11y-combobox"
+      ],
+      "calibrated": [
+        "a11y-combobox"
+      ],
+      "elapsed_ms": {
+        "control": 21.210271,
+        "calibrated": 21.495811
+      },
+      "judge_ms": 1.36161,
+      "judged": 4,
+      "dataset": "rag_support_ablation"
+    },
+    {
+      "id": "d04",
+      "language": "en",
+      "expected": [
+        "gfx-texture-transform"
+      ],
+      "rank10": [
+        "gfx-texture-transform",
+        "gfx-ior",
+        "gfx-dispersion",
+        "gfx-anisotropy",
+        "gfx-emissive-strength",
+        "gfx-specular",
+        "gfx-clearcoat",
+        "gfx-volume",
+        "sre-k8s-pdb",
+        "sre-k8s-topology"
+      ],
+      "pool": [
+        "gfx-texture-transform",
+        "gfx-ior",
+        "gfx-dispersion",
+        "gfx-anisotropy"
+      ],
+      "calibrated": [
+        "gfx-texture-transform"
+      ],
+      "control": [
+        "gfx-texture-transform"
+      ],
+      "elapsed_ms": {
+        "calibrated": 25.082736,
+        "control": 22.592475
+      },
+      "judge_ms": 1.478964,
+      "judged": 4,
+      "dataset": "rag_support_ablation"
+    },
+    {
+      "id": "d05",
+      "language": "en",
+      "expected": [
+        "sre-http-cache-current-age"
+      ],
+      "rank10": [
+        "sre-http-cache-current-age",
+        "gfx-iridescence",
+        "gfx-ior",
+        "sre-http-retry-idempotency",
+        "sre-aws-timeouts",
+        "gfx-transmission",
+        "sre-etcd-backup",
+        "sre-quic-pto",
+        "gfx-specular",
+        "sre-sre-cascades"
+      ],
+      "pool": [
+        "sre-http-cache-current-age",
+        "gfx-iridescence",
+        "gfx-ior",
+        "sre-http-retry-idempotency"
+      ],
+      "control": [
+        "sre-http-cache-current-age"
+      ],
+      "calibrated": [
+        "sre-http-cache-current-age"
+      ],
+      "elapsed_ms": {
+        "control": 24.233428,
+        "calibrated": 23.913608
+      },
+      "judge_ms": 1.358938,
+      "judged": 4,
+      "dataset": "rag_support_ablation"
+    },
+    {
+      "id": "d06",
+      "language": "en",
+      "expected": [
+        "a11y-carousel"
+      ],
+      "rank10": [
+        "a11y-carousel",
+        "a11y-combobox",
+        "a11y-alertdialog",
+        "a11y-tabs",
+        "a11y-dialog",
+        "a11y-tooltip",
+        "a11y-grid",
+        "a11y-button",
+        "a11y-error-summary",
+        "a11y-listbox"
+      ],
+      "pool": [
+        "a11y-carousel",
+        "a11y-combobox",
+        "a11y-alertdialog",
+        "a11y-tabs"
+      ],
+      "calibrated": [
+        "a11y-carousel"
+      ],
+      "control": [
+        "a11y-carousel",
+        "a11y-combobox"
+      ],
+      "elapsed_ms": {
+        "calibrated": 21.540781,
+        "control": 21.036277
+      },
+      "judge_ms": 1.189015,
+      "judged": 4,
+      "dataset": "rag_support_ablation"
+    },
+    {
+      "id": "d07",
+      "language": "ar",
+      "expected": [
+        "gfx-clearcoat",
+        "gfx-volume"
+      ],
+      "rank10": [
+        "gfx-volume",
+        "gfx-iridescence",
+        "gfx-sheen",
+        "gfx-dispersion",
+        "gfx-unlit",
+        "gfx-clearcoat",
+        "gfx-texture-transform",
+        "gfx-anisotropy",
+        "gfx-specular",
+        "gfx-emissive-strength"
+      ],
+      "pool": [
+        "gfx-volume",
+        "gfx-iridescence",
+        "gfx-sheen",
+        "gfx-dispersion"
+      ],
+      "control": [
+        "gfx-volume"
+      ],
+      "calibrated": [
+        "gfx-volume"
+      ],
+      "elapsed_ms": {
+        "control": 23.166616,
+        "calibrated": 23.513194
+      },
+      "judge_ms": 1.299105,
+      "judged": 4,
+      "dataset": "rag_support_ablation"
+    },
+    {
+      "id": "d08",
+      "language": "ar",
+      "expected": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "rank10": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts",
+        "sre-cloudflare-control-plane",
+        "sre-etcd-backup",
+        "sre-http-retry-idempotency",
+        "sre-k8s-pdb",
+        "sre-k8s-probes",
+        "sre-quic-pto",
+        "sre-tls-early-data",
+        "sre-sre-overload"
+      ],
+      "pool": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts",
+        "sre-cloudflare-control-plane",
+        "sre-etcd-backup"
+      ],
+      "calibrated": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "control": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "elapsed_ms": {
+        "calibrated": 25.784104,
+        "control": 22.655784
+      },
+      "judge_ms": 1.423616,
+      "judged": 4,
+      "dataset": "rag_support_ablation"
+    },
+    {
+      "id": "d09",
+      "language": "ar",
+      "expected": [
+        "a11y-dialog",
+        "a11y-error-summary"
+      ],
+      "rank10": [
+        "a11y-dialog",
+        "a11y-error-summary",
+        "a11y-tabs",
+        "a11y-combobox",
+        "a11y-tooltip",
+        "a11y-listbox",
+        "a11y-carousel",
+        "a11y-disclosure",
+        "a11y-grid",
+        "a11y-accordion"
+      ],
+      "pool": [
+        "a11y-dialog",
+        "a11y-error-summary",
+        "a11y-tabs",
+        "a11y-combobox"
+      ],
+      "control": [
+        "a11y-dialog",
+        "a11y-error-summary"
+      ],
+      "calibrated": [
+        "a11y-dialog"
+      ],
+      "elapsed_ms": {
+        "control": 24.658819,
+        "calibrated": 23.301006
+      },
+      "judge_ms": 1.479157,
+      "judged": 4,
+      "dataset": "rag_support_ablation"
+    },
+    {
+      "id": "d10",
+      "language": "en",
+      "expected": [
+        "gfx-unlit",
+        "gfx-emissive-strength"
+      ],
+      "rank10": [
+        "gfx-emissive-strength",
+        "gfx-dispersion",
+        "gfx-sheen",
+        "gfx-ior",
+        "gfx-volume",
+        "gfx-clearcoat",
+        "gfx-specular",
+        "gfx-iridescence",
+        "gfx-unlit",
+        "gfx-anisotropy"
+      ],
+      "pool": [
+        "gfx-emissive-strength",
+        "gfx-dispersion",
+        "gfx-sheen",
+        "gfx-ior"
+      ],
+      "calibrated": [
+        "gfx-emissive-strength"
+      ],
+      "control": [
+        "gfx-emissive-strength"
+      ],
+      "elapsed_ms": {
+        "calibrated": 24.547941,
+        "control": 22.150663
+      },
+      "judge_ms": 1.373638,
+      "judged": 4,
+      "dataset": "rag_support_ablation"
+    },
+    {
+      "id": "d11",
+      "language": "en",
+      "expected": [
+        "sre-k8s-probes",
+        "sre-k8s-topology"
+      ],
+      "rank10": [
+        "sre-k8s-topology",
+        "sre-k8s-probes",
+        "gfx-iridescence",
+        "sre-k8s-pdb",
+        "sre-quic-pto",
+        "sre-sre-cascades",
+        "sre-aws-timeouts",
+        "gfx-volume",
+        "gfx-texture-transform",
+        "sre-sre-overload"
+      ],
+      "pool": [
+        "sre-k8s-topology",
+        "sre-k8s-probes",
+        "gfx-iridescence",
+        "sre-k8s-pdb"
+      ],
+      "control": [
+        "sre-k8s-topology",
+        "sre-k8s-probes"
+      ],
+      "calibrated": [
+        "sre-k8s-topology",
+        "sre-k8s-probes"
+      ],
+      "elapsed_ms": {
+        "control": 26.469959,
+        "calibrated": 25.787169
+      },
+      "judge_ms": 1.131025,
+      "judged": 4,
+      "dataset": "rag_support_ablation"
+    },
+    {
+      "id": "d12",
+      "language": "en",
+      "expected": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "rank10": [
+        "a11y-listbox",
+        "a11y-grid",
+        "a11y-combobox",
+        "a11y-button",
+        "a11y-tabs",
+        "a11y-carousel",
+        "a11y-disclosure",
+        "a11y-accordion",
+        "a11y-dialog",
+        "a11y-alertdialog"
+      ],
+      "pool": [
+        "a11y-listbox",
+        "a11y-grid",
+        "a11y-combobox",
+        "a11y-button"
+      ],
+      "calibrated": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "control": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "elapsed_ms": {
+        "calibrated": 23.94845,
+        "control": 20.762717
+      },
+      "judge_ms": 1.261986,
+      "judged": 4,
+      "dataset": "rag_support_ablation"
+    },
+    {
+      "id": "d13",
+      "language": "ar",
+      "expected": [],
+      "rank10": [
+        "sre-k8s-topology",
+        "sre-k8s-pdb",
+        "sre-cloudflare-control-plane",
+        "sre-k8s-probes",
+        "a11y-error-summary",
+        "a11y-accordion",
+        "a11y-grid",
+        "a11y-listbox",
+        "a11y-tabs",
+        "a11y-carousel"
+      ],
+      "pool": [
+        "sre-k8s-topology",
+        "sre-k8s-pdb",
+        "sre-cloudflare-control-plane",
+        "sre-k8s-probes"
+      ],
+      "control": [
+        "sre-k8s-topology"
+      ],
+      "calibrated": [
+        "sre-k8s-pdb"
+      ],
+      "elapsed_ms": {
+        "control": 22.9631,
+        "calibrated": 24.112015
+      },
+      "judge_ms": 1.390004,
+      "judged": 4,
+      "dataset": "rag_support_ablation"
+    },
+    {
+      "id": "d14",
+      "language": "ar",
+      "expected": [],
+      "rank10": [
+        "gfx-ior",
+        "gfx-iridescence",
+        "a11y-error-summary",
+        "gfx-unlit",
+        "a11y-tooltip",
+        "gfx-specular",
+        "a11y-button",
+        "gfx-sheen",
+        "a11y-grid",
+        "gfx-emissive-strength"
+      ],
+      "pool": [
+        "gfx-ior",
+        "gfx-iridescence",
+        "a11y-error-summary",
+        "gfx-unlit"
+      ],
+      "calibrated": [],
+      "control": [],
+      "elapsed_ms": {
+        "calibrated": 22.811659,
+        "control": 19.759196
+      },
+      "judge_ms": 1.26919,
+      "judged": 4,
+      "dataset": "rag_support_ablation"
+    },
+    {
+      "id": "d15",
+      "language": "ar",
+      "expected": [],
+      "rank10": [
+        "gfx-clearcoat",
+        "gfx-emissive-strength",
+        "gfx-dispersion",
+        "gfx-specular",
+        "gfx-ior",
+        "gfx-volume",
+        "gfx-sheen",
+        "gfx-transmission",
+        "gfx-iridescence",
+        "gfx-anisotropy"
+      ],
+      "pool": [
+        "gfx-clearcoat",
+        "gfx-emissive-strength",
+        "gfx-dispersion",
+        "gfx-specular"
+      ],
+      "control": [
+        "gfx-clearcoat"
+      ],
+      "calibrated": [
+        "gfx-clearcoat"
+      ],
+      "elapsed_ms": {
+        "control": 19.10454,
+        "calibrated": 20.413247
+      },
+      "judge_ms": 1.283913,
+      "judged": 4,
+      "dataset": "rag_support_ablation"
+    },
+    {
+      "id": "d16",
+      "language": "en",
+      "expected": [],
+      "rank10": [
+        "gfx-dispersion",
+        "sre-aws-timeouts",
+        "gfx-clearcoat",
+        "sre-sre-cascades",
+        "gfx-volume",
+        "sre-quic-pto",
+        "gfx-sheen",
+        "sre-etcd-backup",
+        "gfx-iridescence",
+        "sre-k8s-topology"
+      ],
+      "pool": [
+        "gfx-dispersion",
+        "sre-aws-timeouts",
+        "gfx-clearcoat",
+        "sre-sre-cascades"
+      ],
+      "calibrated": [],
+      "control": [],
+      "elapsed_ms": {
+        "calibrated": 20.766741,
+        "control": 18.790673
+      },
+      "judge_ms": 1.140845,
+      "judged": 4,
+      "dataset": "rag_support_ablation"
+    },
+    {
+      "id": "d17",
+      "language": "en",
+      "expected": [],
+      "rank10": [
+        "sre-http-cache-current-age",
+        "sre-http-retry-idempotency",
+        "sre-etcd-backup",
+        "sre-quic-pto",
+        "sre-sre-cascades",
+        "sre-aws-timeouts",
+        "sre-k8s-pdb",
+        "sre-sre-overload",
+        "sre-cloudflare-control-plane",
+        "sre-k8s-probes"
+      ],
+      "pool": [
+        "sre-http-cache-current-age",
+        "sre-http-retry-idempotency",
+        "sre-etcd-backup",
+        "sre-quic-pto"
+      ],
+      "control": [
+        "sre-http-cache-current-age"
+      ],
+      "calibrated": [
+        "sre-http-cache-current-age"
+      ],
+      "elapsed_ms": {
+        "control": 20.122239,
+        "calibrated": 20.823069
+      },
+      "judge_ms": 1.281046,
+      "judged": 4,
+      "dataset": "rag_support_ablation"
+    },
+    {
+      "id": "d18",
+      "language": "en",
+      "expected": [],
+      "rank10": [
+        "a11y-tabs",
+        "a11y-dialog",
+        "a11y-button",
+        "a11y-error-summary",
+        "a11y-combobox",
+        "a11y-grid",
+        "a11y-carousel",
+        "a11y-listbox",
+        "a11y-tooltip",
+        "a11y-accordion"
+      ],
+      "pool": [
+        "a11y-tabs",
+        "a11y-dialog",
+        "a11y-button",
+        "a11y-error-summary"
+      ],
+      "calibrated": [
+        "a11y-tabs",
+        "a11y-button"
+      ],
+      "control": [],
+      "elapsed_ms": {
+        "calibrated": 21.017072,
+        "control": 16.152102
+      },
+      "judge_ms": 1.206211,
+      "judged": 4,
+      "dataset": "rag_support_ablation"
+    },
+    {
+      "id": "r01",
+      "language": "ar",
+      "expected": [
+        "gfx-ior"
+      ],
+      "rank10": [
+        "gfx-ior",
+        "gfx-volume",
+        "gfx-sheen",
+        "gfx-specular",
+        "gfx-clearcoat",
+        "gfx-dispersion",
+        "gfx-iridescence",
+        "gfx-emissive-strength",
+        "gfx-transmission",
+        "gfx-unlit"
+      ],
+      "pool": [
+        "gfx-ior",
+        "gfx-volume",
+        "gfx-sheen",
+        "gfx-specular"
+      ],
+      "control": [
+        "gfx-ior",
+        "gfx-specular"
+      ],
+      "calibrated": [
+        "gfx-ior"
+      ],
+      "elapsed_ms": {
+        "control": 24.620437,
+        "calibrated": 22.755559
+      },
+      "judge_ms": 1.332789,
+      "judged": 4,
+      "dataset": "rag_ranking_ablation"
+    },
+    {
+      "id": "r02",
+      "language": "en",
+      "expected": [
+        "gfx-dispersion",
+        "gfx-volume"
+      ],
+      "rank10": [
+        "gfx-volume",
+        "gfx-dispersion",
+        "gfx-ior",
+        "gfx-transmission",
+        "gfx-sheen",
+        "gfx-texture-transform",
+        "gfx-specular",
+        "gfx-clearcoat",
+        "gfx-iridescence",
+        "gfx-anisotropy"
+      ],
+      "pool": [
+        "gfx-volume",
+        "gfx-dispersion",
+        "gfx-ior",
+        "gfx-transmission"
+      ],
+      "calibrated": [
+        "gfx-volume"
+      ],
+      "control": [
+        "gfx-volume"
+      ],
+      "elapsed_ms": {
+        "calibrated": 25.01009,
+        "control": 21.329789
+      },
+      "judge_ms": 1.917478,
+      "judged": 4,
+      "dataset": "rag_ranking_ablation"
+    },
+    {
+      "id": "r03",
+      "language": "ar",
+      "expected": [
+        "a11y-tabs"
+      ],
+      "rank10": [
+        "a11y-tabs",
+        "a11y-dialog",
+        "a11y-combobox",
+        "a11y-accordion",
+        "a11y-carousel",
+        "a11y-tooltip",
+        "a11y-disclosure",
+        "a11y-button",
+        "a11y-grid",
+        "a11y-alertdialog"
+      ],
+      "pool": [
+        "a11y-tabs",
+        "a11y-dialog",
+        "a11y-combobox",
+        "a11y-accordion"
+      ],
+      "control": [
+        "a11y-tabs",
+        "a11y-dialog"
+      ],
+      "calibrated": [
+        "a11y-tabs"
+      ],
+      "elapsed_ms": {
+        "control": 22.956433,
+        "calibrated": 22.493496
+      },
+      "judge_ms": 1.256117,
+      "judged": 4,
+      "dataset": "rag_ranking_ablation"
+    },
+    {
+      "id": "r04",
+      "language": "en",
+      "expected": [
+        "sre-http-retry-idempotency"
+      ],
+      "rank10": [
+        "sre-http-retry-idempotency",
+        "sre-tls-early-data",
+        "a11y-tabs",
+        "sre-cloudflare-control-plane",
+        "sre-http-cache-current-age",
+        "sre-etcd-backup",
+        "sre-aws-timeouts",
+        "sre-k8s-pdb",
+        "sre-sre-overload",
+        "sre-sre-cascades"
+      ],
+      "pool": [
+        "sre-http-retry-idempotency",
+        "sre-tls-early-data",
+        "a11y-tabs",
+        "sre-cloudflare-control-plane"
+      ],
+      "calibrated": [
+        "sre-http-retry-idempotency"
+      ],
+      "control": [
+        "sre-http-retry-idempotency",
+        "sre-tls-early-data"
+      ],
+      "elapsed_ms": {
+        "calibrated": 23.805457,
+        "control": 22.383299
+      },
+      "judge_ms": 1.298709,
+      "judged": 4,
+      "dataset": "rag_ranking_ablation"
+    },
+    {
+      "id": "r05",
+      "language": "ar",
+      "expected": [
+        "sre-quic-pto"
+      ],
+      "rank10": [
+        "sre-quic-pto",
+        "sre-aws-timeouts",
+        "sre-k8s-topology",
+        "sre-http-retry-idempotency",
+        "sre-sre-cascades",
+        "sre-k8s-probes",
+        "sre-k8s-pdb",
+        "sre-etcd-backup",
+        "sre-tls-early-data",
+        "sre-sre-overload"
+      ],
+      "pool": [
+        "sre-quic-pto",
+        "sre-aws-timeouts",
+        "sre-k8s-topology",
+        "sre-http-retry-idempotency"
+      ],
+      "control": [
+        "sre-quic-pto"
+      ],
+      "calibrated": [
+        "sre-quic-pto"
+      ],
+      "elapsed_ms": {
+        "control": 20.27813,
+        "calibrated": 20.748671
+      },
+      "judge_ms": 1.545734,
+      "judged": 4,
+      "dataset": "rag_ranking_ablation"
+    },
+    {
+      "id": "r06",
+      "language": "en",
+      "expected": [
+        "a11y-dialog",
+        "a11y-carousel"
+      ],
+      "rank10": [
+        "a11y-carousel",
+        "a11y-dialog",
+        "a11y-combobox",
+        "a11y-tooltip",
+        "a11y-grid",
+        "a11y-tabs",
+        "a11y-alertdialog",
+        "a11y-button",
+        "a11y-error-summary",
+        "a11y-listbox"
+      ],
+      "pool": [
+        "a11y-carousel",
+        "a11y-dialog",
+        "a11y-combobox",
+        "a11y-tooltip"
+      ],
+      "calibrated": [
+        "a11y-carousel",
+        "a11y-dialog"
+      ],
+      "control": [
+        "a11y-carousel",
+        "a11y-dialog"
+      ],
+      "elapsed_ms": {
+        "calibrated": 24.070151,
+        "control": 21.555751
+      },
+      "judge_ms": 1.139203,
+      "judged": 4,
+      "dataset": "rag_ranking_ablation"
+    },
+    {
+      "id": "r07",
+      "language": "ar",
+      "expected": [
+        "gfx-transmission",
+        "gfx-volume"
+      ],
+      "rank10": [
+        "gfx-volume",
+        "gfx-clearcoat",
+        "gfx-specular",
+        "gfx-iridescence",
+        "gfx-sheen",
+        "gfx-dispersion",
+        "gfx-ior",
+        "gfx-transmission",
+        "gfx-unlit",
+        "gfx-emissive-strength"
+      ],
+      "pool": [
+        "gfx-volume",
+        "gfx-clearcoat",
+        "gfx-specular",
+        "gfx-iridescence"
+      ],
+      "control": [
+        "gfx-volume"
+      ],
+      "calibrated": [
+        "gfx-volume"
+      ],
+      "elapsed_ms": {
+        "control": 19.767703,
+        "calibrated": 20.970779
+      },
+      "judge_ms": 1.274504,
+      "judged": 4,
+      "dataset": "rag_ranking_ablation"
+    },
+    {
+      "id": "r08",
+      "language": "en",
+      "expected": [
+        "sre-aws-timeouts",
+        "sre-sre-cascades"
+      ],
+      "rank10": [
+        "sre-sre-cascades",
+        "sre-quic-pto",
+        "sre-aws-timeouts",
+        "sre-etcd-backup",
+        "sre-http-retry-idempotency",
+        "sre-sre-overload",
+        "sre-k8s-pdb",
+        "sre-cloudflare-control-plane",
+        "sre-k8s-topology",
+        "sre-k8s-probes"
+      ],
+      "pool": [
+        "sre-sre-cascades",
+        "sre-quic-pto",
+        "sre-aws-timeouts",
+        "sre-etcd-backup"
+      ],
+      "calibrated": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "control": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "elapsed_ms": {
+        "calibrated": 24.870234,
+        "control": 21.331733
+      },
+      "judge_ms": 1.228572,
+      "judged": 4,
+      "dataset": "rag_ranking_ablation"
+    },
+    {
+      "id": "r09",
+      "language": "ar",
+      "expected": [
+        "a11y-alertdialog"
+      ],
+      "rank10": [
+        "a11y-alertdialog",
+        "a11y-dialog",
+        "a11y-tabs",
+        "a11y-combobox",
+        "a11y-tooltip",
+        "a11y-error-summary",
+        "a11y-button",
+        "a11y-disclosure",
+        "a11y-listbox",
+        "a11y-carousel"
+      ],
+      "pool": [
+        "a11y-alertdialog",
+        "a11y-dialog",
+        "a11y-tabs",
+        "a11y-combobox"
+      ],
+      "control": [
+        "a11y-alertdialog"
+      ],
+      "calibrated": [
+        "a11y-alertdialog"
+      ],
+      "elapsed_ms": {
+        "control": 19.788725,
+        "calibrated": 20.136074
+      },
+      "judge_ms": 1.239792,
+      "judged": 4,
+      "dataset": "rag_ranking_ablation"
+    },
+    {
+      "id": "r10",
+      "language": "en",
+      "expected": [
+        "gfx-anisotropy"
+      ],
+      "rank10": [
+        "gfx-anisotropy",
+        "gfx-ior",
+        "gfx-specular",
+        "gfx-clearcoat",
+        "gfx-emissive-strength",
+        "gfx-dispersion",
+        "gfx-texture-transform",
+        "gfx-unlit",
+        "gfx-transmission",
+        "gfx-iridescence"
+      ],
+      "pool": [
+        "gfx-anisotropy",
+        "gfx-ior",
+        "gfx-specular",
+        "gfx-clearcoat"
+      ],
+      "calibrated": [
+        "gfx-anisotropy",
+        "gfx-clearcoat"
+      ],
+      "control": [
+        "gfx-anisotropy",
+        "gfx-specular"
+      ],
+      "elapsed_ms": {
+        "calibrated": 21.884894,
+        "control": 20.182874
+      },
+      "judge_ms": 1.177333,
+      "judged": 4,
+      "dataset": "rag_ranking_ablation"
+    },
+    {
+      "id": "r11",
+      "language": "ar",
+      "expected": [
+        "sre-etcd-backup"
+      ],
+      "rank10": [
+        "sre-etcd-backup",
+        "sre-k8s-pdb",
+        "sre-cloudflare-control-plane",
+        "gfx-volume",
+        "sre-aws-timeouts",
+        "sre-sre-cascades",
+        "gfx-dispersion",
+        "sre-quic-pto",
+        "gfx-iridescence",
+        "sre-k8s-probes"
+      ],
+      "pool": [
+        "sre-etcd-backup",
+        "sre-k8s-pdb",
+        "sre-cloudflare-control-plane",
+        "gfx-volume"
+      ],
+      "control": [
+        "sre-etcd-backup"
+      ],
+      "calibrated": [
+        "sre-etcd-backup"
+      ],
+      "elapsed_ms": {
+        "control": 21.905607,
+        "calibrated": 23.025344
+      },
+      "judge_ms": 1.946605,
+      "judged": 4,
+      "dataset": "rag_ranking_ablation"
+    },
+    {
+      "id": "r12",
+      "language": "en",
+      "expected": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "rank10": [
+        "a11y-listbox",
+        "a11y-combobox",
+        "a11y-grid",
+        "a11y-button",
+        "a11y-disclosure",
+        "a11y-accordion",
+        "a11y-tabs",
+        "a11y-tooltip",
+        "a11y-carousel",
+        "a11y-error-summary"
+      ],
+      "pool": [
+        "a11y-listbox",
+        "a11y-combobox",
+        "a11y-grid",
+        "a11y-button"
+      ],
+      "calibrated": [
+        "a11y-listbox"
+      ],
+      "control": [
+        "a11y-listbox"
+      ],
+      "elapsed_ms": {
+        "calibrated": 25.556495,
+        "control": 22.074195
+      },
+      "judge_ms": 1.414806,
+      "judged": 4,
+      "dataset": "rag_ranking_ablation"
+    },
+    {
+      "id": "r13",
+      "language": "ar",
+      "expected": [],
+      "rank10": [
+        "sre-k8s-pdb",
+        "a11y-tabs",
+        "sre-k8s-topology",
+        "a11y-error-summary",
+        "sre-k8s-probes",
+        "a11y-grid",
+        "sre-sre-cascades",
+        "a11y-button",
+        "sre-etcd-backup",
+        "a11y-disclosure"
+      ],
+      "pool": [
+        "sre-k8s-pdb",
+        "a11y-tabs",
+        "sre-k8s-topology",
+        "a11y-error-summary"
+      ],
+      "control": [],
+      "calibrated": [],
+      "elapsed_ms": {
+        "control": 19.265091,
+        "calibrated": 20.240663
+      },
+      "judge_ms": 1.344401,
+      "judged": 4,
+      "dataset": "rag_ranking_ablation"
+    },
+    {
+      "id": "r14",
+      "language": "en",
+      "expected": [],
+      "rank10": [
+        "sre-k8s-topology",
+        "gfx-iridescence",
+        "gfx-texture-transform",
+        "sre-k8s-pdb",
+        "sre-sre-overload",
+        "sre-k8s-probes",
+        "gfx-ior",
+        "gfx-sheen",
+        "gfx-anisotropy",
+        "gfx-volume"
+      ],
+      "pool": [
+        "sre-k8s-topology",
+        "gfx-iridescence",
+        "gfx-texture-transform",
+        "sre-k8s-pdb"
+      ],
+      "calibrated": [],
+      "control": [],
+      "elapsed_ms": {
+        "calibrated": 19.477317,
+        "control": 18.242971
+      },
+      "judge_ms": 1.086585,
+      "judged": 4,
+      "dataset": "rag_ranking_ablation"
+    },
+    {
+      "id": "r15",
+      "language": "ar",
+      "expected": [],
+      "rank10": [
+        "sre-aws-timeouts",
+        "sre-sre-cascades",
+        "sre-k8s-topology",
+        "a11y-tabs",
+        "sre-k8s-pdb",
+        "a11y-carousel",
+        "sre-quic-pto",
+        "a11y-error-summary",
+        "a11y-combobox",
+        "sre-k8s-probes"
+      ],
+      "pool": [
+        "sre-aws-timeouts",
+        "sre-sre-cascades",
+        "sre-k8s-topology",
+        "a11y-tabs"
+      ],
+      "control": [],
+      "calibrated": [],
+      "elapsed_ms": {
+        "control": 18.246623,
+        "calibrated": 18.603032
+      },
+      "judge_ms": 1.342836,
+      "judged": 4,
+      "dataset": "rag_ranking_ablation"
+    },
+    {
+      "id": "r16",
+      "language": "en",
+      "expected": [],
+      "rank10": [],
+      "pool": [],
+      "calibrated": [],
+      "control": [],
+      "elapsed_ms": {
+        "calibrated": 0.253128,
+        "control": 0.218889
+      },
+      "judge_ms": null,
+      "judged": 0,
+      "dataset": "rag_ranking_ablation"
+    },
+    {
+      "id": "r17",
+      "language": "ar",
+      "expected": [],
+      "rank10": [
+        "sre-http-cache-current-age",
+        "a11y-error-summary",
+        "sre-k8s-topology",
+        "a11y-disclosure",
+        "a11y-carousel",
+        "sre-http-retry-idempotency",
+        "sre-tls-early-data",
+        "a11y-button",
+        "sre-quic-pto",
+        "a11y-tabs"
+      ],
+      "pool": [
+        "sre-http-cache-current-age",
+        "a11y-error-summary",
+        "sre-k8s-topology",
+        "a11y-disclosure"
+      ],
+      "control": [],
+      "calibrated": [],
+      "elapsed_ms": {
+        "control": 16.888562,
+        "calibrated": 18.52965
+      },
+      "judge_ms": 1.259974,
+      "judged": 4,
+      "dataset": "rag_ranking_ablation"
+    },
+    {
+      "id": "r18",
+      "language": "en",
+      "expected": [],
+      "rank10": [
+        "sre-k8s-pdb",
+        "sre-sre-overload",
+        "sre-http-cache-current-age",
+        "sre-k8s-topology",
+        "gfx-iridescence",
+        "gfx-emissive-strength",
+        "gfx-volume",
+        "gfx-clearcoat",
+        "gfx-dispersion",
+        "sre-k8s-probes"
+      ],
+      "pool": [
+        "sre-k8s-pdb",
+        "sre-sre-overload",
+        "sre-http-cache-current-age",
+        "sre-k8s-topology"
+      ],
+      "calibrated": [
+        "sre-k8s-pdb"
+      ],
+      "control": [],
+      "elapsed_ms": {
+        "calibrated": 21.118012,
+        "control": 17.666405
+      },
+      "judge_ms": 1.185356,
+      "judged": 4,
+      "dataset": "rag_ranking_ablation"
+    }
+  ],
+  "frozen_fit_sha256": "4c74dd46c6ffc0bbb5856efc3eb60e1c137d4d1d054193a0e078d532dac8ed35"
+}

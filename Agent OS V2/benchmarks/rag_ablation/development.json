@@ -1,0 +1,345 @@
+[
+  {
+    "id": "check-gfx-clearcoat",
+    "query": "Compare coat and base highlights while changing only coat roughness.",
+    "language": "en",
+    "expected": "gfx-clearcoat",
+    "domain": "graphics.rendering"
+  },
+  {
+    "id": "check-gfx-transmission",
+    "query": "Compare visibility of the reflection after turning up transmission versus reducing alpha.",
+    "language": "en",
+    "expected": "gfx-transmission",
+    "domain": "graphics.rendering"
+  },
+  {
+    "id": "check-gfx-volume",
+    "query": "Compare otherwise identical rays at different traversed thicknesses.",
+    "language": "en",
+    "expected": "gfx-volume",
+    "domain": "graphics.rendering"
+  },
+  {
+    "id": "check-gfx-ior",
+    "query": "Render identical non-metals with distinct IOR values and compare facing reflectance.",
+    "language": "en",
+    "expected": "gfx-ior",
+    "domain": "graphics.rendering"
+  },
+  {
+    "id": "check-gfx-specular",
+    "query": "Render a dielectric and vary tint with fixed strength, then reverse the experiment.",
+    "language": "en",
+    "expected": "gfx-specular",
+    "domain": "graphics.rendering"
+  },
+  {
+    "id": "check-gfx-anisotropy",
+    "query": "Hold the light fixed and rotate the tangent-space anisotropy direction.",
+    "language": "en",
+    "expected": "gfx-anisotropy",
+    "domain": "graphics.rendering"
+  },
+  {
+    "id": "check-gfx-sheen",
+    "query": "Compare silhouettes at grazing and head-on angles with sheen on and off.",
+    "language": "en",
+    "expected": "gfx-sheen",
+    "domain": "graphics.rendering"
+  },
+  {
+    "id": "check-gfx-iridescence",
+    "query": "Vary the view angle and hold base color fixed while changing thickness.",
+    "language": "en",
+    "expected": "gfx-iridescence",
+    "domain": "graphics.rendering"
+  },
+  {
+    "id": "check-gfx-dispersion",
+    "query": "Render a refracting prism with zero and positive dispersion to compare color separation.",
+    "language": "en",
+    "expected": "gfx-dispersion",
+    "domain": "graphics.rendering"
+  },
+  {
+    "id": "check-gfx-unlit",
+    "query": "Move a light around two identical meshes, marking one unlit, and compare.",
+    "language": "en",
+    "expected": "gfx-unlit",
+    "domain": "graphics.rendering"
+  },
+  {
+    "id": "check-gfx-texture-transform",
+    "query": "Check a texture atlas corner with nonuniform scale, rotation and offset against the reference matrix.",
+    "language": "en",
+    "expected": "gfx-texture-transform",
+    "domain": "graphics.rendering"
+  },
+  {
+    "id": "check-gfx-emissive-strength",
+    "query": "Compare pre-tonemap emissive channel values before and after varying the multiplier.",
+    "language": "en",
+    "expected": "gfx-emissive-strength",
+    "domain": "graphics.rendering"
+  },
+  {
+    "id": "check-sre-quic-pto",
+    "query": "Simulate no acknowledgments and compare successive PTO intervals.",
+    "language": "en",
+    "expected": "sre-quic-pto",
+    "domain": "infra.reliability"
+  },
+  {
+    "id": "check-sre-http-cache-current-age",
+    "query": "Use a response already aged upstream, advance the local clock, and verify both components.",
+    "language": "en",
+    "expected": "sre-http-cache-current-age",
+    "domain": "infra.reliability"
+  },
+  {
+    "id": "check-sre-http-retry-idempotency",
+    "query": "Simulate a disconnect after a write and verify the client does not duplicate it.",
+    "language": "en",
+    "expected": "sre-http-retry-idempotency",
+    "domain": "infra.reliability"
+  },
+  {
+    "id": "check-sre-tls-early-data",
+    "query": "Confirm a sensitive action waits for the handshake or is protected by a replay-safe application check.",
+    "language": "en",
+    "expected": "sre-tls-early-data",
+    "domain": "infra.reliability"
+  },
+  {
+    "id": "check-sre-etcd-backup",
+    "query": "Before cutover verify cluster identity, endpoint health and a known key revision.",
+    "language": "en",
+    "expected": "sre-etcd-backup",
+    "domain": "infra.reliability"
+  },
+  {
+    "id": "check-sre-k8s-probes",
+    "query": "Observe probe timing during a cold start slower than the liveness window.",
+    "language": "en",
+    "expected": "sre-k8s-probes",
+    "domain": "infra.reliability"
+  },
+  {
+    "id": "check-sre-k8s-pdb",
+    "query": "Compare the results of a drained node's evictions against PDB allowance.",
+    "language": "en",
+    "expected": "sre-k8s-pdb",
+    "domain": "infra.reliability"
+  },
+  {
+    "id": "check-sre-k8s-topology",
+    "query": "Check where the next replica is schedulable in a deliberately unbalanced topology.",
+    "language": "en",
+    "expected": "sre-k8s-topology",
+    "domain": "infra.reliability"
+  },
+  {
+    "id": "check-sre-sre-overload",
+    "query": "Load-test mixed traffic and check rejection rates by criticality.",
+    "language": "en",
+    "expected": "sre-sre-overload",
+    "domain": "infra.reliability"
+  },
+  {
+    "id": "check-sre-sre-cascades",
+    "query": "Inject downstream errors and compare backend attempts against the retry budget.",
+    "language": "en",
+    "expected": "sre-sre-cascades",
+    "domain": "infra.reliability"
+  },
+  {
+    "id": "check-sre-cloudflare-control-plane",
+    "query": "Rehearse a full-site failure and inventory single-site dependencies revealed by recovery.",
+    "language": "en",
+    "expected": "sre-cloudflare-control-plane",
+    "domain": "infra.reliability"
+  },
+  {
+    "id": "check-sre-aws-timeouts",
+    "query": "Simulate simultaneous failures and plot attempts by time with and without jitter.",
+    "language": "en",
+    "expected": "sre-aws-timeouts",
+    "domain": "infra.reliability"
+  },
+  {
+    "id": "check-a11y-error-summary",
+    "query": "Submit a form with multiple errors and follow each link by keyboard.",
+    "language": "en",
+    "expected": "a11y-error-summary",
+    "domain": "design.accessibility"
+  },
+  {
+    "id": "check-a11y-dialog",
+    "query": "Cycle both tab directions and close the dialog to check the focus destination.",
+    "language": "en",
+    "expected": "a11y-dialog",
+    "domain": "design.accessibility"
+  },
+  {
+    "id": "check-a11y-accordion",
+    "query": "Toggle a header and check heading semantics, aria-expanded and the controlled panel.",
+    "language": "en",
+    "expected": "a11y-accordion",
+    "domain": "design.accessibility"
+  },
+  {
+    "id": "check-a11y-combobox",
+    "query": "Press arrow keys and check activeElement and the updated active-descendant ID.",
+    "language": "en",
+    "expected": "a11y-combobox",
+    "domain": "design.accessibility"
+  },
+  {
+    "id": "check-a11y-grid",
+    "query": "Tab into and out of the grid, then verify arrow navigation between cells.",
+    "language": "en",
+    "expected": "a11y-grid",
+    "domain": "design.accessibility"
+  },
+  {
+    "id": "check-a11y-tabs",
+    "query": "Throttle network and check that arrows traverse tabs before loading selected content.",
+    "language": "en",
+    "expected": "a11y-tabs",
+    "domain": "design.accessibility"
+  },
+  {
+    "id": "check-a11y-tooltip",
+    "query": "Focus the trigger, confirm the tooltip appears, then dismiss it with Escape.",
+    "language": "en",
+    "expected": "a11y-tooltip",
+    "domain": "design.accessibility"
+  },
+  {
+    "id": "check-a11y-carousel",
+    "query": "Tab into and out of the carousel and verify rotation remains disabled until requested.",
+    "language": "en",
+    "expected": "a11y-carousel",
+    "domain": "design.accessibility"
+  },
+  {
+    "id": "check-a11y-alertdialog",
+    "query": "Try mouse and keyboard navigation to background controls while the alertdialog is active.",
+    "language": "en",
+    "expected": "a11y-alertdialog",
+    "domain": "design.accessibility"
+  },
+  {
+    "id": "check-a11y-listbox",
+    "query": "Inspect the option in the accessibility tree and verify there are no unreachable descendant controls.",
+    "language": "en",
+    "expected": "a11y-listbox",
+    "domain": "design.accessibility"
+  },
+  {
+    "id": "check-a11y-button",
+    "query": "Toggle twice and inspect how the fixed label and pressed state are announced.",
+    "language": "en",
+    "expected": "a11y-button",
+    "domain": "design.accessibility"
+  },
+  {
+    "id": "check-a11y-disclosure",
+    "query": "Toggle by keyboard and inspect both panel visibility and aria-expanded.",
+    "language": "en",
+    "expected": "a11y-disclosure",
+    "domain": "design.accessibility"
+  },
+  {
+    "id": "r-004",
+    "query": "We have the rendered frames. Edit them together with the interview and subtitles into the final film.",
+    "language": "en",
+    "expected": null,
+    "domain": null
+  },
+  {
+    "id": "r-007",
+    "query": "أغلق الجلسة بمذكرة تذكر ما جُرّب وآخر قرار وأول خطوة للزميل القادم.",
+    "language": "ar",
+    "expected": null,
+    "domain": null
+  },
+  {
+    "id": "r-015",
+    "query": "Deliver the standalone dialogue and music mix with consistent loudness and no clipped peaks.",
+    "language": "en",
+    "expected": null,
+    "domain": null
+  },
+  {
+    "id": "r-021",
+    "query": "حوّل فكرة حجز قاعات الحي إلى نطاق واضح وشروط يمكن اختبارها قبل البناء.",
+    "language": "ar",
+    "expected": null,
+    "domain": null
+  },
+  {
+    "id": "r-027",
+    "query": "Turn the vague booking idea into requirements with explicit exclusions and acceptance criteria.",
+    "language": "en",
+    "expected": null,
+    "domain": null
+  },
+  {
+    "id": "r-029",
+    "query": "الصورة مقفلة ولا نحتاج نسخة فيلم أخرى؛ سلّم الحوار والموسيقى في ملف صوتي مضبوط الجهارة.",
+    "language": "ar",
+    "expected": null,
+    "domain": null
+  },
+  {
+    "id": "r-033",
+    "query": "نظّف ضجيج المقابلة ووازن الحوار مع الموسيقى وسلّمني ملف WAV وحده.",
+    "language": "ar",
+    "expected": null,
+    "domain": null
+  },
+  {
+    "id": "r-034",
+    "query": "اجمع المقابلة واللقطات التوضيحية والعناوين والموسيقى في فيلم تسليم مدته دقيقة.",
+    "language": "ar",
+    "expected": null,
+    "domain": null
+  },
+  {
+    "id": "r-043",
+    "query": "المواصفات معتمدة؛ دوّن ما اتُّخذ من قرارات وأين توقفنا ليستأنف الفريق غداً.",
+    "language": "ar",
+    "expected": null,
+    "domain": null
+  },
+  {
+    "id": "r-045",
+    "query": "مرحبا، اكتب مذكرة للزميل القادم توضح آخر قرار وما عليه أن يبدأ به غداً.",
+    "language": "ar",
+    "expected": null,
+    "domain": null
+  },
+  {
+    "id": "r-055",
+    "query": "Leave the next maintainer a checkpoint with decisions, blockers and where to resume.",
+    "language": "en",
+    "expected": null,
+    "domain": null
+  },
+  {
+    "id": "r-056",
+    "query": "Cut these clips to the narration, add timed captions and export the finished film.",
+    "language": "en",
+    "expected": null,
+    "domain": null
+  },
+  {
+    "id": "r-059",
+    "query": "The handover mentions a possible queue. Define its requirements and acceptance criteria before anyone builds it.",
+    "language": "en",
+    "expected": null,
+    "domain": null
+  }
+]

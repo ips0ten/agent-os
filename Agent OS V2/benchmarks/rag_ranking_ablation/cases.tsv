@@ -1,0 +1,19 @@
+id	language	expected	query
+r01	ar	gfx-ior	في glTF أحتاج تغيير انعكاس Fresnel لمادة عازلة بدل القيمة الثابتة؛ أي امتداد أضبط؟
+r02	en	gfx-dispersion,gfx-volume	A glass object needs wavelength-separated refraction and absorption that varies with path length; which extensions are relevant?
+r03	ar	a11y-tabs	في واجهة بطيئة التحميل، هل أفعّل اللوحة بمجرد وصول التركيز إلى تبويب أم أنتظر Enter؟
+r04	en	sre-http-retry-idempotency	A client loses its connection after sending a POST. What must it know before replaying the request?
+r05	ar	sre-quic-pto	في QUIC، كيف تتغير مهلة الاستطلاع بعد انتهاء عدة مهلات متتالية من دون إقرار؟
+r06	en	a11y-dialog,a11y-carousel	When a modal opens over an auto-rotating carousel, what happens to focus containment and rotation on keyboard entry?
+r07	ar	gfx-transmission,gfx-volume	كيف أُبقي انعكاس الزجاج وأحسب امتصاص اللون داخل جسم مغلق مع اختلاف طول المسار؟
+r08	en	sre-aws-timeouts,sre-sre-cascades	Several service layers retry together after an outage. How do I cap aggregate retries and desynchronize clients?
+r09	ar	a11y-alertdialog	متى يصح إعلان alertdialog على أنه modal، وما الذي يجب أن يمنعه التطبيق فعليًا؟
+r10	en	gfx-anisotropy	How can a glTF material rotate the direction of its elongated specular highlight?
+r11	ar	sre-etcd-backup	بعد فقدان النصاب، كيف أستعيد etcd من لقطة إلى عنقود منطقي جديد؟
+r12	en	a11y-listbox,a11y-grid	Can a listbox option contain an independently operable button, and what keyboard model suits a dense interactive table?
+r13	ar	-	ما أفضل طريقة لحساب ضريبة المبيعات على اشتراك سحابي لشركة ناشئة؟
+r14	en	-	Which guitar string gauge should I use for a jazz instrument with a short scale?
+r15	ar	-	كيف أستخرج تأشيرة سياحية لزيارة اليابان في الصيف؟
+r16	en	-	What is the safest way to remove a coffee stain from a wool coat?
+r17	ar	-	ما مقدار جرعة دواء الحساسية لطفل عمره سبع سنوات؟
+r18	en	-	How do I calculate the structural load limit for a wooden loft bed?

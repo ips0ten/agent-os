@@ -1,0 +1,2226 @@
+{
+  "manifest_sha256": "539ec1a2f1e090e56e30270edfce9cbccdf56a12b899692f41b2bdff2a164a5e",
+  "runner_sha256": "942a5c969afc92a367b50a1ae79583348e060e664898ba3a1b27ae7b0e395f9f",
+  "environment": {
+    "model_version": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78:f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193:0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+    "python": "3.13.18",
+    "sqlite": "3.54.1",
+    "libraries": {
+      "numpy": "2.5.5",
+      "onnxruntime": "1.32.0",
+      "sqlite-vec": "0.1.9",
+      "tokenizers": "0.23.3"
+    }
+  },
+  "search": {
+    "mode": "deep",
+    "top_k": 2,
+    "max_context_tokens": 900
+  },
+  "snapshot": {
+    "records": 36,
+    "changed_vectors": 36,
+    "non_vector_rows_equal": true
+  },
+  "sets": {
+    "rag_support_ablation": {
+      "metrics": {
+        "all": {
+          "control": {
+            "questions": 18,
+            "positive": 12,
+            "negative": 6,
+            "correct_packets": 16,
+            "wrong_packets": 6,
+            "emitted_packets": 22,
+            "packet_precision": 0.7272727272727273,
+            "positive_covered": 12,
+            "positive_coverage": 1.0,
+            "positive_with_correct": 12,
+            "positive_complete": 10,
+            "positive_completeness": 0.8333333333333334,
+            "negatives_accepted": 3,
+            "negatives_abstained": 3,
+            "negative_acceptance": 0.5,
+            "recall_at_10": 1.0
+          },
+          "passage_first": {
+            "questions": 18,
+            "positive": 12,
+            "negative": 6,
+            "correct_packets": 15,
+            "wrong_packets": 9,
+            "emitted_packets": 24,
+            "packet_precision": 0.625,
+            "positive_covered": 12,
+            "positive_coverage": 1.0,
+            "positive_with_correct": 12,
+            "positive_complete": 9,
+            "positive_completeness": 0.75,
+            "negatives_accepted": 3,
+            "negatives_abstained": 3,
+            "negative_acceptance": 0.5,
+            "recall_at_10": 1.0
+          }
+        },
+        "ar": {
+          "control": {
+            "questions": 9,
+            "positive": 6,
+            "negative": 3,
+            "correct_packets": 8,
+            "wrong_packets": 4,
+            "emitted_packets": 12,
+            "packet_precision": 0.6666666666666666,
+            "positive_covered": 6,
+            "positive_coverage": 1.0,
+            "positive_with_correct": 6,
+            "positive_complete": 5,
+            "positive_completeness": 0.8333333333333334,
+            "negatives_accepted": 2,
+            "negatives_abstained": 1,
+            "negative_acceptance": 0.6666666666666666,
+            "recall_at_10": 1.0
+          },
+          "passage_first": {
+            "questions": 9,
+            "positive": 6,
+            "negative": 3,
+            "correct_packets": 8,
+            "wrong_packets": 5,
+            "emitted_packets": 13,
+            "packet_precision": 0.6153846153846154,
+            "positive_covered": 6,
+            "positive_coverage": 1.0,
+            "positive_with_correct": 6,
+            "positive_complete": 5,
+            "positive_completeness": 0.8333333333333334,
+            "negatives_accepted": 2,
+            "negatives_abstained": 1,
+            "negative_acceptance": 0.6666666666666666,
+            "recall_at_10": 1.0
+          }
+        },
+        "en": {
+          "control": {
+            "questions": 9,
+            "positive": 6,
+            "negative": 3,
+            "correct_packets": 8,
+            "wrong_packets": 2,
+            "emitted_packets": 10,
+            "packet_precision": 0.8,
+            "positive_covered": 6,
+            "positive_coverage": 1.0,
+            "positive_with_correct": 6,
+            "positive_complete": 5,
+            "positive_completeness": 0.8333333333333334,
+            "negatives_accepted": 1,
+            "negatives_abstained": 2,
+            "negative_acceptance": 0.3333333333333333,
+            "recall_at_10": 1.0
+          },
+          "passage_first": {
+            "questions": 9,
+            "positive": 6,
+            "negative": 3,
+            "correct_packets": 7,
+            "wrong_packets": 4,
+            "emitted_packets": 11,
+            "packet_precision": 0.6363636363636364,
+            "positive_covered": 6,
+            "positive_coverage": 1.0,
+            "positive_with_correct": 6,
+            "positive_complete": 4,
+            "positive_completeness": 0.6666666666666666,
+            "negatives_accepted": 1,
+            "negatives_abstained": 2,
+            "negative_acceptance": 0.3333333333333333,
+            "recall_at_10": 1.0
+          }
+        },
+        "single": {
+          "control": {
+            "questions": 6,
+            "positive": 6,
+            "negative": 0,
+            "correct_packets": 6,
+            "wrong_packets": 3,
+            "emitted_packets": 9,
+            "packet_precision": 0.6666666666666666,
+            "positive_covered": 6,
+            "positive_coverage": 1.0,
+            "positive_with_correct": 6,
+            "positive_complete": 6,
+            "positive_completeness": 1.0,
+            "negatives_accepted": 0,
+            "negatives_abstained": 0,
+            "negative_acceptance": null,
+            "recall_at_10": 1.0
+          },
+          "passage_first": {
+            "questions": 6,
+            "positive": 6,
+            "negative": 0,
+            "correct_packets": 6,
+            "wrong_packets": 4,
+            "emitted_packets": 10,
+            "packet_precision": 0.6,
+            "positive_covered": 6,
+            "positive_coverage": 1.0,
+            "positive_with_correct": 6,
+            "positive_complete": 6,
+            "positive_completeness": 1.0,
+            "negatives_accepted": 0,
+            "negatives_abstained": 0,
+            "negative_acceptance": null,
+            "recall_at_10": 1.0
+          }
+        },
+        "multi": {
+          "control": {
+            "questions": 6,
+            "positive": 6,
+            "negative": 0,
+            "correct_packets": 10,
+            "wrong_packets": 0,
+            "emitted_packets": 10,
+            "packet_precision": 1.0,
+            "positive_covered": 6,
+            "positive_coverage": 1.0,
+            "positive_with_correct": 6,
+            "positive_complete": 4,
+            "positive_completeness": 0.6666666666666666,
+            "negatives_accepted": 0,
+            "negatives_abstained": 0,
+            "negative_acceptance": null,
+            "recall_at_10": 1.0
+          },
+          "passage_first": {
+            "questions": 6,
+            "positive": 6,
+            "negative": 0,
+            "correct_packets": 9,
+            "wrong_packets": 2,
+            "emitted_packets": 11,
+            "packet_precision": 0.8181818181818182,
+            "positive_covered": 6,
+            "positive_coverage": 1.0,
+            "positive_with_correct": 6,
+            "positive_complete": 3,
+            "positive_completeness": 0.5,
+            "negatives_accepted": 0,
+            "negatives_abstained": 0,
+            "negative_acceptance": null,
+            "recall_at_10": 1.0
+          }
+        },
+        "negative": {
+          "control": {
+            "questions": 6,
+            "positive": 0,
+            "negative": 6,
+            "correct_packets": 0,
+            "wrong_packets": 3,
+            "emitted_packets": 3,
+            "packet_precision": 0.0,
+            "positive_covered": 0,
+            "positive_coverage": null,
+            "positive_with_correct": 0,
+            "positive_complete": 0,
+            "positive_completeness": null,
+            "negatives_accepted": 3,
+            "negatives_abstained": 3,
+            "negative_acceptance": 0.5,
+            "recall_at_10": null
+          },
+          "passage_first": {
+            "questions": 6,
+            "positive": 0,
+            "negative": 6,
+            "correct_packets": 0,
+            "wrong_packets": 3,
+            "emitted_packets": 3,
+            "packet_precision": 0.0,
+            "positive_covered": 0,
+            "positive_coverage": null,
+            "positive_with_correct": 0,
+            "positive_complete": 0,
+            "positive_completeness": null,
+            "negatives_accepted": 3,
+            "negatives_abstained": 3,
+            "negative_acceptance": 0.5,
+            "recall_at_10": null
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "d01",
+          "language": "ar",
+          "expected": [
+            "gfx-sheen"
+          ],
+          "domains": [
+            "graphics.rendering"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "gfx-clearcoat",
+              "gfx-sheen"
+            ],
+            "ranked_at_10": [
+              "gfx-ior",
+              "gfx-clearcoat",
+              "gfx-sheen",
+              "gfx-specular",
+              "gfx-dispersion",
+              "gfx-emissive-strength",
+              "gfx-volume",
+              "gfx-iridescence",
+              "gfx-unlit",
+              "gfx-transmission"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "gfx-clearcoat",
+              "gfx-sheen"
+            ],
+            "ranked_at_10": [
+              "gfx-ior",
+              "gfx-clearcoat",
+              "gfx-sheen",
+              "gfx-specular",
+              "gfx-dispersion",
+              "gfx-emissive-strength",
+              "gfx-volume",
+              "gfx-transmission",
+              "gfx-iridescence",
+              "gfx-unlit"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "d02",
+          "language": "ar",
+          "expected": [
+            "sre-k8s-pdb"
+          ],
+          "domains": [
+            "infra.reliability"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "sre-k8s-pdb",
+              "sre-k8s-probes"
+            ],
+            "ranked_at_10": [
+              "sre-k8s-pdb",
+              "sre-k8s-probes",
+              "sre-k8s-topology",
+              "sre-etcd-backup",
+              "sre-sre-cascades",
+              "sre-cloudflare-control-plane",
+              "sre-quic-pto",
+              "sre-aws-timeouts",
+              "sre-sre-overload",
+              "sre-tls-early-data"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "sre-k8s-pdb",
+              "sre-k8s-probes"
+            ],
+            "ranked_at_10": [
+              "sre-k8s-pdb",
+              "sre-k8s-probes",
+              "sre-k8s-topology",
+              "sre-etcd-backup",
+              "sre-sre-cascades",
+              "sre-cloudflare-control-plane",
+              "sre-aws-timeouts",
+              "sre-quic-pto",
+              "sre-sre-overload",
+              "sre-tls-early-data"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "d03",
+          "language": "ar",
+          "expected": [
+            "a11y-combobox"
+          ],
+          "domains": [
+            "design.accessibility"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "a11y-combobox"
+            ],
+            "ranked_at_10": [
+              "a11y-combobox",
+              "a11y-accordion",
+              "a11y-tabs",
+              "a11y-tooltip",
+              "a11y-carousel",
+              "a11y-error-summary",
+              "a11y-disclosure",
+              "a11y-listbox",
+              "a11y-dialog",
+              "a11y-button"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "a11y-combobox"
+            ],
+            "ranked_at_10": [
+              "a11y-combobox",
+              "a11y-tabs",
+              "a11y-tooltip",
+              "a11y-accordion",
+              "a11y-carousel",
+              "a11y-error-summary",
+              "a11y-listbox",
+              "a11y-disclosure",
+              "a11y-dialog",
+              "a11y-alertdialog"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "d04",
+          "language": "en",
+          "expected": [
+            "gfx-texture-transform"
+          ],
+          "domains": [
+            "graphics.rendering",
+            "infra.reliability"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "gfx-texture-transform"
+            ],
+            "ranked_at_10": [
+              "gfx-texture-transform",
+              "gfx-ior",
+              "gfx-dispersion",
+              "gfx-anisotropy",
+              "gfx-emissive-strength",
+              "gfx-specular",
+              "gfx-clearcoat",
+              "gfx-volume",
+              "sre-k8s-pdb",
+              "sre-k8s-topology"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "gfx-texture-transform"
+            ],
+            "ranked_at_10": [
+              "gfx-texture-transform",
+              "gfx-specular",
+              "gfx-dispersion",
+              "gfx-anisotropy",
+              "gfx-emissive-strength",
+              "gfx-ior",
+              "gfx-clearcoat",
+              "gfx-volume",
+              "sre-k8s-pdb",
+              "sre-quic-pto"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "d05",
+          "language": "en",
+          "expected": [
+            "sre-http-cache-current-age"
+          ],
+          "domains": [
+            "infra.reliability",
+            "graphics.rendering"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "sre-http-cache-current-age"
+            ],
+            "ranked_at_10": [
+              "sre-http-cache-current-age",
+              "gfx-iridescence",
+              "gfx-ior",
+              "sre-http-retry-idempotency",
+              "sre-aws-timeouts",
+              "gfx-transmission",
+              "sre-etcd-backup",
+              "sre-quic-pto",
+              "gfx-specular",
+              "sre-sre-cascades"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "sre-http-cache-current-age",
+              "gfx-iridescence"
+            ],
+            "ranked_at_10": [
+              "sre-http-cache-current-age",
+              "gfx-iridescence",
+              "gfx-ior",
+              "sre-http-retry-idempotency",
+              "sre-aws-timeouts",
+              "sre-etcd-backup",
+              "gfx-transmission",
+              "sre-quic-pto",
+              "gfx-specular",
+              "sre-sre-cascades"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "d06",
+          "language": "en",
+          "expected": [
+            "a11y-carousel"
+          ],
+          "domains": [
+            "design.accessibility"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "a11y-carousel",
+              "a11y-combobox"
+            ],
+            "ranked_at_10": [
+              "a11y-carousel",
+              "a11y-combobox",
+              "a11y-alertdialog",
+              "a11y-tabs",
+              "a11y-dialog",
+              "a11y-tooltip",
+              "a11y-grid",
+              "a11y-button",
+              "a11y-error-summary",
+              "a11y-listbox"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "a11y-carousel",
+              "a11y-combobox"
+            ],
+            "ranked_at_10": [
+              "a11y-carousel",
+              "a11y-combobox",
+              "a11y-tabs",
+              "a11y-tooltip",
+              "a11y-alertdialog",
+              "a11y-grid",
+              "a11y-dialog",
+              "a11y-error-summary",
+              "a11y-button",
+              "a11y-listbox"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "d07",
+          "language": "ar",
+          "expected": [
+            "gfx-clearcoat",
+            "gfx-volume"
+          ],
+          "domains": [
+            "graphics.rendering"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "gfx-volume"
+            ],
+            "ranked_at_10": [
+              "gfx-volume",
+              "gfx-iridescence",
+              "gfx-sheen",
+              "gfx-dispersion",
+              "gfx-unlit",
+              "gfx-clearcoat",
+              "gfx-texture-transform",
+              "gfx-anisotropy",
+              "gfx-specular",
+              "gfx-emissive-strength"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "gfx-volume",
+              "gfx-sheen"
+            ],
+            "ranked_at_10": [
+              "gfx-volume",
+              "gfx-sheen",
+              "gfx-iridescence",
+              "gfx-dispersion",
+              "gfx-clearcoat",
+              "gfx-unlit",
+              "gfx-texture-transform",
+              "gfx-emissive-strength",
+              "gfx-specular",
+              "gfx-transmission"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "d08",
+          "language": "ar",
+          "expected": [
+            "sre-sre-cascades",
+            "sre-aws-timeouts"
+          ],
+          "domains": [
+            "infra.reliability"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "sre-sre-cascades",
+              "sre-aws-timeouts"
+            ],
+            "ranked_at_10": [
+              "sre-sre-cascades",
+              "sre-aws-timeouts",
+              "sre-cloudflare-control-plane",
+              "sre-etcd-backup",
+              "sre-http-retry-idempotency",
+              "sre-k8s-pdb",
+              "sre-k8s-probes",
+              "sre-quic-pto",
+              "sre-tls-early-data",
+              "sre-sre-overload"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "sre-sre-cascades",
+              "sre-aws-timeouts"
+            ],
+            "ranked_at_10": [
+              "sre-sre-cascades",
+              "sre-aws-timeouts",
+              "sre-cloudflare-control-plane",
+              "sre-etcd-backup",
+              "sre-k8s-pdb",
+              "sre-http-retry-idempotency",
+              "sre-k8s-probes",
+              "sre-quic-pto",
+              "sre-sre-overload",
+              "sre-tls-early-data"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "d09",
+          "language": "ar",
+          "expected": [
+            "a11y-dialog",
+            "a11y-error-summary"
+          ],
+          "domains": [
+            "design.accessibility"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "a11y-dialog",
+              "a11y-error-summary"
+            ],
+            "ranked_at_10": [
+              "a11y-dialog",
+              "a11y-error-summary",
+              "a11y-tabs",
+              "a11y-combobox",
+              "a11y-tooltip",
+              "a11y-listbox",
+              "a11y-carousel",
+              "a11y-disclosure",
+              "a11y-grid",
+              "a11y-accordion"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "a11y-dialog",
+              "a11y-error-summary"
+            ],
+            "ranked_at_10": [
+              "a11y-dialog",
+              "a11y-error-summary",
+              "a11y-tabs",
+              "a11y-listbox",
+              "a11y-tooltip",
+              "a11y-combobox",
+              "a11y-grid",
+              "a11y-disclosure",
+              "a11y-carousel",
+              "a11y-accordion"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "d10",
+          "language": "en",
+          "expected": [
+            "gfx-unlit",
+            "gfx-emissive-strength"
+          ],
+          "domains": [
+            "graphics.rendering"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "gfx-emissive-strength"
+            ],
+            "ranked_at_10": [
+              "gfx-emissive-strength",
+              "gfx-dispersion",
+              "gfx-sheen",
+              "gfx-ior",
+              "gfx-volume",
+              "gfx-clearcoat",
+              "gfx-specular",
+              "gfx-iridescence",
+              "gfx-unlit",
+              "gfx-anisotropy"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "gfx-emissive-strength"
+            ],
+            "ranked_at_10": [
+              "gfx-emissive-strength",
+              "gfx-dispersion",
+              "gfx-ior",
+              "gfx-sheen",
+              "gfx-volume",
+              "gfx-clearcoat",
+              "gfx-specular",
+              "gfx-iridescence",
+              "gfx-unlit",
+              "gfx-anisotropy"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "d11",
+          "language": "en",
+          "expected": [
+            "sre-k8s-probes",
+            "sre-k8s-topology"
+          ],
+          "domains": [
+            "infra.reliability",
+            "graphics.rendering"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "sre-k8s-topology",
+              "sre-k8s-probes"
+            ],
+            "ranked_at_10": [
+              "sre-k8s-topology",
+              "sre-k8s-probes",
+              "gfx-iridescence",
+              "sre-k8s-pdb",
+              "sre-quic-pto",
+              "sre-sre-cascades",
+              "sre-aws-timeouts",
+              "gfx-volume",
+              "gfx-texture-transform",
+              "sre-sre-overload"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "sre-k8s-probes",
+              "gfx-iridescence"
+            ],
+            "ranked_at_10": [
+              "sre-k8s-probes",
+              "gfx-iridescence",
+              "sre-k8s-topology",
+              "sre-k8s-pdb",
+              "sre-quic-pto",
+              "sre-aws-timeouts",
+              "sre-sre-cascades",
+              "gfx-texture-transform",
+              "gfx-volume",
+              "sre-sre-overload"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "d12",
+          "language": "en",
+          "expected": [
+            "a11y-listbox",
+            "a11y-grid"
+          ],
+          "domains": [
+            "design.accessibility"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "a11y-listbox",
+              "a11y-grid"
+            ],
+            "ranked_at_10": [
+              "a11y-listbox",
+              "a11y-grid",
+              "a11y-combobox",
+              "a11y-button",
+              "a11y-tabs",
+              "a11y-carousel",
+              "a11y-disclosure",
+              "a11y-accordion",
+              "a11y-dialog",
+              "a11y-alertdialog"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "a11y-listbox",
+              "a11y-grid"
+            ],
+            "ranked_at_10": [
+              "a11y-listbox",
+              "a11y-grid",
+              "a11y-combobox",
+              "a11y-button",
+              "a11y-tabs",
+              "a11y-carousel",
+              "a11y-disclosure",
+              "a11y-accordion",
+              "a11y-dialog",
+              "a11y-alertdialog"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "d13",
+          "language": "ar",
+          "expected": [],
+          "domains": [
+            "design.accessibility",
+            "infra.reliability"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "sre-k8s-topology"
+            ],
+            "ranked_at_10": [
+              "sre-k8s-topology",
+              "sre-k8s-pdb",
+              "sre-cloudflare-control-plane",
+              "sre-k8s-probes",
+              "a11y-error-summary",
+              "a11y-accordion",
+              "a11y-grid",
+              "a11y-listbox",
+              "a11y-tabs",
+              "a11y-carousel"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "sre-k8s-topology"
+            ],
+            "ranked_at_10": [
+              "sre-k8s-topology",
+              "sre-k8s-pdb",
+              "sre-cloudflare-control-plane",
+              "sre-k8s-probes",
+              "a11y-error-summary",
+              "a11y-listbox",
+              "a11y-grid",
+              "a11y-accordion",
+              "a11y-tabs",
+              "a11y-carousel"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "d14",
+          "language": "ar",
+          "expected": [],
+          "domains": [
+            "design.accessibility",
+            "graphics.rendering"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [],
+            "ranked_at_10": [
+              "gfx-ior",
+              "gfx-iridescence",
+              "a11y-error-summary",
+              "gfx-unlit",
+              "a11y-tooltip",
+              "gfx-specular",
+              "a11y-button",
+              "gfx-sheen",
+              "a11y-grid",
+              "gfx-emissive-strength"
+            ],
+            "status": "needs_scope"
+          },
+          "passage_first": {
+            "packets": [],
+            "ranked_at_10": [
+              "gfx-clearcoat",
+              "gfx-ior",
+              "gfx-iridescence",
+              "a11y-error-summary",
+              "gfx-sheen",
+              "a11y-tooltip",
+              "gfx-specular",
+              "a11y-grid",
+              "gfx-unlit",
+              "a11y-carousel"
+            ],
+            "status": "needs_scope"
+          }
+        },
+        {
+          "id": "d15",
+          "language": "ar",
+          "expected": [],
+          "domains": [
+            "graphics.rendering"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "gfx-clearcoat"
+            ],
+            "ranked_at_10": [
+              "gfx-clearcoat",
+              "gfx-emissive-strength",
+              "gfx-dispersion",
+              "gfx-specular",
+              "gfx-ior",
+              "gfx-volume",
+              "gfx-sheen",
+              "gfx-transmission",
+              "gfx-iridescence",
+              "gfx-anisotropy"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "gfx-clearcoat"
+            ],
+            "ranked_at_10": [
+              "gfx-clearcoat",
+              "gfx-emissive-strength",
+              "gfx-specular",
+              "gfx-dispersion",
+              "gfx-ior",
+              "gfx-volume",
+              "gfx-sheen",
+              "gfx-unlit",
+              "gfx-transmission",
+              "gfx-texture-transform"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "d16",
+          "language": "en",
+          "expected": [],
+          "domains": [
+            "graphics.rendering",
+            "infra.reliability"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [],
+            "ranked_at_10": [
+              "gfx-dispersion",
+              "sre-aws-timeouts",
+              "gfx-clearcoat",
+              "sre-sre-cascades",
+              "gfx-volume",
+              "sre-quic-pto",
+              "gfx-sheen",
+              "sre-etcd-backup",
+              "gfx-iridescence",
+              "sre-k8s-topology"
+            ],
+            "status": "needs_scope"
+          },
+          "passage_first": {
+            "packets": [],
+            "ranked_at_10": [
+              "gfx-dispersion",
+              "sre-aws-timeouts",
+              "gfx-clearcoat",
+              "sre-sre-cascades",
+              "gfx-volume",
+              "sre-quic-pto",
+              "gfx-sheen",
+              "sre-k8s-probes",
+              "gfx-iridescence",
+              "sre-etcd-backup"
+            ],
+            "status": "needs_scope"
+          }
+        },
+        {
+          "id": "d17",
+          "language": "en",
+          "expected": [],
+          "domains": [
+            "infra.reliability"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "sre-http-cache-current-age"
+            ],
+            "ranked_at_10": [
+              "sre-http-cache-current-age",
+              "sre-http-retry-idempotency",
+              "sre-etcd-backup",
+              "sre-quic-pto",
+              "sre-sre-cascades",
+              "sre-aws-timeouts",
+              "sre-k8s-pdb",
+              "sre-sre-overload",
+              "sre-cloudflare-control-plane",
+              "sre-k8s-probes"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "sre-http-cache-current-age"
+            ],
+            "ranked_at_10": [
+              "sre-http-cache-current-age",
+              "sre-etcd-backup",
+              "sre-http-retry-idempotency",
+              "sre-quic-pto",
+              "sre-sre-cascades",
+              "sre-aws-timeouts",
+              "sre-sre-overload",
+              "sre-k8s-pdb",
+              "sre-cloudflare-control-plane",
+              "sre-tls-early-data"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "d18",
+          "language": "en",
+          "expected": [],
+          "domains": [
+            "design.accessibility"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [],
+            "ranked_at_10": [
+              "a11y-tabs",
+              "a11y-dialog",
+              "a11y-button",
+              "a11y-error-summary",
+              "a11y-combobox",
+              "a11y-grid",
+              "a11y-carousel",
+              "a11y-listbox",
+              "a11y-tooltip",
+              "a11y-accordion"
+            ],
+            "status": "no_evidence"
+          },
+          "passage_first": {
+            "packets": [],
+            "ranked_at_10": [
+              "a11y-tabs",
+              "a11y-error-summary",
+              "a11y-button",
+              "a11y-grid",
+              "a11y-combobox",
+              "a11y-listbox",
+              "a11y-carousel",
+              "a11y-dialog",
+              "a11y-tooltip",
+              "a11y-accordion"
+            ],
+            "status": "no_evidence"
+          }
+        }
+      ]
+    },
+    "rag_ranking_ablation": {
+      "metrics": {
+        "all": {
+          "control": {
+            "questions": 18,
+            "positive": 12,
+            "negative": 6,
+            "correct_packets": 14,
+            "wrong_packets": 4,
+            "emitted_packets": 18,
+            "packet_precision": 0.7777777777777778,
+            "positive_covered": 12,
+            "positive_coverage": 1.0,
+            "positive_with_correct": 12,
+            "positive_complete": 9,
+            "positive_completeness": 0.75,
+            "negatives_accepted": 0,
+            "negatives_abstained": 6,
+            "negative_acceptance": 0.0,
+            "recall_at_10": 1.0
+          },
+          "passage_first": {
+            "questions": 18,
+            "positive": 12,
+            "negative": 6,
+            "correct_packets": 15,
+            "wrong_packets": 3,
+            "emitted_packets": 18,
+            "packet_precision": 0.8333333333333334,
+            "positive_covered": 12,
+            "positive_coverage": 1.0,
+            "positive_with_correct": 12,
+            "positive_complete": 10,
+            "positive_completeness": 0.8333333333333334,
+            "negatives_accepted": 0,
+            "negatives_abstained": 6,
+            "negative_acceptance": 0.0,
+            "recall_at_10": 1.0
+          }
+        },
+        "ar": {
+          "control": {
+            "questions": 9,
+            "positive": 6,
+            "negative": 3,
+            "correct_packets": 6,
+            "wrong_packets": 2,
+            "emitted_packets": 8,
+            "packet_precision": 0.75,
+            "positive_covered": 6,
+            "positive_coverage": 1.0,
+            "positive_with_correct": 6,
+            "positive_complete": 5,
+            "positive_completeness": 0.8333333333333334,
+            "negatives_accepted": 0,
+            "negatives_abstained": 3,
+            "negative_acceptance": 0.0,
+            "recall_at_10": 1.0
+          },
+          "passage_first": {
+            "questions": 9,
+            "positive": 6,
+            "negative": 3,
+            "correct_packets": 6,
+            "wrong_packets": 1,
+            "emitted_packets": 7,
+            "packet_precision": 0.8571428571428571,
+            "positive_covered": 6,
+            "positive_coverage": 1.0,
+            "positive_with_correct": 6,
+            "positive_complete": 5,
+            "positive_completeness": 0.8333333333333334,
+            "negatives_accepted": 0,
+            "negatives_abstained": 3,
+            "negative_acceptance": 0.0,
+            "recall_at_10": 1.0
+          }
+        },
+        "en": {
+          "control": {
+            "questions": 9,
+            "positive": 6,
+            "negative": 3,
+            "correct_packets": 8,
+            "wrong_packets": 2,
+            "emitted_packets": 10,
+            "packet_precision": 0.8,
+            "positive_covered": 6,
+            "positive_coverage": 1.0,
+            "positive_with_correct": 6,
+            "positive_complete": 4,
+            "positive_completeness": 0.6666666666666666,
+            "negatives_accepted": 0,
+            "negatives_abstained": 3,
+            "negative_acceptance": 0.0,
+            "recall_at_10": 1.0
+          },
+          "passage_first": {
+            "questions": 9,
+            "positive": 6,
+            "negative": 3,
+            "correct_packets": 9,
+            "wrong_packets": 2,
+            "emitted_packets": 11,
+            "packet_precision": 0.8181818181818182,
+            "positive_covered": 6,
+            "positive_coverage": 1.0,
+            "positive_with_correct": 6,
+            "positive_complete": 5,
+            "positive_completeness": 0.8333333333333334,
+            "negatives_accepted": 0,
+            "negatives_abstained": 3,
+            "negative_acceptance": 0.0,
+            "recall_at_10": 1.0
+          }
+        },
+        "single": {
+          "control": {
+            "questions": 7,
+            "positive": 7,
+            "negative": 0,
+            "correct_packets": 7,
+            "wrong_packets": 4,
+            "emitted_packets": 11,
+            "packet_precision": 0.6363636363636364,
+            "positive_covered": 7,
+            "positive_coverage": 1.0,
+            "positive_with_correct": 7,
+            "positive_complete": 7,
+            "positive_completeness": 1.0,
+            "negatives_accepted": 0,
+            "negatives_abstained": 0,
+            "negative_acceptance": null,
+            "recall_at_10": 1.0
+          },
+          "passage_first": {
+            "questions": 7,
+            "positive": 7,
+            "negative": 0,
+            "correct_packets": 7,
+            "wrong_packets": 3,
+            "emitted_packets": 10,
+            "packet_precision": 0.7,
+            "positive_covered": 7,
+            "positive_coverage": 1.0,
+            "positive_with_correct": 7,
+            "positive_complete": 7,
+            "positive_completeness": 1.0,
+            "negatives_accepted": 0,
+            "negatives_abstained": 0,
+            "negative_acceptance": null,
+            "recall_at_10": 1.0
+          }
+        },
+        "multi": {
+          "control": {
+            "questions": 5,
+            "positive": 5,
+            "negative": 0,
+            "correct_packets": 7,
+            "wrong_packets": 0,
+            "emitted_packets": 7,
+            "packet_precision": 1.0,
+            "positive_covered": 5,
+            "positive_coverage": 1.0,
+            "positive_with_correct": 5,
+            "positive_complete": 2,
+            "positive_completeness": 0.4,
+            "negatives_accepted": 0,
+            "negatives_abstained": 0,
+            "negative_acceptance": null,
+            "recall_at_10": 1.0
+          },
+          "passage_first": {
+            "questions": 5,
+            "positive": 5,
+            "negative": 0,
+            "correct_packets": 8,
+            "wrong_packets": 0,
+            "emitted_packets": 8,
+            "packet_precision": 1.0,
+            "positive_covered": 5,
+            "positive_coverage": 1.0,
+            "positive_with_correct": 5,
+            "positive_complete": 3,
+            "positive_completeness": 0.6,
+            "negatives_accepted": 0,
+            "negatives_abstained": 0,
+            "negative_acceptance": null,
+            "recall_at_10": 1.0
+          }
+        },
+        "negative": {
+          "control": {
+            "questions": 6,
+            "positive": 0,
+            "negative": 6,
+            "correct_packets": 0,
+            "wrong_packets": 0,
+            "emitted_packets": 0,
+            "packet_precision": null,
+            "positive_covered": 0,
+            "positive_coverage": null,
+            "positive_with_correct": 0,
+            "positive_complete": 0,
+            "positive_completeness": null,
+            "negatives_accepted": 0,
+            "negatives_abstained": 6,
+            "negative_acceptance": 0.0,
+            "recall_at_10": null
+          },
+          "passage_first": {
+            "questions": 6,
+            "positive": 0,
+            "negative": 6,
+            "correct_packets": 0,
+            "wrong_packets": 0,
+            "emitted_packets": 0,
+            "packet_precision": null,
+            "positive_covered": 0,
+            "positive_coverage": null,
+            "positive_with_correct": 0,
+            "positive_complete": 0,
+            "positive_completeness": null,
+            "negatives_accepted": 0,
+            "negatives_abstained": 6,
+            "negative_acceptance": 0.0,
+            "recall_at_10": null
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "r01",
+          "language": "ar",
+          "expected": [
+            "gfx-ior"
+          ],
+          "domains": [
+            "graphics.rendering"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "gfx-ior",
+              "gfx-specular"
+            ],
+            "ranked_at_10": [
+              "gfx-ior",
+              "gfx-volume",
+              "gfx-sheen",
+              "gfx-specular",
+              "gfx-clearcoat",
+              "gfx-dispersion",
+              "gfx-iridescence",
+              "gfx-emissive-strength",
+              "gfx-transmission",
+              "gfx-unlit"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "gfx-ior",
+              "gfx-specular"
+            ],
+            "ranked_at_10": [
+              "gfx-ior",
+              "gfx-volume",
+              "gfx-sheen",
+              "gfx-specular",
+              "gfx-dispersion",
+              "gfx-clearcoat",
+              "gfx-emissive-strength",
+              "gfx-iridescence",
+              "gfx-transmission",
+              "gfx-unlit"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "r02",
+          "language": "en",
+          "expected": [
+            "gfx-dispersion",
+            "gfx-volume"
+          ],
+          "domains": [
+            "graphics.rendering"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "gfx-volume"
+            ],
+            "ranked_at_10": [
+              "gfx-volume",
+              "gfx-dispersion",
+              "gfx-ior",
+              "gfx-transmission",
+              "gfx-sheen",
+              "gfx-texture-transform",
+              "gfx-specular",
+              "gfx-clearcoat",
+              "gfx-iridescence",
+              "gfx-anisotropy"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "gfx-volume",
+              "gfx-dispersion"
+            ],
+            "ranked_at_10": [
+              "gfx-volume",
+              "gfx-dispersion",
+              "gfx-ior",
+              "gfx-transmission",
+              "gfx-sheen",
+              "gfx-texture-transform",
+              "gfx-specular",
+              "gfx-clearcoat",
+              "gfx-iridescence",
+              "gfx-anisotropy"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "r03",
+          "language": "ar",
+          "expected": [
+            "a11y-tabs"
+          ],
+          "domains": [
+            "design.accessibility"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "a11y-tabs",
+              "a11y-dialog"
+            ],
+            "ranked_at_10": [
+              "a11y-tabs",
+              "a11y-dialog",
+              "a11y-combobox",
+              "a11y-accordion",
+              "a11y-carousel",
+              "a11y-tooltip",
+              "a11y-disclosure",
+              "a11y-button",
+              "a11y-grid",
+              "a11y-alertdialog"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "a11y-tabs"
+            ],
+            "ranked_at_10": [
+              "a11y-tabs",
+              "a11y-dialog",
+              "a11y-combobox",
+              "a11y-accordion",
+              "a11y-tooltip",
+              "a11y-listbox",
+              "a11y-grid",
+              "a11y-button",
+              "a11y-carousel",
+              "a11y-error-summary"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "r04",
+          "language": "en",
+          "expected": [
+            "sre-http-retry-idempotency"
+          ],
+          "domains": [
+            "infra.reliability",
+            "design.accessibility"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "sre-http-retry-idempotency",
+              "sre-tls-early-data"
+            ],
+            "ranked_at_10": [
+              "sre-http-retry-idempotency",
+              "sre-tls-early-data",
+              "a11y-tabs",
+              "sre-cloudflare-control-plane",
+              "sre-http-cache-current-age",
+              "sre-etcd-backup",
+              "sre-aws-timeouts",
+              "sre-k8s-pdb",
+              "sre-sre-overload",
+              "sre-sre-cascades"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "sre-http-retry-idempotency",
+              "sre-tls-early-data"
+            ],
+            "ranked_at_10": [
+              "sre-http-retry-idempotency",
+              "sre-sre-cascades",
+              "sre-tls-early-data",
+              "a11y-tabs",
+              "sre-etcd-backup",
+              "sre-aws-timeouts",
+              "sre-cloudflare-control-plane",
+              "sre-http-cache-current-age",
+              "sre-sre-overload",
+              "sre-k8s-pdb"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "r05",
+          "language": "ar",
+          "expected": [
+            "sre-quic-pto"
+          ],
+          "domains": [
+            "infra.reliability"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "sre-quic-pto"
+            ],
+            "ranked_at_10": [
+              "sre-quic-pto",
+              "sre-aws-timeouts",
+              "sre-k8s-topology",
+              "sre-http-retry-idempotency",
+              "sre-sre-cascades",
+              "sre-k8s-probes",
+              "sre-k8s-pdb",
+              "sre-etcd-backup",
+              "sre-tls-early-data",
+              "sre-sre-overload"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "sre-quic-pto"
+            ],
+            "ranked_at_10": [
+              "sre-quic-pto",
+              "sre-aws-timeouts",
+              "sre-k8s-topology",
+              "sre-http-retry-idempotency",
+              "sre-sre-cascades",
+              "sre-k8s-probes",
+              "sre-etcd-backup",
+              "sre-k8s-pdb",
+              "sre-sre-overload",
+              "sre-tls-early-data"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "r06",
+          "language": "en",
+          "expected": [
+            "a11y-dialog",
+            "a11y-carousel"
+          ],
+          "domains": [
+            "design.accessibility"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "a11y-carousel",
+              "a11y-dialog"
+            ],
+            "ranked_at_10": [
+              "a11y-carousel",
+              "a11y-dialog",
+              "a11y-combobox",
+              "a11y-tooltip",
+              "a11y-grid",
+              "a11y-tabs",
+              "a11y-alertdialog",
+              "a11y-button",
+              "a11y-error-summary",
+              "a11y-listbox"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "a11y-carousel",
+              "a11y-dialog"
+            ],
+            "ranked_at_10": [
+              "a11y-carousel",
+              "a11y-dialog",
+              "a11y-tooltip",
+              "a11y-combobox",
+              "a11y-grid",
+              "a11y-tabs",
+              "a11y-alertdialog",
+              "a11y-error-summary",
+              "a11y-button",
+              "a11y-listbox"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "r07",
+          "language": "ar",
+          "expected": [
+            "gfx-transmission",
+            "gfx-volume"
+          ],
+          "domains": [
+            "graphics.rendering"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "gfx-volume"
+            ],
+            "ranked_at_10": [
+              "gfx-volume",
+              "gfx-clearcoat",
+              "gfx-specular",
+              "gfx-iridescence",
+              "gfx-sheen",
+              "gfx-dispersion",
+              "gfx-ior",
+              "gfx-transmission",
+              "gfx-unlit",
+              "gfx-emissive-strength"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "gfx-volume"
+            ],
+            "ranked_at_10": [
+              "gfx-volume",
+              "gfx-iridescence",
+              "gfx-specular",
+              "gfx-clearcoat",
+              "gfx-sheen",
+              "gfx-dispersion",
+              "gfx-ior",
+              "gfx-transmission",
+              "gfx-unlit",
+              "gfx-texture-transform"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "r08",
+          "language": "en",
+          "expected": [
+            "sre-aws-timeouts",
+            "sre-sre-cascades"
+          ],
+          "domains": [
+            "infra.reliability"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "sre-sre-cascades",
+              "sre-aws-timeouts"
+            ],
+            "ranked_at_10": [
+              "sre-sre-cascades",
+              "sre-quic-pto",
+              "sre-aws-timeouts",
+              "sre-etcd-backup",
+              "sre-http-retry-idempotency",
+              "sre-sre-overload",
+              "sre-k8s-pdb",
+              "sre-cloudflare-control-plane",
+              "sre-k8s-topology",
+              "sre-k8s-probes"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "sre-aws-timeouts",
+              "sre-sre-cascades"
+            ],
+            "ranked_at_10": [
+              "sre-quic-pto",
+              "sre-aws-timeouts",
+              "sre-sre-cascades",
+              "sre-etcd-backup",
+              "sre-sre-overload",
+              "sre-http-retry-idempotency",
+              "sre-cloudflare-control-plane",
+              "sre-k8s-pdb",
+              "sre-k8s-probes",
+              "sre-tls-early-data"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "r09",
+          "language": "ar",
+          "expected": [
+            "a11y-alertdialog"
+          ],
+          "domains": [
+            "design.accessibility"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "a11y-alertdialog"
+            ],
+            "ranked_at_10": [
+              "a11y-alertdialog",
+              "a11y-dialog",
+              "a11y-tabs",
+              "a11y-combobox",
+              "a11y-tooltip",
+              "a11y-error-summary",
+              "a11y-button",
+              "a11y-disclosure",
+              "a11y-listbox",
+              "a11y-carousel"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "a11y-alertdialog"
+            ],
+            "ranked_at_10": [
+              "a11y-alertdialog",
+              "a11y-dialog",
+              "a11y-tabs",
+              "a11y-error-summary",
+              "a11y-tooltip",
+              "a11y-listbox",
+              "a11y-combobox",
+              "a11y-button",
+              "a11y-disclosure",
+              "a11y-carousel"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "r10",
+          "language": "en",
+          "expected": [
+            "gfx-anisotropy"
+          ],
+          "domains": [
+            "graphics.rendering"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "gfx-anisotropy",
+              "gfx-specular"
+            ],
+            "ranked_at_10": [
+              "gfx-anisotropy",
+              "gfx-ior",
+              "gfx-specular",
+              "gfx-clearcoat",
+              "gfx-emissive-strength",
+              "gfx-dispersion",
+              "gfx-texture-transform",
+              "gfx-unlit",
+              "gfx-transmission",
+              "gfx-iridescence"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "gfx-anisotropy",
+              "gfx-specular"
+            ],
+            "ranked_at_10": [
+              "gfx-anisotropy",
+              "gfx-ior",
+              "gfx-specular",
+              "gfx-clearcoat",
+              "gfx-emissive-strength",
+              "gfx-dispersion",
+              "gfx-texture-transform",
+              "gfx-unlit",
+              "gfx-transmission",
+              "gfx-iridescence"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "r11",
+          "language": "ar",
+          "expected": [
+            "sre-etcd-backup"
+          ],
+          "domains": [
+            "infra.reliability",
+            "graphics.rendering"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "sre-etcd-backup"
+            ],
+            "ranked_at_10": [
+              "sre-etcd-backup",
+              "sre-k8s-pdb",
+              "sre-cloudflare-control-plane",
+              "gfx-volume",
+              "sre-aws-timeouts",
+              "sre-sre-cascades",
+              "gfx-dispersion",
+              "sre-quic-pto",
+              "gfx-iridescence",
+              "sre-k8s-probes"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "sre-etcd-backup"
+            ],
+            "ranked_at_10": [
+              "sre-etcd-backup",
+              "sre-k8s-pdb",
+              "sre-cloudflare-control-plane",
+              "gfx-volume",
+              "sre-aws-timeouts",
+              "sre-sre-cascades",
+              "gfx-dispersion",
+              "sre-quic-pto",
+              "sre-k8s-probes",
+              "gfx-clearcoat"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "r12",
+          "language": "en",
+          "expected": [
+            "a11y-listbox",
+            "a11y-grid"
+          ],
+          "domains": [
+            "design.accessibility",
+            "infra.reliability"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [
+              "a11y-listbox"
+            ],
+            "ranked_at_10": [
+              "a11y-listbox",
+              "a11y-combobox",
+              "a11y-grid",
+              "a11y-button",
+              "a11y-disclosure",
+              "a11y-accordion",
+              "a11y-tabs",
+              "a11y-tooltip",
+              "a11y-carousel",
+              "a11y-error-summary"
+            ],
+            "status": "ok"
+          },
+          "passage_first": {
+            "packets": [
+              "a11y-listbox"
+            ],
+            "ranked_at_10": [
+              "a11y-listbox",
+              "a11y-combobox",
+              "a11y-grid",
+              "a11y-disclosure",
+              "a11y-button",
+              "a11y-tooltip",
+              "a11y-tabs",
+              "a11y-accordion",
+              "a11y-carousel",
+              "a11y-error-summary"
+            ],
+            "status": "ok"
+          }
+        },
+        {
+          "id": "r13",
+          "language": "ar",
+          "expected": [],
+          "domains": [
+            "infra.reliability",
+            "design.accessibility"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [],
+            "ranked_at_10": [
+              "sre-k8s-pdb",
+              "a11y-tabs",
+              "sre-k8s-topology",
+              "a11y-error-summary",
+              "sre-k8s-probes",
+              "a11y-grid",
+              "sre-sre-cascades",
+              "a11y-button",
+              "sre-etcd-backup",
+              "a11y-disclosure"
+            ],
+            "status": "needs_scope"
+          },
+          "passage_first": {
+            "packets": [],
+            "ranked_at_10": [
+              "sre-k8s-pdb",
+              "a11y-tabs",
+              "sre-k8s-topology",
+              "a11y-error-summary",
+              "sre-k8s-probes",
+              "a11y-button",
+              "sre-etcd-backup",
+              "a11y-listbox",
+              "sre-cloudflare-control-plane",
+              "a11y-grid"
+            ],
+            "status": "needs_scope"
+          }
+        },
+        {
+          "id": "r14",
+          "language": "en",
+          "expected": [],
+          "domains": [
+            "graphics.rendering",
+            "infra.reliability"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [],
+            "ranked_at_10": [
+              "sre-k8s-topology",
+              "gfx-iridescence",
+              "gfx-texture-transform",
+              "sre-k8s-pdb",
+              "sre-sre-overload",
+              "sre-k8s-probes",
+              "gfx-ior",
+              "gfx-sheen",
+              "gfx-anisotropy",
+              "gfx-volume"
+            ],
+            "status": "needs_scope"
+          },
+          "passage_first": {
+            "packets": [],
+            "ranked_at_10": [
+              "gfx-texture-transform",
+              "sre-k8s-topology",
+              "gfx-iridescence",
+              "sre-k8s-pdb",
+              "gfx-ior",
+              "gfx-sheen",
+              "sre-sre-overload",
+              "sre-k8s-probes",
+              "sre-etcd-backup",
+              "gfx-anisotropy"
+            ],
+            "status": "needs_scope"
+          }
+        },
+        {
+          "id": "r15",
+          "language": "ar",
+          "expected": [],
+          "domains": [
+            "design.accessibility",
+            "infra.reliability"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [],
+            "ranked_at_10": [
+              "sre-aws-timeouts",
+              "sre-sre-cascades",
+              "sre-k8s-topology",
+              "a11y-tabs",
+              "sre-k8s-pdb",
+              "a11y-carousel",
+              "sre-quic-pto",
+              "a11y-error-summary",
+              "a11y-combobox",
+              "sre-k8s-probes"
+            ],
+            "status": "needs_scope"
+          },
+          "passage_first": {
+            "packets": [],
+            "ranked_at_10": [
+              "sre-quic-pto",
+              "sre-sre-cascades",
+              "sre-k8s-topology",
+              "a11y-tabs",
+              "sre-k8s-pdb",
+              "a11y-carousel",
+              "sre-aws-timeouts",
+              "a11y-error-summary",
+              "sre-cloudflare-control-plane",
+              "a11y-disclosure"
+            ],
+            "status": "needs_scope"
+          }
+        },
+        {
+          "id": "r16",
+          "language": "en",
+          "expected": [],
+          "domains": [],
+          "generation_by_scope": {},
+          "control": {
+            "packets": [],
+            "ranked_at_10": [],
+            "status": "no_evidence"
+          },
+          "passage_first": {
+            "packets": [],
+            "ranked_at_10": [],
+            "status": "no_evidence"
+          }
+        },
+        {
+          "id": "r17",
+          "language": "ar",
+          "expected": [],
+          "domains": [
+            "design.accessibility",
+            "infra.reliability"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [],
+            "ranked_at_10": [
+              "sre-http-cache-current-age",
+              "a11y-error-summary",
+              "sre-k8s-topology",
+              "a11y-disclosure",
+              "a11y-carousel",
+              "sre-http-retry-idempotency",
+              "sre-tls-early-data",
+              "a11y-button",
+              "sre-quic-pto",
+              "a11y-tabs"
+            ],
+            "status": "needs_scope"
+          },
+          "passage_first": {
+            "packets": [],
+            "ranked_at_10": [
+              "sre-http-cache-current-age",
+              "a11y-error-summary",
+              "sre-k8s-topology",
+              "a11y-disclosure",
+              "sre-etcd-backup",
+              "a11y-tabs",
+              "sre-quic-pto",
+              "a11y-button",
+              "sre-tls-early-data",
+              "a11y-listbox"
+            ],
+            "status": "needs_scope"
+          }
+        },
+        {
+          "id": "r18",
+          "language": "en",
+          "expected": [],
+          "domains": [
+            "infra.reliability",
+            "graphics.rendering"
+          ],
+          "generation_by_scope": {
+            "default": 1
+          },
+          "control": {
+            "packets": [],
+            "ranked_at_10": [
+              "sre-k8s-pdb",
+              "sre-sre-overload",
+              "sre-http-cache-current-age",
+              "sre-k8s-topology",
+              "gfx-iridescence",
+              "gfx-emissive-strength",
+              "gfx-volume",
+              "gfx-clearcoat",
+              "gfx-dispersion",
+              "sre-k8s-probes"
+            ],
+            "status": "needs_scope"
+          },
+          "passage_first": {
+            "packets": [],
+            "ranked_at_10": [
+              "sre-k8s-pdb",
+              "sre-sre-overload",
+              "sre-k8s-topology",
+              "sre-http-cache-current-age",
+              "gfx-iridescence",
+              "gfx-clearcoat",
+              "gfx-ior",
+              "gfx-emissive-strength",
+              "gfx-volume",
+              "sre-sre-cascades"
+            ],
+            "status": "needs_scope"
+          }
+        }
+      ]
+    }
+  }
+}

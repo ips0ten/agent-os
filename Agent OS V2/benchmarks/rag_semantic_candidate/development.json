@@ -1,0 +1,615 @@
+{
+  "split": "development",
+  "manifest_sha256": "ed626a4587a5955a07b1c79015887323a3d45786595b7e0d4b7eb9ca92998b0d",
+  "repeats": 5,
+  "environment": {
+    "python": "3.13.18",
+    "cpu_affinity": 16,
+    "libraries": {
+      "onnxruntime": "1.32.0",
+      "sqlite-vec": "0.1.9",
+      "numpy": "2.5.5",
+      "tokenizers": "0.23.3"
+    }
+  },
+  "timing_scope": "warm search, concurrency=1",
+  "metrics": {
+    "all": {
+      "control": {
+        "positive": 12,
+        "negative": 6,
+        "correct": 16,
+        "emitted": 22,
+        "wrong": 6,
+        "precision": 0.7272727272727273,
+        "covered": 12,
+        "relevant": 12,
+        "complete": 10,
+        "outside": 3
+      },
+      "semantic_facets": {
+        "positive": 12,
+        "negative": 6,
+        "correct": 15,
+        "emitted": 24,
+        "wrong": 9,
+        "precision": 0.625,
+        "covered": 12,
+        "relevant": 12,
+        "complete": 9,
+        "outside": 5
+      }
+    },
+    "ar": {
+      "control": {
+        "positive": 6,
+        "negative": 3,
+        "correct": 8,
+        "emitted": 12,
+        "wrong": 4,
+        "precision": 0.6666666666666666,
+        "covered": 6,
+        "relevant": 6,
+        "complete": 5,
+        "outside": 2
+      },
+      "semantic_facets": {
+        "positive": 6,
+        "negative": 3,
+        "correct": 7,
+        "emitted": 11,
+        "wrong": 4,
+        "precision": 0.6363636363636364,
+        "covered": 6,
+        "relevant": 6,
+        "complete": 4,
+        "outside": 3
+      }
+    },
+    "en": {
+      "control": {
+        "positive": 6,
+        "negative": 3,
+        "correct": 8,
+        "emitted": 10,
+        "wrong": 2,
+        "precision": 0.8,
+        "covered": 6,
+        "relevant": 6,
+        "complete": 5,
+        "outside": 1
+      },
+      "semantic_facets": {
+        "positive": 6,
+        "negative": 3,
+        "correct": 8,
+        "emitted": 13,
+        "wrong": 5,
+        "precision": 0.6153846153846154,
+        "covered": 6,
+        "relevant": 6,
+        "complete": 5,
+        "outside": 2
+      }
+    },
+    "all_multi": {
+      "control": {
+        "positive": 6,
+        "negative": 0,
+        "correct": 10,
+        "emitted": 10,
+        "wrong": 0,
+        "precision": 1.0,
+        "covered": 6,
+        "relevant": 6,
+        "complete": 4,
+        "outside": 0
+      },
+      "semantic_facets": {
+        "positive": 6,
+        "negative": 0,
+        "correct": 9,
+        "emitted": 9,
+        "wrong": 0,
+        "precision": 1.0,
+        "covered": 6,
+        "relevant": 6,
+        "complete": 3,
+        "outside": 0
+      }
+    },
+    "ar_multi": {
+      "control": {
+        "positive": 3,
+        "negative": 0,
+        "correct": 5,
+        "emitted": 5,
+        "wrong": 0,
+        "precision": 1.0,
+        "covered": 3,
+        "relevant": 3,
+        "complete": 2,
+        "outside": 0
+      },
+      "semantic_facets": {
+        "positive": 3,
+        "negative": 0,
+        "correct": 4,
+        "emitted": 4,
+        "wrong": 0,
+        "precision": 1.0,
+        "covered": 3,
+        "relevant": 3,
+        "complete": 1,
+        "outside": 0
+      }
+    },
+    "en_multi": {
+      "control": {
+        "positive": 3,
+        "negative": 0,
+        "correct": 5,
+        "emitted": 5,
+        "wrong": 0,
+        "precision": 1.0,
+        "covered": 3,
+        "relevant": 3,
+        "complete": 2,
+        "outside": 0
+      },
+      "semantic_facets": {
+        "positive": 3,
+        "negative": 0,
+        "correct": 5,
+        "emitted": 5,
+        "wrong": 0,
+        "precision": 1.0,
+        "covered": 3,
+        "relevant": 3,
+        "complete": 2,
+        "outside": 0
+      }
+    }
+  },
+  "timing": {
+    "control": {
+      "cycles": [
+        {
+          "p50_ms": 23.462,
+          "p95_ms": 31.097
+        },
+        {
+          "p50_ms": 21.493,
+          "p95_ms": 24.778
+        },
+        {
+          "p50_ms": 22.214,
+          "p95_ms": 27.139
+        },
+        {
+          "p50_ms": 21.558,
+          "p95_ms": 26.563
+        },
+        {
+          "p50_ms": 21.54,
+          "p95_ms": 26.541
+        }
+      ],
+      "median_p95_ms": 26.563,
+      "range_p95_ms": [
+        24.778,
+        31.097
+      ]
+    },
+    "semantic_facets": {
+      "cycles": [
+        {
+          "p50_ms": 39.687,
+          "p95_ms": 49.911
+        },
+        {
+          "p50_ms": 38.757,
+          "p95_ms": 45.592
+        },
+        {
+          "p50_ms": 37.579,
+          "p95_ms": 46.92
+        },
+        {
+          "p50_ms": 37.561,
+          "p95_ms": 47.414
+        },
+        {
+          "p50_ms": 36.788,
+          "p95_ms": 47.48
+        }
+      ],
+      "median_p95_ms": 47.414,
+      "range_p95_ms": [
+        45.592,
+        49.911
+      ]
+    }
+  },
+  "changed_pairs": 11,
+  "failures": [
+    "all:complete",
+    "all:outside",
+    "ar:complete",
+    "ar:outside",
+    "en:outside",
+    "all_multi:complete",
+    "ar_multi:complete",
+    "precision<95%",
+    "no_quality_gain"
+  ],
+  "advance": false,
+  "rows": [
+    {
+      "id": "d01",
+      "language": "ar",
+      "expected": [
+        "gfx-sheen"
+      ],
+      "status": {
+        "control": "ok",
+        "semantic_facets": "ok"
+      },
+      "control": [
+        "gfx-clearcoat",
+        "gfx-sheen"
+      ],
+      "domains": [
+        "graphics.rendering"
+      ],
+      "semantic_facets": [
+        "gfx-clearcoat",
+        "gfx-sheen"
+      ]
+    },
+    {
+      "id": "d02",
+      "language": "ar",
+      "expected": [
+        "sre-k8s-pdb"
+      ],
+      "status": {
+        "semantic_facets": "ok",
+        "control": "ok"
+      },
+      "semantic_facets": [
+        "sre-k8s-pdb"
+      ],
+      "domains": [
+        "infra.reliability"
+      ],
+      "control": [
+        "sre-k8s-pdb",
+        "sre-k8s-probes"
+      ]
+    },
+    {
+      "id": "d03",
+      "language": "ar",
+      "expected": [
+        "a11y-combobox"
+      ],
+      "status": {
+        "control": "ok",
+        "semantic_facets": "ok"
+      },
+      "control": [
+        "a11y-combobox"
+      ],
+      "domains": [
+        "design.accessibility"
+      ],
+      "semantic_facets": [
+        "a11y-combobox"
+      ]
+    },
+    {
+      "id": "d04",
+      "language": "en",
+      "expected": [
+        "gfx-texture-transform"
+      ],
+      "status": {
+        "semantic_facets": "ok",
+        "control": "ok"
+      },
+      "semantic_facets": [
+        "gfx-texture-transform",
+        "gfx-emissive-strength"
+      ],
+      "domains": [
+        "graphics.rendering",
+        "infra.reliability"
+      ],
+      "control": [
+        "gfx-texture-transform"
+      ]
+    },
+    {
+      "id": "d05",
+      "language": "en",
+      "expected": [
+        "sre-http-cache-current-age"
+      ],
+      "status": {
+        "control": "ok",
+        "semantic_facets": "ok"
+      },
+      "control": [
+        "sre-http-cache-current-age"
+      ],
+      "domains": [
+        "infra.reliability",
+        "graphics.rendering"
+      ],
+      "semantic_facets": [
+        "sre-http-retry-idempotency",
+        "sre-http-cache-current-age"
+      ]
+    },
+    {
+      "id": "d06",
+      "language": "en",
+      "expected": [
+        "a11y-carousel"
+      ],
+      "status": {
+        "semantic_facets": "ok",
+        "control": "ok"
+      },
+      "semantic_facets": [
+        "a11y-carousel"
+      ],
+      "domains": [
+        "design.accessibility"
+      ],
+      "control": [
+        "a11y-carousel",
+        "a11y-combobox"
+      ]
+    },
+    {
+      "id": "d07",
+      "language": "ar",
+      "expected": [
+        "gfx-clearcoat",
+        "gfx-volume"
+      ],
+      "status": {
+        "control": "ok",
+        "semantic_facets": "ok"
+      },
+      "control": [
+        "gfx-volume"
+      ],
+      "domains": [
+        "graphics.rendering"
+      ],
+      "semantic_facets": [
+        "gfx-volume"
+      ]
+    },
+    {
+      "id": "d08",
+      "language": "ar",
+      "expected": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "status": {
+        "semantic_facets": "ok",
+        "control": "ok"
+      },
+      "semantic_facets": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "domains": [
+        "infra.reliability"
+      ],
+      "control": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ]
+    },
+    {
+      "id": "d09",
+      "language": "ar",
+      "expected": [
+        "a11y-dialog",
+        "a11y-error-summary"
+      ],
+      "status": {
+        "control": "ok",
+        "semantic_facets": "ok"
+      },
+      "control": [
+        "a11y-dialog",
+        "a11y-error-summary"
+      ],
+      "domains": [
+        "design.accessibility"
+      ],
+      "semantic_facets": [
+        "a11y-dialog"
+      ]
+    },
+    {
+      "id": "d10",
+      "language": "en",
+      "expected": [
+        "gfx-unlit",
+        "gfx-emissive-strength"
+      ],
+      "status": {
+        "semantic_facets": "ok",
+        "control": "ok"
+      },
+      "semantic_facets": [
+        "gfx-emissive-strength"
+      ],
+      "domains": [
+        "graphics.rendering"
+      ],
+      "control": [
+        "gfx-emissive-strength"
+      ]
+    },
+    {
+      "id": "d11",
+      "language": "en",
+      "expected": [
+        "sre-k8s-probes",
+        "sre-k8s-topology"
+      ],
+      "status": {
+        "control": "ok",
+        "semantic_facets": "ok"
+      },
+      "control": [
+        "sre-k8s-topology",
+        "sre-k8s-probes"
+      ],
+      "domains": [
+        "infra.reliability",
+        "graphics.rendering"
+      ],
+      "semantic_facets": [
+        "sre-k8s-topology",
+        "sre-k8s-probes"
+      ]
+    },
+    {
+      "id": "d12",
+      "language": "en",
+      "expected": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "status": {
+        "semantic_facets": "ok",
+        "control": "ok"
+      },
+      "semantic_facets": [
+        "a11y-grid",
+        "a11y-listbox"
+      ],
+      "domains": [
+        "design.accessibility"
+      ],
+      "control": [
+        "a11y-listbox",
+        "a11y-grid"
+      ]
+    },
+    {
+      "id": "d13",
+      "language": "ar",
+      "expected": [],
+      "status": {
+        "control": "ok",
+        "semantic_facets": "ok"
+      },
+      "control": [
+        "sre-k8s-topology"
+      ],
+      "domains": [
+        "design.accessibility",
+        "infra.reliability"
+      ],
+      "semantic_facets": [
+        "sre-k8s-pdb"
+      ]
+    },
+    {
+      "id": "d14",
+      "language": "ar",
+      "expected": [],
+      "status": {
+        "semantic_facets": "ok",
+        "control": "needs_scope"
+      },
+      "semantic_facets": [
+        "gfx-iridescence"
+      ],
+      "domains": [
+        "design.accessibility",
+        "graphics.rendering"
+      ],
+      "control": []
+    },
+    {
+      "id": "d15",
+      "language": "ar",
+      "expected": [],
+      "status": {
+        "control": "ok",
+        "semantic_facets": "ok"
+      },
+      "control": [
+        "gfx-clearcoat"
+      ],
+      "domains": [
+        "graphics.rendering"
+      ],
+      "semantic_facets": [
+        "gfx-emissive-strength"
+      ]
+    },
+    {
+      "id": "d16",
+      "language": "en",
+      "expected": [],
+      "status": {
+        "semantic_facets": "needs_scope",
+        "control": "needs_scope"
+      },
+      "semantic_facets": [],
+      "domains": [
+        "graphics.rendering",
+        "infra.reliability"
+      ],
+      "control": []
+    },
+    {
+      "id": "d17",
+      "language": "en",
+      "expected": [],
+      "status": {
+        "control": "ok",
+        "semantic_facets": "ok"
+      },
+      "control": [
+        "sre-http-cache-current-age"
+      ],
+      "domains": [
+        "infra.reliability"
+      ],
+      "semantic_facets": [
+        "sre-http-cache-current-age",
+        "sre-k8s-pdb"
+      ]
+    },
+    {
+      "id": "d18",
+      "language": "en",
+      "expected": [],
+      "status": {
+        "semantic_facets": "ok",
+        "control": "no_evidence"
+      },
+      "semantic_facets": [
+        "a11y-button"
+      ],
+      "domains": [
+        "design.accessibility"
+      ],
+      "control": []
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+/home/amro/.local/share/opencode-skill-pack/superpowers/.opencode/plugins/superpowers.js

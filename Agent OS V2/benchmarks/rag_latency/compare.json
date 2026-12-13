@@ -1,0 +1,438 @@
+{
+  "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78:f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193:0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+  "runtime_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "benchmark.py": "21e5c5441ece7ba20b34421e787b6abe7bba0addeb929f2ce2ef6aebe4fbf5d3",
+    "contract.py": "07902b811e88b15b67c59114a6904f519ff42972ee9624359065579ee1d7deb9",
+    "db.py": "f355e1913aad5027c37b98a8f248c1ba5e81af69bdaa3a46752a176e8f48f6d2",
+    "diagnose_citations.py": "f4af3bd3003ee6e8aad4f4dba496fd3c2f454ed86082e47e09e1c9f70fdcf954",
+    "gate.py": "03c99c3b19f93ade4ef5d5081d76dde74da3568da89bd202df8e60e0e7a66dc5",
+    "ingest.py": "3931d582c371e6aa5f279322a3075e448be2c574c17f326d9169e0f10e3db5c7",
+    "local_llm.py": "b369479a3467a5819338f7a58e582c96d8f1df481a8a3594e32e482f20cec168",
+    "model.py": "7924f4c76344a69e0dea31bf91a7eb4ac9ff29c3411850dfb1e72552b99a22f6",
+    "query_cli.py": "bdd70509345a5737d1fbcabcbfb5413a36541ad24d1d2125f44d9c833863fbbb",
+    "retrieval.py": "8bfd997d2e7c99800c0d37da3521876541e7995bcf2602f23384d010e5f91ae5",
+    "server.py": "257cb2ea96eca8f15117ce372985f4a607982d8e0860fde09c87d91075884569",
+    "query_expert_graph.schema.json": "5214c81eceeea9e38fb1080fdebf48f7ff27bd22f38f6a0bfa5bb1039686840e"
+  },
+  "scale_rows": 20000,
+  "packages": {
+    "mcp": "1.30.0",
+    "onnxruntime": "1.32.0",
+    "sqlite-vec": "0.1.9",
+    "tokenizers": "0.23.3"
+  },
+  "python": "3.13.18",
+  "sqlite": "3.54.1",
+  "cpu_count": 16,
+  "parallel_requests": 4,
+  "samples_per_mode": 150,
+  "questions_sha256": "82f37977ec7c96053e09b49c5c08221cd5222169c51be13e9764dd219c210d2c",
+  "runs": [
+    {
+      "dataset": "scaled",
+      "db_bytes": 102719488,
+      "variant": "control",
+      "initialize_ms": 16291.376,
+      "first_ms": 52.201,
+      "stdio_ms": {
+        "fast": {
+          "p50": 86.496,
+          "p95": 157.038,
+          "max": 211.115
+        },
+        "deep": {
+          "p50": 117.747,
+          "p95": 266.469,
+          "max": 1277.052
+        }
+      },
+      "server_rss_mib": {
+        "ready": 806.1015625,
+        "after": 827.16015625,
+        "peak": 920.33984375
+      },
+      "responses": {
+        "ok": 246,
+        "needs_scope": 30,
+        "no_evidence": 24
+      },
+      "errors": 0,
+      "wire_sha256": "a06e53b993ebbb3fba55cfdf722d5f094485728a7f307c6c7742b099ffc24020",
+      "ranking_sha256": "f2a42150a64a2acc79903ed52da5df277d317398bd40fc5ca9af5427b68b700e",
+      "host_load": [
+        6.240234375,
+        4.63623046875,
+        3.341796875
+      ]
+    },
+    {
+      "dataset": "scaled",
+      "db_bytes": 102719488,
+      "variant": "limit",
+      "initialize_ms": 8284.658,
+      "first_ms": 48.243,
+      "stdio_ms": {
+        "fast": {
+          "p50": 79.123,
+          "p95": 122.622,
+          "max": 140.55
+        },
+        "deep": {
+          "p50": 86.172,
+          "p95": 123.957,
+          "max": 151.799
+        }
+      },
+      "server_rss_mib": {
+        "ready": 804.25,
+        "after": 824.375,
+        "peak": 918.8515625
+      },
+      "responses": {
+        "ok": 246,
+        "needs_scope": 30,
+        "no_evidence": 24
+      },
+      "errors": 0,
+      "wire_sha256": "a06e53b993ebbb3fba55cfdf722d5f094485728a7f307c6c7742b099ffc24020",
+      "ranking_sha256": "f2a42150a64a2acc79903ed52da5df277d317398bd40fc5ca9af5427b68b700e",
+      "host_load": [
+        6.5654296875,
+        4.80810546875,
+        3.42626953125
+      ]
+    },
+    {
+      "dataset": "scaled",
+      "db_bytes": 102719488,
+      "variant": "limit",
+      "initialize_ms": 6740.079,
+      "first_ms": 48.333,
+      "stdio_ms": {
+        "fast": {
+          "p50": 79.581,
+          "p95": 123.514,
+          "max": 143.369
+        },
+        "deep": {
+          "p50": 91.353,
+          "p95": 156.364,
+          "max": 212.595
+        }
+      },
+      "server_rss_mib": {
+        "ready": 803.9609375,
+        "after": 823.8671875,
+        "peak": 919.03515625
+      },
+      "responses": {
+        "ok": 246,
+        "needs_scope": 30,
+        "no_evidence": 24
+      },
+      "errors": 0,
+      "wire_sha256": "a06e53b993ebbb3fba55cfdf722d5f094485728a7f307c6c7742b099ffc24020",
+      "ranking_sha256": "f2a42150a64a2acc79903ed52da5df277d317398bd40fc5ca9af5427b68b700e",
+      "host_load": [
+        6.70458984375,
+        4.91796875,
+        3.484375
+      ]
+    },
+    {
+      "dataset": "scaled",
+      "db_bytes": 102719488,
+      "variant": "control",
+      "initialize_ms": 6747.526,
+      "first_ms": 46.349,
+      "stdio_ms": {
+        "fast": {
+          "p50": 81.857,
+          "p95": 143.233,
+          "max": 179.929
+        },
+        "deep": {
+          "p50": 88.182,
+          "p95": 156.359,
+          "max": 183.571
+        }
+      },
+      "server_rss_mib": {
+        "ready": 803.4140625,
+        "after": 826.63671875,
+        "peak": 919.01171875
+      },
+      "responses": {
+        "ok": 246,
+        "needs_scope": 30,
+        "no_evidence": 24
+      },
+      "errors": 0,
+      "wire_sha256": "a06e53b993ebbb3fba55cfdf722d5f094485728a7f307c6c7742b099ffc24020",
+      "ranking_sha256": "f2a42150a64a2acc79903ed52da5df277d317398bd40fc5ca9af5427b68b700e",
+      "host_load": [
+        6.39697265625,
+        4.95751953125,
+        3.52783203125
+      ]
+    },
+    {
+      "dataset": "scaled",
+      "db_bytes": 102719488,
+      "variant": "control",
+      "initialize_ms": 6928.292,
+      "first_ms": 45.429,
+      "stdio_ms": {
+        "fast": {
+          "p50": 86.006,
+          "p95": 156.941,
+          "max": 226.637
+        },
+        "deep": {
+          "p50": 90.167,
+          "p95": 154.528,
+          "max": 225.547
+        }
+      },
+      "server_rss_mib": {
+        "ready": 804.015625,
+        "after": 820.88671875,
+        "peak": 919.015625
+      },
+      "responses": {
+        "ok": 246,
+        "needs_scope": 30,
+        "no_evidence": 24
+      },
+      "errors": 0,
+      "wire_sha256": "a06e53b993ebbb3fba55cfdf722d5f094485728a7f307c6c7742b099ffc24020",
+      "ranking_sha256": "f2a42150a64a2acc79903ed52da5df277d317398bd40fc5ca9af5427b68b700e",
+      "host_load": [
+        6.4130859375,
+        5.0263671875,
+        3.5732421875
+      ]
+    },
+    {
+      "dataset": "scaled",
+      "db_bytes": 102719488,
+      "variant": "limit",
+      "initialize_ms": 7201.199,
+      "first_ms": 55.341,
+      "stdio_ms": {
+        "fast": {
+          "p50": 78.345,
+          "p95": 118.123,
+          "max": 145.965
+        },
+        "deep": {
+          "p50": 85.653,
+          "p95": 127.125,
+          "max": 150.065
+        }
+      },
+      "server_rss_mib": {
+        "ready": 804.28125,
+        "after": 824.30078125,
+        "peak": 919.21484375
+      },
+      "responses": {
+        "ok": 246,
+        "needs_scope": 30,
+        "no_evidence": 24
+      },
+      "errors": 0,
+      "wire_sha256": "a06e53b993ebbb3fba55cfdf722d5f094485728a7f307c6c7742b099ffc24020",
+      "ranking_sha256": "f2a42150a64a2acc79903ed52da5df277d317398bd40fc5ca9af5427b68b700e",
+      "host_load": [
+        6.72802734375,
+        5.15771484375,
+        3.6396484375
+      ]
+    },
+    {
+      "dataset": "scaled",
+      "db_bytes": 102719488,
+      "variant": "limit",
+      "initialize_ms": 6531.578,
+      "first_ms": 51.821,
+      "stdio_ms": {
+        "fast": {
+          "p50": 79.295,
+          "p95": 120.325,
+          "max": 162.411
+        },
+        "deep": {
+          "p50": 85.027,
+          "p95": 131.11,
+          "max": 154.698
+        }
+      },
+      "server_rss_mib": {
+        "ready": 803.27734375,
+        "after": 823.34765625,
+        "peak": 919.0
+      },
+      "responses": {
+        "ok": 246,
+        "needs_scope": 30,
+        "no_evidence": 24
+      },
+      "errors": 0,
+      "wire_sha256": "a06e53b993ebbb3fba55cfdf722d5f094485728a7f307c6c7742b099ffc24020",
+      "ranking_sha256": "f2a42150a64a2acc79903ed52da5df277d317398bd40fc5ca9af5427b68b700e",
+      "host_load": [
+        6.86865234375,
+        5.26513671875,
+        3.69921875
+      ]
+    },
+    {
+      "dataset": "scaled",
+      "db_bytes": 102719488,
+      "variant": "control",
+      "initialize_ms": 6349.938,
+      "first_ms": 48.908,
+      "stdio_ms": {
+        "fast": {
+          "p50": 79.352,
+          "p95": 141.733,
+          "max": 194.114
+        },
+        "deep": {
+          "p50": 89.913,
+          "p95": 164.412,
+          "max": 325.819
+        }
+      },
+      "server_rss_mib": {
+        "ready": 803.203125,
+        "after": 826.515625,
+        "peak": 919.31640625
+      },
+      "responses": {
+        "ok": 246,
+        "needs_scope": 30,
+        "no_evidence": 24
+      },
+      "errors": 0,
+      "wire_sha256": "a06e53b993ebbb3fba55cfdf722d5f094485728a7f307c6c7742b099ffc24020",
+      "ranking_sha256": "f2a42150a64a2acc79903ed52da5df277d317398bd40fc5ca9af5427b68b700e",
+      "host_load": [
+        6.54736328125,
+        5.29638671875,
+        3.744140625
+      ]
+    },
+    {
+      "dataset": "scaled",
+      "db_bytes": 102719488,
+      "variant": "control",
+      "initialize_ms": 7141.02,
+      "first_ms": 49.698,
+      "stdio_ms": {
+        "fast": {
+          "p50": 99.764,
+          "p95": 200.651,
+          "max": 280.322
+        },
+        "deep": {
+          "p50": 99.597,
+          "p95": 185.349,
+          "max": 255.472
+        }
+      },
+      "server_rss_mib": {
+        "ready": 804.16015625,
+        "after": 827.21484375,
+        "peak": 918.99609375
+      },
+      "responses": {
+        "ok": 246,
+        "needs_scope": 30,
+        "no_evidence": 24
+      },
+      "errors": 0,
+      "wire_sha256": "a06e53b993ebbb3fba55cfdf722d5f094485728a7f307c6c7742b099ffc24020",
+      "ranking_sha256": "f2a42150a64a2acc79903ed52da5df277d317398bd40fc5ca9af5427b68b700e",
+      "host_load": [
+        7.05908203125,
+        5.46337890625,
+        3.8232421875
+      ]
+    },
+    {
+      "dataset": "scaled",
+      "db_bytes": 102719488,
+      "variant": "limit",
+      "initialize_ms": 9887.899,
+      "first_ms": 93.34,
+      "stdio_ms": {
+        "fast": {
+          "p50": 122.213,
+          "p95": 191.341,
+          "max": 226.17
+        },
+        "deep": {
+          "p50": 101.042,
+          "p95": 145.004,
+          "max": 169.822
+        }
+      },
+      "server_rss_mib": {
+        "ready": 802.02734375,
+        "after": 822.53125,
+        "peak": 916.4921875
+      },
+      "responses": {
+        "ok": 246,
+        "needs_scope": 30,
+        "no_evidence": 24
+      },
+      "errors": 0,
+      "wire_sha256": "a06e53b993ebbb3fba55cfdf722d5f094485728a7f307c6c7742b099ffc24020",
+      "ranking_sha256": "f2a42150a64a2acc79903ed52da5df277d317398bd40fc5ca9af5427b68b700e",
+      "host_load": [
+        7.6396484375,
+        5.73193359375,
+        3.9560546875
+      ]
+    }
+  ],
+  "comparison": {
+    "same_wire_and_rank": true,
+    "repeats_per_arm": {
+      "control": 5,
+      "limit": 5
+    },
+    "fast": {
+      "control": {
+        "median_p95_ms": 156.941,
+        "min_p95_ms": 141.733,
+        "max_p95_ms": 200.651
+      },
+      "limit": {
+        "median_p95_ms": 122.622,
+        "min_p95_ms": 118.123,
+        "max_p95_ms": 191.341
+      },
+      "limit_every_run_within_budget": false,
+      "nonoverlapping_improvement": false
+    },
+    "deep": {
+      "control": {
+        "median_p95_ms": 164.412,
+        "min_p95_ms": 154.528,
+        "max_p95_ms": 266.469
+      },
+      "limit": {
+        "median_p95_ms": 131.11,
+        "min_p95_ms": 123.957,
+        "max_p95_ms": 156.364
+      },
+      "limit_every_run_within_budget": true,
+      "nonoverlapping_improvement": false
+    }
+  }
+}

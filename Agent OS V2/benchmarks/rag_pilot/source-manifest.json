@@ -1,0 +1,134 @@
+[
+  {
+    "id": "gfx-transform",
+    "domain": "graphics.rendering",
+    "repository": "KhronosGroup/glTF",
+    "revision": "5fee79829eb718a9a62c5913de82ef0b02f81f05",
+    "path": "extensions/2.0/Khronos/KHR_texture_transform/README.md",
+    "bytes": 8117,
+    "file": "gfx-transform.md",
+    "uri": "https://github.com/KhronosGroup/glTF/blob/5fee79829eb718a9a62c5913de82ef0b02f81f05/extensions/2.0/Khronos/KHR_texture_transform/README.md",
+    "sha256": "5ed0fcd4ddbd98a096985e15b143b5e8031489c16f290a9870acff42e7f71333"
+  },
+  {
+    "id": "gfx-emissive",
+    "domain": "graphics.rendering",
+    "repository": "KhronosGroup/glTF",
+    "revision": "5fee79829eb718a9a62c5913de82ef0b02f81f05",
+    "path": "extensions/2.0/Khronos/KHR_materials_emissive_strength/README.md",
+    "bytes": 7876,
+    "file": "gfx-emissive.md",
+    "uri": "https://github.com/KhronosGroup/glTF/blob/5fee79829eb718a9a62c5913de82ef0b02f81f05/extensions/2.0/Khronos/KHR_materials_emissive_strength/README.md",
+    "sha256": "9612a316d0713bcceb1122119748feb933d5c2c5acb0555d2e850e84dcbc868e"
+  },
+  {
+    "id": "gfx-variants",
+    "domain": "graphics.rendering",
+    "repository": "KhronosGroup/glTF",
+    "revision": "5fee79829eb718a9a62c5913de82ef0b02f81f05",
+    "path": "extensions/2.0/Khronos/KHR_materials_variants/README.md",
+    "bytes": 10372,
+    "file": "gfx-variants.md",
+    "uri": "https://github.com/KhronosGroup/glTF/blob/5fee79829eb718a9a62c5913de82ef0b02f81f05/extensions/2.0/Khronos/KHR_materials_variants/README.md",
+    "sha256": "10a7e92e802a77ab608e070b296fcce3c84290bcb5a4e46b7920aa67f3803f7d"
+  },
+  {
+    "id": "gfx-basisu",
+    "domain": "graphics.rendering",
+    "repository": "KhronosGroup/glTF",
+    "revision": "5fee79829eb718a9a62c5913de82ef0b02f81f05",
+    "path": "extensions/2.0/Khronos/KHR_texture_basisu/README.md",
+    "bytes": 12510,
+    "file": "gfx-basisu.md",
+    "uri": "https://github.com/KhronosGroup/glTF/blob/5fee79829eb718a9a62c5913de82ef0b02f81f05/extensions/2.0/Khronos/KHR_texture_basisu/README.md",
+    "sha256": "6f6d0767b95a8ac4f197c9394a28e8d4c71a2ff3ced2c4fd9357ed1c869b83a6"
+  },
+  {
+    "id": "infra-probes",
+    "domain": "infra.reliability",
+    "repository": "kubernetes/website",
+    "revision": "cc19388ff745f6e1c5e887d228308c10290fcb22",
+    "path": "content/en/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+    "bytes": 14823,
+    "file": "infra-probes.md",
+    "uri": "https://github.com/kubernetes/website/blob/cc19388ff745f6e1c5e887d228308c10290fcb22/content/en/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+    "sha256": "bf80ca8ec4ffa9c71c06a11c515dcb34f18132b4cbe52896b5acd9b5989c6c0c"
+  },
+  {
+    "id": "infra-spread",
+    "domain": "infra.reliability",
+    "repository": "kubernetes/website",
+    "revision": "cc19388ff745f6e1c5e887d228308c10290fcb22",
+    "path": "content/en/docs/concepts/scheduling-eviction/topology-spread-constraints.md",
+    "bytes": 29022,
+    "file": "infra-spread.md",
+    "uri": "https://github.com/kubernetes/website/blob/cc19388ff745f6e1c5e887d228308c10290fcb22/content/en/docs/concepts/scheduling-eviction/topology-spread-constraints.md",
+    "sha256": "4efffa8a1aa5651cc192886fdba74b4adedbb3d45c01d67cace78f0a7afa5dad"
+  },
+  {
+    "id": "infra-eviction",
+    "domain": "infra.reliability",
+    "repository": "kubernetes/website",
+    "revision": "cc19388ff745f6e1c5e887d228308c10290fcb22",
+    "path": "content/en/docs/concepts/scheduling-eviction/node-pressure-eviction.md",
+    "bytes": 28931,
+    "file": "infra-eviction.md",
+    "uri": "https://github.com/kubernetes/website/blob/cc19388ff745f6e1c5e887d228308c10290fcb22/content/en/docs/concepts/scheduling-eviction/node-pressure-eviction.md",
+    "sha256": "0771ea3411d7b14120c6fbad5c3ba3f439433dfc9d5cba8b88a58fccae8260f9"
+  },
+  {
+    "id": "infra-statefulset",
+    "domain": "infra.reliability",
+    "repository": "kubernetes/website",
+    "revision": "cc19388ff745f6e1c5e887d228308c10290fcb22",
+    "path": "content/en/docs/concepts/workloads/controllers/statefulset.md",
+    "bytes": 27423,
+    "file": "infra-statefulset.md",
+    "uri": "https://github.com/kubernetes/website/blob/cc19388ff745f6e1c5e887d228308c10290fcb22/content/en/docs/concepts/workloads/controllers/statefulset.md",
+    "sha256": "118ca6bb4a1d290fb72142a72b93c38e164563f4112b8e2a1db207daefe630c9"
+  },
+  {
+    "id": "a11y-listbox",
+    "domain": "design.accessibility",
+    "repository": "w3c/aria-practices",
+    "revision": "58ad8278dcda846ba4c47781a0886cab6392ddad",
+    "path": "content/patterns/listbox/listbox-pattern.html",
+    "bytes": 20289,
+    "file": "a11y-listbox.html",
+    "uri": "https://github.com/w3c/aria-practices/blob/58ad8278dcda846ba4c47781a0886cab6392ddad/content/patterns/listbox/listbox-pattern.html",
+    "sha256": "291221ce08796169162804ca35d3f20d51bb34eec5a3e7b705e3a2eeb6e024f0"
+  },
+  {
+    "id": "a11y-dialog",
+    "domain": "design.accessibility",
+    "repository": "w3c/aria-practices",
+    "revision": "58ad8278dcda846ba4c47781a0886cab6392ddad",
+    "path": "content/patterns/dialog-modal/dialog-modal-pattern.html",
+    "bytes": 11000,
+    "file": "a11y-dialog.html",
+    "uri": "https://github.com/w3c/aria-practices/blob/58ad8278dcda846ba4c47781a0886cab6392ddad/content/patterns/dialog-modal/dialog-modal-pattern.html",
+    "sha256": "14ce04000352a8d8ee6cf2ec4419e1cf28a8d6648736a1cf6653d38bc24099e3"
+  },
+  {
+    "id": "a11y-checkbox",
+    "domain": "design.accessibility",
+    "repository": "w3c/aria-practices",
+    "revision": "58ad8278dcda846ba4c47781a0886cab6392ddad",
+    "path": "content/patterns/checkbox/checkbox-pattern.html",
+    "bytes": 5384,
+    "file": "a11y-checkbox.html",
+    "uri": "https://github.com/w3c/aria-practices/blob/58ad8278dcda846ba4c47781a0886cab6392ddad/content/patterns/checkbox/checkbox-pattern.html",
+    "sha256": "d001a8dea1b4362f563389c239c5d567bfa281b9a107b5543b5cc9758cf8c018"
+  },
+  {
+    "id": "a11y-spinbutton",
+    "domain": "design.accessibility",
+    "repository": "w3c/aria-practices",
+    "revision": "58ad8278dcda846ba4c47781a0886cab6392ddad",
+    "path": "content/patterns/spinbutton/spinbutton-pattern.html",
+    "bytes": 6848,
+    "file": "a11y-spinbutton.html",
+    "uri": "https://github.com/w3c/aria-practices/blob/58ad8278dcda846ba4c47781a0886cab6392ddad/content/patterns/spinbutton/spinbutton-pattern.html",
+    "sha256": "f693bb865eac29549a3e9c1cc09ec2689bd02f47375585ec1e4b092b635cd4cf"
+  }
+]

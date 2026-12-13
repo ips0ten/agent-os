@@ -1,0 +1,25 @@
+{
+  "plan_id": "field-visits-app-1.4",
+  "platforms": ["android", "ios"],
+  "features": [
+    {
+      "name": "visit_form",
+      "offline_policy": "read from local store first, queue writes with operation_id, sync incrementally",
+      "conflict_policy": "keep_both_versions_for_user_resolution"
+    },
+    {
+      "name": "photo_attach",
+      "offline_policy": "store locally, enqueue upload with operation_id",
+      "conflict_policy": "server_version_wins_after_user_confirmation"
+    }
+  ],
+  "device_matrix": [
+    {"platform": "android", "os": "14", "build": "1.4.0", "device": "Pixel 8", "rtl_ar": "pass", "ltr_en": "pass", "notifications": "granted", "background_return": "pass"},
+    {"platform": "ios", "os": "17.4", "build": "1.4.0", "device": "iPhone 15", "rtl_ar": "pass", "ltr_en": "pass", "notifications": "granted", "background_return": "pass"}
+  ],
+  "artifacts": {
+    "android_aab": {"name": "app-release.aab", "sha256": "abc123", "uploaded": false},
+    "ios_archive": {"name": "Runner.xcarchive", "uploaded": false}
+  },
+  "store_upload": false
+}

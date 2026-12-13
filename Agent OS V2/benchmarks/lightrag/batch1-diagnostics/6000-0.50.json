@@ -1,0 +1,82 @@
+{
+  "corpus_units": 285,
+  "holdout_questions": 160,
+  "sqlite_fts5_baseline": {
+    "metrics": {
+      "question_count": 160,
+      "positive_count": 125,
+      "trivia_count": 35,
+      "recall_at_10": 0.832,
+      "domain_accuracy": 0.84,
+      "general_leakage": 0.4857,
+      "fast_p95_ms": 0.15,
+      "deep_p95_ms": 0.15,
+      "coverage_regressed": null,
+      "top1_source_match": 0.9717,
+      "citation_accuracy": null
+    },
+    "stage_b": {
+      "accepted": false,
+      "failures": [
+        "لا توجد أحكام على صحة الاقتباسات؛ تطابق المصدر وحده غير كافٍ",
+        "Recall@10 أقل من 85%",
+        "دقة المجال أقل من 95%",
+        "تسرب المعرفة العامة يتجاوز 2%"
+      ]
+    }
+  },
+  "lightrag_qwen3_0_6b": {
+    "cosine_threshold": 0.5,
+    "fast_hybrid": {
+      "metrics": {
+        "question_count": 160,
+        "positive_count": 125,
+        "trivia_count": 35,
+        "recall_at_10": 0.832,
+        "recall_ar": 0.7231,
+        "recall_en": 0.95,
+        "domain_accuracy": 0.864,
+        "general_leakage": 0.0857,
+        "fast_p95_ms": 94.4,
+        "deep_p95_ms": 93.2,
+        "coverage_regressed": false,
+        "top1_source_match": 0.9266,
+        "citation_accuracy": null
+      },
+      "stage_b": {
+        "accepted": false,
+        "failures": [
+          "لا توجد أحكام على صحة الاقتباسات؛ تطابق المصدر وحده غير كافٍ",
+          "Recall@10 أقل من 85%",
+          "دقة المجال أقل من 95%",
+          "تسرب المعرفة العامة يتجاوز 2%"
+        ]
+      }
+    },
+    "deep_mix": {
+      "metrics": {
+        "question_count": 160,
+        "positive_count": 125,
+        "trivia_count": 35,
+        "recall_at_10": 0.976,
+        "recall_ar": 0.9538,
+        "recall_en": 1.0,
+        "domain_accuracy": 0.976,
+        "general_leakage": 0.0857,
+        "fast_p95_ms": 94.4,
+        "deep_p95_ms": 93.2,
+        "coverage_regressed": false,
+        "top1_source_match": 0.959,
+        "citation_accuracy": null
+      },
+      "stage_b": {
+        "accepted": false,
+        "failures": [
+          "لا توجد أحكام على صحة الاقتباسات؛ تطابق المصدر وحده غير كافٍ",
+          "تسرب المعرفة العامة يتجاوز 2%"
+        ]
+      }
+    }
+  },
+  "max_total_tokens": 6000
+}

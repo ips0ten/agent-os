@@ -1,0 +1,1121 @@
+{
+  "hashes": {
+    ".expert-graph/knowledge.sqlite": "9d669d18fb4ff879d0d21bb7285792f7412c0f098723c1c6cb1f6e001cfdd509",
+    "expert_graph/data/questions.jsonl": "85c686f468f1a9ee0830d8cf80c3416502bb2bb08c04170b15e0fd42fd55ae99",
+    "expert_graph/data/seed.jsonl": "02a6ee4ca37c0690d88108fff135de187849a3740ce99f7cb1619022587d354d",
+    ".ai/rag-audit/CITATION-MISMATCHES.json": "4e560c9284fb838fbeb2e84ea95dbc740e9f839a69cc11b10ede04b97f0f6008",
+    "expert_graph/retrieval.py": "5840aff0f611134a29d18680cbbfea1e078cd7861d16c601f7d2a013bcc4db2e",
+    "expert_graph/benchmark.py": "21ee3b18c3305df5b47d37ae5f73da4fcbff862333b9a75798d521014bc21712"
+  },
+  "totals": {
+    "questions": 150,
+    "packets": 135,
+    "wrong_packets": 21,
+    "wrong_questions": 19,
+    "negative": 24,
+    "negative_accepted": 3
+  },
+  "controls": {
+    "a11y-listbox-02": "a11y-accordion-01",
+    "a11y-tabs-01": "a11y-tabs-03",
+    "gfx-anisotropy-02": "gfx-clearcoat-01",
+    "gfx-clearcoat-03": "gfx-clearcoat-01",
+    "gfx-dispersion-03": "gfx-dispersion-01",
+    "gfx-sheen-01": "gfx-sheen-03",
+    "gfx-unlit-02": "gfx-clearcoat-01",
+    "multi-03": "multi-01",
+    "multi-04": "multi-06",
+    "multi-05": "multi-01",
+    "multi-11": "multi-07",
+    "multi-14": "multi-16",
+    "multi-15": "multi-13",
+    "multi-17": "multi-13",
+    "sre-k8s-pdb-01": "sre-k8s-pdb-03",
+    "sre-sre-overload-03": "sre-aws-timeouts-02"
+  },
+  "rows": [
+    {
+      "id": "a11y-accordion-01",
+      "language": "ar",
+      "mode": "fast",
+      "expected": [
+        "a11y-accordion"
+      ],
+      "expected_domains": [
+        "design.accessibility"
+      ],
+      "domains": [
+        "design.accessibility"
+      ],
+      "status": "ok",
+      "ranks": {
+        "a11y-accordion": 1
+      },
+      "candidate_count": 12,
+      "top10": [
+        "a11y-accordion",
+        "a11y-disclosure",
+        "a11y-listbox",
+        "a11y-carousel",
+        "a11y-dialog",
+        "a11y-button",
+        "a11y-alertdialog",
+        "a11y-combobox",
+        "a11y-error-summary",
+        "a11y-grid"
+      ],
+      "packets": [
+        "a11y-accordion"
+      ]
+    },
+    {
+      "id": "a11y-listbox-02",
+      "language": "ar",
+      "mode": "fast",
+      "expected": [
+        "a11y-listbox"
+      ],
+      "expected_domains": [
+        "design.accessibility"
+      ],
+      "domains": [
+        "design.accessibility"
+      ],
+      "status": "ok",
+      "ranks": {
+        "a11y-listbox": 2
+      },
+      "candidate_count": 12,
+      "top10": [
+        "a11y-combobox",
+        "a11y-listbox",
+        "a11y-error-summary",
+        "a11y-grid",
+        "a11y-accordion",
+        "a11y-dialog",
+        "a11y-carousel",
+        "a11y-tooltip",
+        "a11y-disclosure",
+        "a11y-button"
+      ],
+      "packets": [
+        "a11y-combobox"
+      ]
+    },
+    {
+      "id": "a11y-tabs-01",
+      "language": "en",
+      "mode": "fast",
+      "expected": [
+        "a11y-tabs"
+      ],
+      "expected_domains": [
+        "design.accessibility"
+      ],
+      "domains": [
+        "design.accessibility"
+      ],
+      "status": "ok",
+      "ranks": {
+        "a11y-tabs": 3
+      },
+      "candidate_count": 12,
+      "top10": [
+        "a11y-combobox",
+        "a11y-grid",
+        "a11y-tabs",
+        "a11y-button",
+        "a11y-tooltip",
+        "a11y-disclosure",
+        "a11y-carousel",
+        "a11y-accordion",
+        "a11y-dialog",
+        "a11y-error-summary"
+      ],
+      "packets": [
+        "a11y-combobox"
+      ]
+    },
+    {
+      "id": "a11y-tabs-03",
+      "language": "en",
+      "mode": "fast",
+      "expected": [
+        "a11y-tabs"
+      ],
+      "expected_domains": [
+        "design.accessibility"
+      ],
+      "domains": [
+        "design.accessibility",
+        "infra.reliability"
+      ],
+      "status": "ok",
+      "ranks": {
+        "a11y-tabs": 1
+      },
+      "candidate_count": 24,
+      "top10": [
+        "a11y-tabs",
+        "sre-http-retry-idempotency",
+        "sre-sre-overload",
+        "a11y-carousel",
+        "a11y-button",
+        "a11y-grid",
+        "sre-tls-early-data",
+        "a11y-combobox",
+        "sre-quic-pto",
+        "a11y-tooltip"
+      ],
+      "packets": [
+        "a11y-tabs"
+      ]
+    },
+    {
+      "id": "gfx-anisotropy-02",
+      "language": "ar",
+      "mode": "fast",
+      "expected": [
+        "gfx-anisotropy"
+      ],
+      "expected_domains": [
+        "graphics.rendering"
+      ],
+      "domains": [
+        "graphics.rendering"
+      ],
+      "status": "ok",
+      "ranks": {
+        "gfx-anisotropy": 3
+      },
+      "candidate_count": 12,
+      "top10": [
+        "gfx-specular",
+        "gfx-clearcoat",
+        "gfx-anisotropy",
+        "gfx-emissive-strength",
+        "gfx-dispersion",
+        "gfx-ior",
+        "gfx-iridescence",
+        "gfx-transmission",
+        "gfx-sheen",
+        "gfx-volume"
+      ],
+      "packets": [
+        "gfx-specular"
+      ]
+    },
+    {
+      "id": "gfx-clearcoat-01",
+      "language": "ar",
+      "mode": "fast",
+      "expected": [
+        "gfx-clearcoat"
+      ],
+      "expected_domains": [
+        "graphics.rendering"
+      ],
+      "domains": [
+        "graphics.rendering"
+      ],
+      "status": "ok",
+      "ranks": {
+        "gfx-clearcoat": 1
+      },
+      "candidate_count": 12,
+      "top10": [
+        "gfx-clearcoat",
+        "gfx-specular",
+        "gfx-sheen",
+        "gfx-emissive-strength",
+        "gfx-dispersion",
+        "gfx-ior",
+        "gfx-iridescence",
+        "gfx-volume",
+        "gfx-transmission",
+        "gfx-unlit"
+      ],
+      "packets": [
+        "gfx-clearcoat"
+      ]
+    },
+    {
+      "id": "gfx-clearcoat-03",
+      "language": "ar",
+      "mode": "fast",
+      "expected": [
+        "gfx-clearcoat"
+      ],
+      "expected_domains": [
+        "graphics.rendering"
+      ],
+      "domains": [
+        "graphics.rendering",
+        "infra.reliability"
+      ],
+      "status": "ok",
+      "ranks": {
+        "gfx-clearcoat": 5
+      },
+      "candidate_count": 24,
+      "top10": [
+        "sre-k8s-pdb",
+        "gfx-specular",
+        "gfx-ior",
+        "gfx-transmission",
+        "gfx-clearcoat",
+        "sre-etcd-backup",
+        "gfx-unlit",
+        "gfx-dispersion",
+        "sre-http-retry-idempotency",
+        "gfx-anisotropy"
+      ],
+      "packets": [
+        "sre-k8s-pdb"
+      ]
+    },
+    {
+      "id": "gfx-dispersion-01",
+      "language": "ar",
+      "mode": "fast",
+      "expected": [
+        "gfx-dispersion"
+      ],
+      "expected_domains": [
+        "graphics.rendering"
+      ],
+      "domains": [
+        "design.accessibility",
+        "graphics.rendering"
+      ],
+      "status": "ok",
+      "ranks": {
+        "gfx-dispersion": 1
+      },
+      "candidate_count": 24,
+      "top10": [
+        "gfx-dispersion",
+        "a11y-disclosure",
+        "gfx-ior",
+        "a11y-accordion",
+        "a11y-dialog",
+        "gfx-unlit",
+        "a11y-listbox",
+        "gfx-volume",
+        "a11y-tabs",
+        "gfx-specular"
+      ],
+      "packets": [
+        "gfx-dispersion"
+      ]
+    },
+    {
+      "id": "gfx-dispersion-03",
+      "language": "ar",
+      "mode": "fast",
+      "expected": [
+        "gfx-dispersion"
+      ],
+      "expected_domains": [
+        "graphics.rendering"
+      ],
+      "domains": [
+        "graphics.rendering"
+      ],
+      "status": "ok",
+      "ranks": {
+        "gfx-dispersion": 2
+      },
+      "candidate_count": 12,
+      "top10": [
+        "gfx-ior",
+        "gfx-dispersion",
+        "gfx-emissive-strength",
+        "gfx-transmission",
+        "gfx-clearcoat",
+        "gfx-specular",
+        "gfx-volume",
+        "gfx-iridescence",
+        "gfx-anisotropy",
+        "gfx-texture-transform"
+      ],
+      "packets": [
+        "gfx-ior"
+      ]
+    },
+    {
+      "id": "gfx-sheen-01",
+      "language": "ar",
+      "mode": "fast",
+      "expected": [
+        "gfx-sheen"
+      ],
+      "expected_domains": [
+        "graphics.rendering"
+      ],
+      "domains": [
+        "graphics.rendering"
+      ],
+      "status": "ok",
+      "ranks": {
+        "gfx-sheen": 7
+      },
+      "candidate_count": 12,
+      "top10": [
+        "gfx-specular",
+        "gfx-ior",
+        "gfx-transmission",
+        "gfx-emissive-strength",
+        "gfx-clearcoat",
+        "gfx-dispersion",
+        "gfx-sheen",
+        "gfx-iridescence",
+        "gfx-volume",
+        "gfx-anisotropy"
+      ],
+      "packets": [
+        "gfx-specular"
+      ]
+    },
+    {
+      "id": "gfx-sheen-03",
+      "language": "ar",
+      "mode": "fast",
+      "expected": [
+        "gfx-sheen"
+      ],
+      "expected_domains": [
+        "graphics.rendering"
+      ],
+      "domains": [
+        "graphics.rendering"
+      ],
+      "status": "ok",
+      "ranks": {
+        "gfx-sheen": 1
+      },
+      "candidate_count": 12,
+      "top10": [
+        "gfx-sheen",
+        "gfx-transmission",
+        "gfx-volume",
+        "gfx-iridescence",
+        "gfx-clearcoat",
+        "gfx-unlit",
+        "gfx-anisotropy",
+        "gfx-specular",
+        "gfx-ior",
+        "gfx-emissive-strength"
+      ],
+      "packets": [
+        "gfx-sheen"
+      ]
+    },
+    {
+      "id": "gfx-unlit-02",
+      "language": "ar",
+      "mode": "fast",
+      "expected": [
+        "gfx-unlit"
+      ],
+      "expected_domains": [
+        "graphics.rendering"
+      ],
+      "domains": [
+        "graphics.rendering"
+      ],
+      "status": "ok",
+      "ranks": {
+        "gfx-unlit": 3
+      },
+      "candidate_count": 12,
+      "top10": [
+        "gfx-clearcoat",
+        "gfx-emissive-strength",
+        "gfx-unlit",
+        "gfx-transmission",
+        "gfx-specular",
+        "gfx-dispersion",
+        "gfx-anisotropy",
+        "gfx-sheen",
+        "gfx-ior",
+        "gfx-iridescence"
+      ],
+      "packets": [
+        "gfx-clearcoat"
+      ]
+    },
+    {
+      "id": "multi-01",
+      "language": "ar",
+      "mode": "deep",
+      "expected": [
+        "gfx-clearcoat",
+        "gfx-specular"
+      ],
+      "expected_domains": [
+        "graphics.rendering"
+      ],
+      "domains": [
+        "graphics.rendering"
+      ],
+      "status": "ok",
+      "ranks": {
+        "gfx-clearcoat": 3,
+        "gfx-specular": 1
+      },
+      "candidate_count": 12,
+      "top10": [
+        "gfx-specular",
+        "gfx-ior",
+        "gfx-clearcoat",
+        "gfx-transmission",
+        "gfx-dispersion",
+        "gfx-sheen",
+        "gfx-unlit",
+        "gfx-anisotropy",
+        "gfx-volume",
+        "gfx-iridescence"
+      ],
+      "packets": [
+        "gfx-specular",
+        "gfx-clearcoat"
+      ]
+    },
+    {
+      "id": "multi-03",
+      "language": "ar",
+      "mode": "deep",
+      "expected": [
+        "gfx-ior",
+        "gfx-dispersion"
+      ],
+      "expected_domains": [
+        "graphics.rendering"
+      ],
+      "domains": [
+        "graphics.rendering"
+      ],
+      "status": "ok",
+      "ranks": {
+        "gfx-ior": 4,
+        "gfx-dispersion": 6
+      },
+      "candidate_count": 12,
+      "top10": [
+        "gfx-clearcoat",
+        "gfx-iridescence",
+        "gfx-emissive-strength",
+        "gfx-ior",
+        "gfx-specular",
+        "gfx-dispersion",
+        "gfx-sheen",
+        "gfx-volume",
+        "gfx-anisotropy",
+        "gfx-unlit"
+      ],
+      "packets": [
+        "gfx-clearcoat"
+      ]
+    },
+    {
+      "id": "multi-04",
+      "language": "en",
+      "mode": "deep",
+      "expected": [
+        "gfx-anisotropy",
+        "gfx-sheen"
+      ],
+      "expected_domains": [
+        "graphics.rendering"
+      ],
+      "domains": [
+        "graphics.rendering",
+        "infra.reliability"
+      ],
+      "status": "ok",
+      "ranks": {
+        "gfx-anisotropy": 2,
+        "gfx-sheen": 3
+      },
+      "candidate_count": 24,
+      "top10": [
+        "gfx-ior",
+        "gfx-anisotropy",
+        "gfx-sheen",
+        "gfx-clearcoat",
+        "gfx-iridescence",
+        "gfx-specular",
+        "sre-http-retry-idempotency",
+        "sre-http-cache-current-age",
+        "gfx-dispersion",
+        "gfx-transmission"
+      ],
+      "packets": [
+        "gfx-anisotropy",
+        "gfx-clearcoat"
+      ]
+    },
+    {
+      "id": "multi-05",
+      "language": "ar",
+      "mode": "deep",
+      "expected": [
+        "gfx-unlit",
+        "gfx-emissive-strength"
+      ],
+      "expected_domains": [
+        "graphics.rendering"
+      ],
+      "domains": [
+        "graphics.rendering",
+        "design.accessibility"
+      ],
+      "status": "ok",
+      "ranks": {
+        "gfx-unlit": 1,
+        "gfx-emissive-strength": 6
+      },
+      "candidate_count": 24,
+      "top10": [
+        "gfx-unlit",
+        "gfx-iridescence",
+        "gfx-dispersion",
+        "a11y-grid",
+        "gfx-transmission",
+        "gfx-emissive-strength",
+        "gfx-sheen",
+        "gfx-ior",
+        "gfx-volume",
+        "a11y-disclosure"
+      ],
+      "packets": [
+        "gfx-unlit",
+        "gfx-iridescence"
+      ]
+    },
+    {
+      "id": "multi-06",
+      "language": "en",
+      "mode": "deep",
+      "expected": [
+        "gfx-texture-transform",
+        "gfx-iridescence"
+      ],
+      "expected_domains": [
+        "graphics.rendering"
+      ],
+      "domains": [
+        "graphics.rendering"
+      ],
+      "status": "ok",
+      "ranks": {
+        "gfx-texture-transform": 1,
+        "gfx-iridescence": 2
+      },
+      "candidate_count": 12,
+      "top10": [
+        "gfx-texture-transform",
+        "gfx-iridescence",
+        "gfx-anisotropy",
+        "gfx-ior",
+        "gfx-transmission",
+        "gfx-emissive-strength",
+        "gfx-unlit",
+        "gfx-specular",
+        "gfx-volume",
+        "gfx-dispersion"
+      ],
+      "packets": [
+        "gfx-texture-transform",
+        "gfx-iridescence"
+      ]
+    },
+    {
+      "id": "multi-07",
+      "language": "ar",
+      "mode": "deep",
+      "expected": [
+        "sre-quic-pto",
+        "sre-aws-timeouts"
+      ],
+      "expected_domains": [
+        "infra.reliability"
+      ],
+      "domains": [
+        "infra.reliability"
+      ],
+      "status": "ok",
+      "ranks": {
+        "sre-quic-pto": 1,
+        "sre-aws-timeouts": 2
+      },
+      "candidate_count": 12,
+      "top10": [
+        "sre-quic-pto",
+        "sre-aws-timeouts",
+        "sre-k8s-probes",
+        "sre-sre-cascades",
+        "sre-k8s-pdb",
+        "sre-k8s-topology",
+        "sre-http-retry-idempotency",
+        "sre-etcd-backup",
+        "sre-sre-overload",
+        "sre-cloudflare-control-plane"
+      ],
+      "packets": [
+        "sre-quic-pto",
+        "sre-aws-timeouts"
+      ]
+    },
+    {
+      "id": "multi-11",
+      "language": "ar",
+      "mode": "deep",
+      "expected": [
+        "sre-sre-overload",
+        "sre-sre-cascades"
+      ],
+      "expected_domains": [
+        "infra.reliability"
+      ],
+      "domains": [
+        "infra.reliability",
+        "design.accessibility"
+      ],
+      "status": "ok",
+      "ranks": {
+        "sre-sre-overload": 17,
+        "sre-sre-cascades": 3
+      },
+      "candidate_count": 24,
+      "top10": [
+        "a11y-button",
+        "sre-http-retry-idempotency",
+        "sre-sre-cascades",
+        "sre-aws-timeouts",
+        "sre-http-cache-current-age",
+        "a11y-dialog",
+        "a11y-alertdialog",
+        "a11y-carousel",
+        "sre-tls-early-data",
+        "a11y-combobox"
+      ],
+      "packets": [
+        "a11y-button",
+        "sre-http-retry-idempotency"
+      ]
+    },
+    {
+      "id": "multi-13",
+      "language": "ar",
+      "mode": "deep",
+      "expected": [
+        "a11y-dialog",
+        "a11y-alertdialog"
+      ],
+      "expected_domains": [
+        "design.accessibility"
+      ],
+      "domains": [
+        "design.accessibility"
+      ],
+      "status": "ok",
+      "ranks": {
+        "a11y-dialog": 2,
+        "a11y-alertdialog": 1
+      },
+      "candidate_count": 12,
+      "top10": [
+        "a11y-alertdialog",
+        "a11y-dialog",
+        "a11y-combobox",
+        "a11y-button",
+        "a11y-error-summary",
+        "a11y-tabs",
+        "a11y-disclosure",
+        "a11y-accordion",
+        "a11y-grid",
+        "a11y-carousel"
+      ],
+      "packets": [
+        "a11y-alertdialog",
+        "a11y-dialog"
+      ]
+    },
+    {
+      "id": "multi-14",
+      "language": "en",
+      "mode": "deep",
+      "expected": [
+        "a11y-accordion",
+        "a11y-disclosure"
+      ],
+      "expected_domains": [
+        "design.accessibility"
+      ],
+      "domains": [
+        "graphics.rendering",
+        "infra.reliability"
+      ],
+      "status": "ok",
+      "ranks": {
+        "a11y-accordion": null,
+        "a11y-disclosure": null
+      },
+      "candidate_count": 24,
+      "top10": [
+        "gfx-dispersion",
+        "gfx-emissive-strength",
+        "sre-cloudflare-control-plane",
+        "gfx-volume",
+        "sre-sre-overload",
+        "gfx-unlit",
+        "sre-k8s-topology",
+        "gfx-anisotropy",
+        "sre-sre-cascades",
+        "sre-k8s-probes"
+      ],
+      "packets": [
+        "gfx-dispersion"
+      ]
+    },
+    {
+      "id": "multi-15",
+      "language": "ar",
+      "mode": "deep",
+      "expected": [
+        "a11y-grid",
+        "a11y-combobox"
+      ],
+      "expected_domains": [
+        "design.accessibility"
+      ],
+      "domains": [
+        "design.accessibility"
+      ],
+      "status": "ok",
+      "ranks": {
+        "a11y-grid": 3,
+        "a11y-combobox": 1
+      },
+      "candidate_count": 12,
+      "top10": [
+        "a11y-combobox",
+        "a11y-listbox",
+        "a11y-grid",
+        "a11y-error-summary",
+        "a11y-tooltip",
+        "a11y-dialog",
+        "a11y-accordion",
+        "a11y-carousel",
+        "a11y-disclosure",
+        "a11y-tabs"
+      ],
+      "packets": [
+        "a11y-combobox",
+        "a11y-listbox"
+      ]
+    },
+    {
+      "id": "multi-16",
+      "language": "en",
+      "mode": "deep",
+      "expected": [
+        "a11y-tabs",
+        "a11y-carousel"
+      ],
+      "expected_domains": [
+        "design.accessibility"
+      ],
+      "domains": [
+        "design.accessibility",
+        "infra.reliability"
+      ],
+      "status": "ok",
+      "ranks": {
+        "a11y-tabs": 2,
+        "a11y-carousel": 1
+      },
+      "candidate_count": 24,
+      "top10": [
+        "a11y-carousel",
+        "a11y-tabs",
+        "sre-sre-overload",
+        "sre-k8s-probes",
+        "sre-quic-pto",
+        "sre-tls-early-data",
+        "a11y-button",
+        "a11y-grid",
+        "a11y-tooltip",
+        "sre-cloudflare-control-plane"
+      ],
+      "packets": [
+        "a11y-carousel",
+        "a11y-tabs"
+      ]
+    },
+    {
+      "id": "multi-17",
+      "language": "ar",
+      "mode": "deep",
+      "expected": [
+        "a11y-tooltip",
+        "a11y-button"
+      ],
+      "expected_domains": [
+        "design.accessibility"
+      ],
+      "domains": [
+        "design.accessibility",
+        "graphics.rendering"
+      ],
+      "status": "ok",
+      "ranks": {
+        "a11y-tooltip": 5,
+        "a11y-button": 3
+      },
+      "candidate_count": 24,
+      "top10": [
+        "gfx-volume",
+        "a11y-tabs",
+        "a11y-button",
+        "a11y-accordion",
+        "a11y-tooltip",
+        "a11y-disclosure",
+        "a11y-dialog",
+        "a11y-combobox",
+        "gfx-dispersion",
+        "gfx-transmission"
+      ],
+      "packets": [
+        "gfx-volume",
+        "a11y-tabs"
+      ]
+    },
+    {
+      "id": "negative-gfx-03",
+      "language": "ar",
+      "mode": "fast",
+      "expected": [],
+      "expected_domains": [],
+      "domains": [
+        "graphics.rendering"
+      ],
+      "status": "ok",
+      "ranks": {},
+      "candidate_count": 12,
+      "top10": [
+        "gfx-specular",
+        "gfx-unlit",
+        "gfx-ior",
+        "gfx-clearcoat",
+        "gfx-emissive-strength",
+        "gfx-volume",
+        "gfx-sheen",
+        "gfx-iridescence",
+        "gfx-dispersion",
+        "gfx-texture-transform"
+      ],
+      "packets": [
+        "gfx-specular"
+      ]
+    },
+    {
+      "id": "negative-sre-03",
+      "language": "ar",
+      "mode": "fast",
+      "expected": [],
+      "expected_domains": [],
+      "domains": [
+        "infra.reliability",
+        "design.accessibility"
+      ],
+      "status": "ok",
+      "ranks": {},
+      "candidate_count": 24,
+      "top10": [
+        "sre-sre-overload",
+        "sre-k8s-topology",
+        "sre-sre-cascades",
+        "a11y-alertdialog",
+        "a11y-dialog",
+        "sre-k8s-probes",
+        "a11y-tabs",
+        "sre-http-retry-idempotency",
+        "a11y-disclosure",
+        "sre-k8s-pdb"
+      ],
+      "packets": [
+        "sre-k8s-topology"
+      ]
+    },
+    {
+      "id": "negative-sre-04",
+      "language": "en",
+      "mode": "fast",
+      "expected": [],
+      "expected_domains": [],
+      "domains": [
+        "infra.reliability",
+        "graphics.rendering"
+      ],
+      "status": "ok",
+      "ranks": {},
+      "candidate_count": 24,
+      "top10": [
+        "sre-tls-early-data",
+        "sre-http-cache-current-age",
+        "sre-sre-cascades",
+        "gfx-dispersion",
+        "sre-quic-pto",
+        "gfx-emissive-strength",
+        "sre-k8s-pdb",
+        "gfx-volume",
+        "sre-sre-overload",
+        "gfx-specular"
+      ],
+      "packets": [
+        "sre-tls-early-data"
+      ]
+    },
+    {
+      "id": "sre-aws-timeouts-02",
+      "language": "ar",
+      "mode": "fast",
+      "expected": [
+        "sre-aws-timeouts"
+      ],
+      "expected_domains": [
+        "infra.reliability"
+      ],
+      "domains": [
+        "infra.reliability"
+      ],
+      "status": "ok",
+      "ranks": {
+        "sre-aws-timeouts": 1
+      },
+      "candidate_count": 12,
+      "top10": [
+        "sre-aws-timeouts",
+        "sre-sre-cascades",
+        "sre-http-retry-idempotency",
+        "sre-sre-overload",
+        "sre-tls-early-data",
+        "sre-k8s-probes",
+        "sre-cloudflare-control-plane",
+        "sre-k8s-pdb",
+        "sre-etcd-backup",
+        "sre-quic-pto"
+      ],
+      "packets": [
+        "sre-aws-timeouts"
+      ]
+    },
+    {
+      "id": "sre-k8s-pdb-01",
+      "language": "ar",
+      "mode": "fast",
+      "expected": [
+        "sre-k8s-pdb"
+      ],
+      "expected_domains": [
+        "infra.reliability"
+      ],
+      "domains": [
+        "infra.reliability"
+      ],
+      "status": "ok",
+      "ranks": {
+        "sre-k8s-pdb": 2
+      },
+      "candidate_count": 12,
+      "top10": [
+        "sre-k8s-topology",
+        "sre-k8s-pdb",
+        "sre-k8s-probes",
+        "sre-quic-pto",
+        "sre-etcd-backup",
+        "sre-tls-early-data",
+        "sre-aws-timeouts",
+        "sre-sre-overload",
+        "sre-sre-cascades",
+        "sre-cloudflare-control-plane"
+      ],
+      "packets": [
+        "sre-k8s-topology"
+      ]
+    },
+    {
+      "id": "sre-k8s-pdb-03",
+      "language": "ar",
+      "mode": "fast",
+      "expected": [
+        "sre-k8s-pdb"
+      ],
+      "expected_domains": [
+        "infra.reliability"
+      ],
+      "domains": [
+        "infra.reliability",
+        "design.accessibility"
+      ],
+      "status": "ok",
+      "ranks": {
+        "sre-k8s-pdb": 1
+      },
+      "candidate_count": 24,
+      "top10": [
+        "sre-k8s-pdb",
+        "a11y-accordion",
+        "sre-http-cache-current-age",
+        "a11y-disclosure",
+        "sre-k8s-probes",
+        "a11y-tooltip",
+        "sre-sre-cascades",
+        "a11y-combobox",
+        "sre-cloudflare-control-plane",
+        "a11y-alertdialog"
+      ],
+      "packets": [
+        "sre-k8s-pdb"
+      ]
+    },
+    {
+      "id": "sre-sre-overload-03",
+      "language": "ar",
+      "mode": "fast",
+      "expected": [
+        "sre-sre-overload"
+      ],
+      "expected_domains": [
+        "infra.reliability"
+      ],
+      "domains": [
+        "infra.reliability",
+        "design.accessibility"
+      ],
+      "status": "ok",
+      "ranks": {
+        "sre-sre-overload": 3
+      },
+      "candidate_count": 24,
+      "top10": [
+        "sre-sre-cascades",
+        "a11y-error-summary",
+        "sre-sre-overload",
+        "sre-aws-timeouts",
+        "a11y-listbox",
+        "sre-cloudflare-control-plane",
+        "a11y-alertdialog",
+        "sre-http-retry-idempotency",
+        "a11y-dialog",
+        "sre-k8s-pdb"
+      ],
+      "packets": [
+        "sre-sre-cascades"
+      ]
+    }
+  ]
+}

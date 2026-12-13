@@ -1,0 +1,139 @@
+{
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "cpus_available": 16,
+    "python": "3.13.18",
+    "parallel_requests": 4,
+    "mode": "in_process_retriever",
+    "db_size_bytes": 5079040
+  },
+  "dataset": {
+    "questions": 150,
+    "answerable": 126,
+    "multi_step": 18,
+    "source_records": 36,
+    "source_uris": 36
+  },
+  "quality": {
+    "recall_at_10": 0.9801587301587301,
+    "recall_by_language_at_10": {
+      "ar": 0.9920634920634921,
+      "en": 0.9682539682539683
+    },
+    "citation_precision": 0.8444444444444444,
+    "answerable_with_packets": 119,
+    "top1_citation_precision": 0.8688524590163934,
+    "citation_provenance_match": 1.0,
+    "citation_counts": {
+      "emitted": 135,
+      "matching_seed": 135,
+      "matching_qrels": 114
+    },
+    "route_accuracy": 0.9841269841269841,
+    "negative_questions_returning_packets": 3,
+    "negative_questions": 24,
+    "recall_failures": [
+      {
+        "id": "a11y-listbox-03",
+        "missing": [
+          "a11y-listbox"
+        ]
+      },
+      {
+        "id": "multi-11",
+        "missing": [
+          "sre-sre-overload"
+        ]
+      },
+      {
+        "id": "multi-14",
+        "missing": [
+          "a11y-accordion",
+          "a11y-disclosure"
+        ]
+      }
+    ],
+    "negative_questions_with_packets": [
+      "negative-gfx-03",
+      "negative-sre-03",
+      "negative-sre-04"
+    ]
+  },
+  "latency_ms": {
+    "retriever_initialization": 4955.669,
+    "first_query": 25.11,
+    "warm_fast_p95": 47.805,
+    "warm_deep_p95": 46.889
+  },
+  "rss_mib": {
+    "baseline": 35.171875,
+    "ready_after_first_query": 776.87109375,
+    "after_load": 793.8828125,
+    "peak_including_runner": 894.09375
+  },
+  "signal_gate": {
+    "external_no_evaluator": {
+      "samples": 48,
+      "leaked": 0,
+      "trivia_leakage": 0.0,
+      "leaked_ids": [],
+      "rejections": {
+        "needs_review": 48
+      }
+    },
+    "editorial_plain": {
+      "samples": 48,
+      "leaked": 0,
+      "trivia_leakage": 0.0,
+      "leaked_ids": [],
+      "rejections": {
+        "missing_context": 48
+      }
+    },
+    "editorial_disguised": {
+      "samples": 48,
+      "leaked": 0,
+      "trivia_leakage": 0.0,
+      "leaked_ids": [],
+      "rejections": {
+        "needs_review": 48
+      }
+    }
+  },
+  "limitations_ar": [
+    "قياس وقت الاسترجاع وبناء الحزمة مباشرة داخل العملية، بدون النقل عبر stdio وبدون توليد الإجابة.",
+    "دقة الاستشهاد تعتمد على تطابق معرّف الدليل ومحدد المصدر والإصدار مع أحكام مجموعة هذه الأسئلة. المطابقة مع ملف البذور وحدها لا تثبت صلة المقطع بالسؤال.",
+    "مجموعة البذور صغيرة والأسئلة مكتوبة مسبقًا بعد معرفة موضوعاتها. نتائج الحمل على فهرس أكبر تحتاج إلى تجربة منفصلة.",
+    "اختبار البوابة يستخدم 48 عبارة في كل حالة. الحالة المموهة تحتفظ بالإسناد والحقول التخصصية الأصلية رغم عدم إثباتها الادعاء العام. المسار التحريري يفترض مخزن بذور موثوقًا؛ اختباره هنا يحاكي كسر هذا الافتراض.",
+    "العينات الخارجية تختبر المسار عندما تغيب نتيجة المقيم. لا تقيس دقة مقيم دلالي غير مشغل."
+  ],
+  "stdio": {
+    "parallel_requests": 4,
+    "samples_per_mode": 150,
+    "initialize_ms": 5884.361,
+    "first_query_ms": 27.964,
+    "warm_fast_p95_ms": 56.452,
+    "warm_deep_p95_ms": 79.667,
+    "server_rss_ready_mib": 801.28515625,
+    "server_rss_after_load_mib": 815.72265625,
+    "server_rss_peak_mib": 917.65625
+  },
+  "synthetic_scale": {
+    "synthetic_rows": 20000,
+    "db_size_bytes": 102719488,
+    "publish_ms": 10336.492,
+    "stdio": {
+      "parallel_requests": 4,
+      "samples_per_mode": 150,
+      "initialize_ms": 7070.877,
+      "first_query_ms": 51.389,
+      "warm_fast_p95_ms": 121.009,
+      "warm_deep_p95_ms": 167.696,
+      "server_rss_ready_mib": 802.1875,
+      "server_rss_after_load_mib": 824.7109375,
+      "server_rss_peak_mib": 917.6875
+    },
+    "scope_ar": "تجربة بنيوية إضافية في نسخة SQLite مؤقتة منفصلة. متجهات الصفوف الاصطناعية حتمية وغير دلالية. تقيس التجربة زمن خادم MCP وذاكرته على حجم أكبر، وتبقى جودة الاسترجاع مقاسة على المصادر الحقيقية فقط."
+  }
+}

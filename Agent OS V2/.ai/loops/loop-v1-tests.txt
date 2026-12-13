@@ -1,0 +1,30 @@
+test_ceiling_and_output_owner_control_disclosure (test_disclosure.DisclosureTests.test_ceiling_and_output_owner_control_disclosure) ... ok
+test_invalid_ceiling_rejected (test_disclosure.DisclosureTests.test_invalid_ceiling_rejected) ... ok
+test_reads_only_explicitly_requested_resource (test_disclosure.DisclosureTests.test_reads_only_explicitly_requested_resource) ... ok
+test_rejects_skill_symlink_outside_package (test_disclosure.DisclosureTests.test_rejects_skill_symlink_outside_package) ... ok
+test_rejects_traversal_and_symlink_outside_skill (test_disclosure.DisclosureTests.test_rejects_traversal_and_symlink_outside_skill) ... ok
+test_duplicate (test_handoff.HandoffTest.test_duplicate) ... ok
+test_native_mismatch (test_handoff.HandoffTest.test_native_mismatch) ... ok
+test_no_live_claim (test_handoff.HandoffTest.test_no_live_claim) ... ok
+test_no_silent_switch (test_handoff.HandoffTest.test_no_silent_switch) ... ok
+test_relocated (test_handoff.HandoffTest.test_relocated) ... ok
+test_two_maps (test_handoff.HandoffTest.test_two_maps) ... ok
+test_accepts_exactly_35_visible_words (test_index_budget.IndexDescriptionBudgetTests.test_accepts_exactly_35_visible_words) ... ok
+test_does_not_count_link_path_or_routing_table (test_index_budget.IndexDescriptionBudgetTests.test_does_not_count_link_path_or_routing_table) ... ok
+test_rejects_36_visible_words (test_index_budget.IndexDescriptionBudgetTests.test_rejects_36_visible_words) ... ok
+test_rejects_dynamic_timestamp_in_agents_prefix (test_invariants.InvariantNegativeTests.test_rejects_dynamic_timestamp_in_agents_prefix) ... ok
+test_rejects_unknown_owner_in_catalog (test_invariants.InvariantNegativeTests.test_rejects_unknown_owner_in_catalog) ... ok
+test_rejects_wrong_rag_mode (test_invariants.InvariantNegativeTests.test_rejects_wrong_rag_mode) ... ok
+test_attempt_cap (test_loop_guard.Guard.test_attempt_cap) ... ok
+test_interrupted (test_loop_guard.Guard.test_interrupted) ... ok
+test_replay (test_loop_guard.Guard.test_replay) ... ok
+test_stalls (test_loop_guard.Guard.test_stalls) ... ok
+test_timeout (test_loop_guard.Guard.test_timeout) ... ok
+test_rag_query_cli_validates_contract_with_venv (test_rag_pipeline.RagPipelineTests.test_rag_query_cli_validates_contract_with_venv) ... ok
+test_seed_pilot_passes_ingest_gate_100_percent (test_rag_pipeline.RagPipelineTests.test_seed_pilot_passes_ingest_gate_100_percent) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.667s
+
+OK
+نجح التحقق — 46 ملاك مخرجات فريدون، 88 حالة توجيه، 377 إحالة، وملفا Codex وعقدا تسليم محليان (دون تشغيل مضيف).

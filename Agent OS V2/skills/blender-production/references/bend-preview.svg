@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 16 16" role="img" aria-labelledby="label">
+  <title id="label">مرجع نهاية حركة الثني: قاعدة مستقيمة وساعد يمتد إلى اليسار</title>
+  <rect width="16" height="16" fill="#182030"/>
+  <g fill="#e1a040">
+    <polygon points="7,12 9,12 7.5,8.5"/>
+    <polygon points="7.5,8.5 9,12 8.5,7.5"/>
+    <polygon points="7.5,8.5 8.5,7.5 4,9"/>
+    <polygon points="4,9 8.5,7.5 4,7"/>
+  </g>
+</svg>

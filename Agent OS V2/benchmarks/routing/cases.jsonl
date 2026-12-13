@@ -1,0 +1,60 @@
+{"case_id": "r-001", "text": "Give the release manager a go or no-go based on the staged upgrade and rollback rehearsal."}
+{"case_id": "r-002", "text": "Deliver a playable round with input, a scoring target, a loss condition and restart."}
+{"case_id": "r-003", "text": "الشخصية مجهزة للتحريك؛ اجعل اللاعب يجمع ثلاث نجوم ثم يفوز ويستطيع بدء جولة جديدة."}
+{"case_id": "r-004", "text": "We have the rendered frames. Edit them together with the interview and subtitles into the final film."}
+{"case_id": "r-005", "text": "Give me a pass or fail for each acceptance criterion with the corresponding command output."}
+{"case_id": "r-006", "text": "Build an embedded 3D product viewer where visitors orbit the chair and switch its finish."}
+{"case_id": "r-007", "text": "أغلق الجلسة بمذكرة تذكر ما جُرّب وآخر قرار وأول خطوة للزميل القادم."}
+{"case_id": "r-008", "text": "صمّم شاشة فواتير تعمل على الهاتف والحاسوب مع حالات التحميل والفراغ والخطأ."}
+{"case_id": "r-009", "text": "لن يدير الزائر النموذج في المتصفح؛ المطلوب صورة منتج محسوبة من ملف Blender لواجهة المتجر."}
+{"case_id": "r-010", "text": "أخرج من مشهد Blender لقطة ثابتة للكرسي بإضاءة جانبية وخلفية شفافة."}
+{"case_id": "r-011", "text": "راجع تغيير مشاركة المستندات وحدد من قد يرى مستنداً خارج نطاقه وما الضابط الناقص."}
+{"case_id": "r-012", "text": "Patch the exporter so quoted commas survive a round trip, and include the changed code."}
+{"case_id": "r-013", "text": "The tests are green. Decide whether we can promote this build given the untested rollback."}
+{"case_id": "r-014", "text": "المصادر مرفقة ومعايير الإتاحة محددة؛ المطلوب إثبات أي المعايير اجتازها هذا الإصدار من نتائج الفحص."}
+{"case_id": "r-015", "text": "Deliver the standalone dialogue and music mix with consistent loudness and no clipped peaks."}
+{"case_id": "r-016", "text": "عامل المعالجة له ميزانية جاهزة؛ اربط حدث قبول الطلب بإنشاء إيصال واحد حتى لو تكرر الإشعار."}
+{"case_id": "r-017", "text": "تقرر موعد الإصدار؛ أحتاج الآن وثيقة يوقّعها المسؤول قبل تعديل إعدادات الإنتاج توضح الأثر وكيف نتراجع."}
+{"case_id": "r-018", "text": "Compare published guidance on captions and cite the passages supporting each recommendation."}
+{"case_id": "r-019", "text": "اجمع ما تقوله مواصفات الإتاحة عن التركيز في القوائم، واربط كل توصية بمصدرها."}
+{"case_id": "r-020", "text": "Identify the first bad state in this failed import and show why the failure follows from it."}
+{"case_id": "r-021", "text": "حوّل فكرة حجز قاعات الحي إلى نطاق واضح وشروط يمكن اختبارها قبل البناء."}
+{"case_id": "r-022", "text": "قبل كتابة اختبار المتصفح صمّم شاشات الدفع وحالات الخطأ والتركيز للهاتف."}
+{"case_id": "r-023", "text": "هل نرقّي هذه الحزمة؟ سلّمني قرار النشر بناء على اختبار التراجع ونتائج بوابات الإصدار."}
+{"case_id": "r-024", "text": "Skin the supplied character mesh to a skeleton and deliver a reusable poseable asset."}
+{"case_id": "r-025", "text": "سلّمني اختباراً يقود متصفحاً من السلة إلى ظهور تأكيد الطلب ويحفظ شاهداً على النتيجة."}
+{"case_id": "r-026", "text": "Design the order-paid integration so repeated deliveries still create just one receipt."}
+{"case_id": "r-027", "text": "Turn the vague booking idea into requirements with explicit exclusions and acceptance criteria."}
+{"case_id": "r-028", "text": "أريد أن يدير الزائر نموذج المصباح في صفحة المتجر ويبدّل خامته مباشرة."}
+{"case_id": "r-029", "text": "الصورة مقفلة ولا نحتاج نسخة فيلم أخرى؛ سلّم الحوار والموسيقى في ملف صوتي مضبوط الجهارة."}
+{"case_id": "r-030", "text": "Draft the sign-off sheet for a permission change, including scope, impact and reversal."}
+{"case_id": "r-031", "text": "لماذا يتغير ترتيب الفواتير بعد التحديث؟ أريد تفسيراً مدعوماً بمثال صغير لا تعديلاً."}
+{"case_id": "r-032", "text": "Deliver responsive account settings screens, including focus states and validation feedback."}
+{"case_id": "r-033", "text": "نظّف ضجيج المقابلة ووازن الحوار مع الموسيقى وسلّمني ملف WAV وحده."}
+{"case_id": "r-034", "text": "اجمع المقابلة واللقطات التوضيحية والعناوين والموسيقى في فيلم تسليم مدته دقيقة."}
+{"case_id": "r-035", "text": "Don't build the game yet. Deliver only the pilot mesh with a weighted skeleton so the animators can pose it."}
+{"case_id": "r-036", "text": "Render a short camera move through the supplied Blender scene as a numbered image sequence."}
+{"case_id": "r-037", "text": "وافقت الإدارة على تعديل الصلاحيات؛ راجع الفرق البرمجي وحدد ما إذا كان يعبر حدود الثقة."}
+{"case_id": "r-038", "text": "نعرف سبب تعطل الاستيراد من التقرير؛ عدّل المحلل حتى يقبل الملفات الصحيحة."}
+{"case_id": "r-039", "text": "Specify when the batch agent should checkpoint, stop spending and resume after interruption."}
+{"case_id": "r-040", "text": "Before reviewing our code, compare the published guidance on tenant isolation and cite the primary sources."}
+{"case_id": "r-041", "text": "أمامك شروط القبول ومخرجات الاختبارات؛ بيّن بأي شاهد تحقق كل شرط وما بقي بلا دليل."}
+{"case_id": "r-042", "text": "The screens are already designed. Show that keyboard users can complete checkout in a browser, with a replayable test."}
+{"case_id": "r-043", "text": "المواصفات معتمدة؛ دوّن ما اتُّخذ من قرارات وأين توقفنا ليستأنف الفريق غداً."}
+{"case_id": "r-044", "text": "صمّم لعامل الفهرسة المتكرر حداً للمحاولات وميزانية وشرط توقف ونقطة استئناف."}
+{"case_id": "r-045", "text": "مرحبا، اكتب مذكرة للزميل القادم توضح آخر قرار وما عليه أن يبدأ به غداً."}
+{"case_id": "r-046", "text": "The soundtrack is ready; what I need delivered is a 3D room visitors can explore in their browser while it plays."}
+{"case_id": "r-047", "text": "أهلاً وسهلاً!"}
+{"case_id": "r-048", "text": "قبل تغيير إعدادات الوصول اكتب ما سيوافق عليه المسؤول وكيف نستعيد الإعداد السابق."}
+{"case_id": "r-049", "text": "The webhook already delivers events. Define the worker's retry budget, stopping rule and resume point."}
+{"case_id": "r-050", "text": "Review this access-control diff and report which trust boundaries or data exposures change."}
+{"case_id": "r-051", "text": "Before we touch the exporter, explain where the quoted field gets split and prove it with one row."}
+{"case_id": "r-052", "text": "عند وصول إشعار سداد أنشئ إيصالاً مرة واحدة ولو وصل الحدث مرتين؛ صمّم التكامل."}
+{"case_id": "r-053", "text": "عدّل قارئ الفواتير ليحفظ الأصفار الأولى في الرمز البريدي عند الاستيراد."}
+{"case_id": "r-054", "text": "What does rollback mean?"}
+{"case_id": "r-055", "text": "Leave the next maintainer a checkpoint with decisions, blockers and where to resume."}
+{"case_id": "r-056", "text": "Cut these clips to the narration, add timed captions and export the finished film."}
+{"case_id": "r-057", "text": "سلّمني أصل شخصية بهيكل وعظام وأوزان جلد تسمح بتحريك الكتفين دون تمزق."}
+{"case_id": "r-058", "text": "Record a reproducible browser test that tabs through checkout and verifies the confirmation screen."}
+{"case_id": "r-059", "text": "The handover mentions a possible queue. Define its requirements and acceptance criteria before anyone builds it."}
+{"case_id": "r-060", "text": "اصنع جولة يتحكم فيها اللاعب بسفينة تجمع الوقود وتنتهي بالخسارة أو الفوز مع زر إعادة."}

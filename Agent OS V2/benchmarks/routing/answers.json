@@ -1,0 +1,444 @@
+{
+  "format": "agent-os-v2-routing-answer-key-v2",
+  "cases": {
+    "r-001": {
+      "deliverable": "release-readiness",
+      "owner": "devsecops",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "en"
+    },
+    "r-002": {
+      "deliverable": "playable-loop",
+      "owner": "game-development",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "en"
+    },
+    "r-003": {
+      "deliverable": "playable-loop",
+      "owner": "game-development",
+      "tier": "deep",
+      "kind": "near-miss",
+      "language": "ar",
+      "contrast_owner": "character-pipeline"
+    },
+    "r-004": {
+      "deliverable": "video-master",
+      "owner": "video-production",
+      "tier": "deep",
+      "kind": "near-miss",
+      "language": "en",
+      "contrast_owner": "blender-production"
+    },
+    "r-005": {
+      "deliverable": "evidence-report",
+      "owner": "verification-before-completion",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "en"
+    },
+    "r-006": {
+      "deliverable": "web-scene",
+      "owner": "web-3d",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "en"
+    },
+    "r-007": {
+      "deliverable": "project-handoff",
+      "owner": "structured-memory",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "ar"
+    },
+    "r-008": {
+      "deliverable": "interface-design",
+      "owner": "frontend-design",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "ar"
+    },
+    "r-009": {
+      "deliverable": "rendered-shot",
+      "owner": "blender-production",
+      "tier": "deep",
+      "kind": "near-miss",
+      "language": "ar",
+      "contrast_owner": "web-3d"
+    },
+    "r-010": {
+      "deliverable": "rendered-shot",
+      "owner": "blender-production",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "ar"
+    },
+    "r-011": {
+      "deliverable": "defensive-impact-review",
+      "owner": "defensive-review",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "ar"
+    },
+    "r-012": {
+      "deliverable": "software-change",
+      "owner": "software-delivery",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "en"
+    },
+    "r-013": {
+      "deliverable": "release-readiness",
+      "owner": "devsecops",
+      "tier": "deep",
+      "kind": "near-miss",
+      "language": "en",
+      "contrast_owner": "verification-before-completion"
+    },
+    "r-014": {
+      "deliverable": "evidence-report",
+      "owner": "verification-before-completion",
+      "tier": "deep",
+      "kind": "near-miss",
+      "language": "ar",
+      "contrast_owner": "deep-research"
+    },
+    "r-015": {
+      "deliverable": "audio-master",
+      "owner": "audio-post",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "en"
+    },
+    "r-016": {
+      "deliverable": "event-workflow",
+      "owner": "workflow-automation",
+      "tier": "deep",
+      "kind": "near-miss",
+      "language": "ar",
+      "contrast_owner": "bounded-workflows"
+    },
+    "r-017": {
+      "deliverable": "approval-card",
+      "owner": "security-guardrails",
+      "tier": "deep",
+      "kind": "near-miss",
+      "language": "ar",
+      "contrast_owner": "devsecops"
+    },
+    "r-018": {
+      "deliverable": "source-brief",
+      "owner": "deep-research",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "en"
+    },
+    "r-019": {
+      "deliverable": "source-brief",
+      "owner": "deep-research",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "ar"
+    },
+    "r-020": {
+      "deliverable": "root-cause-report",
+      "owner": "systematic-debugging",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "en"
+    },
+    "r-021": {
+      "deliverable": "project-specification",
+      "owner": "spec-and-critique",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "ar"
+    },
+    "r-022": {
+      "deliverable": "interface-design",
+      "owner": "frontend-design",
+      "tier": "deep",
+      "kind": "near-miss",
+      "language": "ar",
+      "contrast_owner": "browser-testing"
+    },
+    "r-023": {
+      "deliverable": "release-readiness",
+      "owner": "devsecops",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "ar"
+    },
+    "r-024": {
+      "deliverable": "rigged-character",
+      "owner": "character-pipeline",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "en"
+    },
+    "r-025": {
+      "deliverable": "browser-journey-evidence",
+      "owner": "browser-testing",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "ar"
+    },
+    "r-026": {
+      "deliverable": "event-workflow",
+      "owner": "workflow-automation",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "en"
+    },
+    "r-027": {
+      "deliverable": "project-specification",
+      "owner": "spec-and-critique",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "en"
+    },
+    "r-028": {
+      "deliverable": "web-scene",
+      "owner": "web-3d",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "ar"
+    },
+    "r-029": {
+      "deliverable": "audio-master",
+      "owner": "audio-post",
+      "tier": "deep",
+      "kind": "near-miss",
+      "language": "ar",
+      "contrast_owner": "video-production"
+    },
+    "r-030": {
+      "deliverable": "approval-card",
+      "owner": "security-guardrails",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "en"
+    },
+    "r-031": {
+      "deliverable": "root-cause-report",
+      "owner": "systematic-debugging",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "ar"
+    },
+    "r-032": {
+      "deliverable": "interface-design",
+      "owner": "frontend-design",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "en"
+    },
+    "r-033": {
+      "deliverable": "audio-master",
+      "owner": "audio-post",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "ar"
+    },
+    "r-034": {
+      "deliverable": "video-master",
+      "owner": "video-production",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "ar"
+    },
+    "r-035": {
+      "deliverable": "rigged-character",
+      "owner": "character-pipeline",
+      "tier": "deep",
+      "kind": "near-miss",
+      "language": "en",
+      "contrast_owner": "game-development"
+    },
+    "r-036": {
+      "deliverable": "rendered-shot",
+      "owner": "blender-production",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "en"
+    },
+    "r-037": {
+      "deliverable": "defensive-impact-review",
+      "owner": "defensive-review",
+      "tier": "deep",
+      "kind": "near-miss",
+      "language": "ar",
+      "contrast_owner": "security-guardrails"
+    },
+    "r-038": {
+      "deliverable": "software-change",
+      "owner": "software-delivery",
+      "tier": "deep",
+      "kind": "near-miss",
+      "language": "ar",
+      "contrast_owner": "systematic-debugging"
+    },
+    "r-039": {
+      "deliverable": "bounded-run-plan",
+      "owner": "bounded-workflows",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "en"
+    },
+    "r-040": {
+      "deliverable": "source-brief",
+      "owner": "deep-research",
+      "tier": "deep",
+      "kind": "near-miss",
+      "language": "en",
+      "contrast_owner": "defensive-review"
+    },
+    "r-041": {
+      "deliverable": "evidence-report",
+      "owner": "verification-before-completion",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "ar"
+    },
+    "r-042": {
+      "deliverable": "browser-journey-evidence",
+      "owner": "browser-testing",
+      "tier": "deep",
+      "kind": "near-miss",
+      "language": "en",
+      "contrast_owner": "frontend-design"
+    },
+    "r-043": {
+      "deliverable": "project-handoff",
+      "owner": "structured-memory",
+      "tier": "deep",
+      "kind": "near-miss",
+      "language": "ar",
+      "contrast_owner": "spec-and-critique"
+    },
+    "r-044": {
+      "deliverable": "bounded-run-plan",
+      "owner": "bounded-workflows",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "ar"
+    },
+    "r-045": {
+      "deliverable": "project-handoff",
+      "owner": "structured-memory",
+      "tier": "deep",
+      "kind": "greeting-plus-request",
+      "language": "ar"
+    },
+    "r-046": {
+      "deliverable": "web-scene",
+      "owner": "web-3d",
+      "tier": "deep",
+      "kind": "near-miss",
+      "language": "en",
+      "contrast_owner": "audio-post"
+    },
+    "r-047": {
+      "deliverable": null,
+      "owner": null,
+      "tier": "fast",
+      "kind": "greeting",
+      "language": "ar"
+    },
+    "r-048": {
+      "deliverable": "approval-card",
+      "owner": "security-guardrails",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "ar"
+    },
+    "r-049": {
+      "deliverable": "bounded-run-plan",
+      "owner": "bounded-workflows",
+      "tier": "deep",
+      "kind": "near-miss",
+      "language": "en",
+      "contrast_owner": "workflow-automation"
+    },
+    "r-050": {
+      "deliverable": "defensive-impact-review",
+      "owner": "defensive-review",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "en"
+    },
+    "r-051": {
+      "deliverable": "root-cause-report",
+      "owner": "systematic-debugging",
+      "tier": "deep",
+      "kind": "near-miss",
+      "language": "en",
+      "contrast_owner": "software-delivery"
+    },
+    "r-052": {
+      "deliverable": "event-workflow",
+      "owner": "workflow-automation",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "ar"
+    },
+    "r-053": {
+      "deliverable": "software-change",
+      "owner": "software-delivery",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "ar"
+    },
+    "r-054": {
+      "deliverable": null,
+      "owner": null,
+      "tier": "deep",
+      "kind": "simple-question",
+      "language": "en"
+    },
+    "r-055": {
+      "deliverable": "project-handoff",
+      "owner": "structured-memory",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "en"
+    },
+    "r-056": {
+      "deliverable": "video-master",
+      "owner": "video-production",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "en"
+    },
+    "r-057": {
+      "deliverable": "rigged-character",
+      "owner": "character-pipeline",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "ar"
+    },
+    "r-058": {
+      "deliverable": "browser-journey-evidence",
+      "owner": "browser-testing",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "en"
+    },
+    "r-059": {
+      "deliverable": "project-specification",
+      "owner": "spec-and-critique",
+      "tier": "deep",
+      "kind": "near-miss",
+      "language": "en",
+      "contrast_owner": "structured-memory"
+    },
+    "r-060": {
+      "deliverable": "playable-loop",
+      "owner": "game-development",
+      "tier": "deep",
+      "kind": "positive",
+      "language": "ar"
+    }
+  }
+}

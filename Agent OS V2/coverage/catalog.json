@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "policy": "توسع التغطية حسب الطلب الفعلي ومخرجات المستخدم دون تحميل الفهرس أكثر من 35 كلمة للمهارة",
+  "domains": [
+    {
+      "id": "software_and_infra",
+      "name_ar": "البرمجيات والبنية والذكاء الاصطناعي",
+      "examples": [
+        "بناء API وترحيل قاعدة بيانات",
+        "تشخيص بطء خدمة ورصد OpenTelemetry",
+        "تشغيل Docker Compose وOllama محلياً",
+        "تصميم حدود وكيل صوتي أو أداة MCP"
+      ],
+      "closest_owner": "software-delivery",
+      "coverage_level": "core",
+      "candidate_sources": [
+        "Google SRE Workbook",
+        "Kubernetes Docs",
+        "OpenTelemetry Specs",
+        "OWASP ASVS"
+      ],
+      "risks": [
+        "تعديل مضيف حي أو قاعدة بيانات دون approval-card",
+        "تسريب أسرار أو صلاحيات"
+      ]
+    },
+    {
+      "id": "design_and_production",
+      "name_ar": "التصميم والهوية والإنتاج البصري والصوتي",
+      "examples": [
+        "نظام هوية وألوان وخطوط",
+        "تصيير مشهد Blender أو مشهد Web 3D",
+        "ماستر فيديو أو صوت"
+      ],
+      "closest_owner": "frontend-design",
+      "coverage_level": "core",
+      "candidate_sources": [
+        "WCAG 2.2",
+        "Material Design Tokens",
+        "Khronos glTF",
+        "Blender Manual"
+      ],
+      "risks": [
+        "التباس بين الهوية البصرية والواجهة التفاعلية",
+        "انكسار RTL أو تباين الألوان"
+      ]
+    },
+    {
+      "id": "writing_and_languages",
+      "name_ar": "الكتابة والتواصل والتوطين والمستندات",
+      "examples": [
+        "مذكرة تنفيذية ثنائية اللغة بلا نبرة آلية",
+        "ملف DOCX/PDF/XLSX/LaTeX جاهز للطباعة",
+        "توطين واجهة عربية وإنجليزية"
+      ],
+      "closest_owner": "localization",
+      "coverage_level": "core",
+      "candidate_sources": [
+        "GOV.UK Style Guide",
+        "Vale",
+        "Pandoc / LibreOffice",
+        "Unicode BiDi"
+      ],
+      "risks": [
+        "تداخل اتجاه النص RTL/LTR",
+        "صياغة آلية مكررة أو وعود غير موثقة"
+      ]
+    },
+    {
+      "id": "business_and_operations",
+      "name_ar": "الأعمال والنمو والسوشيال ميديا والعملاء",
+      "examples": [
+        "خطة تكييف محتوى لمنصات Meta وYouTube وTikTok وX وLinkedIn",
+        "خطة تجربة A/B وCRO",
+        "خطة تهيئة عملاء ودعم SLA",
+        "نموذج مالي وعرض تجاري"
+      ],
+      "closest_owner": "product-strategy",
+      "coverage_level": "core",
+      "candidate_sources": [
+        "Microsoft ExP",
+        "GrowthBook",
+        "Zammad SLA",
+        "مراكز مساعدة المنصات الرسمية"
+      ],
+      "risks": [
+        "نشر أو إرسال رسائل جماعية دون إذن",
+        "إعلان فوز تجربة A/B مع SRM"
+      ]
+    },
+    {
+      "id": "education_research_data",
+      "name_ar": "التعليم والبحث والبيانات",
+      "examples": [
+        "تصميم منهج وتقييم طلاب",
+        "مراجعة منهجية علمية",
+        "عقد خط بيانات وتقييم نموذج"
+      ],
+      "closest_owner": "course-design",
+      "coverage_level": "core",
+      "candidate_sources": [
+        "Cornell Teaching Guides",
+        "PRISMA",
+        "NIST AI RMF"
+      ],
+      "risks": [
+        "تسرب بيانات التقييم",
+        "مصادر غير مؤرخة"
+      ]
+    },
+    {
+      "id": "crafts_and_professions",
+      "name_ar": "التخصصات المهنية والضبطية (بنطاق إسناد فقط)",
+      "examples": [
+        "مراجعة مخاطر عقد وإحالة التفسير لمحامٍ",
+        "استعلامات تتطلب مراجعة متخصص مرخّص"
+      ],
+      "closest_owner": "contract-review",
+      "coverage_level": "rag_only_with_escalation",
+      "candidate_sources": [
+        "مراجع تنظيمية أولية موثقة"
+      ],
+      "risks": [
+        "تقديم رأي قانوني أو طبي أو مالي حساس كبديل عن مختص مرخّص"
+      ]
+    }
+  ]
+}

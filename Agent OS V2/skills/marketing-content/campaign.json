@@ -1,0 +1,9 @@
+{
+  "source":{"id":"guide-1","text":"قبل الورشة: اطبع كشف الحضور. عند الباب: ضع علامة أمام الاسم مرة واحدة. بعد الورشة: احسب العلامات.","rights":"نص أصلي مصطنع للتدريب المحلي","status":"مسودة للمراجعة"},
+  "posts":[
+    {"date":"2027-01-04","source":"guide-1","ar":["هل قائمة الغد جاهزة؟","اطبع كشف الأسماء قبل الورشة.","افتح دليل التجهيز"],"en":["Ready for check-in?","Print your roster before the workshop.","Read the prep guide"]},
+    {"date":"2027-01-06","source":"guide-1","ar":["اسم واحد، علامة واحدة","عند الباب ضع علامة أمام اسم الحاضر.","راجع خطوة الاستقبال"],"en":["Keep the door line moving","Mark each arrival once on the roster.","See the check-in step"]},
+    {"date":"2027-01-08","source":"guide-1","ar":["كم شخصًا حضر؟","اجمع العلامات بعد الورشة.","اطّلع على خطوة العدّ"],"en":["Time for a headcount","Count the marks after the workshop.","Open the wrap-up guide"]}
+  ],
+  "experiment":{"post":0,"factor":"hook","control":{"ar":"تجهيز كشف الورشة","en":"Workshop roster preparation"},"days":7,"min_per_arm":200,"lift_points":3,"baseline":{"opens":8,"visitors":200,"days":7}}
+}

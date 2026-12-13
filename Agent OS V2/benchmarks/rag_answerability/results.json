@@ -1,0 +1,6064 @@
+{
+  "inputs_sha256": {
+    "benchmarks/rag_support_ablation/cases.tsv": "5e41ca9c03d3a8ca35690a7b70e7ff8013b5b1522e301dbbb7ab2dd8ec048a90",
+    "benchmarks/rag_ranking_ablation/cases.tsv": "e39abd2e4b9860b6ea7ee7202a96ccd43f133c7cd8d6626f6f1621a0f839c60f",
+    ".expert-graph/knowledge.sqlite": "9d669d18fb4ff879d0d21bb7285792f7412c0f098723c1c6cb1f6e001cfdd509",
+    "expert_graph/data/seed.jsonl": "02a6ee4ca37c0690d88108fff135de187849a3740ce99f7cb1619022587d354d",
+    "expert_graph/retrieval.py": "8bfd997d2e7c99800c0d37da3521876541e7995bcf2602f23384d010e5f91ae5",
+    "benchmarks/rag_answerability/PLAN.md": "68b01cfec73367b83f74872452007a76a1357817e006e4025e0b52c6d3c9f387",
+    "benchmarks/rag_answerability/compare.py": "f299054804127eb3b8e0b3ff4394fbad58a3943667f0b437296f510fa755b2e9",
+    "benchmarks/rag_answerability/FALLBACK.md": "e61a52f721b145a40560206ea4596484dd6ee6a4d9877eaa9ed98ad40eb0380b",
+    "benchmarks/rag_answerability/structured.py": "48c3861e1a30ca5019006cabaf73d56da634c7b1acf3091c8a545cb9724a92c6"
+  },
+  "judge": "structured",
+  "python": "3.13.18",
+  "operational_errors": 0,
+  "metrics": {
+    "all": {
+      "control": {
+        "questions": 36,
+        "positive": 24,
+        "negative": 12,
+        "correct": 30,
+        "wrong": 10,
+        "positive_emitted": 24,
+        "any_correct": 24,
+        "complete": 19,
+        "outside_accepted": 3,
+        "precision": 0.75,
+        "milliseconds": {
+          "median": 21.372500000000002,
+          "min": 0.27,
+          "max": 34.123,
+          "p95": 32.31
+        }
+      },
+      "answerability": {
+        "questions": 36,
+        "positive": 24,
+        "negative": 12,
+        "correct": 14,
+        "wrong": 4,
+        "positive_emitted": 11,
+        "any_correct": 11,
+        "complete": 8,
+        "outside_accepted": 1,
+        "precision": 0.7777777777777778,
+        "milliseconds": {
+          "median": 22.745,
+          "min": 0.313,
+          "max": 39.151,
+          "p95": 36.132
+        }
+      }
+    },
+    "rag_support_ablation": {
+      "control": {
+        "questions": 18,
+        "positive": 12,
+        "negative": 6,
+        "correct": 16,
+        "wrong": 6,
+        "positive_emitted": 12,
+        "any_correct": 12,
+        "complete": 10,
+        "outside_accepted": 3,
+        "precision": 0.7272727272727273,
+        "milliseconds": {
+          "median": 22.189999999999998,
+          "min": 16.059,
+          "max": 34.123,
+          "p95": 34.123
+        }
+      },
+      "answerability": {
+        "questions": 18,
+        "positive": 12,
+        "negative": 6,
+        "correct": 7,
+        "wrong": 1,
+        "positive_emitted": 5,
+        "any_correct": 5,
+        "complete": 3,
+        "outside_accepted": 1,
+        "precision": 0.875,
+        "milliseconds": {
+          "median": 24.173000000000002,
+          "min": 19.755,
+          "max": 39.151,
+          "p95": 39.151
+        }
+      }
+    },
+    "rag_ranking_ablation": {
+      "control": {
+        "questions": 18,
+        "positive": 12,
+        "negative": 6,
+        "correct": 14,
+        "wrong": 4,
+        "positive_emitted": 12,
+        "any_correct": 12,
+        "complete": 9,
+        "outside_accepted": 0,
+        "precision": 0.7777777777777778,
+        "milliseconds": {
+          "median": 20.296,
+          "min": 0.27,
+          "max": 26.102,
+          "p95": 26.102
+        }
+      },
+      "answerability": {
+        "questions": 18,
+        "positive": 12,
+        "negative": 6,
+        "correct": 7,
+        "wrong": 3,
+        "positive_emitted": 6,
+        "any_correct": 6,
+        "complete": 5,
+        "outside_accepted": 0,
+        "precision": 0.7,
+        "milliseconds": {
+          "median": 22.0195,
+          "min": 0.313,
+          "max": 28.186,
+          "p95": 28.186
+        }
+      }
+    },
+    "ar": {
+      "control": {
+        "questions": 18,
+        "positive": 12,
+        "negative": 6,
+        "correct": 14,
+        "wrong": 6,
+        "positive_emitted": 12,
+        "any_correct": 12,
+        "complete": 10,
+        "outside_accepted": 2,
+        "precision": 0.7,
+        "milliseconds": {
+          "median": 21.695999999999998,
+          "min": 17.742,
+          "max": 34.123,
+          "p95": 34.123
+        }
+      },
+      "answerability": {
+        "questions": 18,
+        "positive": 12,
+        "negative": 6,
+        "correct": 8,
+        "wrong": 1,
+        "positive_emitted": 7,
+        "any_correct": 7,
+        "complete": 5,
+        "outside_accepted": 0,
+        "precision": 0.8888888888888888,
+        "milliseconds": {
+          "median": 24.023,
+          "min": 18.817,
+          "max": 39.151,
+          "p95": 39.151
+        }
+      }
+    },
+    "en": {
+      "control": {
+        "questions": 18,
+        "positive": 12,
+        "negative": 6,
+        "correct": 16,
+        "wrong": 4,
+        "positive_emitted": 12,
+        "any_correct": 12,
+        "complete": 9,
+        "outside_accepted": 1,
+        "precision": 0.8,
+        "milliseconds": {
+          "median": 21.1715,
+          "min": 0.27,
+          "max": 28.869,
+          "p95": 28.869
+        }
+      },
+      "answerability": {
+        "questions": 18,
+        "positive": 12,
+        "negative": 6,
+        "correct": 6,
+        "wrong": 3,
+        "positive_emitted": 4,
+        "any_correct": 4,
+        "complete": 3,
+        "outside_accepted": 1,
+        "precision": 0.6666666666666666,
+        "milliseconds": {
+          "median": 22.052500000000002,
+          "min": 0.313,
+          "max": 28.186,
+          "p95": 28.186
+        }
+      }
+    },
+    "multi": {
+      "control": {
+        "questions": 11,
+        "positive": 11,
+        "negative": 0,
+        "correct": 17,
+        "wrong": 0,
+        "positive_emitted": 11,
+        "any_correct": 11,
+        "complete": 6,
+        "outside_accepted": 0,
+        "precision": 1.0,
+        "milliseconds": {
+          "median": 21.546,
+          "min": 17.742,
+          "max": 32.31,
+          "p95": 32.31
+        }
+      },
+      "answerability": {
+        "questions": 11,
+        "positive": 11,
+        "negative": 0,
+        "correct": 9,
+        "wrong": 1,
+        "positive_emitted": 6,
+        "any_correct": 6,
+        "complete": 3,
+        "outside_accepted": 0,
+        "precision": 0.9,
+        "milliseconds": {
+          "median": 26.032,
+          "min": 18.817,
+          "max": 39.151,
+          "p95": 39.151
+        }
+      }
+    }
+  },
+  "regressions": [
+    {
+      "group": "all",
+      "metric": "correct",
+      "delta": -16
+    },
+    {
+      "group": "all",
+      "metric": "positive_emitted",
+      "delta": -13
+    },
+    {
+      "group": "all",
+      "metric": "any_correct",
+      "delta": -13
+    },
+    {
+      "group": "all",
+      "metric": "complete",
+      "delta": -11
+    },
+    {
+      "group": "rag_support_ablation",
+      "metric": "correct",
+      "delta": -9
+    },
+    {
+      "group": "rag_support_ablation",
+      "metric": "positive_emitted",
+      "delta": -7
+    },
+    {
+      "group": "rag_support_ablation",
+      "metric": "any_correct",
+      "delta": -7
+    },
+    {
+      "group": "rag_support_ablation",
+      "metric": "complete",
+      "delta": -7
+    },
+    {
+      "group": "rag_ranking_ablation",
+      "metric": "correct",
+      "delta": -7
+    },
+    {
+      "group": "rag_ranking_ablation",
+      "metric": "positive_emitted",
+      "delta": -6
+    },
+    {
+      "group": "rag_ranking_ablation",
+      "metric": "any_correct",
+      "delta": -6
+    },
+    {
+      "group": "rag_ranking_ablation",
+      "metric": "complete",
+      "delta": -4
+    },
+    {
+      "group": "ar",
+      "metric": "correct",
+      "delta": -6
+    },
+    {
+      "group": "ar",
+      "metric": "positive_emitted",
+      "delta": -5
+    },
+    {
+      "group": "ar",
+      "metric": "any_correct",
+      "delta": -5
+    },
+    {
+      "group": "ar",
+      "metric": "complete",
+      "delta": -5
+    },
+    {
+      "group": "en",
+      "metric": "correct",
+      "delta": -10
+    },
+    {
+      "group": "en",
+      "metric": "positive_emitted",
+      "delta": -8
+    },
+    {
+      "group": "en",
+      "metric": "any_correct",
+      "delta": -8
+    },
+    {
+      "group": "en",
+      "metric": "complete",
+      "delta": -6
+    },
+    {
+      "group": "multi",
+      "metric": "correct",
+      "delta": -8
+    },
+    {
+      "group": "multi",
+      "metric": "positive_emitted",
+      "delta": -5
+    },
+    {
+      "group": "multi",
+      "metric": "any_correct",
+      "delta": -5
+    },
+    {
+      "group": "multi",
+      "metric": "complete",
+      "delta": -3
+    },
+    {
+      "group": "multi",
+      "metric": "wrong",
+      "delta": 1
+    }
+  ],
+  "paired_coverage_losses": [
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d02"
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d03"
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d04"
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d05"
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d06"
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d09"
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d10"
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d11"
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r02"
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r04"
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r05"
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r06"
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r07"
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r09"
+    }
+  ],
+  "advance": false,
+  "rows": [
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d01",
+      "language": "ar",
+      "expected": [
+        "gfx-sheen"
+      ],
+      "control": {
+        "packets": [
+          "gfx-clearcoat",
+          "gfx-sheen"
+        ],
+        "elapsed_ms": 34.123
+      },
+      "answerability": {
+        "packets": [
+          "gfx-sheen"
+        ],
+        "elapsed_ms": 26.636,
+        "candidate_decisions": [
+          {
+            "id": "gfx-ior",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "1.5",
+                  "fresnel",
+                  "khr_materials_ior",
+                  "اذ",
+                  "استجابة",
+                  "افتراضي",
+                  "انكسار",
+                  "تغيير",
+                  "سقوط",
+                  "عازلة",
+                  "عمودي",
+                  "مادة",
+                  "معامل",
+                  "يؤثر"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-clearcoat",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "clearcoat",
+                  "احتفظ",
+                  "اساسية",
+                  "انعكاسيا",
+                  "ثانيا",
+                  "فصا",
+                  "لامعا",
+                  "لطبقة",
+                  "مادة",
+                  "واحسب"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-sheen",
+            "accepted": true,
+            "facets": [
+              {
+                "decision": "direct",
+                "matched_focus": [
+                  "طبقة",
+                  "قماش"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "sheen",
+                  "اساسي",
+                  "باستقلال",
+                  "زوايا",
+                  "سطح",
+                  "لبريق",
+                  "لونها",
+                  "مماسية",
+                  "واضبط",
+                  "وخشونتها"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-specular",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "specularcolorfactor",
+                  "specularfactor",
+                  "اضبط",
+                  "انعكاس",
+                  "بصورة",
+                  "سقوط",
+                  "شدة",
+                  "عازل",
+                  "عبر",
+                  "عمودي",
+                  "لمعة",
+                  "مستقلة",
+                  "ولون"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 2.226
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d02",
+      "language": "ar",
+      "expected": [
+        "sre-k8s-pdb"
+      ],
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 24.098,
+        "candidate_decisions": [
+          {
+            "id": "sre-k8s-pdb",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "kubernete"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "api",
+                  "eviction",
+                  "poddisruptionbudget",
+                  "اخلاء",
+                  "تخضع",
+                  "طوعية",
+                  "عمليات",
+                  "لتقييد",
+                  "متزامنة"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-k8s-probes",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "حتي"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "livenes",
+                  "readines",
+                  "startupprobe",
+                  "اقلاع",
+                  "بدء",
+                  "بطيئة",
+                  "حاويات",
+                  "فحص",
+                  "فحوص",
+                  "لتاخير",
+                  "ينجح"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-k8s-topology",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "donotschedule",
+                  "maxskew",
+                  "pods",
+                  "ادني",
+                  "ال",
+                  "الحد",
+                  "عام",
+                  "عبر",
+                  "عدد",
+                  "فرق",
+                  "مؤهلة",
+                  "مجال",
+                  "مجالات",
+                  "مرشح",
+                  "مطابقة",
+                  "يقيد"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-etcd-backup",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "etcd",
+                  "استعادة",
+                  "استعد",
+                  "اعضاء",
+                  "بيانات",
+                  "تعيد",
+                  "جديد",
+                  "جديدة",
+                  "عنقود",
+                  "كتابة",
+                  "لتشغيل",
+                  "لقطة",
+                  "متسقة",
+                  "مجلدات",
+                  "معرفات",
+                  "منطقي"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 2.401
+      },
+      "control": {
+        "packets": [
+          "sre-k8s-pdb",
+          "sre-k8s-probes"
+        ],
+        "elapsed_ms": 22.632
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d03",
+      "language": "ar",
+      "expected": [
+        "a11y-combobox"
+      ],
+      "control": {
+        "packets": [
+          "a11y-combobox"
+        ],
+        "elapsed_ms": 22.197
+      },
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 24.7,
+        "candidate_decisions": [
+          {
+            "id": "a11y-combobox",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "dom"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "عند",
+                    "اسهم",
+                    "اقتراحات",
+                    "تحرير",
+                    "تصفح",
+                    "حقل",
+                    "قابل"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "aria-activedescendant",
+                  "combobox",
+                  "focu",
+                  "listbox",
+                  "ابق",
+                  "تغير",
+                  "خيار",
+                  "علي",
+                  "مميز",
+                  "منبثقة",
+                  "نافذة",
+                  "وعدل"
+                ]
+              },
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "مميز"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "aria-activedescendant",
+                  "combobox",
+                  "dom",
+                  "focu",
+                  "listbox",
+                  "ابق",
+                  "تغير",
+                  "خيار",
+                  "علي",
+                  "منبثقة",
+                  "نافذة",
+                  "وعدل"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-accordion",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [
+                  "dom"
+                ],
+                "missing_qualifiers": [
+                  [
+                    "عند",
+                    "اسهم",
+                    "اقتراحات",
+                    "تحرير",
+                    "تصفح",
+                    "حقل",
+                    "قابل"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "accordion",
+                  "aria-expanded",
+                  "الزر",
+                  "حالة",
+                  "داخل",
+                  "راس",
+                  "زر",
+                  "ضع",
+                  "عبر",
+                  "علي",
+                  "عنوان",
+                  "لوحة",
+                  "مستوي",
+                  "ملائم",
+                  "واعرض"
+                ]
+              },
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "accordion",
+                  "aria-expanded",
+                  "الزر",
+                  "حالة",
+                  "داخل",
+                  "راس",
+                  "زر",
+                  "ضع",
+                  "عبر",
+                  "علي",
+                  "عنوان",
+                  "لوحة",
+                  "مستوي",
+                  "ملائم",
+                  "واعرض"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-tabs",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "insufficient",
+                "matched_focus": [
+                  "تركيز",
+                  "يبقي"
+                ],
+                "missing_concrete": [
+                  "dom"
+                ],
+                "missing_qualifiers": [
+                  [
+                    "عند",
+                    "اسهم",
+                    "اقتراحات",
+                    "تحرير",
+                    "تصفح",
+                    "حقل",
+                    "قابل"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "بلوحة",
+                  "تاخير",
+                  "تبويب",
+                  "تفعيل",
+                  "تنقل",
+                  "سريعا",
+                  "ظهرت",
+                  "فعل",
+                  "كي",
+                  "لوحة",
+                  "مفاتيح",
+                  "ملحوظ",
+                  "والا",
+                  "يدوي"
+                ]
+              },
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "بلوحة",
+                  "تاخير",
+                  "تبويب",
+                  "تركيز",
+                  "تفعيل",
+                  "تنقل",
+                  "سريعا",
+                  "ظهرت",
+                  "فعل",
+                  "كي",
+                  "لوحة",
+                  "مفاتيح",
+                  "ملحوظ",
+                  "والا",
+                  "يبقي",
+                  "يدوي"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-tooltip",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "تركيز"
+                ],
+                "missing_concrete": [
+                  "dom"
+                ],
+                "missing_qualifiers": [
+                  [
+                    "عند",
+                    "اسهم",
+                    "اقتراحات",
+                    "تحرير",
+                    "تصفح",
+                    "حقل",
+                    "قابل"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "dialog",
+                  "tooltip",
+                  "ابق",
+                  "اظهار",
+                  "علي",
+                  "عنصر",
+                  "لوحة",
+                  "محتوي",
+                  "مشغل",
+                  "مفاتيح",
+                  "منبثق",
+                  "نمط",
+                  "يحتاج"
+                ]
+              },
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "dialog",
+                  "tooltip",
+                  "ابق",
+                  "اظهار",
+                  "تركيز",
+                  "علي",
+                  "عنصر",
+                  "لوحة",
+                  "محتوي",
+                  "مشغل",
+                  "مفاتيح",
+                  "منبثق",
+                  "نمط",
+                  "يحتاج"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 4.743
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d04",
+      "language": "en",
+      "expected": [
+        "gfx-texture-transform"
+      ],
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 24.733,
+        "candidate_decisions": [
+          {
+            "id": "gfx-texture-transform",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "insufficient",
+                "matched_focus": [
+                  "offset",
+                  "uv"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "when",
+                    "scal"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "around",
+                  "counterclockwise",
+                  "khr_texture_transform",
+                  "origin",
+                  "rotate",
+                  "scale",
+                  "then",
+                  "translate",
+                  "uvs"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-ior",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [
+                  "uv"
+                ],
+                "missing_qualifiers": [
+                  [
+                    "when",
+                    "scal"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "1.5",
+                  "chang",
+                  "default",
+                  "dielectric",
+                  "fresnel",
+                  "index",
+                  "khr_materials_ior",
+                  "normal-incidence",
+                  "refraction",
+                  "response",
+                  "vary"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-dispersion",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "gltf"
+                ],
+                "missing_concrete": [
+                  "uv"
+                ],
+                "missing_qualifiers": [
+                  [
+                    "when",
+                    "scal"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "abbe",
+                  "dispersion",
+                  "inversely",
+                  "larger",
+                  "material",
+                  "more",
+                  "number",
+                  "refraction",
+                  "relat",
+                  "so",
+                  "spread",
+                  "strength",
+                  "treat",
+                  "wavelength-dependent"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-anisotropy",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "when",
+                    "scal"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "anisotropy",
+                  "anisotropyrotation",
+                  "direction",
+                  "highlight",
+                  "orient",
+                  "specular",
+                  "stretch",
+                  "suppli",
+                  "tangent-space",
+                  "texture"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 1.759
+      },
+      "control": {
+        "packets": [
+          "gfx-texture-transform"
+        ],
+        "elapsed_ms": 23.803
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d05",
+      "language": "en",
+      "expected": [
+        "sre-http-cache-current-age"
+      ],
+      "control": {
+        "packets": [
+          "sre-http-cache-current-age"
+        ],
+        "elapsed_ms": 25.422
+      },
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 23.84,
+        "candidate_decisions": [
+          {
+            "id": "sre-http-cache-current-age",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "age"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "adding",
+                  "cache",
+                  "calculate",
+                  "correct",
+                  "current",
+                  "initial",
+                  "local",
+                  "rather",
+                  "receipt",
+                  "resett",
+                  "resident",
+                  "than",
+                  "time"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-iridescence",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "response"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "acros",
+                  "film",
+                  "hue",
+                  "interference",
+                  "model",
+                  "surface",
+                  "thicknes",
+                  "thin-film",
+                  "tint",
+                  "vary",
+                  "view-dependent"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-ior",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "response"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "1.5",
+                  "chang",
+                  "default",
+                  "dielectric",
+                  "fresnel",
+                  "index",
+                  "khr_materials_ior",
+                  "normal-incidence",
+                  "refraction",
+                  "vary"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-http-retry-idempotency",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "agent",
+                  "appli",
+                  "automatic",
+                  "avoid",
+                  "effectively",
+                  "http",
+                  "idempotent",
+                  "initial",
+                  "know",
+                  "never",
+                  "non-idempotent",
+                  "replay",
+                  "request",
+                  "semantic",
+                  "user"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 1.847
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d06",
+      "language": "en",
+      "expected": [
+        "a11y-carousel"
+      ],
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 21.006,
+        "candidate_decisions": [
+          {
+            "id": "a11y-carousel",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "when",
+                    "again",
+                    "automatically",
+                    "enter",
+                    "focu",
+                    "keyboard",
+                    "moving",
+                    "out",
+                    "rotation",
+                    "start",
+                    "user"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "automatic",
+                  "carousel",
+                  "control",
+                  "explicit",
+                  "resume",
+                  "slide",
+                  "stop",
+                  "through"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-combobox",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "when",
+                    "again",
+                    "automatically",
+                    "enter",
+                    "focu",
+                    "keyboard",
+                    "moving",
+                    "out",
+                    "rotation",
+                    "start",
+                    "user"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "aria-activedescendant",
+                  "combobox",
+                  "dom",
+                  "highlight",
+                  "keep",
+                  "listbox",
+                  "move",
+                  "option",
+                  "popup",
+                  "update"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-alertdialog",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "when",
+                    "again",
+                    "automatically",
+                    "enter",
+                    "focu",
+                    "keyboard",
+                    "moving",
+                    "out",
+                    "rotation",
+                    "start",
+                    "user"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "alertdialog",
+                  "background",
+                  "code",
+                  "declare",
+                  "interaction",
+                  "modal",
+                  "obscure",
+                  "prevent",
+                  "styl",
+                  "visual"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-tabs",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "when",
+                    "again",
+                    "automatically",
+                    "enter",
+                    "focu",
+                    "keyboard",
+                    "moving",
+                    "out",
+                    "rotation",
+                    "start",
+                    "user"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "activate",
+                  "activation",
+                  "appear",
+                  "delay",
+                  "keep",
+                  "manual",
+                  "navigation",
+                  "noticeable",
+                  "otherwise",
+                  "panel",
+                  "responsive",
+                  "tab"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 1.944
+      },
+      "control": {
+        "packets": [
+          "a11y-carousel",
+          "a11y-combobox"
+        ],
+        "elapsed_ms": 28.869
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d07",
+      "language": "ar",
+      "expected": [
+        "gfx-clearcoat",
+        "gfx-volume"
+      ],
+      "control": {
+        "packets": [
+          "gfx-volume"
+        ],
+        "elapsed_ms": 32.31
+      },
+      "answerability": {
+        "packets": [
+          "gfx-volume"
+        ],
+        "elapsed_ms": 36.132,
+        "candidate_decisions": [
+          {
+            "id": "gfx-volume",
+            "accepted": true,
+            "facets": [
+              {
+                "decision": "direct",
+                "matched_focus": [
+                  "مسار",
+                  "وسط",
+                  "يتغير"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "attenuationcolor",
+                  "attenuationdistance",
+                  "حتي",
+                  "حدد",
+                  "طول",
+                  "قناة",
+                  "لونية",
+                  "مرجعية",
+                  "مسافة",
+                  "نفاذ"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-iridescence",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "لون"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "احسب",
+                  "استجابة",
+                  "تداخل",
+                  "تغير",
+                  "حسب",
+                  "رؤية",
+                  "رقيق",
+                  "زاوية",
+                  "سطح",
+                  "سماكة",
+                  "ضوء",
+                  "عبر",
+                  "غشاء",
+                  "لتغيير",
+                  "نتيجة",
+                  "واضبط"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-sheen",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "sheen",
+                  "اساسي",
+                  "باستقلال",
+                  "زوايا",
+                  "سطح",
+                  "طبقة",
+                  "قماش",
+                  "لبريق",
+                  "لونها",
+                  "مماسية",
+                  "واضبط",
+                  "وخشونتها"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-dispersion",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "abbe",
+                  "dispersion",
+                  "gltf",
+                  "اطوال",
+                  "اكبر",
+                  "انكسار",
+                  "بعدد",
+                  "بوصفها",
+                  "بين",
+                  "تعامل",
+                  "عكسيا",
+                  "فتزيد",
+                  "فرق",
+                  "قوة",
+                  "قيمة",
+                  "مرتبطة",
+                  "موجية"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 4.165
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d08",
+      "language": "ar",
+      "expected": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "answerability": {
+        "packets": [
+          "sre-sre-cascades",
+          "sre-aws-timeouts"
+        ],
+        "elapsed_ms": 39.151,
+        "candidate_decisions": [
+          {
+            "id": "sre-sre-cascades",
+            "accepted": true,
+            "facets": [
+              {
+                "decision": "direct",
+                "matched_focus": [
+                  "خدمة",
+                  "محاولة"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "اضبط",
+                  "تابعة",
+                  "تضاعف",
+                  "ضغط",
+                  "طبقة",
+                  "طلبات",
+                  "لاعادة",
+                  "لتجنب",
+                  "مشتركة",
+                  "مناسبة",
+                  "ميزانية",
+                  "واجمعها",
+                  "واحدة"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-aws-timeouts",
+            "accepted": true,
+            "facets": [
+              {
+                "decision": "direct",
+                "matched_focus": [
+                  "زمن",
+                  "متزامنة"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "backoff",
+                  "jitter",
+                  "اجمع",
+                  "بدل",
+                  "جماعي",
+                  "عبر",
+                  "عطل",
+                  "عودتها",
+                  "كدفعات",
+                  "لتوزيع",
+                  "محاولات",
+                  "محدودا",
+                  "ناتجة"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-cloudflare-control-plane",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "اختبر",
+                  "اعتماد",
+                  "تعافي",
+                  "خارج",
+                  "رئيسي",
+                  "فقدان",
+                  "قابلية",
+                  "كامل",
+                  "مسار",
+                  "معطل",
+                  "موقع",
+                  "وتحقق",
+                  "وصول",
+                  "يحتاجه"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-etcd-backup",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "تعيد"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "etcd",
+                  "استعادة",
+                  "استعد",
+                  "اعضاء",
+                  "بيانات",
+                  "جديد",
+                  "جديدة",
+                  "عنقود",
+                  "كتابة",
+                  "لتشغيل",
+                  "لقطة",
+                  "متسقة",
+                  "مجلدات",
+                  "معرفات",
+                  "منطقي"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 3.738
+      },
+      "control": {
+        "packets": [
+          "sre-sre-cascades",
+          "sre-aws-timeouts"
+        ],
+        "elapsed_ms": 21.846
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d09",
+      "language": "ar",
+      "expected": [
+        "a11y-dialog",
+        "a11y-error-summary"
+      ],
+      "control": {
+        "packets": [
+          "a11y-dialog",
+          "a11y-error-summary"
+        ],
+        "elapsed_ms": 21.546
+      },
+      "answerability": {
+        "packets": [
+          "a11y-error-summary"
+        ],
+        "elapsed_ms": 25.545,
+        "candidate_decisions": [
+          {
+            "id": "a11y-dialog",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "تركيز"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "shift",
+                  "tab",
+                  "ابق",
+                  "اغلاق",
+                  "حوار",
+                  "داخل",
+                  "عادة",
+                  "عنصر",
+                  "فتحه",
+                  "مشروط",
+                  "واعد"
+                ]
+              },
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "اغلاق"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "shift",
+                  "tab",
+                  "ابق",
+                  "تركيز",
+                  "حوار",
+                  "داخل",
+                  "عادة",
+                  "عنصر",
+                  "فتحه",
+                  "مشروط",
+                  "واعد"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-error-summary",
+            "accepted": true,
+            "facets": [
+              {
+                "decision": "direct",
+                "matched_focus": [
+                  "تركيز",
+                  "نموذج"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "اخطاء",
+                  "ارسال",
+                  "انقل",
+                  "بند",
+                  "تحقق",
+                  "حقل",
+                  "خاطئ",
+                  "فيه",
+                  "لوحة",
+                  "مفاتيح",
+                  "ملخص",
+                  "واربط"
+                ]
+              },
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "اخطاء",
+                  "ارسال",
+                  "انقل",
+                  "بند",
+                  "تحقق",
+                  "تركيز",
+                  "حقل",
+                  "خاطئ",
+                  "فيه",
+                  "لوحة",
+                  "مفاتيح",
+                  "ملخص",
+                  "نموذج",
+                  "واربط"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-tabs",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "تركيز"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "بلوحة",
+                  "تاخير",
+                  "تبويب",
+                  "تفعيل",
+                  "تنقل",
+                  "سريعا",
+                  "ظهرت",
+                  "فعل",
+                  "كي",
+                  "لوحة",
+                  "مفاتيح",
+                  "ملحوظ",
+                  "والا",
+                  "يبقي",
+                  "يدوي"
+                ]
+              },
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "تنقل"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "بلوحة",
+                  "تاخير",
+                  "تبويب",
+                  "تركيز",
+                  "تفعيل",
+                  "سريعا",
+                  "ظهرت",
+                  "فعل",
+                  "كي",
+                  "لوحة",
+                  "مفاتيح",
+                  "ملحوظ",
+                  "والا",
+                  "يبقي",
+                  "يدوي"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-combobox",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "نافذة"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "aria-activedescendant",
+                  "combobox",
+                  "dom",
+                  "focu",
+                  "listbox",
+                  "ابق",
+                  "تغير",
+                  "خيار",
+                  "علي",
+                  "مميز",
+                  "منبثقة",
+                  "وعدل"
+                ]
+              },
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "نافذة"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "aria-activedescendant",
+                  "combobox",
+                  "dom",
+                  "focu",
+                  "listbox",
+                  "ابق",
+                  "تغير",
+                  "خيار",
+                  "علي",
+                  "مميز",
+                  "منبثقة",
+                  "وعدل"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 3.98
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d10",
+      "language": "en",
+      "expected": [
+        "gfx-unlit",
+        "gfx-emissive-strength"
+      ],
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 21.705,
+        "candidate_decisions": [
+          {
+            "id": "gfx-emissive-strength",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "with",
+                    "emission",
+                    "exceed",
+                    "extension",
+                    "factor",
+                    "fit",
+                    "gltf",
+                    "normal",
+                    "range"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "above",
+                  "contribution",
+                  "core",
+                  "emissive",
+                  "emissivestrength",
+                  "exist",
+                  "intensity",
+                  "material",
+                  "multiply",
+                  "represent",
+                  "so"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-dispersion",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "with",
+                    "emission",
+                    "exceed",
+                    "extension",
+                    "factor",
+                    "fit",
+                    "gltf",
+                    "normal",
+                    "range"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "abbe",
+                  "dispersion",
+                  "inversely",
+                  "larger",
+                  "material",
+                  "more",
+                  "number",
+                  "refraction",
+                  "relat",
+                  "so",
+                  "spread",
+                  "strength",
+                  "treat",
+                  "wavelength-dependent"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-sheen",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "insufficient",
+                "matched_focus": [
+                  "base",
+                  "color"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "with",
+                    "emission",
+                    "exceed",
+                    "extension",
+                    "factor",
+                    "fit",
+                    "gltf",
+                    "normal",
+                    "range"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "cloth-like",
+                  "glanc",
+                  "highlight",
+                  "layer",
+                  "roughnes",
+                  "separately",
+                  "sheen",
+                  "surface",
+                  "tune"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-ior",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "with",
+                    "emission",
+                    "exceed",
+                    "extension",
+                    "factor",
+                    "fit",
+                    "gltf",
+                    "normal",
+                    "range"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "1.5",
+                  "chang",
+                  "default",
+                  "dielectric",
+                  "fresnel",
+                  "index",
+                  "khr_materials_ior",
+                  "normal-incidence",
+                  "refraction",
+                  "response",
+                  "vary"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 1.81
+      },
+      "control": {
+        "packets": [
+          "gfx-emissive-strength"
+        ],
+        "elapsed_ms": 21.338
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d11",
+      "language": "en",
+      "expected": [
+        "sre-k8s-probes",
+        "sre-k8s-topology"
+      ],
+      "control": {
+        "packets": [
+          "sre-k8s-topology",
+          "sre-k8s-probes"
+        ],
+        "elapsed_ms": 27.087
+      },
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 26.132,
+        "candidate_decisions": [
+          {
+            "id": "sre-k8s-topology",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "insufficient",
+                "matched_focus": [
+                  "acros",
+                  "eligible"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "when",
+                    "schedul"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "between",
+                  "bound",
+                  "candidate",
+                  "difference",
+                  "domain",
+                  "donotschedule",
+                  "global",
+                  "match",
+                  "maxskew",
+                  "minimum",
+                  "pods"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-k8s-probes",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "insufficient",
+                "matched_focus": [
+                  "check",
+                  "container",
+                  "delay",
+                  "livenes"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "when",
+                    "schedul"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "readines",
+                  "slow-starting",
+                  "startup",
+                  "startupprobe",
+                  "succeed",
+                  "until"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-iridescence",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "acros"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "when",
+                    "schedul"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "film",
+                  "hue",
+                  "interference",
+                  "model",
+                  "response",
+                  "surface",
+                  "thicknes",
+                  "thin-film",
+                  "tint",
+                  "vary",
+                  "view-dependent"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-k8s-pdb",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "check"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "when",
+                    "schedul"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "api",
+                  "concurrent",
+                  "eviction",
+                  "kubernete",
+                  "limit",
+                  "poddisruptionbudget",
+                  "voluntary"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 1.807
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d12",
+      "language": "en",
+      "expected": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "answerability": {
+        "packets": [
+          "a11y-listbox",
+          "a11y-grid"
+        ],
+        "elapsed_ms": 27.452,
+        "candidate_decisions": [
+          {
+            "id": "a11y-listbox",
+            "accepted": true,
+            "facets": [
+              {
+                "decision": "direct",
+                "matched_focus": [
+                  "independent",
+                  "listbox",
+                  "option"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "accessible",
+                  "cannot",
+                  "content",
+                  "control",
+                  "descendant",
+                  "embedd",
+                  "flat",
+                  "free",
+                  "interaction",
+                  "interactive",
+                  "keep",
+                  "name",
+                  "operate",
+                  "present",
+                  "their"
+                ]
+              },
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "interactive"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "accessible",
+                  "cannot",
+                  "content",
+                  "control",
+                  "descendant",
+                  "embedd",
+                  "flat",
+                  "free",
+                  "independent",
+                  "interaction",
+                  "keep",
+                  "listbox",
+                  "name",
+                  "operate",
+                  "option",
+                  "present",
+                  "their"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-grid",
+            "accepted": true,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "among",
+                  "cell",
+                  "entry",
+                  "grid",
+                  "interactive",
+                  "internal",
+                  "keyboard",
+                  "make",
+                  "manage",
+                  "movement",
+                  "navigation",
+                  "sequential",
+                  "single",
+                  "tab"
+                ]
+              },
+              {
+                "decision": "direct",
+                "matched_focus": [
+                  "cell",
+                  "grid",
+                  "interactive",
+                  "tab"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "among",
+                  "entry",
+                  "internal",
+                  "keyboard",
+                  "make",
+                  "manage",
+                  "movement",
+                  "navigation",
+                  "sequential",
+                  "single"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-combobox",
+            "accepted": true,
+            "facets": [
+              {
+                "decision": "direct",
+                "matched_focus": [
+                  "listbox",
+                  "option"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "aria-activedescendant",
+                  "combobox",
+                  "dom",
+                  "focu",
+                  "highlight",
+                  "keep",
+                  "move",
+                  "popup",
+                  "update"
+                ]
+              },
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "aria-activedescendant",
+                  "combobox",
+                  "dom",
+                  "focu",
+                  "highlight",
+                  "keep",
+                  "listbox",
+                  "move",
+                  "option",
+                  "popup",
+                  "update"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-button",
+            "accepted": true,
+            "facets": [
+              {
+                "decision": "direct",
+                "matched_focus": [
+                  "action",
+                  "button"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "announce",
+                  "aria-pressed",
+                  "change",
+                  "label",
+                  "not",
+                  "pattern",
+                  "require",
+                  "stable",
+                  "state",
+                  "through",
+                  "toggle"
+                ]
+              },
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "action",
+                  "announce",
+                  "aria-pressed",
+                  "button",
+                  "change",
+                  "label",
+                  "not",
+                  "pattern",
+                  "require",
+                  "stable",
+                  "state",
+                  "through",
+                  "toggle"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 3.23
+      },
+      "control": {
+        "packets": [
+          "a11y-listbox",
+          "a11y-grid"
+        ],
+        "elapsed_ms": 22.183
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d13",
+      "language": "ar",
+      "expected": [],
+      "control": {
+        "packets": [
+          "sre-k8s-topology"
+        ],
+        "elapsed_ms": 24.68
+      },
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 24.248,
+        "candidate_decisions": [
+          {
+            "id": "sre-k8s-topology",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "donotschedule",
+                  "maxskew",
+                  "pods",
+                  "ادني",
+                  "ال",
+                  "الحد",
+                  "عام",
+                  "عبر",
+                  "عدد",
+                  "فرق",
+                  "مؤهلة",
+                  "مجال",
+                  "مجالات",
+                  "مرشح",
+                  "مطابقة",
+                  "يقيد"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-k8s-pdb",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "kubernete"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "api",
+                  "eviction",
+                  "poddisruptionbudget",
+                  "اخلاء",
+                  "تخضع",
+                  "طوعية",
+                  "عمليات",
+                  "لتقييد",
+                  "متزامنة"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-cloudflare-control-plane",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "اختبر",
+                  "اعتماد",
+                  "تعافي",
+                  "خارج",
+                  "رئيسي",
+                  "فقدان",
+                  "قابلية",
+                  "كامل",
+                  "مسار",
+                  "معطل",
+                  "موقع",
+                  "وتحقق",
+                  "وصول",
+                  "يحتاجه"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-k8s-probes",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "livenes",
+                  "readines",
+                  "startupprobe",
+                  "اقلاع",
+                  "بدء",
+                  "بطيئة",
+                  "حاويات",
+                  "حتي",
+                  "فحص",
+                  "فحوص",
+                  "لتاخير",
+                  "ينجح"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 2.519
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d14",
+      "language": "ar",
+      "expected": [],
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 23.472,
+        "candidate_decisions": [
+          {
+            "id": "gfx-ior",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "1.5",
+                  "fresnel",
+                  "khr_materials_ior",
+                  "اذ",
+                  "استجابة",
+                  "افتراضي",
+                  "انكسار",
+                  "تغيير",
+                  "سقوط",
+                  "عازلة",
+                  "عمودي",
+                  "مادة",
+                  "معامل",
+                  "يؤثر"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-iridescence",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "احسب",
+                  "استجابة",
+                  "تداخل",
+                  "تغير",
+                  "حسب",
+                  "رؤية",
+                  "رقيق",
+                  "زاوية",
+                  "سطح",
+                  "سماكة",
+                  "ضوء",
+                  "عبر",
+                  "غشاء",
+                  "لتغيير",
+                  "لون",
+                  "نتيجة",
+                  "واضبط"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-error-summary",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "اخطاء",
+                  "ارسال",
+                  "انقل",
+                  "بند",
+                  "تحقق",
+                  "تركيز",
+                  "حقل",
+                  "خاطئ",
+                  "فيه",
+                  "لوحة",
+                  "مفاتيح",
+                  "ملخص",
+                  "نموذج",
+                  "واربط"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-unlit",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "عرض"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "basecolor",
+                  "khr_materials_unlit",
+                  "اختر",
+                  "اضواء",
+                  "تغيير",
+                  "مشهد",
+                  "ناتج"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 2.164
+      },
+      "control": {
+        "packets": [],
+        "elapsed_ms": 19.488
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d15",
+      "language": "ar",
+      "expected": [],
+      "control": {
+        "packets": [
+          "gfx-clearcoat"
+        ],
+        "elapsed_ms": 18.091
+      },
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 20.162,
+        "candidate_decisions": [
+          {
+            "id": "gfx-clearcoat",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "عند",
+                    "gltf",
+                    "تصدير",
+                    "خامة"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "clearcoat",
+                  "احتفظ",
+                  "اساسية",
+                  "انعكاسيا",
+                  "ثانيا",
+                  "فصا",
+                  "لامعا",
+                  "لطبقة",
+                  "مادة",
+                  "واحسب"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-emissive-strength",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "عند",
+                    "gltf",
+                    "تصدير",
+                    "خامة"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "emissivestrength",
+                  "اساسي",
+                  "اضرب",
+                  "اعلي",
+                  "انبعاث",
+                  "حالي",
+                  "شدة",
+                  "عامل",
+                  "لتمثيل",
+                  "نطاق"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-dispersion",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "عند",
+                    "gltf",
+                    "تصدير",
+                    "خامة"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "abbe",
+                  "dispersion",
+                  "اطوال",
+                  "اكبر",
+                  "انكسار",
+                  "بعدد",
+                  "بوصفها",
+                  "بين",
+                  "تعامل",
+                  "عكسيا",
+                  "فتزيد",
+                  "فرق",
+                  "قوة",
+                  "قيمة",
+                  "مرتبطة",
+                  "موجية"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-specular",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "عند",
+                    "gltf",
+                    "تصدير",
+                    "خامة"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "specularcolorfactor",
+                  "specularfactor",
+                  "اضبط",
+                  "انعكاس",
+                  "بصورة",
+                  "سقوط",
+                  "شدة",
+                  "عازل",
+                  "عبر",
+                  "عمودي",
+                  "لمعة",
+                  "مستقلة",
+                  "ولون"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 2.201
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d16",
+      "language": "en",
+      "expected": [],
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 22.071,
+        "candidate_decisions": [
+          {
+            "id": "gfx-dispersion",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "abbe",
+                  "dispersion",
+                  "gltf",
+                  "inversely",
+                  "larger",
+                  "material",
+                  "more",
+                  "number",
+                  "refraction",
+                  "relat",
+                  "so",
+                  "spread",
+                  "strength",
+                  "treat",
+                  "wavelength-dependent"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-aws-timeouts",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "backoff",
+                  "burst",
+                  "capp",
+                  "combine",
+                  "correlat",
+                  "failure",
+                  "instead",
+                  "jitter",
+                  "over",
+                  "retrie",
+                  "retry",
+                  "return",
+                  "so",
+                  "spread",
+                  "synchroniz",
+                  "time"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-clearcoat",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "base",
+                  "clearcoat",
+                  "evaluate",
+                  "lobe",
+                  "material",
+                  "preserve",
+                  "second",
+                  "specular"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-sre-cascades",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "avoid",
+                  "budget",
+                  "call",
+                  "concentrate",
+                  "downstream",
+                  "during",
+                  "layer",
+                  "multiply",
+                  "one",
+                  "overload",
+                  "retrie",
+                  "retry",
+                  "set",
+                  "shar",
+                  "suitable"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 1.631
+      },
+      "control": {
+        "packets": [],
+        "elapsed_ms": 18.342
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d17",
+      "language": "en",
+      "expected": [],
+      "control": {
+        "packets": [
+          "sre-http-cache-current-age"
+        ],
+        "elapsed_ms": 19.787
+      },
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 22.166,
+        "candidate_decisions": [
+          {
+            "id": "sre-http-cache-current-age",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "cache"
+                ],
+                "missing_concrete": [
+                  "http"
+                ],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "adding",
+                  "age",
+                  "calculate",
+                  "correct",
+                  "current",
+                  "initial",
+                  "local",
+                  "rather",
+                  "receipt",
+                  "resett",
+                  "resident",
+                  "than",
+                  "time"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-http-retry-idempotency",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "http"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "agent",
+                  "appli",
+                  "automatic",
+                  "avoid",
+                  "effectively",
+                  "idempotent",
+                  "initial",
+                  "know",
+                  "never",
+                  "non-idempotent",
+                  "replay",
+                  "request",
+                  "semantic",
+                  "user"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-etcd-backup",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [
+                  "http"
+                ],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "cluster",
+                  "consistent",
+                  "data",
+                  "directorie",
+                  "etcd",
+                  "identitie",
+                  "into",
+                  "logical",
+                  "member",
+                  "new",
+                  "one",
+                  "restore",
+                  "rewrite",
+                  "snapshot",
+                  "so",
+                  "start"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-quic-pto",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [
+                  "http"
+                ],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "acros",
+                  "consecutive",
+                  "decision",
+                  "declar",
+                  "double",
+                  "expirie",
+                  "loss",
+                  "packet",
+                  "period",
+                  "probe",
+                  "pto",
+                  "quic",
+                  "separate"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 2.238
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d18",
+      "language": "en",
+      "expected": [],
+      "answerability": {
+        "packets": [
+          "a11y-tabs"
+        ],
+        "elapsed_ms": 19.755,
+        "candidate_decisions": [
+          {
+            "id": "a11y-tabs",
+            "accepted": true,
+            "facets": [
+              {
+                "decision": "direct",
+                "matched_focus": [
+                  "keyboard",
+                  "tab"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "activate",
+                  "activation",
+                  "appear",
+                  "delay",
+                  "focu",
+                  "keep",
+                  "manual",
+                  "navigation",
+                  "noticeable",
+                  "otherwise",
+                  "panel",
+                  "responsive"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-dialog",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "tab"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "close",
+                  "element",
+                  "focu",
+                  "inside",
+                  "keep",
+                  "modal",
+                  "normally",
+                  "open",
+                  "restore",
+                  "shift"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-button",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "action",
+                  "announce",
+                  "aria-pressed",
+                  "button",
+                  "change",
+                  "label",
+                  "not",
+                  "pattern",
+                  "require",
+                  "stable",
+                  "state",
+                  "through",
+                  "toggle"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-error-summary",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "keyboard"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "erroneou",
+                  "error",
+                  "focu",
+                  "input",
+                  "item",
+                  "link",
+                  "move",
+                  "submission",
+                  "summary",
+                  "validation"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 1.624
+      },
+      "control": {
+        "packets": [],
+        "elapsed_ms": 16.059
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r01",
+      "language": "ar",
+      "expected": [
+        "gfx-ior"
+      ],
+      "control": {
+        "packets": [
+          "gfx-ior",
+          "gfx-specular"
+        ],
+        "elapsed_ms": 22.594
+      },
+      "answerability": {
+        "packets": [
+          "gfx-ior",
+          "gfx-specular"
+        ],
+        "elapsed_ms": 24.763,
+        "candidate_decisions": [
+          {
+            "id": "gfx-ior",
+            "accepted": true,
+            "facets": [
+              {
+                "decision": "direct",
+                "matched_focus": [
+                  "fresnel",
+                  "تغيير",
+                  "عازلة"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "1.5",
+                  "khr_materials_ior",
+                  "اذ",
+                  "استجابة",
+                  "افتراضي",
+                  "انكسار",
+                  "سقوط",
+                  "عمودي",
+                  "مادة",
+                  "معامل",
+                  "يؤثر"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-volume",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "attenuationcolor",
+                  "attenuationdistance",
+                  "حتي",
+                  "حدد",
+                  "طول",
+                  "قناة",
+                  "لونية",
+                  "مرجعية",
+                  "مسار",
+                  "مسافة",
+                  "نفاذ",
+                  "وسط",
+                  "يتغير"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-sheen",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "sheen",
+                  "اساسي",
+                  "باستقلال",
+                  "زوايا",
+                  "سطح",
+                  "طبقة",
+                  "قماش",
+                  "لبريق",
+                  "لونها",
+                  "مماسية",
+                  "واضبط",
+                  "وخشونتها"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-specular",
+            "accepted": true,
+            "facets": [
+              {
+                "decision": "direct",
+                "matched_focus": [
+                  "اضبط",
+                  "انعكاس"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "specularcolorfactor",
+                  "specularfactor",
+                  "بصورة",
+                  "سقوط",
+                  "شدة",
+                  "عازل",
+                  "عبر",
+                  "عمودي",
+                  "لمعة",
+                  "مستقلة",
+                  "ولون"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 2.057
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r02",
+      "language": "en",
+      "expected": [
+        "gfx-dispersion",
+        "gfx-volume"
+      ],
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 21.02,
+        "candidate_decisions": [
+          {
+            "id": "gfx-volume",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "absorption"
+                ],
+                "missing_concrete": [
+                  "wavelength-separated"
+                ],
+                "missing_qualifiers": [
+                  [
+                    "with",
+                    "length",
+                    "path"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "attenuation",
+                  "change",
+                  "color",
+                  "distance",
+                  "longer",
+                  "medium",
+                  "model",
+                  "reference",
+                  "so",
+                  "through",
+                  "transmission"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-dispersion",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "refraction"
+                ],
+                "missing_concrete": [
+                  "wavelength-separated"
+                ],
+                "missing_qualifiers": [
+                  [
+                    "with",
+                    "length",
+                    "path"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "abbe",
+                  "dispersion",
+                  "gltf",
+                  "inversely",
+                  "larger",
+                  "material",
+                  "more",
+                  "number",
+                  "relat",
+                  "so",
+                  "spread",
+                  "strength",
+                  "treat",
+                  "wavelength-dependent"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-ior",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "refraction"
+                ],
+                "missing_concrete": [
+                  "wavelength-separated"
+                ],
+                "missing_qualifiers": [
+                  [
+                    "with",
+                    "length",
+                    "path"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "1.5",
+                  "chang",
+                  "default",
+                  "dielectric",
+                  "fresnel",
+                  "index",
+                  "khr_materials_ior",
+                  "normal-incidence",
+                  "response",
+                  "vary"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-transmission",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [
+                  "wavelength-separated"
+                ],
+                "missing_qualifiers": [
+                  [
+                    "with",
+                    "length",
+                    "path"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "alpha",
+                  "coverage",
+                  "geometric",
+                  "independent",
+                  "light",
+                  "material",
+                  "model",
+                  "pass",
+                  "reflection",
+                  "response",
+                  "retain",
+                  "surface",
+                  "through",
+                  "transmission",
+                  "visibility"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 1.982
+      },
+      "control": {
+        "packets": [
+          "gfx-volume"
+        ],
+        "elapsed_ms": 21.407
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r03",
+      "language": "ar",
+      "expected": [
+        "a11y-tabs"
+      ],
+      "control": {
+        "packets": [
+          "a11y-tabs",
+          "a11y-dialog"
+        ],
+        "elapsed_ms": 23.556
+      },
+      "answerability": {
+        "packets": [
+          "a11y-tabs"
+        ],
+        "elapsed_ms": 22.527,
+        "candidate_decisions": [
+          {
+            "id": "a11y-tabs",
+            "accepted": true,
+            "facets": [
+              {
+                "decision": "direct",
+                "matched_focus": [
+                  "تبويب",
+                  "تركيز",
+                  "لوحة"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "بلوحة",
+                  "تاخير",
+                  "تفعيل",
+                  "تنقل",
+                  "سريعا",
+                  "ظهرت",
+                  "فعل",
+                  "كي",
+                  "مفاتيح",
+                  "ملحوظ",
+                  "والا",
+                  "يبقي",
+                  "يدوي"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-dialog",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "تركيز"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "shift",
+                  "tab",
+                  "ابق",
+                  "اغلاق",
+                  "حوار",
+                  "داخل",
+                  "عادة",
+                  "عنصر",
+                  "فتحه",
+                  "مشروط",
+                  "واعد"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-combobox",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "aria-activedescendant",
+                  "combobox",
+                  "dom",
+                  "focu",
+                  "listbox",
+                  "ابق",
+                  "تغير",
+                  "خيار",
+                  "علي",
+                  "مميز",
+                  "منبثقة",
+                  "نافذة",
+                  "وعدل"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-accordion",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "لوحة"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "accordion",
+                  "aria-expanded",
+                  "الزر",
+                  "حالة",
+                  "داخل",
+                  "راس",
+                  "زر",
+                  "ضع",
+                  "عبر",
+                  "علي",
+                  "عنوان",
+                  "مستوي",
+                  "ملائم",
+                  "واعرض"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 2.181
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r04",
+      "language": "en",
+      "expected": [
+        "sre-http-retry-idempotency"
+      ],
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 22.963,
+        "candidate_decisions": [
+          {
+            "id": "sre-http-retry-idempotency",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "insufficient",
+                "matched_focus": [
+                  "know",
+                  "replay",
+                  "request"
+                ],
+                "missing_concrete": [
+                  "post"
+                ],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "agent",
+                  "appli",
+                  "automatic",
+                  "avoid",
+                  "effectively",
+                  "http",
+                  "idempotent",
+                  "initial",
+                  "never",
+                  "non-idempotent",
+                  "semantic",
+                  "user"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-tls-early-data",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [
+                  "post"
+                ],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "1.3",
+                  "application",
+                  "bound",
+                  "data",
+                  "duplication",
+                  "early",
+                  "message",
+                  "process",
+                  "repeat",
+                  "restrict",
+                  "safe",
+                  "safeguard",
+                  "tls",
+                  "whose"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-tabs",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [
+                  "post"
+                ],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "activate",
+                  "activation",
+                  "appear",
+                  "delay",
+                  "focu",
+                  "keep",
+                  "keyboard",
+                  "manual",
+                  "navigation",
+                  "noticeable",
+                  "otherwise",
+                  "panel",
+                  "responsive",
+                  "tab"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-cloudflare-control-plane",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "must"
+                ],
+                "missing_concrete": [
+                  "post"
+                ],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "dependency",
+                  "disaster",
+                  "facility",
+                  "fail",
+                  "hard",
+                  "include",
+                  "loss",
+                  "main",
+                  "outside",
+                  "reachable",
+                  "recovery",
+                  "remain",
+                  "site",
+                  "test",
+                  "verify"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 2.05
+      },
+      "control": {
+        "packets": [
+          "sre-http-retry-idempotency",
+          "sre-tls-early-data"
+        ],
+        "elapsed_ms": 26.102
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r05",
+      "language": "ar",
+      "expected": [
+        "sre-quic-pto"
+      ],
+      "control": {
+        "packets": [
+          "sre-quic-pto"
+        ],
+        "elapsed_ms": 19.987
+      },
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 19.244,
+        "candidate_decisions": [
+          {
+            "id": "sre-quic-pto",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "insufficient",
+                "matched_focus": [
+                  "quic",
+                  "استطلاع",
+                  "انتهاء",
+                  "متتالية",
+                  "مهلة"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "دون",
+                    "اقرار"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "pto",
+                  "اعتبار",
+                  "حزم",
+                  "ضاعف",
+                  "عبر",
+                  "فترة",
+                  "قرار",
+                  "مرات",
+                  "مستقل",
+                  "مفقودة"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-aws-timeouts",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [
+                  "quic"
+                ],
+                "missing_qualifiers": [
+                  [
+                    "دون",
+                    "اقرار"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "backoff",
+                  "jitter",
+                  "اجمع",
+                  "بدل",
+                  "جماعي",
+                  "زمن",
+                  "عبر",
+                  "عطل",
+                  "عودتها",
+                  "كدفعات",
+                  "لتوزيع",
+                  "متزامنة",
+                  "محاولات",
+                  "محدودا",
+                  "ناتجة"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-k8s-topology",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [
+                  "quic"
+                ],
+                "missing_qualifiers": [
+                  [
+                    "دون",
+                    "اقرار"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "donotschedule",
+                  "maxskew",
+                  "pods",
+                  "ادني",
+                  "ال",
+                  "الحد",
+                  "عام",
+                  "عبر",
+                  "عدد",
+                  "فرق",
+                  "مؤهلة",
+                  "مجال",
+                  "مجالات",
+                  "مرشح",
+                  "مطابقة",
+                  "يقيد"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-http-retry-idempotency",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [
+                  "quic"
+                ],
+                "missing_qualifiers": [
+                  [
+                    "دون",
+                    "اقرار"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "http",
+                  "idempotent",
+                  "اثره",
+                  "اضافي",
+                  "اعادة",
+                  "اليا",
+                  "اول",
+                  "تاكد",
+                  "تجنب",
+                  "تغيير",
+                  "تكرار",
+                  "طلب",
+                  "قابل",
+                  "لم",
+                  "مستخدم",
+                  "وكيل",
+                  "يطبق"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 2.368
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r06",
+      "language": "en",
+      "expected": [
+        "a11y-dialog",
+        "a11y-carousel"
+      ],
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 22.034,
+        "candidate_decisions": [
+          {
+            "id": "a11y-carousel",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "insufficient",
+                "matched_focus": [
+                  "focu",
+                  "keyboard",
+                  "rotation"
+                ],
+                "missing_concrete": [
+                  "auto-rotating"
+                ],
+                "missing_qualifiers": [
+                  [
+                    "when",
+                    "auto-rotating",
+                    "carousel",
+                    "modal",
+                    "open",
+                    "over"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "automatic",
+                  "control",
+                  "enter",
+                  "explicit",
+                  "resume",
+                  "slide",
+                  "stop",
+                  "through"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-dialog",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "focu"
+                ],
+                "missing_concrete": [
+                  "auto-rotating"
+                ],
+                "missing_qualifiers": [
+                  [
+                    "when",
+                    "auto-rotating",
+                    "carousel",
+                    "modal",
+                    "open",
+                    "over"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "close",
+                  "element",
+                  "inside",
+                  "keep",
+                  "normally",
+                  "restore",
+                  "shift",
+                  "tab"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-combobox",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "focu"
+                ],
+                "missing_concrete": [
+                  "auto-rotating"
+                ],
+                "missing_qualifiers": [
+                  [
+                    "when",
+                    "auto-rotating",
+                    "carousel",
+                    "modal",
+                    "open",
+                    "over"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "aria-activedescendant",
+                  "combobox",
+                  "dom",
+                  "highlight",
+                  "keep",
+                  "listbox",
+                  "move",
+                  "option",
+                  "popup",
+                  "update"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-tooltip",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "insufficient",
+                "matched_focus": [
+                  "focu",
+                  "keyboard"
+                ],
+                "missing_concrete": [
+                  "auto-rotating"
+                ],
+                "missing_qualifiers": [
+                  [
+                    "when",
+                    "auto-rotating",
+                    "carousel",
+                    "modal",
+                    "open",
+                    "over"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "content",
+                  "dialog",
+                  "direct",
+                  "element",
+                  "focusable",
+                  "keep",
+                  "pattern",
+                  "popup",
+                  "tooltip",
+                  "trigger",
+                  "user"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 1.736
+      },
+      "control": {
+        "packets": [
+          "a11y-carousel",
+          "a11y-dialog"
+        ],
+        "elapsed_ms": 21.005
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r07",
+      "language": "ar",
+      "expected": [
+        "gfx-transmission",
+        "gfx-volume"
+      ],
+      "control": {
+        "packets": [
+          "gfx-volume"
+        ],
+        "elapsed_ms": 17.742
+      },
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 18.817,
+        "candidate_decisions": [
+          {
+            "id": "gfx-volume",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [
+                  [
+                    "مع",
+                    "اختلاف",
+                    "طول",
+                    "مسار"
+                  ]
+                ],
+                "new_claim_terms": [
+                  "attenuationcolor",
+                  "attenuationdistance",
+                  "حتي",
+                  "حدد",
+                  "قناة",
+                  "لونية",
+                  "مرجعية",
+                  "مسافة",
+                  "نفاذ",
+                  "وسط",
+                  "يتغير"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-clearcoat",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "واحسب"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "مع",
+                    "اختلاف",
+                    "طول",
+                    "مسار"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "clearcoat",
+                  "احتفظ",
+                  "اساسية",
+                  "انعكاسيا",
+                  "ثانيا",
+                  "فصا",
+                  "لامعا",
+                  "لطبقة",
+                  "مادة"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-specular",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "انعكاس"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "مع",
+                    "اختلاف",
+                    "طول",
+                    "مسار"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "specularcolorfactor",
+                  "specularfactor",
+                  "اضبط",
+                  "بصورة",
+                  "سقوط",
+                  "شدة",
+                  "عازل",
+                  "عبر",
+                  "عمودي",
+                  "لمعة",
+                  "مستقلة",
+                  "ولون"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-iridescence",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "لون"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "مع",
+                    "اختلاف",
+                    "طول",
+                    "مسار"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "احسب",
+                  "استجابة",
+                  "تداخل",
+                  "تغير",
+                  "حسب",
+                  "رؤية",
+                  "رقيق",
+                  "زاوية",
+                  "سطح",
+                  "سماكة",
+                  "ضوء",
+                  "عبر",
+                  "غشاء",
+                  "لتغيير",
+                  "نتيجة",
+                  "واضبط"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 2.224
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r08",
+      "language": "en",
+      "expected": [
+        "sre-aws-timeouts",
+        "sre-sre-cascades"
+      ],
+      "answerability": {
+        "packets": [
+          "sre-sre-cascades",
+          "sre-aws-timeouts"
+        ],
+        "elapsed_ms": 26.032,
+        "candidate_decisions": [
+          {
+            "id": "sre-sre-cascades",
+            "accepted": true,
+            "facets": [
+              {
+                "decision": "direct",
+                "matched_focus": [
+                  "layer",
+                  "retrie",
+                  "retry"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "avoid",
+                  "budget",
+                  "call",
+                  "concentrate",
+                  "downstream",
+                  "during",
+                  "multiply",
+                  "one",
+                  "overload",
+                  "set",
+                  "shar",
+                  "suitable"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-quic-pto",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "acros",
+                  "consecutive",
+                  "decision",
+                  "declar",
+                  "double",
+                  "expirie",
+                  "loss",
+                  "packet",
+                  "period",
+                  "probe",
+                  "pto",
+                  "quic",
+                  "separate"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-aws-timeouts",
+            "accepted": true,
+            "facets": [
+              {
+                "decision": "direct",
+                "matched_focus": [
+                  "retrie",
+                  "retry"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "backoff",
+                  "burst",
+                  "capp",
+                  "combine",
+                  "correlat",
+                  "failure",
+                  "instead",
+                  "jitter",
+                  "over",
+                  "return",
+                  "so",
+                  "spread",
+                  "synchroniz",
+                  "time"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-etcd-backup",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "cluster",
+                  "consistent",
+                  "data",
+                  "directorie",
+                  "etcd",
+                  "identitie",
+                  "into",
+                  "logical",
+                  "member",
+                  "new",
+                  "one",
+                  "restore",
+                  "rewrite",
+                  "snapshot",
+                  "so",
+                  "start"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 1.854
+      },
+      "control": {
+        "packets": [
+          "sre-sre-cascades",
+          "sre-aws-timeouts"
+        ],
+        "elapsed_ms": 20.818
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r09",
+      "language": "ar",
+      "expected": [
+        "a11y-alertdialog"
+      ],
+      "control": {
+        "packets": [
+          "a11y-alertdialog"
+        ],
+        "elapsed_ms": 18.687
+      },
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 22.231,
+        "candidate_decisions": [
+          {
+            "id": "a11y-alertdialog",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "alertdialog"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "بان",
+                  "تفاعل",
+                  "خلفية",
+                  "صرح",
+                  "كود",
+                  "مرئية",
+                  "مشروط",
+                  "معالجة",
+                  "وتحجبها",
+                  "يمنع"
+                ]
+              },
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "alertdialog",
+                  "بان",
+                  "تفاعل",
+                  "خلفية",
+                  "صرح",
+                  "كود",
+                  "مرئية",
+                  "مشروط",
+                  "معالجة",
+                  "وتحجبها",
+                  "يمنع"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-dialog",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "shift",
+                  "tab",
+                  "ابق",
+                  "اغلاق",
+                  "تركيز",
+                  "حوار",
+                  "داخل",
+                  "عادة",
+                  "عنصر",
+                  "فتحه",
+                  "مشروط",
+                  "واعد"
+                ]
+              },
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "shift",
+                  "tab",
+                  "ابق",
+                  "اغلاق",
+                  "تركيز",
+                  "حوار",
+                  "داخل",
+                  "عادة",
+                  "عنصر",
+                  "فتحه",
+                  "مشروط",
+                  "واعد"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-tabs",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "بلوحة",
+                  "تاخير",
+                  "تبويب",
+                  "تركيز",
+                  "تفعيل",
+                  "تنقل",
+                  "سريعا",
+                  "ظهرت",
+                  "فعل",
+                  "كي",
+                  "لوحة",
+                  "مفاتيح",
+                  "ملحوظ",
+                  "والا",
+                  "يبقي",
+                  "يدوي"
+                ]
+              },
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "بلوحة",
+                  "تاخير",
+                  "تبويب",
+                  "تركيز",
+                  "تفعيل",
+                  "تنقل",
+                  "سريعا",
+                  "ظهرت",
+                  "فعل",
+                  "كي",
+                  "لوحة",
+                  "مفاتيح",
+                  "ملحوظ",
+                  "والا",
+                  "يبقي",
+                  "يدوي"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-combobox",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "علي"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "aria-activedescendant",
+                  "combobox",
+                  "dom",
+                  "focu",
+                  "listbox",
+                  "ابق",
+                  "تغير",
+                  "خيار",
+                  "مميز",
+                  "منبثقة",
+                  "نافذة",
+                  "وعدل"
+                ]
+              },
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "aria-activedescendant",
+                  "combobox",
+                  "dom",
+                  "focu",
+                  "listbox",
+                  "ابق",
+                  "تغير",
+                  "خيار",
+                  "علي",
+                  "مميز",
+                  "منبثقة",
+                  "نافذة",
+                  "وعدل"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 3.913
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r10",
+      "language": "en",
+      "expected": [
+        "gfx-anisotropy"
+      ],
+      "answerability": {
+        "packets": [
+          "gfx-anisotropy",
+          "gfx-clearcoat"
+        ],
+        "elapsed_ms": 22.005,
+        "candidate_decisions": [
+          {
+            "id": "gfx-anisotropy",
+            "accepted": true,
+            "facets": [
+              {
+                "decision": "direct",
+                "matched_focus": [
+                  "direction",
+                  "highlight",
+                  "specular"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "anisotropy",
+                  "anisotropyrotation",
+                  "orient",
+                  "stretch",
+                  "suppli",
+                  "tangent-space",
+                  "texture"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-ior",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "1.5",
+                  "chang",
+                  "default",
+                  "dielectric",
+                  "fresnel",
+                  "index",
+                  "khr_materials_ior",
+                  "normal-incidence",
+                  "refraction",
+                  "response",
+                  "vary"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-specular",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "specular"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "dielectric",
+                  "independently",
+                  "intensity",
+                  "normal-incidence",
+                  "specify",
+                  "specularcolorfactor",
+                  "specularfactor",
+                  "through",
+                  "tint"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-clearcoat",
+            "accepted": true,
+            "facets": [
+              {
+                "decision": "direct",
+                "matched_focus": [
+                  "material",
+                  "specular"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "base",
+                  "clearcoat",
+                  "evaluate",
+                  "lobe",
+                  "preserve",
+                  "second"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 1.55
+      },
+      "control": {
+        "packets": [
+          "gfx-anisotropy",
+          "gfx-specular"
+        ],
+        "elapsed_ms": 19.246
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r11",
+      "language": "ar",
+      "expected": [
+        "sre-etcd-backup"
+      ],
+      "control": {
+        "packets": [
+          "sre-etcd-backup"
+        ],
+        "elapsed_ms": 23.177
+      },
+      "answerability": {
+        "packets": [
+          "sre-etcd-backup"
+        ],
+        "elapsed_ms": 24.58,
+        "candidate_decisions": [
+          {
+            "id": "sre-etcd-backup",
+            "accepted": true,
+            "facets": [
+              {
+                "decision": "direct",
+                "matched_focus": [
+                  "etcd",
+                  "جديد",
+                  "عنقود",
+                  "لقطة",
+                  "منطقي"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "استعادة",
+                  "استعد",
+                  "اعضاء",
+                  "بيانات",
+                  "تعيد",
+                  "جديدة",
+                  "كتابة",
+                  "لتشغيل",
+                  "متسقة",
+                  "مجلدات",
+                  "معرفات"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-k8s-pdb",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "api",
+                  "eviction",
+                  "kubernete",
+                  "poddisruptionbudget",
+                  "اخلاء",
+                  "تخضع",
+                  "طوعية",
+                  "عمليات",
+                  "لتقييد",
+                  "متزامنة"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-cloudflare-control-plane",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "فقدان"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "اختبر",
+                  "اعتماد",
+                  "تعافي",
+                  "خارج",
+                  "رئيسي",
+                  "قابلية",
+                  "كامل",
+                  "مسار",
+                  "معطل",
+                  "موقع",
+                  "وتحقق",
+                  "وصول",
+                  "يحتاجه"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-volume",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "attenuationcolor",
+                  "attenuationdistance",
+                  "حتي",
+                  "حدد",
+                  "طول",
+                  "قناة",
+                  "لونية",
+                  "مرجعية",
+                  "مسار",
+                  "مسافة",
+                  "نفاذ",
+                  "وسط",
+                  "يتغير"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 2.466
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r12",
+      "language": "en",
+      "expected": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "answerability": {
+        "packets": [
+          "a11y-listbox",
+          "a11y-combobox"
+        ],
+        "elapsed_ms": 28.186,
+        "candidate_decisions": [
+          {
+            "id": "a11y-listbox",
+            "accepted": true,
+            "facets": [
+              {
+                "decision": "direct",
+                "matched_focus": [
+                  "listbox",
+                  "option"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "accessible",
+                  "cannot",
+                  "content",
+                  "control",
+                  "descendant",
+                  "embedd",
+                  "flat",
+                  "free",
+                  "independent",
+                  "interaction",
+                  "interactive",
+                  "keep",
+                  "name",
+                  "operate",
+                  "present",
+                  "their"
+                ]
+              },
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "interactive"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "accessible",
+                  "cannot",
+                  "content",
+                  "control",
+                  "descendant",
+                  "embedd",
+                  "flat",
+                  "free",
+                  "independent",
+                  "interaction",
+                  "keep",
+                  "listbox",
+                  "name",
+                  "operate",
+                  "option",
+                  "present",
+                  "their"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-combobox",
+            "accepted": true,
+            "facets": [
+              {
+                "decision": "direct",
+                "matched_focus": [
+                  "listbox",
+                  "option"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "aria-activedescendant",
+                  "combobox",
+                  "dom",
+                  "focu",
+                  "highlight",
+                  "keep",
+                  "move",
+                  "popup",
+                  "update"
+                ]
+              },
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "aria-activedescendant",
+                  "combobox",
+                  "dom",
+                  "focu",
+                  "highlight",
+                  "keep",
+                  "listbox",
+                  "move",
+                  "option",
+                  "popup",
+                  "update"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-grid",
+            "accepted": true,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "among",
+                  "cell",
+                  "entry",
+                  "grid",
+                  "interactive",
+                  "internal",
+                  "keyboard",
+                  "make",
+                  "manage",
+                  "movement",
+                  "navigation",
+                  "sequential",
+                  "single",
+                  "tab"
+                ]
+              },
+              {
+                "decision": "direct",
+                "matched_focus": [
+                  "interactive",
+                  "keyboard"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "among",
+                  "cell",
+                  "entry",
+                  "grid",
+                  "internal",
+                  "make",
+                  "manage",
+                  "movement",
+                  "navigation",
+                  "sequential",
+                  "single",
+                  "tab"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-button",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "button"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "action",
+                  "announce",
+                  "aria-pressed",
+                  "change",
+                  "label",
+                  "not",
+                  "pattern",
+                  "require",
+                  "stable",
+                  "state",
+                  "through",
+                  "toggle"
+                ]
+              },
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "action",
+                  "announce",
+                  "aria-pressed",
+                  "button",
+                  "change",
+                  "label",
+                  "not",
+                  "pattern",
+                  "require",
+                  "stable",
+                  "state",
+                  "through",
+                  "toggle"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 3.286
+      },
+      "control": {
+        "packets": [
+          "a11y-listbox"
+        ],
+        "elapsed_ms": 23.062
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r13",
+      "language": "ar",
+      "expected": [],
+      "control": {
+        "packets": [],
+        "elapsed_ms": 20.131
+      },
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 23.948,
+        "candidate_decisions": [
+          {
+            "id": "sre-k8s-pdb",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "api",
+                  "eviction",
+                  "kubernete",
+                  "poddisruptionbudget",
+                  "اخلاء",
+                  "تخضع",
+                  "طوعية",
+                  "عمليات",
+                  "لتقييد",
+                  "متزامنة"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-tabs",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "بلوحة",
+                  "تاخير",
+                  "تبويب",
+                  "تركيز",
+                  "تفعيل",
+                  "تنقل",
+                  "سريعا",
+                  "ظهرت",
+                  "فعل",
+                  "كي",
+                  "لوحة",
+                  "مفاتيح",
+                  "ملحوظ",
+                  "والا",
+                  "يبقي",
+                  "يدوي"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-k8s-topology",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "donotschedule",
+                  "maxskew",
+                  "pods",
+                  "ادني",
+                  "ال",
+                  "الحد",
+                  "عام",
+                  "عبر",
+                  "عدد",
+                  "فرق",
+                  "مؤهلة",
+                  "مجال",
+                  "مجالات",
+                  "مرشح",
+                  "مطابقة",
+                  "يقيد"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-error-summary",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "اخطاء",
+                  "ارسال",
+                  "انقل",
+                  "بند",
+                  "تحقق",
+                  "تركيز",
+                  "حقل",
+                  "خاطئ",
+                  "فيه",
+                  "لوحة",
+                  "مفاتيح",
+                  "ملخص",
+                  "نموذج",
+                  "واربط"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 2.587
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r14",
+      "language": "en",
+      "expected": [],
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 20.927,
+        "candidate_decisions": [
+          {
+            "id": "sre-k8s-topology",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "with",
+                    "scale",
+                    "short"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "acros",
+                  "between",
+                  "bound",
+                  "candidate",
+                  "difference",
+                  "domain",
+                  "donotschedule",
+                  "eligible",
+                  "global",
+                  "match",
+                  "maxskew",
+                  "minimum",
+                  "pods"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-iridescence",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "with",
+                    "scale",
+                    "short"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "acros",
+                  "film",
+                  "hue",
+                  "interference",
+                  "model",
+                  "response",
+                  "surface",
+                  "thicknes",
+                  "thin-film",
+                  "tint",
+                  "vary",
+                  "view-dependent"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gfx-texture-transform",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "with",
+                    "scale",
+                    "short"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "around",
+                  "counterclockwise",
+                  "khr_texture_transform",
+                  "offset",
+                  "origin",
+                  "rotate",
+                  "then",
+                  "translate",
+                  "uv",
+                  "uvs"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-k8s-pdb",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [
+                  [
+                    "with",
+                    "scale",
+                    "short"
+                  ]
+                ],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "api",
+                  "check",
+                  "concurrent",
+                  "eviction",
+                  "kubernete",
+                  "limit",
+                  "poddisruptionbudget",
+                  "voluntary"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 1.854
+      },
+      "control": {
+        "packets": [],
+        "elapsed_ms": 19.837
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r15",
+      "language": "ar",
+      "expected": [],
+      "control": {
+        "packets": [],
+        "elapsed_ms": 18.876
+      },
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 21.85,
+        "candidate_decisions": [
+          {
+            "id": "sre-aws-timeouts",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "backoff",
+                  "jitter",
+                  "اجمع",
+                  "بدل",
+                  "جماعي",
+                  "زمن",
+                  "عبر",
+                  "عطل",
+                  "عودتها",
+                  "كدفعات",
+                  "لتوزيع",
+                  "متزامنة",
+                  "محاولات",
+                  "محدودا",
+                  "ناتجة"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-sre-cascades",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "اضبط",
+                  "تابعة",
+                  "تضاعف",
+                  "خدمة",
+                  "ضغط",
+                  "طبقة",
+                  "طلبات",
+                  "لاعادة",
+                  "لتجنب",
+                  "محاولة",
+                  "مشتركة",
+                  "مناسبة",
+                  "ميزانية",
+                  "واجمعها",
+                  "واحدة"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-k8s-topology",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "donotschedule",
+                  "maxskew",
+                  "pods",
+                  "ادني",
+                  "ال",
+                  "الحد",
+                  "عام",
+                  "عبر",
+                  "عدد",
+                  "فرق",
+                  "مؤهلة",
+                  "مجال",
+                  "مجالات",
+                  "مرشح",
+                  "مطابقة",
+                  "يقيد"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-tabs",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "بلوحة",
+                  "تاخير",
+                  "تبويب",
+                  "تركيز",
+                  "تفعيل",
+                  "تنقل",
+                  "سريعا",
+                  "ظهرت",
+                  "فعل",
+                  "كي",
+                  "لوحة",
+                  "مفاتيح",
+                  "ملحوظ",
+                  "والا",
+                  "يبقي",
+                  "يدوي"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 2.476
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r16",
+      "language": "en",
+      "expected": [],
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 0.313,
+        "candidate_decisions": [],
+        "judge_ms": 0.0
+      },
+      "control": {
+        "packets": [],
+        "elapsed_ms": 0.27
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r17",
+      "language": "ar",
+      "expected": [],
+      "control": {
+        "packets": [],
+        "elapsed_ms": 19.612
+      },
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 19.846,
+        "candidate_decisions": [
+          {
+            "id": "sre-http-cache-current-age",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "cache",
+                  "احتفظ",
+                  "احسب",
+                  "استجابة",
+                  "استلام",
+                  "اقامتها",
+                  "اولي",
+                  "بجمع",
+                  "حالي",
+                  "حساب",
+                  "سابق",
+                  "ضمن",
+                  "عمر",
+                  "محلية",
+                  "مدة",
+                  "مصحح"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-error-summary",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "اخطاء",
+                  "ارسال",
+                  "انقل",
+                  "بند",
+                  "تحقق",
+                  "تركيز",
+                  "حقل",
+                  "خاطئ",
+                  "فيه",
+                  "لوحة",
+                  "مفاتيح",
+                  "ملخص",
+                  "نموذج",
+                  "واربط"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-k8s-topology",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "donotschedule",
+                  "maxskew",
+                  "pods",
+                  "ادني",
+                  "ال",
+                  "الحد",
+                  "عام",
+                  "عبر",
+                  "عدد",
+                  "فرق",
+                  "مؤهلة",
+                  "مجال",
+                  "مجالات",
+                  "مرشح",
+                  "مطابقة",
+                  "يقيد"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a11y-disclosure",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "aria-expanded",
+                  "disclosure",
+                  "false",
+                  "true",
+                  "اخفائه",
+                  "اظهر",
+                  "الزر",
+                  "بقيمة",
+                  "حالة",
+                  "ظهور",
+                  "عبر",
+                  "علي",
+                  "محتوي"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 2.371
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r18",
+      "language": "en",
+      "expected": [],
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 20.908,
+        "candidate_decisions": [
+          {
+            "id": "sre-k8s-pdb",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "limit"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "api",
+                  "check",
+                  "concurrent",
+                  "eviction",
+                  "kubernete",
+                  "poddisruptionbudget",
+                  "voluntary"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-sre-overload",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "critical",
+                  "criticality",
+                  "first",
+                  "less",
+                  "overload",
+                  "path",
+                  "propagate",
+                  "reject",
+                  "request",
+                  "reserve",
+                  "resource",
+                  "service",
+                  "so"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-http-cache-current-age",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [
+                  "calculate"
+                ],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "adding",
+                  "age",
+                  "cache",
+                  "correct",
+                  "current",
+                  "initial",
+                  "local",
+                  "rather",
+                  "receipt",
+                  "resett",
+                  "resident",
+                  "than",
+                  "time"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sre-k8s-topology",
+            "accepted": false,
+            "facets": [
+              {
+                "decision": "topic",
+                "matched_focus": [],
+                "missing_concrete": [],
+                "missing_qualifiers": [],
+                "opposed_qualifiers": [],
+                "new_claim_terms": [
+                  "acros",
+                  "between",
+                  "bound",
+                  "candidate",
+                  "difference",
+                  "domain",
+                  "donotschedule",
+                  "eligible",
+                  "global",
+                  "match",
+                  "maxskew",
+                  "minimum",
+                  "pods"
+                ]
+              }
+            ]
+          }
+        ],
+        "judge_ms": 1.898
+      },
+      "control": {
+        "packets": [],
+        "elapsed_ms": 20.461
+      }
+    }
+  ]
+}

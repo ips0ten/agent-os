@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "query_expert_graph v1.0",
+  "$defs": {
+    "Input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "domain_hint": {
+          "enum": [
+            "graphics.rendering",
+            "infra.reliability",
+            "design.accessibility"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "fast",
+            "deep"
+          ],
+          "default": "fast"
+        },
+        "filters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "platform": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "jurisdiction": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "as_of": {
+              "type": "string",
+              "format": "date-time",
+              "maxLength": 40
+            }
+          },
+          "required": []
+        },
+        "top_k": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6,
+          "default": 4
+        },
+        "max_context_tokens": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 1200,
+          "default": 900
+        },
+        "language": {
+          "enum": [
+            "ar",
+            "en"
+          ]
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "Output": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "no_evidence",
+            "needs_scope",
+            "unavailable"
+          ]
+        },
+        "domains": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "graphics.rendering",
+              "infra.reliability",
+              "design.accessibility"
+            ]
+          },
+          "maxItems": 2
+        },
+        "generation_by_scope": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "packets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "evidence_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "claim": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "conditions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "maxItems": 12
+              },
+              "limits": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "maxItems": 12
+              },
+              "score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "citation": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "uri": {
+                    "type": "string",
+                    "format": "uri",
+                    "maxLength": 2048
+                  },
+                  "locator": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "revision": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "span_hash": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "required": [
+                  "uri",
+                  "locator",
+                  "revision",
+                  "span_hash"
+                ]
+              },
+              "assessment": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "grade": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "freshness": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "conflict_group": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "required": [
+                  "grade",
+                  "freshness"
+                ]
+              }
+            },
+            "required": [
+              "evidence_id",
+              "claim",
+              "conditions",
+              "limits",
+              "score",
+              "citation",
+              "assessment"
+            ]
+          },
+          "maxItems": 6
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 6
+        },
+        "timing_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "contradictions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 6
+        }
+      },
+      "required": [
+        "schema_version",
+        "status",
+        "domains",
+        "generation_by_scope",
+        "packets",
+        "gaps",
+        "timing_ms"
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Input"
+    },
+    {
+      "$ref": "#/$defs/Output"
+    }
+  ]
+}

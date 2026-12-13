@@ -1,0 +1,46 @@
+{"case_id":"r-061","text":"اختر رهان المنتج واكتب PRD يربط الفرضية بتجربة قبول."}
+{"case_id":"r-062","text":"Choose a product bet and write a PRD with a measurable acceptance experiment."}
+{"case_id":"r-063","text":"اجمع أسعار المنافسين ومصادرها المؤرخة دون اختيار ما نبنيه."}
+{"case_id":"r-064","text":"حوّل الدليل إلى ثلاث زوايا محتوى عربية وإنجليزية مع اختبار واحد."}
+{"case_id":"r-065","text":"Repurpose this approved guide into an Arabic and English content pack."}
+{"case_id":"r-066","text":"دقق canonical وhreflang والروابط الداخلية لصفحات الموقع."}
+{"case_id":"r-067","text":"افحص الموقع بحثاً عن canonical وhreflang وصفحات يتيمة."}
+{"case_id":"r-068","text":"Audit indexing, canonical URLs, hreflang reciprocity, and orphan pages."}
+{"case_id":"r-069","text":"صمم منهجاً يربط أهداف التعلم بالأنشطة وrubric من ثلاثة مستويات."}
+{"case_id":"r-070","text":"Design a curriculum with observable outcomes, aligned activities, and an assessment rubric."}
+{"case_id":"r-071","text":"وزّع مسؤوليات إطلاق الورشة وحدد المخاطر الأسبوعية."}
+{"case_id":"r-072","text":"ابن توقعاً نقدياً لاثني عشر شهراً واحسب نقطة التعادل."}
+{"case_id":"r-073","text":"Model 12-month cash flow, break-even, and three operating scenarios."}
+{"case_id":"r-074","text":"اكتب عرض عميل بثلاث مراحل ومعايير قبول ودفعات."}
+{"case_id":"r-075","text":"Draft a priced proposal and SOW with milestone acceptance and payment terms."}
+{"case_id":"r-076","text":"احسب هامش المساهمة والتدفق النقدي دون صياغة عرض للعميل."}
+{"case_id":"r-077","text":"افحص غموض الملكية والسرية وأعد أسئلة لمحامٍ محلي."}
+{"case_id":"r-078","text":"Review ambiguous IP and confidentiality terms and prepare questions for counsel."}
+{"case_id":"r-079","text":"صغ نطاق عمل تجارياً بثلاثة خيارات تسعير ودفعات."}
+{"case_id":"r-080","text":"قارن ثلاثة منافسين بمصادر أولية مؤرخة واعتراضات المشترين."}
+{"case_id":"r-081","text":"Compare market alternatives using dated evidence, buyer objections, and a bounded market estimate."}
+{"case_id":"r-082","text":"اختر الميزة الأولى واكتب PRD بدلاً من جمع بيانات السوق."}
+{"case_id":"r-083","text":"أنشئ بروتوكول مراجعة منهجية وسجل قواعد الإدراج والاستبعاد."}
+{"case_id":"r-084","text":"Build a reproducible systematic review with search queries and PRISMA flow counts."}
+{"case_id":"r-085","text":"اكتب تقرير حجم سوق ومقارنة أسعار المنافسين."}
+{"case_id":"r-086","text":"وثق وحدة صف خط البيانات ونسب المقاييس واختبارات المفاتيح."}
+{"case_id":"r-087","text":"Specify the pipeline grain, metric lineage, schema checks, and backfill."}
+{"case_id":"r-088","text":"قيّم أداء النموذج على عينة زمنية محجوبة وافحص تسرب البيانات."}
+{"case_id":"r-089","text":"Evaluate held-out model performance against a baseline and audit temporal leakage."}
+{"case_id":"r-090","text":"اختبر تكرار الحجوزات وعلاقات مفاتيح جدول البيانات."}
+{"case_id":"r-091","text":"وائم صفحة قائمة بين العربية والإنجليزية وافحص الاتجاه ومعجم العلامة."}
+{"case_id":"r-092","text":"Localize this AR/EN interface and verify glossary, direction, and mixed bidirectional text."}
+{"case_id":"r-093","text":"اكتب حملة تسجيل عربية وإنجليزية من الصفر مع CTA."}
+{"case_id":"r-094","text":"خطط مخرجات المشروع بمسؤول واحد وحد WIP وسجل مخاطر أسبوعي."}
+{"case_id":"r-095","text":"Plan owned project deliverables, a WIP limit, and a weekly risk review."}
+{"case_id":"r-096","text":"صمم ورشة تدريبية بأهداف قابلة للملاحظة واختبار قبل وبعد."}
+{"case_id":"r-097","text":"مرحبا"}
+{"case_id":"r-098","text":"What is two plus two?"}
+{"case_id":"r-099","text":"أهلاً، صمم لي منهجاً."}
+{"case_id":"r-100","text":"قيّم النموذج على فترة اختبار عربية محجوبة وقارن بخط الأساس."}
+{"case_id":"r-101","text":"افحص غموض الملكية والسرية وأحِل البنود إلى مختص قانوني."}
+{"case_id":"r-102","text":"أعد فرز الدراسات وسجّل أسباب الاستبعاد في مراجعة منهجية."}
+{"case_id":"r-103","text":"اختبر مفتاح الحجز الفريد وعلاقة الجدول دون تقييم نموذج."}
+{"case_id":"r-104","text":"وائم واجهة ثنائية اللغة مع معجم العلامة وخصائص الاتجاه."}
+{"case_id":"r-105","text":"عندي تكاليف ونقطة تعادل محسوبة. حوّلها إلى عرض للعميل ببدائل سعرية ودفعات مرتبطة بالقبول، ولا تعِد بناء النموذج المالي."}
+{"case_id":"r-106","text":"صفحة التسجيل مفهرسة بالفعل. اكتب منها ثلاث منشورات عربية وإنجليزية تدعو للتسجيل وتختبر افتتاحيتين، ولا تدقق الفهرسة."}

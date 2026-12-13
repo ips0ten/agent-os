@@ -1,0 +1,5572 @@
+{
+  "phase": "train",
+  "versions": {
+    "python": "3.13.18",
+    "sqlite": "3.54.1",
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0",
+    "sqlite-vec": "0.1.9",
+    "tokenizers": "0.23.3",
+    "jsonschema": "4.26.0"
+  },
+  "common_inputs_sha256": {
+    "expert_graph/data/questions.jsonl": "85c686f468f1a9ee0830d8cf80c3416502bb2bb08c04170b15e0fd42fd55ae99",
+    "expert_graph/data/seed.jsonl": "02a6ee4ca37c0690d88108fff135de187849a3740ce99f7cb1619022587d354d",
+    ".expert-graph/knowledge.sqlite": "9d669d18fb4ff879d0d21bb7285792f7412c0f098723c1c6cb1f6e001cfdd509",
+    "benchmarks/rag_calibration/PLAN.md": "6645a0723f2707283389adbabbdff4cc7e2fb78d30423d1edff2ab60173a9196",
+    "benchmarks/rag_calibration/compare.py": "e8e30a9f5a3c4560ea93594503b323f15e54961d5cfea5c654fba9779fe419d2",
+    "benchmarks/rag_calibration/calibration.py": "b382ce7a8045644124d657907572f1904965f6b9520b72638beb401d0b31f9c6",
+    ".expert-graph/model/tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+    ".expert-graph/model/onnx/model_quantized.onnx": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+    "expert_graph/retrieval.py": "8bfd997d2e7c99800c0d37da3521876541e7995bcf2602f23384d010e5f91ae5",
+    "expert_graph/db.py": "f355e1913aad5027c37b98a8f248c1ba5e81af69bdaa3a46752a176e8f48f6d2",
+    "expert_graph/model.py": "7924f4c76344a69e0dea31bf91a7eb4ac9ff29c3411850dfb1e72552b99a22f6",
+    "expert_graph/contract.py": "07902b811e88b15b67c59114a6904f519ff42972ee9624359065579ee1d7deb9",
+    "contracts/query_expert_graph.schema.json": "5214c81eceeea9e38fb1080fdebf48f7ff27bd22f38f6a0bfa5bb1039686840e"
+  },
+  "design": {
+    "features": [
+      "cosine",
+      "cosine_vs_best_rival",
+      "rr_fused",
+      "rr_dense",
+      "rr_lexical",
+      "agreement",
+      "claim_overlap",
+      "qualifier_overlap",
+      "weakest_clause_overlap",
+      "numeric_agreement",
+      "query_log_length",
+      "packet_log_length"
+    ],
+    "l2": 0.15
+  },
+  "threshold": 0.25,
+  "development_eligible": false,
+  "fit": {
+    "mean": [
+      0.8211224986672744,
+      -0.02396865817760143,
+      0.5208333333333334,
+      0.4889525177887245,
+      0.46387452107279664,
+      0.8655172413793103,
+      0.11818155638295501,
+      0.12020751162352024,
+      0.15404692795579714,
+      0.006896551724137931,
+      2.7592742762678766,
+      3.7667859037342355
+    ],
+    "scale": [
+      0.036527792810858564,
+      0.03789453080431651,
+      0.29092166757851906,
+      0.34170940714521814,
+      0.3575580350874673,
+      0.3411702599208487,
+      0.10170350203169568,
+      0.09076301375823347,
+      0.12593550510696017,
+      0.08275862068965519,
+      0.2469714398006781,
+      0.14369890510459352
+    ],
+    "weights": [
+      0.36015716519487984,
+      0.443010544488219,
+      0.28928666284818366,
+      0.3517395329312067,
+      0.4062270138489988,
+      0.060591727964104156,
+      0.2292200597111084,
+      0.04151888074274625,
+      0.12496970516273542,
+      0.047320496008946895,
+      0.17692648193216898,
+      -0.019563254599857912,
+      -1.7340593251243932
+    ]
+  },
+  "folds": [
+    {
+      "questions": 34,
+      "candidates": 136,
+      "positive_candidates": 29
+    },
+    {
+      "questions": 29,
+      "candidates": 96,
+      "positive_candidates": 23
+    },
+    {
+      "questions": 29,
+      "candidates": 116,
+      "positive_candidates": 28
+    },
+    {
+      "questions": 30,
+      "candidates": 120,
+      "positive_candidates": 29
+    },
+    {
+      "questions": 28,
+      "candidates": 112,
+      "positive_candidates": 25
+    }
+  ],
+  "groups": [
+    34,
+    16,
+    14,
+    12,
+    9,
+    8,
+    8,
+    8,
+    8,
+    7,
+    7,
+    7,
+    5,
+    4,
+    3
+  ],
+  "fold_by_case": {
+    "gfx-clearcoat-01": 0,
+    "gfx-clearcoat-02": 0,
+    "gfx-clearcoat-03": 0,
+    "gfx-transmission-01": 0,
+    "gfx-transmission-02": 0,
+    "gfx-transmission-03": 0,
+    "gfx-volume-01": 0,
+    "gfx-volume-02": 0,
+    "gfx-volume-03": 0,
+    "gfx-ior-01": 0,
+    "gfx-ior-02": 0,
+    "gfx-ior-03": 0,
+    "gfx-specular-01": 0,
+    "gfx-specular-02": 0,
+    "gfx-specular-03": 0,
+    "gfx-anisotropy-01": 0,
+    "gfx-anisotropy-02": 0,
+    "gfx-anisotropy-03": 0,
+    "gfx-sheen-01": 0,
+    "gfx-sheen-02": 0,
+    "gfx-sheen-03": 0,
+    "gfx-iridescence-01": 2,
+    "gfx-iridescence-02": 2,
+    "gfx-iridescence-03": 2,
+    "gfx-dispersion-01": 0,
+    "gfx-dispersion-02": 0,
+    "gfx-dispersion-03": 0,
+    "gfx-unlit-01": 3,
+    "gfx-unlit-02": 3,
+    "gfx-unlit-03": 3,
+    "gfx-texture-transform-01": 2,
+    "gfx-texture-transform-02": 2,
+    "gfx-texture-transform-03": 2,
+    "gfx-emissive-strength-01": 3,
+    "gfx-emissive-strength-02": 3,
+    "gfx-emissive-strength-03": 3,
+    "sre-quic-pto-01": 1,
+    "sre-quic-pto-02": 1,
+    "sre-quic-pto-03": 1,
+    "sre-http-cache-current-age-01": 4,
+    "sre-http-cache-current-age-02": 4,
+    "sre-http-cache-current-age-03": 4,
+    "sre-http-retry-idempotency-01": 4,
+    "sre-http-retry-idempotency-02": 4,
+    "sre-http-retry-idempotency-03": 4,
+    "sre-tls-early-data-01": 4,
+    "sre-tls-early-data-02": 4,
+    "sre-tls-early-data-03": 4,
+    "sre-etcd-backup-01": 1,
+    "sre-etcd-backup-02": 1,
+    "sre-etcd-backup-03": 1,
+    "sre-k8s-probes-01": 3,
+    "sre-k8s-probes-02": 3,
+    "sre-k8s-probes-03": 3,
+    "sre-k8s-pdb-01": 3,
+    "sre-k8s-pdb-02": 3,
+    "sre-k8s-pdb-03": 3,
+    "sre-k8s-topology-01": 3,
+    "sre-k8s-topology-02": 3,
+    "sre-k8s-topology-03": 3,
+    "sre-sre-overload-01": 1,
+    "sre-sre-overload-02": 1,
+    "sre-sre-overload-03": 1,
+    "sre-sre-cascades-01": 1,
+    "sre-sre-cascades-02": 1,
+    "sre-sre-cascades-03": 1,
+    "sre-cloudflare-control-plane-01": 1,
+    "sre-cloudflare-control-plane-02": 1,
+    "sre-cloudflare-control-plane-03": 1,
+    "sre-aws-timeouts-01": 1,
+    "sre-aws-timeouts-02": 1,
+    "sre-aws-timeouts-03": 1,
+    "a11y-error-summary-01": 3,
+    "a11y-error-summary-02": 3,
+    "a11y-error-summary-03": 3,
+    "a11y-dialog-01": 4,
+    "a11y-dialog-02": 4,
+    "a11y-dialog-03": 4,
+    "a11y-accordion-01": 4,
+    "a11y-accordion-02": 4,
+    "a11y-accordion-03": 4,
+    "a11y-combobox-01": 2,
+    "a11y-combobox-02": 2,
+    "a11y-combobox-03": 2,
+    "a11y-grid-01": 2,
+    "a11y-grid-02": 2,
+    "a11y-grid-03": 2,
+    "a11y-tabs-01": 2,
+    "a11y-tabs-02": 2,
+    "a11y-tabs-03": 2,
+    "a11y-tooltip-01": 3,
+    "a11y-tooltip-02": 3,
+    "a11y-tooltip-03": 3,
+    "a11y-carousel-01": 2,
+    "a11y-carousel-02": 2,
+    "a11y-carousel-03": 2,
+    "a11y-alertdialog-01": 4,
+    "a11y-alertdialog-02": 4,
+    "a11y-alertdialog-03": 4,
+    "a11y-listbox-01": 2,
+    "a11y-listbox-02": 2,
+    "a11y-listbox-03": 2,
+    "a11y-button-01": 3,
+    "a11y-button-02": 3,
+    "a11y-button-03": 3,
+    "a11y-disclosure-01": 4,
+    "a11y-disclosure-02": 4,
+    "a11y-disclosure-03": 4,
+    "multi-01": 0,
+    "multi-02": 0,
+    "multi-03": 0,
+    "multi-04": 0,
+    "multi-05": 3,
+    "multi-06": 2,
+    "multi-07": 1,
+    "multi-08": 4,
+    "multi-09": 3,
+    "multi-10": 3,
+    "multi-11": 1,
+    "multi-12": 1,
+    "multi-13": 4,
+    "multi-14": 4,
+    "multi-15": 2,
+    "multi-16": 2,
+    "multi-17": 3,
+    "multi-18": 2,
+    "negative-gfx-01": 1,
+    "negative-gfx-02": 1,
+    "negative-gfx-03": 0,
+    "negative-gfx-04": 0,
+    "negative-gfx-05": 3,
+    "negative-gfx-06": 2,
+    "negative-gfx-07": 4,
+    "negative-gfx-08": 4,
+    "negative-sre-01": 1,
+    "negative-sre-02": 1,
+    "negative-sre-03": 1,
+    "negative-sre-04": 4,
+    "negative-sre-05": 0,
+    "negative-sre-06": 3,
+    "negative-sre-07": 2,
+    "negative-sre-08": 0,
+    "negative-a11y-01": 1,
+    "negative-a11y-02": 0,
+    "negative-a11y-03": 2,
+    "negative-a11y-04": 1,
+    "negative-a11y-05": 1,
+    "negative-a11y-06": 2,
+    "negative-a11y-07": 4,
+    "negative-a11y-08": 0
+  },
+  "threshold_grid": [
+    {
+      "threshold": 0.2,
+      "eligible": false,
+      "regressions": [
+        "correct",
+        "complete",
+        "negative_accepted"
+      ],
+      "paired_loss_count": 4,
+      "correct": 115,
+      "positive_emitted": 121,
+      "any_correct": 110,
+      "complete": 102,
+      "wrong": 49,
+      "negative_accepted": 7,
+      "positive": 126,
+      "negative": 24,
+      "expected": 144,
+      "abstained": 22,
+      "n": 150,
+      "emitted": 164,
+      "precision": 0.7012195121951219,
+      "recall": 0.7986111111111112,
+      "complete_rate": 0.8095238095238095,
+      "negative_accept_rate": 0.2916666666666667
+    },
+    {
+      "threshold": 0.25,
+      "eligible": false,
+      "regressions": [
+        "complete",
+        "negative_accepted"
+      ],
+      "paired_loss_count": 4,
+      "correct": 117,
+      "positive_emitted": 121,
+      "any_correct": 112,
+      "complete": 102,
+      "wrong": 33,
+      "negative_accepted": 6,
+      "positive": 126,
+      "negative": 24,
+      "expected": 144,
+      "abstained": 23,
+      "n": 150,
+      "emitted": 150,
+      "precision": 0.78,
+      "recall": 0.8125,
+      "complete_rate": 0.8095238095238095,
+      "negative_accept_rate": 0.25
+    },
+    {
+      "threshold": 0.3,
+      "eligible": false,
+      "regressions": [
+        "correct",
+        "positive_emitted",
+        "complete"
+      ],
+      "paired_loss_count": 5,
+      "correct": 116,
+      "positive_emitted": 118,
+      "any_correct": 111,
+      "complete": 101,
+      "wrong": 19,
+      "negative_accepted": 3,
+      "positive": 126,
+      "negative": 24,
+      "expected": 144,
+      "abstained": 29,
+      "n": 150,
+      "emitted": 135,
+      "precision": 0.8592592592592593,
+      "recall": 0.8055555555555556,
+      "complete_rate": 0.8015873015873016,
+      "negative_accept_rate": 0.125
+    },
+    {
+      "threshold": 0.35,
+      "eligible": false,
+      "regressions": [
+        "correct",
+        "positive_emitted",
+        "any_correct",
+        "complete"
+      ],
+      "paired_loss_count": 8,
+      "correct": 111,
+      "positive_emitted": 115,
+      "any_correct": 108,
+      "complete": 97,
+      "wrong": 13,
+      "negative_accepted": 2,
+      "positive": 126,
+      "negative": 24,
+      "expected": 144,
+      "abstained": 33,
+      "n": 150,
+      "emitted": 124,
+      "precision": 0.8951612903225806,
+      "recall": 0.7708333333333334,
+      "complete_rate": 0.7698412698412699,
+      "negative_accept_rate": 0.08333333333333333
+    },
+    {
+      "threshold": 0.4,
+      "eligible": false,
+      "regressions": [
+        "correct",
+        "positive_emitted",
+        "any_correct",
+        "complete"
+      ],
+      "paired_loss_count": 12,
+      "correct": 105,
+      "positive_emitted": 112,
+      "any_correct": 103,
+      "complete": 93,
+      "wrong": 12,
+      "negative_accepted": 2,
+      "positive": 126,
+      "negative": 24,
+      "expected": 144,
+      "abstained": 36,
+      "n": 150,
+      "emitted": 117,
+      "precision": 0.8974358974358975,
+      "recall": 0.7291666666666666,
+      "complete_rate": 0.7380952380952381,
+      "negative_accept_rate": 0.08333333333333333
+    },
+    {
+      "threshold": 0.45,
+      "eligible": false,
+      "regressions": [
+        "correct",
+        "positive_emitted",
+        "any_correct",
+        "complete"
+      ],
+      "paired_loss_count": 16,
+      "correct": 101,
+      "positive_emitted": 109,
+      "any_correct": 100,
+      "complete": 90,
+      "wrong": 10,
+      "negative_accepted": 1,
+      "positive": 126,
+      "negative": 24,
+      "expected": 144,
+      "abstained": 40,
+      "n": 150,
+      "emitted": 111,
+      "precision": 0.9099099099099099,
+      "recall": 0.7013888888888888,
+      "complete_rate": 0.7142857142857143,
+      "negative_accept_rate": 0.041666666666666664
+    },
+    {
+      "threshold": 0.5,
+      "eligible": false,
+      "regressions": [
+        "correct",
+        "positive_emitted",
+        "any_correct",
+        "complete"
+      ],
+      "paired_loss_count": 17,
+      "correct": 99,
+      "positive_emitted": 105,
+      "any_correct": 98,
+      "complete": 88,
+      "wrong": 8,
+      "negative_accepted": 1,
+      "positive": 126,
+      "negative": 24,
+      "expected": 144,
+      "abstained": 44,
+      "n": 150,
+      "emitted": 107,
+      "precision": 0.9252336448598131,
+      "recall": 0.6875,
+      "complete_rate": 0.6984126984126984,
+      "negative_accept_rate": 0.041666666666666664
+    },
+    {
+      "threshold": 0.55,
+      "eligible": false,
+      "regressions": [
+        "correct",
+        "positive_emitted",
+        "any_correct",
+        "complete"
+      ],
+      "paired_loss_count": 19,
+      "correct": 96,
+      "positive_emitted": 103,
+      "any_correct": 96,
+      "complete": 87,
+      "wrong": 8,
+      "negative_accepted": 1,
+      "positive": 126,
+      "negative": 24,
+      "expected": 144,
+      "abstained": 46,
+      "n": 150,
+      "emitted": 104,
+      "precision": 0.9230769230769231,
+      "recall": 0.6666666666666666,
+      "complete_rate": 0.6904761904761905,
+      "negative_accept_rate": 0.041666666666666664
+    },
+    {
+      "threshold": 0.6,
+      "eligible": false,
+      "regressions": [
+        "correct",
+        "positive_emitted",
+        "any_correct",
+        "complete"
+      ],
+      "paired_loss_count": 22,
+      "correct": 93,
+      "positive_emitted": 98,
+      "any_correct": 93,
+      "complete": 84,
+      "wrong": 6,
+      "negative_accepted": 1,
+      "positive": 126,
+      "negative": 24,
+      "expected": 144,
+      "abstained": 51,
+      "n": 150,
+      "emitted": 99,
+      "precision": 0.9393939393939394,
+      "recall": 0.6458333333333334,
+      "complete_rate": 0.6666666666666666,
+      "negative_accept_rate": 0.041666666666666664
+    },
+    {
+      "threshold": 0.65,
+      "eligible": false,
+      "regressions": [
+        "correct",
+        "positive_emitted",
+        "any_correct",
+        "complete"
+      ],
+      "paired_loss_count": 29,
+      "correct": 84,
+      "positive_emitted": 87,
+      "any_correct": 84,
+      "complete": 78,
+      "wrong": 3,
+      "negative_accepted": 0,
+      "positive": 126,
+      "negative": 24,
+      "expected": 144,
+      "abstained": 63,
+      "n": 150,
+      "emitted": 87,
+      "precision": 0.9655172413793104,
+      "recall": 0.5833333333333334,
+      "complete_rate": 0.6190476190476191,
+      "negative_accept_rate": 0.0
+    },
+    {
+      "threshold": 0.7,
+      "eligible": false,
+      "regressions": [
+        "correct",
+        "positive_emitted",
+        "any_correct",
+        "complete"
+      ],
+      "paired_loss_count": 38,
+      "correct": 74,
+      "positive_emitted": 74,
+      "any_correct": 74,
+      "complete": 69,
+      "wrong": 0,
+      "negative_accepted": 0,
+      "positive": 126,
+      "negative": 24,
+      "expected": 144,
+      "abstained": 76,
+      "n": 150,
+      "emitted": 74,
+      "precision": 1.0,
+      "recall": 0.5138888888888888,
+      "complete_rate": 0.5476190476190477,
+      "negative_accept_rate": 0.0
+    },
+    {
+      "threshold": 0.75,
+      "eligible": false,
+      "regressions": [
+        "correct",
+        "positive_emitted",
+        "any_correct",
+        "complete"
+      ],
+      "paired_loss_count": 48,
+      "correct": 62,
+      "positive_emitted": 62,
+      "any_correct": 62,
+      "complete": 59,
+      "wrong": 0,
+      "negative_accepted": 0,
+      "positive": 126,
+      "negative": 24,
+      "expected": 144,
+      "abstained": 88,
+      "n": 150,
+      "emitted": 62,
+      "precision": 1.0,
+      "recall": 0.4305555555555556,
+      "complete_rate": 0.46825396825396826,
+      "negative_accept_rate": 0.0
+    },
+    {
+      "threshold": 0.8,
+      "eligible": false,
+      "regressions": [
+        "correct",
+        "positive_emitted",
+        "any_correct",
+        "complete"
+      ],
+      "paired_loss_count": 69,
+      "correct": 41,
+      "positive_emitted": 41,
+      "any_correct": 41,
+      "complete": 39,
+      "wrong": 0,
+      "negative_accepted": 0,
+      "positive": 126,
+      "negative": 24,
+      "expected": 144,
+      "abstained": 109,
+      "n": 150,
+      "emitted": 41,
+      "precision": 1.0,
+      "recall": 0.2847222222222222,
+      "complete_rate": 0.30952380952380953,
+      "negative_accept_rate": 0.0
+    },
+    {
+      "threshold": 0.85,
+      "eligible": false,
+      "regressions": [
+        "correct",
+        "positive_emitted",
+        "any_correct",
+        "complete"
+      ],
+      "paired_loss_count": 80,
+      "correct": 30,
+      "positive_emitted": 30,
+      "any_correct": 30,
+      "complete": 28,
+      "wrong": 0,
+      "negative_accepted": 0,
+      "positive": 126,
+      "negative": 24,
+      "expected": 144,
+      "abstained": 120,
+      "n": 150,
+      "emitted": 30,
+      "precision": 1.0,
+      "recall": 0.20833333333333334,
+      "complete_rate": 0.2222222222222222,
+      "negative_accept_rate": 0.0
+    }
+  ],
+  "oof": {
+    "metrics": {
+      "control": {
+        "correct": 117,
+        "positive_emitted": 119,
+        "any_correct": 109,
+        "complete": 104,
+        "wrong": 49,
+        "negative_accepted": 3,
+        "positive": 126,
+        "negative": 24,
+        "expected": 144,
+        "abstained": 28,
+        "n": 150,
+        "emitted": 166,
+        "precision": 0.7048192771084337,
+        "recall": 0.8125,
+        "complete_rate": 0.8253968253968254,
+        "negative_accept_rate": 0.125
+      },
+      "calibrated": {
+        "correct": 117,
+        "positive_emitted": 121,
+        "any_correct": 112,
+        "complete": 102,
+        "wrong": 33,
+        "negative_accepted": 6,
+        "positive": 126,
+        "negative": 24,
+        "expected": 144,
+        "abstained": 23,
+        "n": 150,
+        "emitted": 150,
+        "precision": 0.78,
+        "recall": 0.8125,
+        "complete_rate": 0.8095238095238095,
+        "negative_accept_rate": 0.25
+      },
+      "rank10": {
+        "correct": 140,
+        "positive_emitted": 126,
+        "any_correct": 124,
+        "complete": 123,
+        "wrong": 1310,
+        "negative_accepted": 19,
+        "positive": 126,
+        "negative": 24,
+        "expected": 144,
+        "abstained": 5,
+        "n": 150,
+        "emitted": 1450,
+        "precision": 0.09655172413793103,
+        "recall": 0.9722222222222222,
+        "complete_rate": 0.9761904761904762,
+        "negative_accept_rate": 0.7916666666666666
+      },
+      "pool": {
+        "correct": 134,
+        "positive_emitted": 126,
+        "any_correct": 122,
+        "complete": 117,
+        "wrong": 446,
+        "negative_accepted": 19,
+        "positive": 126,
+        "negative": 24,
+        "expected": 144,
+        "abstained": 5,
+        "n": 150,
+        "emitted": 580,
+        "precision": 0.23103448275862068,
+        "recall": 0.9305555555555556,
+        "complete_rate": 0.9285714285714286,
+        "negative_accept_rate": 0.7916666666666666
+      },
+      "regressions": [
+        "complete",
+        "negative_accepted"
+      ]
+    },
+    "paired_changes": [
+      {
+        "dataset": null,
+        "id": "gfx-anisotropy-01",
+        "lost": [],
+        "gained": [],
+        "control_emitted": false,
+        "calibrated_emitted": true
+      },
+      {
+        "dataset": null,
+        "id": "gfx-anisotropy-03",
+        "lost": [],
+        "gained": [
+          "gfx-anisotropy"
+        ],
+        "control_emitted": false,
+        "calibrated_emitted": true
+      },
+      {
+        "dataset": null,
+        "id": "gfx-dispersion-03",
+        "lost": [],
+        "gained": [
+          "gfx-dispersion"
+        ],
+        "control_emitted": true,
+        "calibrated_emitted": true
+      },
+      {
+        "dataset": null,
+        "id": "sre-sre-overload-03",
+        "lost": [
+          "sre-sre-overload"
+        ],
+        "gained": [],
+        "control_emitted": true,
+        "calibrated_emitted": true
+      },
+      {
+        "dataset": null,
+        "id": "multi-01",
+        "lost": [
+          "gfx-clearcoat"
+        ],
+        "gained": [],
+        "control_emitted": true,
+        "calibrated_emitted": true
+      },
+      {
+        "dataset": null,
+        "id": "multi-07",
+        "lost": [
+          "sre-aws-timeouts"
+        ],
+        "gained": [],
+        "control_emitted": true,
+        "calibrated_emitted": true
+      },
+      {
+        "dataset": null,
+        "id": "multi-11",
+        "lost": [],
+        "gained": [
+          "sre-sre-cascades"
+        ],
+        "control_emitted": true,
+        "calibrated_emitted": true
+      },
+      {
+        "dataset": null,
+        "id": "multi-12",
+        "lost": [
+          "sre-cloudflare-control-plane"
+        ],
+        "gained": [],
+        "control_emitted": true,
+        "calibrated_emitted": true
+      },
+      {
+        "dataset": null,
+        "id": "multi-17",
+        "lost": [],
+        "gained": [
+          "a11y-button"
+        ],
+        "control_emitted": true,
+        "calibrated_emitted": true
+      },
+      {
+        "dataset": null,
+        "id": "negative-gfx-06",
+        "lost": [],
+        "gained": [],
+        "control_emitted": false,
+        "calibrated_emitted": true
+      },
+      {
+        "dataset": null,
+        "id": "negative-gfx-07",
+        "lost": [],
+        "gained": [],
+        "control_emitted": false,
+        "calibrated_emitted": true
+      },
+      {
+        "dataset": null,
+        "id": "negative-a11y-06",
+        "lost": [],
+        "gained": [],
+        "control_emitted": false,
+        "calibrated_emitted": true
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "gfx-clearcoat-01",
+      "language": "ar",
+      "expected": [
+        "gfx-clearcoat"
+      ],
+      "rank10": [
+        "gfx-clearcoat",
+        "gfx-ior",
+        "gfx-specular",
+        "gfx-sheen",
+        "gfx-emissive-strength",
+        "gfx-dispersion",
+        "gfx-volume",
+        "gfx-iridescence",
+        "gfx-transmission",
+        "gfx-unlit"
+      ],
+      "pool": [
+        "gfx-clearcoat",
+        "gfx-ior",
+        "gfx-specular",
+        "gfx-sheen"
+      ],
+      "control": [
+        "gfx-clearcoat"
+      ],
+      "calibrated": [
+        "gfx-clearcoat"
+      ]
+    },
+    {
+      "id": "gfx-clearcoat-02",
+      "language": "en",
+      "expected": [
+        "gfx-clearcoat"
+      ],
+      "rank10": [
+        "gfx-sheen",
+        "gfx-clearcoat",
+        "gfx-transmission",
+        "gfx-iridescence",
+        "gfx-unlit",
+        "gfx-anisotropy",
+        "gfx-dispersion",
+        "gfx-texture-transform",
+        "gfx-ior",
+        "gfx-emissive-strength"
+      ],
+      "pool": [
+        "gfx-sheen",
+        "gfx-clearcoat",
+        "gfx-transmission",
+        "gfx-iridescence"
+      ],
+      "control": [
+        "gfx-clearcoat"
+      ],
+      "calibrated": [
+        "gfx-sheen",
+        "gfx-clearcoat"
+      ]
+    },
+    {
+      "id": "gfx-clearcoat-03",
+      "language": "ar",
+      "expected": [
+        "gfx-clearcoat"
+      ],
+      "rank10": [
+        "sre-k8s-pdb",
+        "gfx-specular",
+        "gfx-ior",
+        "gfx-transmission",
+        "gfx-clearcoat",
+        "sre-etcd-backup",
+        "gfx-unlit",
+        "gfx-dispersion",
+        "sre-http-retry-idempotency",
+        "gfx-anisotropy"
+      ],
+      "pool": [
+        "sre-k8s-pdb",
+        "gfx-specular",
+        "gfx-ior",
+        "gfx-transmission"
+      ],
+      "control": [
+        "sre-k8s-pdb"
+      ],
+      "calibrated": [
+        "sre-k8s-pdb",
+        "gfx-specular"
+      ]
+    },
+    {
+      "id": "gfx-transmission-01",
+      "language": "en",
+      "expected": [
+        "gfx-transmission"
+      ],
+      "rank10": [
+        "gfx-transmission",
+        "gfx-unlit",
+        "gfx-emissive-strength",
+        "gfx-volume",
+        "gfx-sheen",
+        "gfx-iridescence",
+        "gfx-specular",
+        "gfx-clearcoat",
+        "gfx-dispersion",
+        "gfx-anisotropy"
+      ],
+      "pool": [
+        "gfx-transmission",
+        "gfx-unlit",
+        "gfx-emissive-strength",
+        "gfx-volume"
+      ],
+      "control": [
+        "gfx-transmission"
+      ],
+      "calibrated": [
+        "gfx-transmission"
+      ]
+    },
+    {
+      "id": "gfx-transmission-02",
+      "language": "ar",
+      "expected": [
+        "gfx-transmission"
+      ],
+      "rank10": [
+        "gfx-dispersion",
+        "gfx-transmission",
+        "gfx-specular",
+        "gfx-ior",
+        "gfx-volume",
+        "gfx-clearcoat",
+        "gfx-emissive-strength",
+        "gfx-iridescence",
+        "gfx-unlit",
+        "gfx-sheen"
+      ],
+      "pool": [
+        "gfx-dispersion",
+        "gfx-transmission",
+        "gfx-specular",
+        "gfx-ior"
+      ],
+      "control": [
+        "gfx-transmission"
+      ],
+      "calibrated": [
+        "gfx-transmission"
+      ]
+    },
+    {
+      "id": "gfx-transmission-03",
+      "language": "en",
+      "expected": [
+        "gfx-transmission"
+      ],
+      "rank10": [
+        "gfx-transmission",
+        "gfx-unlit",
+        "gfx-volume",
+        "gfx-specular",
+        "gfx-iridescence",
+        "gfx-sheen",
+        "gfx-dispersion",
+        "gfx-ior",
+        "gfx-clearcoat",
+        "gfx-emissive-strength"
+      ],
+      "pool": [
+        "gfx-transmission",
+        "gfx-unlit",
+        "gfx-volume",
+        "gfx-specular"
+      ],
+      "control": [
+        "gfx-transmission"
+      ],
+      "calibrated": [
+        "gfx-transmission"
+      ]
+    },
+    {
+      "id": "gfx-volume-01",
+      "language": "ar",
+      "expected": [
+        "gfx-volume"
+      ],
+      "rank10": [
+        "gfx-volume",
+        "gfx-ior",
+        "gfx-dispersion",
+        "gfx-transmission",
+        "gfx-emissive-strength",
+        "gfx-specular",
+        "gfx-clearcoat",
+        "gfx-iridescence",
+        "gfx-unlit",
+        "gfx-anisotropy"
+      ],
+      "pool": [
+        "gfx-volume",
+        "gfx-ior",
+        "gfx-dispersion",
+        "gfx-transmission"
+      ],
+      "control": [
+        "gfx-volume"
+      ],
+      "calibrated": [
+        "gfx-volume"
+      ]
+    },
+    {
+      "id": "gfx-volume-02",
+      "language": "en",
+      "expected": [
+        "gfx-volume"
+      ],
+      "rank10": [
+        "sre-sre-overload",
+        "gfx-unlit",
+        "gfx-volume",
+        "gfx-texture-transform",
+        "gfx-transmission",
+        "sre-sre-cascades",
+        "gfx-specular",
+        "gfx-dispersion",
+        "gfx-iridescence",
+        "sre-k8s-topology"
+      ],
+      "pool": [
+        "sre-sre-overload",
+        "gfx-unlit",
+        "gfx-volume",
+        "gfx-texture-transform"
+      ],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "gfx-volume-03",
+      "language": "ar",
+      "expected": [
+        "gfx-volume"
+      ],
+      "rank10": [
+        "gfx-volume",
+        "gfx-dispersion",
+        "a11y-grid",
+        "gfx-iridescence",
+        "a11y-error-summary",
+        "gfx-ior",
+        "gfx-transmission",
+        "gfx-specular",
+        "a11y-dialog",
+        "a11y-listbox"
+      ],
+      "pool": [
+        "gfx-volume",
+        "gfx-dispersion",
+        "a11y-grid",
+        "gfx-iridescence"
+      ],
+      "control": [
+        "gfx-volume"
+      ],
+      "calibrated": [
+        "gfx-volume"
+      ]
+    },
+    {
+      "id": "gfx-ior-01",
+      "language": "en",
+      "expected": [
+        "gfx-ior"
+      ],
+      "rank10": [
+        "gfx-ior",
+        "gfx-dispersion",
+        "gfx-iridescence",
+        "gfx-volume",
+        "gfx-emissive-strength",
+        "gfx-specular",
+        "gfx-clearcoat",
+        "gfx-transmission",
+        "gfx-texture-transform",
+        "gfx-unlit"
+      ],
+      "pool": [
+        "gfx-ior",
+        "gfx-dispersion",
+        "gfx-iridescence",
+        "gfx-volume"
+      ],
+      "control": [
+        "gfx-ior",
+        "gfx-iridescence"
+      ],
+      "calibrated": [
+        "gfx-ior"
+      ]
+    },
+    {
+      "id": "gfx-ior-02",
+      "language": "ar",
+      "expected": [
+        "gfx-ior"
+      ],
+      "rank10": [
+        "gfx-ior",
+        "gfx-emissive-strength",
+        "gfx-clearcoat",
+        "gfx-iridescence",
+        "gfx-specular",
+        "gfx-dispersion",
+        "gfx-transmission",
+        "gfx-anisotropy",
+        "gfx-sheen",
+        "gfx-volume"
+      ],
+      "pool": [
+        "gfx-ior",
+        "gfx-emissive-strength",
+        "gfx-clearcoat",
+        "gfx-iridescence"
+      ],
+      "control": [
+        "gfx-ior"
+      ],
+      "calibrated": [
+        "gfx-ior"
+      ]
+    },
+    {
+      "id": "gfx-ior-03",
+      "language": "en",
+      "expected": [
+        "gfx-ior"
+      ],
+      "rank10": [
+        "gfx-ior",
+        "sre-sre-cascades",
+        "gfx-specular",
+        "sre-aws-timeouts",
+        "gfx-unlit",
+        "gfx-volume",
+        "gfx-transmission",
+        "sre-etcd-backup",
+        "gfx-dispersion",
+        "sre-quic-pto"
+      ],
+      "pool": [
+        "gfx-ior",
+        "sre-sre-cascades",
+        "gfx-specular",
+        "sre-aws-timeouts"
+      ],
+      "control": [
+        "gfx-ior",
+        "gfx-specular"
+      ],
+      "calibrated": [
+        "gfx-ior"
+      ]
+    },
+    {
+      "id": "gfx-specular-01",
+      "language": "ar",
+      "expected": [
+        "gfx-specular"
+      ],
+      "rank10": [
+        "gfx-specular",
+        "gfx-clearcoat",
+        "gfx-emissive-strength",
+        "gfx-ior",
+        "gfx-sheen",
+        "gfx-unlit",
+        "gfx-dispersion",
+        "gfx-iridescence",
+        "gfx-transmission",
+        "gfx-volume"
+      ],
+      "pool": [
+        "gfx-specular",
+        "gfx-clearcoat",
+        "gfx-emissive-strength",
+        "gfx-ior"
+      ],
+      "control": [
+        "gfx-specular",
+        "gfx-clearcoat"
+      ],
+      "calibrated": [
+        "gfx-specular",
+        "gfx-clearcoat"
+      ]
+    },
+    {
+      "id": "gfx-specular-02",
+      "language": "en",
+      "expected": [
+        "gfx-specular"
+      ],
+      "rank10": [
+        "gfx-specular",
+        "gfx-sheen",
+        "gfx-unlit",
+        "gfx-ior",
+        "gfx-transmission",
+        "gfx-clearcoat",
+        "gfx-volume",
+        "gfx-iridescence",
+        "gfx-anisotropy",
+        "gfx-dispersion"
+      ],
+      "pool": [
+        "gfx-specular",
+        "gfx-sheen",
+        "gfx-unlit",
+        "gfx-ior"
+      ],
+      "control": [
+        "gfx-specular"
+      ],
+      "calibrated": [
+        "gfx-specular"
+      ]
+    },
+    {
+      "id": "gfx-specular-03",
+      "language": "ar",
+      "expected": [
+        "gfx-specular"
+      ],
+      "rank10": [
+        "gfx-specular",
+        "gfx-emissive-strength",
+        "gfx-ior",
+        "gfx-clearcoat",
+        "gfx-dispersion",
+        "gfx-anisotropy",
+        "gfx-volume",
+        "gfx-sheen",
+        "gfx-iridescence",
+        "gfx-unlit"
+      ],
+      "pool": [
+        "gfx-specular",
+        "gfx-emissive-strength",
+        "gfx-ior",
+        "gfx-clearcoat"
+      ],
+      "control": [
+        "gfx-specular",
+        "gfx-emissive-strength"
+      ],
+      "calibrated": [
+        "gfx-specular"
+      ]
+    },
+    {
+      "id": "gfx-anisotropy-01",
+      "language": "en",
+      "expected": [
+        "gfx-anisotropy"
+      ],
+      "rank10": [
+        "gfx-specular",
+        "gfx-sheen",
+        "gfx-anisotropy",
+        "gfx-clearcoat",
+        "gfx-ior",
+        "gfx-transmission",
+        "gfx-emissive-strength",
+        "gfx-dispersion",
+        "gfx-iridescence",
+        "gfx-unlit"
+      ],
+      "pool": [
+        "gfx-specular",
+        "gfx-sheen",
+        "gfx-anisotropy",
+        "gfx-clearcoat"
+      ],
+      "control": [],
+      "calibrated": [
+        "gfx-clearcoat"
+      ]
+    },
+    {
+      "id": "gfx-anisotropy-02",
+      "language": "ar",
+      "expected": [
+        "gfx-anisotropy"
+      ],
+      "rank10": [
+        "gfx-specular",
+        "gfx-ior",
+        "gfx-clearcoat",
+        "gfx-anisotropy",
+        "gfx-emissive-strength",
+        "gfx-dispersion",
+        "gfx-sheen",
+        "gfx-volume",
+        "gfx-iridescence",
+        "gfx-transmission"
+      ],
+      "pool": [
+        "gfx-specular",
+        "gfx-ior",
+        "gfx-clearcoat",
+        "gfx-anisotropy"
+      ],
+      "control": [
+        "gfx-specular",
+        "gfx-clearcoat"
+      ],
+      "calibrated": [
+        "gfx-specular"
+      ]
+    },
+    {
+      "id": "gfx-anisotropy-03",
+      "language": "en",
+      "expected": [
+        "gfx-anisotropy"
+      ],
+      "rank10": [
+        "gfx-anisotropy",
+        "gfx-sheen",
+        "gfx-ior",
+        "gfx-clearcoat",
+        "gfx-specular",
+        "gfx-iridescence",
+        "gfx-emissive-strength",
+        "gfx-dispersion",
+        "gfx-unlit",
+        "gfx-transmission"
+      ],
+      "pool": [
+        "gfx-anisotropy",
+        "gfx-sheen",
+        "gfx-ior",
+        "gfx-clearcoat"
+      ],
+      "control": [],
+      "calibrated": [
+        "gfx-anisotropy"
+      ]
+    },
+    {
+      "id": "gfx-sheen-01",
+      "language": "ar",
+      "expected": [
+        "gfx-sheen"
+      ],
+      "rank10": [
+        "gfx-specular",
+        "gfx-ior",
+        "gfx-transmission",
+        "gfx-sheen",
+        "gfx-emissive-strength",
+        "gfx-clearcoat",
+        "gfx-dispersion",
+        "gfx-iridescence",
+        "gfx-volume",
+        "gfx-anisotropy"
+      ],
+      "pool": [
+        "gfx-specular",
+        "gfx-ior",
+        "gfx-transmission",
+        "gfx-sheen"
+      ],
+      "control": [
+        "gfx-specular"
+      ],
+      "calibrated": [
+        "gfx-specular"
+      ]
+    },
+    {
+      "id": "gfx-sheen-02",
+      "language": "en",
+      "expected": [
+        "gfx-sheen"
+      ],
+      "rank10": [
+        "gfx-ior",
+        "gfx-volume",
+        "gfx-sheen",
+        "gfx-clearcoat",
+        "gfx-dispersion",
+        "gfx-emissive-strength",
+        "gfx-specular",
+        "gfx-iridescence",
+        "gfx-unlit",
+        "gfx-transmission"
+      ],
+      "pool": [
+        "gfx-ior",
+        "gfx-volume",
+        "gfx-sheen",
+        "gfx-clearcoat"
+      ],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "gfx-sheen-03",
+      "language": "ar",
+      "expected": [
+        "gfx-sheen"
+      ],
+      "rank10": [
+        "gfx-sheen",
+        "gfx-transmission",
+        "gfx-dispersion",
+        "gfx-volume",
+        "gfx-iridescence",
+        "gfx-clearcoat",
+        "gfx-unlit",
+        "gfx-anisotropy",
+        "gfx-specular",
+        "gfx-ior"
+      ],
+      "pool": [
+        "gfx-sheen",
+        "gfx-transmission",
+        "gfx-dispersion",
+        "gfx-volume"
+      ],
+      "control": [
+        "gfx-sheen"
+      ],
+      "calibrated": [
+        "gfx-sheen"
+      ]
+    },
+    {
+      "id": "gfx-iridescence-01",
+      "language": "en",
+      "expected": [
+        "gfx-iridescence"
+      ],
+      "rank10": [
+        "gfx-ior",
+        "gfx-iridescence",
+        "gfx-specular",
+        "gfx-emissive-strength",
+        "gfx-dispersion",
+        "gfx-volume",
+        "gfx-clearcoat",
+        "gfx-unlit",
+        "gfx-transmission",
+        "gfx-anisotropy"
+      ],
+      "pool": [
+        "gfx-ior",
+        "gfx-iridescence",
+        "gfx-specular",
+        "gfx-emissive-strength"
+      ],
+      "control": [
+        "gfx-iridescence"
+      ],
+      "calibrated": [
+        "gfx-iridescence",
+        "gfx-emissive-strength"
+      ]
+    },
+    {
+      "id": "gfx-iridescence-02",
+      "language": "ar",
+      "expected": [
+        "gfx-iridescence"
+      ],
+      "rank10": [
+        "gfx-iridescence",
+        "gfx-ior",
+        "gfx-dispersion",
+        "gfx-transmission",
+        "gfx-unlit",
+        "gfx-specular",
+        "gfx-volume",
+        "gfx-clearcoat",
+        "gfx-sheen",
+        "gfx-emissive-strength"
+      ],
+      "pool": [
+        "gfx-iridescence",
+        "gfx-ior",
+        "gfx-dispersion",
+        "gfx-transmission"
+      ],
+      "control": [
+        "gfx-iridescence"
+      ],
+      "calibrated": [
+        "gfx-iridescence"
+      ]
+    },
+    {
+      "id": "gfx-iridescence-03",
+      "language": "en",
+      "expected": [
+        "gfx-iridescence"
+      ],
+      "rank10": [
+        "gfx-iridescence",
+        "gfx-unlit",
+        "gfx-dispersion",
+        "gfx-texture-transform",
+        "gfx-transmission",
+        "gfx-ior",
+        "gfx-emissive-strength",
+        "gfx-specular",
+        "gfx-anisotropy",
+        "gfx-sheen"
+      ],
+      "pool": [
+        "gfx-iridescence",
+        "gfx-unlit",
+        "gfx-dispersion",
+        "gfx-texture-transform"
+      ],
+      "control": [
+        "gfx-iridescence"
+      ],
+      "calibrated": [
+        "gfx-iridescence"
+      ]
+    },
+    {
+      "id": "gfx-dispersion-01",
+      "language": "ar",
+      "expected": [
+        "gfx-dispersion"
+      ],
+      "rank10": [
+        "gfx-dispersion",
+        "a11y-disclosure",
+        "gfx-ior",
+        "a11y-accordion",
+        "a11y-dialog",
+        "gfx-volume",
+        "gfx-specular",
+        "gfx-unlit",
+        "a11y-listbox",
+        "a11y-tabs"
+      ],
+      "pool": [
+        "gfx-dispersion",
+        "a11y-disclosure",
+        "gfx-ior",
+        "a11y-accordion"
+      ],
+      "control": [
+        "gfx-dispersion",
+        "a11y-disclosure"
+      ],
+      "calibrated": [
+        "gfx-dispersion"
+      ]
+    },
+    {
+      "id": "gfx-dispersion-02",
+      "language": "en",
+      "expected": [
+        "gfx-dispersion"
+      ],
+      "rank10": [
+        "gfx-dispersion",
+        "gfx-transmission",
+        "gfx-unlit",
+        "gfx-emissive-strength",
+        "gfx-anisotropy",
+        "gfx-iridescence",
+        "gfx-clearcoat",
+        "gfx-volume",
+        "gfx-specular",
+        "gfx-ior"
+      ],
+      "pool": [
+        "gfx-dispersion",
+        "gfx-transmission",
+        "gfx-unlit",
+        "gfx-emissive-strength"
+      ],
+      "control": [
+        "gfx-dispersion"
+      ],
+      "calibrated": [
+        "gfx-dispersion"
+      ]
+    },
+    {
+      "id": "gfx-dispersion-03",
+      "language": "ar",
+      "expected": [
+        "gfx-dispersion"
+      ],
+      "rank10": [
+        "gfx-specular",
+        "gfx-ior",
+        "gfx-dispersion",
+        "gfx-emissive-strength",
+        "gfx-transmission",
+        "gfx-clearcoat",
+        "gfx-volume",
+        "gfx-sheen",
+        "gfx-iridescence",
+        "gfx-anisotropy"
+      ],
+      "pool": [
+        "gfx-specular",
+        "gfx-ior",
+        "gfx-dispersion",
+        "gfx-emissive-strength"
+      ],
+      "control": [
+        "gfx-ior"
+      ],
+      "calibrated": [
+        "gfx-ior",
+        "gfx-dispersion"
+      ]
+    },
+    {
+      "id": "gfx-unlit-01",
+      "language": "en",
+      "expected": [
+        "gfx-unlit"
+      ],
+      "rank10": [
+        "gfx-volume",
+        "gfx-unlit",
+        "gfx-emissive-strength",
+        "gfx-sheen",
+        "gfx-dispersion",
+        "gfx-clearcoat",
+        "gfx-texture-transform",
+        "gfx-anisotropy",
+        "gfx-transmission",
+        "gfx-specular"
+      ],
+      "pool": [
+        "gfx-volume",
+        "gfx-unlit",
+        "gfx-emissive-strength",
+        "gfx-sheen"
+      ],
+      "control": [
+        "gfx-unlit"
+      ],
+      "calibrated": [
+        "gfx-unlit",
+        "gfx-emissive-strength"
+      ]
+    },
+    {
+      "id": "gfx-unlit-02",
+      "language": "ar",
+      "expected": [
+        "gfx-unlit"
+      ],
+      "rank10": [
+        "gfx-clearcoat",
+        "gfx-ior",
+        "gfx-sheen",
+        "gfx-emissive-strength",
+        "gfx-unlit",
+        "gfx-transmission",
+        "gfx-specular",
+        "gfx-dispersion",
+        "gfx-anisotropy",
+        "gfx-iridescence"
+      ],
+      "pool": [
+        "gfx-clearcoat",
+        "gfx-ior",
+        "gfx-sheen",
+        "gfx-emissive-strength"
+      ],
+      "control": [
+        "gfx-clearcoat"
+      ],
+      "calibrated": [
+        "gfx-clearcoat"
+      ]
+    },
+    {
+      "id": "gfx-unlit-03",
+      "language": "en",
+      "expected": [
+        "gfx-unlit"
+      ],
+      "rank10": [
+        "gfx-unlit",
+        "gfx-texture-transform",
+        "gfx-emissive-strength",
+        "gfx-iridescence",
+        "gfx-transmission",
+        "gfx-anisotropy",
+        "gfx-clearcoat",
+        "gfx-dispersion",
+        "sre-k8s-pdb",
+        "sre-cloudflare-control-plane"
+      ],
+      "pool": [
+        "gfx-unlit",
+        "gfx-texture-transform",
+        "gfx-emissive-strength",
+        "gfx-iridescence"
+      ],
+      "control": [
+        "gfx-unlit"
+      ],
+      "calibrated": [
+        "gfx-unlit"
+      ]
+    },
+    {
+      "id": "gfx-texture-transform-01",
+      "language": "ar",
+      "expected": [
+        "gfx-texture-transform"
+      ],
+      "rank10": [
+        "gfx-texture-transform",
+        "gfx-volume",
+        "gfx-emissive-strength",
+        "gfx-unlit",
+        "gfx-anisotropy",
+        "gfx-dispersion",
+        "gfx-ior",
+        "gfx-sheen",
+        "gfx-clearcoat",
+        "gfx-specular"
+      ],
+      "pool": [
+        "gfx-texture-transform",
+        "gfx-volume",
+        "gfx-emissive-strength",
+        "gfx-unlit"
+      ],
+      "control": [
+        "gfx-texture-transform",
+        "gfx-emissive-strength"
+      ],
+      "calibrated": [
+        "gfx-texture-transform"
+      ]
+    },
+    {
+      "id": "gfx-texture-transform-02",
+      "language": "en",
+      "expected": [
+        "gfx-texture-transform"
+      ],
+      "rank10": [
+        "gfx-texture-transform",
+        "gfx-emissive-strength",
+        "gfx-anisotropy",
+        "gfx-volume",
+        "gfx-dispersion",
+        "gfx-clearcoat",
+        "gfx-sheen",
+        "gfx-unlit",
+        "gfx-ior",
+        "gfx-specular"
+      ],
+      "pool": [
+        "gfx-texture-transform",
+        "gfx-emissive-strength",
+        "gfx-anisotropy",
+        "gfx-volume"
+      ],
+      "control": [
+        "gfx-texture-transform"
+      ],
+      "calibrated": [
+        "gfx-texture-transform"
+      ]
+    },
+    {
+      "id": "gfx-texture-transform-03",
+      "language": "ar",
+      "expected": [
+        "gfx-texture-transform"
+      ],
+      "rank10": [
+        "gfx-texture-transform",
+        "gfx-ior",
+        "gfx-specular",
+        "gfx-anisotropy",
+        "gfx-clearcoat",
+        "gfx-emissive-strength",
+        "gfx-dispersion",
+        "gfx-sheen",
+        "gfx-iridescence",
+        "gfx-volume"
+      ],
+      "pool": [
+        "gfx-texture-transform",
+        "gfx-ior",
+        "gfx-specular",
+        "gfx-anisotropy"
+      ],
+      "control": [
+        "gfx-texture-transform"
+      ],
+      "calibrated": [
+        "gfx-texture-transform"
+      ]
+    },
+    {
+      "id": "gfx-emissive-strength-01",
+      "language": "en",
+      "expected": [
+        "gfx-emissive-strength"
+      ],
+      "rank10": [
+        "gfx-emissive-strength",
+        "gfx-ior",
+        "gfx-sheen",
+        "gfx-dispersion",
+        "gfx-iridescence",
+        "gfx-clearcoat",
+        "gfx-specular",
+        "gfx-unlit",
+        "gfx-anisotropy",
+        "gfx-transmission"
+      ],
+      "pool": [
+        "gfx-emissive-strength",
+        "gfx-ior",
+        "gfx-sheen",
+        "gfx-dispersion"
+      ],
+      "control": [
+        "gfx-emissive-strength"
+      ],
+      "calibrated": [
+        "gfx-emissive-strength"
+      ]
+    },
+    {
+      "id": "gfx-emissive-strength-02",
+      "language": "ar",
+      "expected": [
+        "gfx-emissive-strength"
+      ],
+      "rank10": [
+        "gfx-emissive-strength",
+        "gfx-ior",
+        "gfx-unlit",
+        "gfx-specular",
+        "gfx-dispersion",
+        "gfx-volume",
+        "gfx-iridescence",
+        "gfx-clearcoat",
+        "gfx-texture-transform",
+        "gfx-sheen"
+      ],
+      "pool": [
+        "gfx-emissive-strength",
+        "gfx-ior",
+        "gfx-unlit",
+        "gfx-specular"
+      ],
+      "control": [
+        "gfx-emissive-strength"
+      ],
+      "calibrated": [
+        "gfx-emissive-strength"
+      ]
+    },
+    {
+      "id": "gfx-emissive-strength-03",
+      "language": "en",
+      "expected": [
+        "gfx-emissive-strength"
+      ],
+      "rank10": [
+        "gfx-emissive-strength",
+        "gfx-specular",
+        "gfx-dispersion",
+        "gfx-iridescence",
+        "gfx-ior",
+        "gfx-unlit",
+        "gfx-sheen",
+        "gfx-volume",
+        "sre-k8s-pdb",
+        "sre-k8s-topology"
+      ],
+      "pool": [
+        "gfx-emissive-strength",
+        "gfx-specular",
+        "gfx-dispersion",
+        "gfx-iridescence"
+      ],
+      "control": [
+        "gfx-emissive-strength"
+      ],
+      "calibrated": [
+        "gfx-emissive-strength"
+      ]
+    },
+    {
+      "id": "sre-quic-pto-01",
+      "language": "ar",
+      "expected": [
+        "sre-quic-pto"
+      ],
+      "rank10": [
+        "sre-quic-pto",
+        "sre-k8s-probes",
+        "sre-aws-timeouts",
+        "sre-tls-early-data",
+        "sre-sre-cascades",
+        "sre-http-retry-idempotency",
+        "sre-etcd-backup",
+        "sre-k8s-pdb",
+        "sre-k8s-topology",
+        "sre-http-cache-current-age"
+      ],
+      "pool": [
+        "sre-quic-pto",
+        "sre-k8s-probes",
+        "sre-aws-timeouts",
+        "sre-tls-early-data"
+      ],
+      "control": [
+        "sre-quic-pto"
+      ],
+      "calibrated": [
+        "sre-quic-pto"
+      ]
+    },
+    {
+      "id": "sre-quic-pto-02",
+      "language": "en",
+      "expected": [
+        "sre-quic-pto"
+      ],
+      "rank10": [
+        "sre-quic-pto",
+        "sre-aws-timeouts",
+        "sre-etcd-backup",
+        "sre-k8s-probes",
+        "sre-cloudflare-control-plane",
+        "sre-sre-cascades",
+        "sre-k8s-pdb",
+        "sre-http-retry-idempotency",
+        "sre-k8s-topology",
+        "sre-tls-early-data"
+      ],
+      "pool": [
+        "sre-quic-pto",
+        "sre-aws-timeouts",
+        "sre-etcd-backup",
+        "sre-k8s-probes"
+      ],
+      "control": [
+        "sre-quic-pto"
+      ],
+      "calibrated": [
+        "sre-quic-pto"
+      ]
+    },
+    {
+      "id": "sre-quic-pto-03",
+      "language": "ar",
+      "expected": [
+        "sre-quic-pto"
+      ],
+      "rank10": [
+        "sre-quic-pto",
+        "sre-http-retry-idempotency",
+        "sre-aws-timeouts",
+        "sre-sre-cascades",
+        "a11y-carousel",
+        "sre-k8s-topology",
+        "a11y-accordion",
+        "sre-k8s-probes",
+        "a11y-tooltip",
+        "sre-etcd-backup"
+      ],
+      "pool": [
+        "sre-quic-pto",
+        "sre-http-retry-idempotency",
+        "sre-aws-timeouts",
+        "sre-sre-cascades"
+      ],
+      "control": [
+        "sre-quic-pto"
+      ],
+      "calibrated": [
+        "sre-quic-pto"
+      ]
+    },
+    {
+      "id": "sre-http-cache-current-age-01",
+      "language": "en",
+      "expected": [
+        "sre-http-cache-current-age"
+      ],
+      "rank10": [
+        "sre-http-cache-current-age",
+        "sre-http-retry-idempotency",
+        "sre-aws-timeouts",
+        "sre-quic-pto",
+        "sre-sre-cascades",
+        "sre-k8s-pdb",
+        "sre-k8s-topology",
+        "sre-cloudflare-control-plane",
+        "sre-sre-overload",
+        "sre-tls-early-data"
+      ],
+      "pool": [
+        "sre-http-cache-current-age",
+        "sre-http-retry-idempotency",
+        "sre-aws-timeouts",
+        "sre-quic-pto"
+      ],
+      "control": [
+        "sre-http-cache-current-age"
+      ],
+      "calibrated": [
+        "sre-http-cache-current-age"
+      ]
+    },
+    {
+      "id": "sre-http-cache-current-age-02",
+      "language": "ar",
+      "expected": [
+        "sre-http-cache-current-age"
+      ],
+      "rank10": [
+        "sre-http-cache-current-age",
+        "sre-sre-cascades",
+        "sre-aws-timeouts",
+        "a11y-disclosure",
+        "sre-quic-pto",
+        "a11y-tabs",
+        "sre-k8s-topology",
+        "a11y-carousel",
+        "a11y-button",
+        "a11y-combobox"
+      ],
+      "pool": [
+        "sre-http-cache-current-age",
+        "sre-sre-cascades",
+        "sre-aws-timeouts",
+        "a11y-disclosure"
+      ],
+      "control": [
+        "sre-http-cache-current-age"
+      ],
+      "calibrated": [
+        "sre-http-cache-current-age"
+      ]
+    },
+    {
+      "id": "sre-http-cache-current-age-03",
+      "language": "en",
+      "expected": [
+        "sre-http-cache-current-age"
+      ],
+      "rank10": [
+        "sre-http-cache-current-age",
+        "sre-http-retry-idempotency",
+        "sre-sre-overload",
+        "sre-quic-pto",
+        "sre-sre-cascades",
+        "sre-tls-early-data",
+        "sre-aws-timeouts",
+        "sre-k8s-topology",
+        "sre-k8s-pdb",
+        "sre-k8s-probes"
+      ],
+      "pool": [
+        "sre-http-cache-current-age",
+        "sre-http-retry-idempotency",
+        "sre-sre-overload",
+        "sre-quic-pto"
+      ],
+      "control": [
+        "sre-http-cache-current-age",
+        "sre-http-retry-idempotency"
+      ],
+      "calibrated": [
+        "sre-http-cache-current-age"
+      ]
+    },
+    {
+      "id": "sre-http-retry-idempotency-01",
+      "language": "ar",
+      "expected": [
+        "sre-http-retry-idempotency"
+      ],
+      "rank10": [
+        "sre-http-retry-idempotency",
+        "sre-tls-early-data",
+        "sre-cloudflare-control-plane",
+        "sre-etcd-backup",
+        "sre-k8s-pdb",
+        "sre-aws-timeouts",
+        "sre-quic-pto",
+        "sre-sre-cascades",
+        "sre-http-cache-current-age",
+        "sre-k8s-probes"
+      ],
+      "pool": [
+        "sre-http-retry-idempotency",
+        "sre-tls-early-data",
+        "sre-cloudflare-control-plane",
+        "sre-etcd-backup"
+      ],
+      "control": [
+        "sre-http-retry-idempotency",
+        "sre-tls-early-data"
+      ],
+      "calibrated": [
+        "sre-http-retry-idempotency"
+      ]
+    },
+    {
+      "id": "sre-http-retry-idempotency-02",
+      "language": "en",
+      "expected": [
+        "sre-http-retry-idempotency"
+      ],
+      "rank10": [
+        "sre-http-retry-idempotency",
+        "sre-quic-pto",
+        "sre-aws-timeouts",
+        "sre-tls-early-data",
+        "sre-sre-cascades",
+        "sre-cloudflare-control-plane",
+        "sre-http-cache-current-age",
+        "sre-sre-overload",
+        "sre-etcd-backup",
+        "sre-k8s-probes"
+      ],
+      "pool": [
+        "sre-http-retry-idempotency",
+        "sre-quic-pto",
+        "sre-aws-timeouts",
+        "sre-tls-early-data"
+      ],
+      "control": [
+        "sre-http-retry-idempotency"
+      ],
+      "calibrated": [
+        "sre-http-retry-idempotency"
+      ]
+    },
+    {
+      "id": "sre-http-retry-idempotency-03",
+      "language": "ar",
+      "expected": [
+        "sre-http-retry-idempotency"
+      ],
+      "rank10": [
+        "sre-http-retry-idempotency",
+        "sre-cloudflare-control-plane",
+        "sre-tls-early-data",
+        "sre-sre-cascades",
+        "sre-k8s-pdb",
+        "sre-http-cache-current-age",
+        "sre-sre-overload",
+        "sre-k8s-probes",
+        "sre-aws-timeouts",
+        "sre-quic-pto"
+      ],
+      "pool": [
+        "sre-http-retry-idempotency",
+        "sre-cloudflare-control-plane",
+        "sre-tls-early-data",
+        "sre-sre-cascades"
+      ],
+      "control": [
+        "sre-http-retry-idempotency"
+      ],
+      "calibrated": [
+        "sre-http-retry-idempotency"
+      ]
+    },
+    {
+      "id": "sre-tls-early-data-01",
+      "language": "en",
+      "expected": [
+        "sre-tls-early-data"
+      ],
+      "rank10": [
+        "sre-tls-early-data",
+        "sre-http-retry-idempotency",
+        "sre-k8s-pdb",
+        "sre-etcd-backup",
+        "gfx-specular",
+        "gfx-ior",
+        "gfx-volume",
+        "sre-sre-overload",
+        "gfx-unlit",
+        "sre-cloudflare-control-plane"
+      ],
+      "pool": [
+        "sre-tls-early-data",
+        "sre-http-retry-idempotency",
+        "sre-k8s-pdb",
+        "sre-etcd-backup"
+      ],
+      "control": [
+        "sre-tls-early-data",
+        "sre-http-retry-idempotency"
+      ],
+      "calibrated": [
+        "sre-tls-early-data"
+      ]
+    },
+    {
+      "id": "sre-tls-early-data-02",
+      "language": "ar",
+      "expected": [
+        "sre-tls-early-data"
+      ],
+      "rank10": [
+        "sre-tls-early-data",
+        "sre-aws-timeouts",
+        "sre-sre-cascades",
+        "a11y-alertdialog",
+        "sre-http-retry-idempotency",
+        "sre-quic-pto",
+        "sre-sre-overload",
+        "a11y-accordion",
+        "sre-http-cache-current-age",
+        "a11y-carousel"
+      ],
+      "pool": [
+        "sre-tls-early-data",
+        "sre-aws-timeouts",
+        "sre-sre-cascades",
+        "a11y-alertdialog"
+      ],
+      "control": [
+        "sre-tls-early-data",
+        "a11y-alertdialog"
+      ],
+      "calibrated": [
+        "sre-tls-early-data"
+      ]
+    },
+    {
+      "id": "sre-tls-early-data-03",
+      "language": "en",
+      "expected": [
+        "sre-tls-early-data"
+      ],
+      "rank10": [
+        "sre-tls-early-data",
+        "a11y-button",
+        "sre-sre-overload",
+        "a11y-disclosure",
+        "a11y-accordion",
+        "sre-aws-timeouts",
+        "a11y-error-summary",
+        "a11y-combobox",
+        "sre-http-retry-idempotency",
+        "a11y-grid"
+      ],
+      "pool": [
+        "sre-tls-early-data",
+        "a11y-button",
+        "sre-sre-overload",
+        "a11y-disclosure"
+      ],
+      "control": [
+        "sre-tls-early-data"
+      ],
+      "calibrated": [
+        "sre-tls-early-data"
+      ]
+    },
+    {
+      "id": "sre-etcd-backup-01",
+      "language": "ar",
+      "expected": [
+        "sre-etcd-backup"
+      ],
+      "rank10": [
+        "sre-etcd-backup",
+        "a11y-carousel",
+        "a11y-dialog",
+        "sre-k8s-topology",
+        "a11y-combobox",
+        "sre-k8s-probes",
+        "a11y-listbox",
+        "sre-k8s-pdb",
+        "a11y-error-summary",
+        "a11y-grid"
+      ],
+      "pool": [
+        "sre-etcd-backup",
+        "a11y-carousel",
+        "a11y-dialog",
+        "sre-k8s-topology"
+      ],
+      "control": [
+        "sre-etcd-backup"
+      ],
+      "calibrated": [
+        "sre-etcd-backup"
+      ]
+    },
+    {
+      "id": "sre-etcd-backup-02",
+      "language": "en",
+      "expected": [
+        "sre-etcd-backup"
+      ],
+      "rank10": [
+        "sre-etcd-backup",
+        "sre-tls-early-data",
+        "sre-aws-timeouts",
+        "sre-sre-cascades",
+        "sre-cloudflare-control-plane",
+        "sre-quic-pto",
+        "sre-k8s-pdb",
+        "sre-http-retry-idempotency",
+        "sre-k8s-probes",
+        "sre-http-cache-current-age"
+      ],
+      "pool": [
+        "sre-etcd-backup",
+        "sre-tls-early-data",
+        "sre-aws-timeouts",
+        "sre-sre-cascades"
+      ],
+      "control": [
+        "sre-etcd-backup"
+      ],
+      "calibrated": [
+        "sre-etcd-backup"
+      ]
+    },
+    {
+      "id": "sre-etcd-backup-03",
+      "language": "ar",
+      "expected": [
+        "sre-etcd-backup"
+      ],
+      "rank10": [
+        "sre-etcd-backup",
+        "a11y-tabs",
+        "a11y-grid",
+        "sre-cloudflare-control-plane",
+        "a11y-dialog",
+        "sre-quic-pto",
+        "sre-k8s-probes",
+        "a11y-combobox",
+        "sre-http-retry-idempotency",
+        "a11y-carousel"
+      ],
+      "pool": [
+        "sre-etcd-backup",
+        "a11y-tabs",
+        "a11y-grid",
+        "sre-cloudflare-control-plane"
+      ],
+      "control": [
+        "sre-etcd-backup"
+      ],
+      "calibrated": [
+        "sre-etcd-backup"
+      ]
+    },
+    {
+      "id": "sre-k8s-probes-01",
+      "language": "en",
+      "expected": [
+        "sre-k8s-probes"
+      ],
+      "rank10": [
+        "sre-k8s-probes",
+        "sre-k8s-pdb",
+        "sre-k8s-topology",
+        "sre-http-retry-idempotency",
+        "sre-aws-timeouts",
+        "sre-sre-cascades",
+        "sre-quic-pto",
+        "sre-sre-overload",
+        "sre-tls-early-data",
+        "sre-cloudflare-control-plane"
+      ],
+      "pool": [
+        "sre-k8s-probes",
+        "sre-k8s-pdb",
+        "sre-k8s-topology",
+        "sre-http-retry-idempotency"
+      ],
+      "control": [
+        "sre-k8s-probes",
+        "sre-k8s-pdb"
+      ],
+      "calibrated": [
+        "sre-k8s-probes",
+        "sre-k8s-pdb"
+      ]
+    },
+    {
+      "id": "sre-k8s-probes-02",
+      "language": "ar",
+      "expected": [
+        "sre-k8s-probes"
+      ],
+      "rank10": [
+        "sre-k8s-probes",
+        "sre-k8s-pdb",
+        "sre-quic-pto",
+        "sre-http-retry-idempotency",
+        "sre-k8s-topology",
+        "sre-tls-early-data",
+        "sre-etcd-backup",
+        "sre-sre-cascades",
+        "sre-aws-timeouts",
+        "sre-cloudflare-control-plane"
+      ],
+      "pool": [
+        "sre-k8s-probes",
+        "sre-k8s-pdb",
+        "sre-quic-pto",
+        "sre-http-retry-idempotency"
+      ],
+      "control": [
+        "sre-k8s-probes",
+        "sre-k8s-pdb"
+      ],
+      "calibrated": [
+        "sre-k8s-probes"
+      ]
+    },
+    {
+      "id": "sre-k8s-probes-03",
+      "language": "en",
+      "expected": [
+        "sre-k8s-probes"
+      ],
+      "rank10": [
+        "sre-k8s-probes",
+        "sre-k8s-pdb",
+        "sre-k8s-topology",
+        "sre-quic-pto",
+        "sre-aws-timeouts",
+        "sre-sre-cascades",
+        "sre-cloudflare-control-plane",
+        "sre-http-retry-idempotency",
+        "sre-sre-overload",
+        "sre-tls-early-data"
+      ],
+      "pool": [
+        "sre-k8s-probes",
+        "sre-k8s-pdb",
+        "sre-k8s-topology",
+        "sre-quic-pto"
+      ],
+      "control": [
+        "sre-k8s-probes"
+      ],
+      "calibrated": [
+        "sre-k8s-probes"
+      ]
+    },
+    {
+      "id": "sre-k8s-pdb-01",
+      "language": "ar",
+      "expected": [
+        "sre-k8s-pdb"
+      ],
+      "rank10": [
+        "sre-k8s-topology",
+        "sre-k8s-pdb",
+        "sre-k8s-probes",
+        "sre-aws-timeouts",
+        "sre-sre-cascades",
+        "sre-quic-pto",
+        "sre-etcd-backup",
+        "sre-tls-early-data",
+        "sre-sre-overload",
+        "sre-cloudflare-control-plane"
+      ],
+      "pool": [
+        "sre-k8s-topology",
+        "sre-k8s-pdb",
+        "sre-k8s-probes",
+        "sre-aws-timeouts"
+      ],
+      "control": [
+        "sre-k8s-topology",
+        "sre-k8s-pdb"
+      ],
+      "calibrated": [
+        "sre-k8s-topology",
+        "sre-k8s-pdb"
+      ]
+    },
+    {
+      "id": "sre-k8s-pdb-02",
+      "language": "en",
+      "expected": [
+        "sre-k8s-pdb"
+      ],
+      "rank10": [
+        "sre-k8s-pdb",
+        "sre-k8s-probes",
+        "sre-k8s-topology",
+        "sre-cloudflare-control-plane",
+        "sre-tls-early-data",
+        "sre-sre-cascades",
+        "sre-sre-overload",
+        "sre-quic-pto",
+        "sre-aws-timeouts",
+        "sre-http-retry-idempotency"
+      ],
+      "pool": [
+        "sre-k8s-pdb",
+        "sre-k8s-probes",
+        "sre-k8s-topology",
+        "sre-cloudflare-control-plane"
+      ],
+      "control": [
+        "sre-k8s-pdb"
+      ],
+      "calibrated": [
+        "sre-k8s-pdb"
+      ]
+    },
+    {
+      "id": "sre-k8s-pdb-03",
+      "language": "ar",
+      "expected": [
+        "sre-k8s-pdb"
+      ],
+      "rank10": [
+        "sre-k8s-pdb",
+        "a11y-accordion",
+        "sre-http-cache-current-age",
+        "a11y-disclosure",
+        "sre-k8s-probes",
+        "a11y-tooltip",
+        "sre-sre-cascades",
+        "a11y-combobox",
+        "sre-cloudflare-control-plane",
+        "a11y-alertdialog"
+      ],
+      "pool": [
+        "sre-k8s-pdb",
+        "a11y-accordion",
+        "sre-http-cache-current-age",
+        "a11y-disclosure"
+      ],
+      "control": [
+        "sre-k8s-pdb"
+      ],
+      "calibrated": [
+        "sre-k8s-pdb"
+      ]
+    },
+    {
+      "id": "sre-k8s-topology-01",
+      "language": "en",
+      "expected": [
+        "sre-k8s-topology"
+      ],
+      "rank10": [
+        "sre-k8s-topology",
+        "sre-k8s-pdb",
+        "sre-k8s-probes",
+        "sre-quic-pto",
+        "sre-aws-timeouts",
+        "sre-sre-cascades",
+        "sre-sre-overload",
+        "sre-cloudflare-control-plane",
+        "sre-http-retry-idempotency",
+        "sre-tls-early-data"
+      ],
+      "pool": [
+        "sre-k8s-topology",
+        "sre-k8s-pdb",
+        "sre-k8s-probes",
+        "sre-quic-pto"
+      ],
+      "control": [
+        "sre-k8s-topology"
+      ],
+      "calibrated": [
+        "sre-k8s-topology"
+      ]
+    },
+    {
+      "id": "sre-k8s-topology-02",
+      "language": "ar",
+      "expected": [
+        "sre-k8s-topology"
+      ],
+      "rank10": [
+        "sre-k8s-topology",
+        "sre-k8s-pdb",
+        "sre-k8s-probes",
+        "sre-aws-timeouts",
+        "sre-sre-cascades",
+        "sre-quic-pto",
+        "sre-etcd-backup",
+        "sre-sre-overload",
+        "sre-tls-early-data",
+        "sre-http-retry-idempotency"
+      ],
+      "pool": [
+        "sre-k8s-topology",
+        "sre-k8s-pdb",
+        "sre-k8s-probes",
+        "sre-aws-timeouts"
+      ],
+      "control": [
+        "sre-k8s-topology",
+        "sre-k8s-pdb"
+      ],
+      "calibrated": [
+        "sre-k8s-topology"
+      ]
+    },
+    {
+      "id": "sre-k8s-topology-03",
+      "language": "en",
+      "expected": [
+        "sre-k8s-topology"
+      ],
+      "rank10": [
+        "sre-k8s-topology",
+        "a11y-listbox",
+        "a11y-disclosure",
+        "a11y-accordion",
+        "sre-cloudflare-control-plane",
+        "a11y-carousel",
+        "sre-k8s-pdb",
+        "a11y-combobox",
+        "sre-sre-overload",
+        "a11y-button"
+      ],
+      "pool": [
+        "sre-k8s-topology",
+        "a11y-listbox",
+        "a11y-disclosure",
+        "a11y-accordion"
+      ],
+      "control": [
+        "sre-k8s-topology"
+      ],
+      "calibrated": [
+        "sre-k8s-topology"
+      ]
+    },
+    {
+      "id": "sre-sre-overload-01",
+      "language": "ar",
+      "expected": [
+        "sre-sre-overload"
+      ],
+      "rank10": [
+        "sre-quic-pto",
+        "sre-sre-overload",
+        "sre-aws-timeouts",
+        "sre-sre-cascades",
+        "sre-tls-early-data",
+        "sre-http-cache-current-age",
+        "sre-k8s-topology",
+        "sre-cloudflare-control-plane",
+        "sre-k8s-pdb",
+        "sre-k8s-probes"
+      ],
+      "pool": [
+        "sre-quic-pto",
+        "sre-sre-overload",
+        "sre-aws-timeouts",
+        "sre-sre-cascades"
+      ],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "sre-sre-overload-02",
+      "language": "en",
+      "expected": [
+        "sre-sre-overload"
+      ],
+      "rank10": [
+        "sre-sre-overload",
+        "sre-k8s-topology",
+        "sre-http-retry-idempotency",
+        "sre-tls-early-data",
+        "sre-sre-cascades",
+        "sre-aws-timeouts",
+        "sre-quic-pto",
+        "sre-k8s-pdb",
+        "sre-cloudflare-control-plane",
+        "sre-k8s-probes"
+      ],
+      "pool": [
+        "sre-sre-overload",
+        "sre-k8s-topology",
+        "sre-http-retry-idempotency",
+        "sre-tls-early-data"
+      ],
+      "control": [
+        "sre-sre-overload"
+      ],
+      "calibrated": [
+        "sre-sre-overload"
+      ]
+    },
+    {
+      "id": "sre-sre-overload-03",
+      "language": "ar",
+      "expected": [
+        "sre-sre-overload"
+      ],
+      "rank10": [
+        "sre-sre-cascades",
+        "a11y-error-summary",
+        "sre-sre-overload",
+        "sre-aws-timeouts",
+        "a11y-listbox",
+        "sre-cloudflare-control-plane",
+        "sre-quic-pto",
+        "a11y-alertdialog",
+        "sre-http-retry-idempotency",
+        "a11y-dialog"
+      ],
+      "pool": [
+        "sre-sre-cascades",
+        "a11y-error-summary",
+        "sre-sre-overload",
+        "sre-aws-timeouts"
+      ],
+      "control": [
+        "sre-sre-cascades",
+        "sre-sre-overload"
+      ],
+      "calibrated": [
+        "sre-sre-cascades"
+      ]
+    },
+    {
+      "id": "sre-sre-cascades-01",
+      "language": "en",
+      "expected": [
+        "sre-sre-cascades"
+      ],
+      "rank10": [
+        "sre-sre-cascades",
+        "sre-quic-pto",
+        "sre-aws-timeouts",
+        "sre-sre-overload",
+        "sre-cloudflare-control-plane",
+        "sre-k8s-pdb",
+        "sre-k8s-probes",
+        "sre-k8s-topology",
+        "sre-http-retry-idempotency",
+        "sre-tls-early-data"
+      ],
+      "pool": [
+        "sre-sre-cascades",
+        "sre-quic-pto",
+        "sre-aws-timeouts",
+        "sre-sre-overload"
+      ],
+      "control": [
+        "sre-sre-cascades"
+      ],
+      "calibrated": [
+        "sre-sre-cascades"
+      ]
+    },
+    {
+      "id": "sre-sre-cascades-02",
+      "language": "ar",
+      "expected": [
+        "sre-sre-cascades"
+      ],
+      "rank10": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts",
+        "sre-sre-overload",
+        "sre-http-retry-idempotency",
+        "sre-quic-pto",
+        "sre-cloudflare-control-plane",
+        "sre-etcd-backup",
+        "sre-k8s-pdb",
+        "sre-tls-early-data",
+        "sre-k8s-probes"
+      ],
+      "pool": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts",
+        "sre-sre-overload",
+        "sre-http-retry-idempotency"
+      ],
+      "control": [
+        "sre-sre-cascades"
+      ],
+      "calibrated": [
+        "sre-sre-cascades"
+      ]
+    },
+    {
+      "id": "sre-sre-cascades-03",
+      "language": "en",
+      "expected": [
+        "sre-sre-cascades"
+      ],
+      "rank10": [
+        "sre-sre-cascades",
+        "sre-cloudflare-control-plane",
+        "sre-aws-timeouts",
+        "sre-http-retry-idempotency",
+        "sre-quic-pto",
+        "sre-k8s-probes",
+        "sre-k8s-pdb",
+        "sre-sre-overload",
+        "sre-tls-early-data",
+        "sre-k8s-topology"
+      ],
+      "pool": [
+        "sre-sre-cascades",
+        "sre-cloudflare-control-plane",
+        "sre-aws-timeouts",
+        "sre-http-retry-idempotency"
+      ],
+      "control": [
+        "sre-sre-cascades"
+      ],
+      "calibrated": [
+        "sre-sre-cascades"
+      ]
+    },
+    {
+      "id": "sre-cloudflare-control-plane-01",
+      "language": "ar",
+      "expected": [
+        "sre-cloudflare-control-plane"
+      ],
+      "rank10": [
+        "sre-cloudflare-control-plane",
+        "sre-http-retry-idempotency",
+        "sre-quic-pto",
+        "sre-sre-cascades",
+        "sre-k8s-pdb",
+        "sre-k8s-probes",
+        "sre-aws-timeouts",
+        "sre-etcd-backup",
+        "sre-tls-early-data",
+        "sre-k8s-topology"
+      ],
+      "pool": [
+        "sre-cloudflare-control-plane",
+        "sre-http-retry-idempotency",
+        "sre-quic-pto",
+        "sre-sre-cascades"
+      ],
+      "control": [
+        "sre-cloudflare-control-plane"
+      ],
+      "calibrated": [
+        "sre-cloudflare-control-plane"
+      ]
+    },
+    {
+      "id": "sre-cloudflare-control-plane-02",
+      "language": "en",
+      "expected": [
+        "sre-cloudflare-control-plane"
+      ],
+      "rank10": [
+        "sre-cloudflare-control-plane",
+        "sre-k8s-probes",
+        "sre-tls-early-data",
+        "sre-aws-timeouts",
+        "sre-etcd-backup",
+        "sre-http-cache-current-age",
+        "sre-sre-cascades",
+        "sre-quic-pto",
+        "sre-k8s-pdb",
+        "sre-sre-overload"
+      ],
+      "pool": [
+        "sre-cloudflare-control-plane",
+        "sre-k8s-probes",
+        "sre-tls-early-data",
+        "sre-aws-timeouts"
+      ],
+      "control": [
+        "sre-cloudflare-control-plane"
+      ],
+      "calibrated": [
+        "sre-cloudflare-control-plane"
+      ]
+    },
+    {
+      "id": "sre-cloudflare-control-plane-03",
+      "language": "ar",
+      "expected": [
+        "sre-cloudflare-control-plane"
+      ],
+      "rank10": [
+        "sre-cloudflare-control-plane",
+        "a11y-error-summary",
+        "sre-etcd-backup",
+        "a11y-listbox",
+        "a11y-carousel",
+        "sre-quic-pto",
+        "a11y-tooltip",
+        "a11y-grid",
+        "a11y-tabs",
+        "sre-sre-cascades"
+      ],
+      "pool": [
+        "sre-cloudflare-control-plane",
+        "a11y-error-summary",
+        "sre-etcd-backup",
+        "a11y-listbox"
+      ],
+      "control": [
+        "sre-cloudflare-control-plane"
+      ],
+      "calibrated": [
+        "sre-cloudflare-control-plane"
+      ]
+    },
+    {
+      "id": "sre-aws-timeouts-01",
+      "language": "en",
+      "expected": [
+        "sre-aws-timeouts"
+      ],
+      "rank10": [
+        "sre-quic-pto",
+        "sre-aws-timeouts",
+        "sre-sre-cascades",
+        "sre-k8s-pdb",
+        "sre-cloudflare-control-plane",
+        "sre-http-retry-idempotency",
+        "sre-http-cache-current-age",
+        "sre-etcd-backup",
+        "sre-tls-early-data",
+        "sre-k8s-probes"
+      ],
+      "pool": [
+        "sre-quic-pto",
+        "sre-aws-timeouts",
+        "sre-sre-cascades",
+        "sre-k8s-pdb"
+      ],
+      "control": [
+        "sre-aws-timeouts",
+        "sre-sre-cascades"
+      ],
+      "calibrated": [
+        "sre-aws-timeouts",
+        "sre-sre-cascades"
+      ]
+    },
+    {
+      "id": "sre-aws-timeouts-02",
+      "language": "ar",
+      "expected": [
+        "sre-aws-timeouts"
+      ],
+      "rank10": [
+        "sre-aws-timeouts",
+        "sre-sre-cascades",
+        "sre-http-retry-idempotency",
+        "sre-sre-overload",
+        "sre-tls-early-data",
+        "sre-k8s-probes",
+        "sre-quic-pto",
+        "sre-cloudflare-control-plane",
+        "sre-k8s-pdb",
+        "sre-etcd-backup"
+      ],
+      "pool": [
+        "sre-aws-timeouts",
+        "sre-sre-cascades",
+        "sre-http-retry-idempotency",
+        "sre-sre-overload"
+      ],
+      "control": [
+        "sre-aws-timeouts",
+        "sre-sre-cascades"
+      ],
+      "calibrated": [
+        "sre-aws-timeouts",
+        "sre-sre-cascades"
+      ]
+    },
+    {
+      "id": "sre-aws-timeouts-03",
+      "language": "en",
+      "expected": [
+        "sre-aws-timeouts"
+      ],
+      "rank10": [
+        "sre-aws-timeouts",
+        "sre-k8s-pdb",
+        "sre-sre-cascades",
+        "sre-k8s-topology",
+        "sre-quic-pto",
+        "sre-etcd-backup",
+        "sre-k8s-probes",
+        "sre-http-cache-current-age",
+        "sre-cloudflare-control-plane",
+        "sre-tls-early-data"
+      ],
+      "pool": [
+        "sre-aws-timeouts",
+        "sre-k8s-pdb",
+        "sre-sre-cascades",
+        "sre-k8s-topology"
+      ],
+      "control": [
+        "sre-aws-timeouts"
+      ],
+      "calibrated": [
+        "sre-aws-timeouts"
+      ]
+    },
+    {
+      "id": "a11y-error-summary-01",
+      "language": "ar",
+      "expected": [
+        "a11y-error-summary"
+      ],
+      "rank10": [
+        "a11y-error-summary",
+        "a11y-combobox",
+        "a11y-dialog",
+        "a11y-listbox",
+        "a11y-grid",
+        "a11y-tooltip",
+        "a11y-tabs",
+        "a11y-carousel",
+        "a11y-disclosure",
+        "a11y-button"
+      ],
+      "pool": [
+        "a11y-error-summary",
+        "a11y-combobox",
+        "a11y-dialog",
+        "a11y-listbox"
+      ],
+      "control": [
+        "a11y-error-summary"
+      ],
+      "calibrated": [
+        "a11y-error-summary"
+      ]
+    },
+    {
+      "id": "a11y-error-summary-02",
+      "language": "en",
+      "expected": [
+        "a11y-error-summary"
+      ],
+      "rank10": [
+        "a11y-error-summary",
+        "a11y-tabs",
+        "a11y-combobox",
+        "a11y-grid",
+        "a11y-listbox",
+        "a11y-tooltip",
+        "a11y-button",
+        "a11y-carousel",
+        "a11y-dialog",
+        "a11y-alertdialog"
+      ],
+      "pool": [
+        "a11y-error-summary",
+        "a11y-tabs",
+        "a11y-combobox",
+        "a11y-grid"
+      ],
+      "control": [
+        "a11y-error-summary"
+      ],
+      "calibrated": [
+        "a11y-error-summary"
+      ]
+    },
+    {
+      "id": "a11y-error-summary-03",
+      "language": "ar",
+      "expected": [
+        "a11y-error-summary"
+      ],
+      "rank10": [
+        "a11y-error-summary",
+        "a11y-carousel",
+        "a11y-listbox",
+        "a11y-combobox",
+        "a11y-tabs",
+        "a11y-tooltip",
+        "a11y-grid",
+        "a11y-button",
+        "a11y-disclosure",
+        "a11y-dialog"
+      ],
+      "pool": [
+        "a11y-error-summary",
+        "a11y-carousel",
+        "a11y-listbox",
+        "a11y-combobox"
+      ],
+      "control": [
+        "a11y-error-summary"
+      ],
+      "calibrated": [
+        "a11y-error-summary"
+      ]
+    },
+    {
+      "id": "a11y-dialog-01",
+      "language": "en",
+      "expected": [
+        "a11y-dialog"
+      ],
+      "rank10": [
+        "a11y-dialog",
+        "a11y-tabs",
+        "a11y-alertdialog",
+        "a11y-grid",
+        "a11y-combobox",
+        "a11y-tooltip",
+        "a11y-error-summary",
+        "a11y-carousel",
+        "a11y-disclosure",
+        "a11y-accordion"
+      ],
+      "pool": [
+        "a11y-dialog",
+        "a11y-tabs",
+        "a11y-alertdialog",
+        "a11y-grid"
+      ],
+      "control": [
+        "a11y-dialog"
+      ],
+      "calibrated": [
+        "a11y-dialog",
+        "a11y-tabs"
+      ]
+    },
+    {
+      "id": "a11y-dialog-02",
+      "language": "ar",
+      "expected": [
+        "a11y-dialog"
+      ],
+      "rank10": [
+        "a11y-dialog",
+        "a11y-tabs",
+        "a11y-alertdialog",
+        "a11y-accordion",
+        "a11y-combobox",
+        "a11y-listbox",
+        "a11y-carousel",
+        "a11y-grid",
+        "a11y-tooltip",
+        "a11y-disclosure"
+      ],
+      "pool": [
+        "a11y-dialog",
+        "a11y-tabs",
+        "a11y-alertdialog",
+        "a11y-accordion"
+      ],
+      "control": [
+        "a11y-dialog",
+        "a11y-tabs"
+      ],
+      "calibrated": [
+        "a11y-dialog"
+      ]
+    },
+    {
+      "id": "a11y-dialog-03",
+      "language": "en",
+      "expected": [
+        "a11y-dialog"
+      ],
+      "rank10": [
+        "a11y-dialog",
+        "a11y-alertdialog",
+        "a11y-combobox",
+        "a11y-tooltip",
+        "a11y-grid",
+        "a11y-disclosure",
+        "a11y-button",
+        "a11y-carousel",
+        "a11y-accordion",
+        "a11y-tabs"
+      ],
+      "pool": [
+        "a11y-dialog",
+        "a11y-alertdialog",
+        "a11y-combobox",
+        "a11y-tooltip"
+      ],
+      "control": [
+        "a11y-dialog"
+      ],
+      "calibrated": [
+        "a11y-dialog"
+      ]
+    },
+    {
+      "id": "a11y-accordion-01",
+      "language": "ar",
+      "expected": [
+        "a11y-accordion"
+      ],
+      "rank10": [
+        "a11y-accordion",
+        "a11y-disclosure",
+        "a11y-listbox",
+        "a11y-carousel",
+        "a11y-dialog",
+        "a11y-button",
+        "a11y-alertdialog",
+        "a11y-combobox",
+        "a11y-error-summary",
+        "a11y-grid"
+      ],
+      "pool": [
+        "a11y-accordion",
+        "a11y-disclosure",
+        "a11y-listbox",
+        "a11y-carousel"
+      ],
+      "control": [
+        "a11y-accordion",
+        "a11y-disclosure"
+      ],
+      "calibrated": [
+        "a11y-accordion"
+      ]
+    },
+    {
+      "id": "a11y-accordion-02",
+      "language": "en",
+      "expected": [
+        "a11y-accordion"
+      ],
+      "rank10": [
+        "a11y-accordion",
+        "a11y-disclosure",
+        "a11y-button",
+        "a11y-grid",
+        "a11y-tabs",
+        "a11y-combobox",
+        "a11y-dialog",
+        "a11y-alertdialog",
+        "a11y-tooltip",
+        "a11y-listbox"
+      ],
+      "pool": [
+        "a11y-accordion",
+        "a11y-disclosure",
+        "a11y-button",
+        "a11y-grid"
+      ],
+      "control": [
+        "a11y-accordion"
+      ],
+      "calibrated": [
+        "a11y-accordion"
+      ]
+    },
+    {
+      "id": "a11y-accordion-03",
+      "language": "ar",
+      "expected": [
+        "a11y-accordion"
+      ],
+      "rank10": [
+        "a11y-accordion",
+        "a11y-disclosure",
+        "a11y-alertdialog",
+        "a11y-button",
+        "sre-k8s-topology",
+        "a11y-dialog",
+        "sre-sre-overload",
+        "a11y-tooltip",
+        "sre-etcd-backup",
+        "a11y-carousel"
+      ],
+      "pool": [
+        "a11y-accordion",
+        "a11y-disclosure",
+        "a11y-alertdialog",
+        "a11y-button"
+      ],
+      "control": [
+        "a11y-accordion"
+      ],
+      "calibrated": [
+        "a11y-accordion"
+      ]
+    },
+    {
+      "id": "a11y-combobox-01",
+      "language": "en",
+      "expected": [
+        "a11y-combobox"
+      ],
+      "rank10": [
+        "a11y-combobox",
+        "a11y-tooltip",
+        "a11y-grid",
+        "a11y-button",
+        "a11y-listbox",
+        "a11y-error-summary",
+        "a11y-carousel",
+        "a11y-disclosure",
+        "a11y-tabs",
+        "a11y-accordion"
+      ],
+      "pool": [
+        "a11y-combobox",
+        "a11y-tooltip",
+        "a11y-grid",
+        "a11y-button"
+      ],
+      "control": [
+        "a11y-combobox"
+      ],
+      "calibrated": [
+        "a11y-combobox"
+      ]
+    },
+    {
+      "id": "a11y-combobox-02",
+      "language": "ar",
+      "expected": [
+        "a11y-combobox"
+      ],
+      "rank10": [
+        "a11y-combobox",
+        "a11y-error-summary",
+        "a11y-listbox",
+        "a11y-tabs",
+        "a11y-tooltip",
+        "a11y-carousel",
+        "a11y-button",
+        "a11y-dialog",
+        "a11y-disclosure",
+        "a11y-alertdialog"
+      ],
+      "pool": [
+        "a11y-combobox",
+        "a11y-error-summary",
+        "a11y-listbox",
+        "a11y-tabs"
+      ],
+      "control": [
+        "a11y-combobox"
+      ],
+      "calibrated": [
+        "a11y-combobox"
+      ]
+    },
+    {
+      "id": "a11y-combobox-03",
+      "language": "en",
+      "expected": [
+        "a11y-combobox"
+      ],
+      "rank10": [
+        "a11y-combobox",
+        "a11y-tooltip",
+        "a11y-tabs",
+        "a11y-grid",
+        "a11y-dialog",
+        "a11y-error-summary",
+        "a11y-carousel",
+        "a11y-listbox",
+        "a11y-disclosure",
+        "a11y-button"
+      ],
+      "pool": [
+        "a11y-combobox",
+        "a11y-tooltip",
+        "a11y-tabs",
+        "a11y-grid"
+      ],
+      "control": [
+        "a11y-combobox"
+      ],
+      "calibrated": [
+        "a11y-combobox"
+      ]
+    },
+    {
+      "id": "a11y-grid-01",
+      "language": "ar",
+      "expected": [
+        "a11y-grid"
+      ],
+      "rank10": [
+        "a11y-grid",
+        "a11y-listbox",
+        "a11y-tabs",
+        "a11y-dialog",
+        "a11y-carousel",
+        "a11y-accordion",
+        "a11y-button",
+        "a11y-combobox",
+        "a11y-tooltip",
+        "a11y-disclosure"
+      ],
+      "pool": [
+        "a11y-grid",
+        "a11y-listbox",
+        "a11y-tabs",
+        "a11y-dialog"
+      ],
+      "control": [
+        "a11y-grid",
+        "a11y-listbox"
+      ],
+      "calibrated": [
+        "a11y-grid"
+      ]
+    },
+    {
+      "id": "a11y-grid-02",
+      "language": "en",
+      "expected": [
+        "a11y-grid"
+      ],
+      "rank10": [
+        "a11y-grid",
+        "a11y-button",
+        "a11y-tabs",
+        "a11y-alertdialog",
+        "a11y-disclosure",
+        "a11y-combobox",
+        "a11y-listbox",
+        "a11y-dialog",
+        "a11y-accordion",
+        "a11y-tooltip"
+      ],
+      "pool": [
+        "a11y-grid",
+        "a11y-button",
+        "a11y-tabs",
+        "a11y-alertdialog"
+      ],
+      "control": [
+        "a11y-grid"
+      ],
+      "calibrated": [
+        "a11y-grid"
+      ]
+    },
+    {
+      "id": "a11y-grid-03",
+      "language": "ar",
+      "expected": [
+        "a11y-grid"
+      ],
+      "rank10": [
+        "a11y-grid",
+        "a11y-listbox",
+        "a11y-tabs",
+        "a11y-combobox",
+        "a11y-dialog",
+        "a11y-carousel",
+        "a11y-tooltip",
+        "a11y-button",
+        "a11y-error-summary",
+        "a11y-disclosure"
+      ],
+      "pool": [
+        "a11y-grid",
+        "a11y-listbox",
+        "a11y-tabs",
+        "a11y-combobox"
+      ],
+      "control": [
+        "a11y-grid",
+        "a11y-listbox"
+      ],
+      "calibrated": [
+        "a11y-grid"
+      ]
+    },
+    {
+      "id": "a11y-tabs-01",
+      "language": "en",
+      "expected": [
+        "a11y-tabs"
+      ],
+      "rank10": [
+        "a11y-combobox",
+        "a11y-grid",
+        "a11y-tabs",
+        "a11y-button",
+        "a11y-tooltip",
+        "a11y-disclosure",
+        "a11y-carousel",
+        "a11y-accordion",
+        "a11y-dialog",
+        "a11y-error-summary"
+      ],
+      "pool": [
+        "a11y-combobox",
+        "a11y-grid",
+        "a11y-tabs",
+        "a11y-button"
+      ],
+      "control": [
+        "a11y-combobox",
+        "a11y-grid"
+      ],
+      "calibrated": [
+        "a11y-combobox",
+        "a11y-grid"
+      ]
+    },
+    {
+      "id": "a11y-tabs-02",
+      "language": "ar",
+      "expected": [
+        "a11y-tabs"
+      ],
+      "rank10": [
+        "a11y-tabs",
+        "a11y-tooltip",
+        "a11y-dialog",
+        "a11y-accordion",
+        "a11y-button",
+        "a11y-grid",
+        "a11y-error-summary",
+        "a11y-listbox",
+        "a11y-carousel",
+        "a11y-combobox"
+      ],
+      "pool": [
+        "a11y-tabs",
+        "a11y-tooltip",
+        "a11y-dialog",
+        "a11y-accordion"
+      ],
+      "control": [
+        "a11y-tabs"
+      ],
+      "calibrated": [
+        "a11y-tabs"
+      ]
+    },
+    {
+      "id": "a11y-tabs-03",
+      "language": "en",
+      "expected": [
+        "a11y-tabs"
+      ],
+      "rank10": [
+        "a11y-tabs",
+        "sre-http-retry-idempotency",
+        "sre-sre-overload",
+        "a11y-carousel",
+        "a11y-button",
+        "a11y-grid",
+        "sre-tls-early-data",
+        "a11y-combobox",
+        "sre-quic-pto",
+        "a11y-tooltip"
+      ],
+      "pool": [
+        "a11y-tabs",
+        "sre-http-retry-idempotency",
+        "sre-sre-overload",
+        "a11y-carousel"
+      ],
+      "control": [
+        "a11y-tabs"
+      ],
+      "calibrated": [
+        "a11y-tabs"
+      ]
+    },
+    {
+      "id": "a11y-tooltip-01",
+      "language": "ar",
+      "expected": [
+        "a11y-tooltip"
+      ],
+      "rank10": [
+        "a11y-tooltip",
+        "a11y-dialog",
+        "a11y-tabs",
+        "a11y-combobox",
+        "a11y-disclosure",
+        "a11y-carousel",
+        "a11y-grid",
+        "a11y-error-summary",
+        "a11y-alertdialog",
+        "a11y-accordion"
+      ],
+      "pool": [
+        "a11y-tooltip",
+        "a11y-dialog",
+        "a11y-tabs",
+        "a11y-combobox"
+      ],
+      "control": [
+        "a11y-tooltip",
+        "a11y-dialog"
+      ],
+      "calibrated": [
+        "a11y-tooltip",
+        "a11y-dialog"
+      ]
+    },
+    {
+      "id": "a11y-tooltip-02",
+      "language": "en",
+      "expected": [
+        "a11y-tooltip"
+      ],
+      "rank10": [
+        "a11y-tooltip",
+        "a11y-combobox",
+        "a11y-dialog",
+        "a11y-tabs",
+        "a11y-grid",
+        "a11y-carousel",
+        "a11y-button",
+        "a11y-error-summary",
+        "a11y-listbox",
+        "a11y-disclosure"
+      ],
+      "pool": [
+        "a11y-tooltip",
+        "a11y-combobox",
+        "a11y-dialog",
+        "a11y-tabs"
+      ],
+      "control": [
+        "a11y-tooltip",
+        "a11y-combobox"
+      ],
+      "calibrated": [
+        "a11y-tooltip"
+      ]
+    },
+    {
+      "id": "a11y-tooltip-03",
+      "language": "ar",
+      "expected": [
+        "a11y-tooltip"
+      ],
+      "rank10": [
+        "a11y-tooltip",
+        "a11y-tabs",
+        "a11y-grid",
+        "a11y-listbox",
+        "a11y-carousel",
+        "a11y-error-summary",
+        "a11y-combobox",
+        "a11y-button",
+        "a11y-dialog",
+        "a11y-alertdialog"
+      ],
+      "pool": [
+        "a11y-tooltip",
+        "a11y-tabs",
+        "a11y-grid",
+        "a11y-listbox"
+      ],
+      "control": [
+        "a11y-tooltip"
+      ],
+      "calibrated": [
+        "a11y-tooltip"
+      ]
+    },
+    {
+      "id": "a11y-carousel-01",
+      "language": "en",
+      "expected": [
+        "a11y-carousel"
+      ],
+      "rank10": [
+        "a11y-carousel",
+        "a11y-combobox",
+        "a11y-tabs",
+        "a11y-grid",
+        "a11y-tooltip",
+        "a11y-dialog",
+        "a11y-listbox",
+        "a11y-button",
+        "a11y-error-summary",
+        "a11y-accordion"
+      ],
+      "pool": [
+        "a11y-carousel",
+        "a11y-combobox",
+        "a11y-tabs",
+        "a11y-grid"
+      ],
+      "control": [
+        "a11y-carousel",
+        "a11y-combobox"
+      ],
+      "calibrated": [
+        "a11y-carousel"
+      ]
+    },
+    {
+      "id": "a11y-carousel-02",
+      "language": "ar",
+      "expected": [
+        "a11y-carousel"
+      ],
+      "rank10": [
+        "a11y-carousel",
+        "a11y-tooltip",
+        "a11y-tabs",
+        "a11y-listbox",
+        "a11y-grid",
+        "a11y-error-summary",
+        "a11y-button",
+        "a11y-dialog",
+        "a11y-combobox",
+        "a11y-disclosure"
+      ],
+      "pool": [
+        "a11y-carousel",
+        "a11y-tooltip",
+        "a11y-tabs",
+        "a11y-listbox"
+      ],
+      "control": [
+        "a11y-carousel"
+      ],
+      "calibrated": [
+        "a11y-carousel"
+      ]
+    },
+    {
+      "id": "a11y-carousel-03",
+      "language": "en",
+      "expected": [
+        "a11y-carousel"
+      ],
+      "rank10": [
+        "a11y-carousel",
+        "a11y-combobox",
+        "a11y-dialog",
+        "a11y-tabs",
+        "a11y-tooltip",
+        "a11y-grid",
+        "a11y-alertdialog",
+        "a11y-error-summary",
+        "a11y-button",
+        "a11y-disclosure"
+      ],
+      "pool": [
+        "a11y-carousel",
+        "a11y-combobox",
+        "a11y-dialog",
+        "a11y-tabs"
+      ],
+      "control": [
+        "a11y-carousel"
+      ],
+      "calibrated": [
+        "a11y-carousel"
+      ]
+    },
+    {
+      "id": "a11y-alertdialog-01",
+      "language": "ar",
+      "expected": [
+        "a11y-alertdialog"
+      ],
+      "rank10": [
+        "a11y-alertdialog",
+        "a11y-dialog",
+        "a11y-combobox",
+        "a11y-button",
+        "a11y-tabs",
+        "a11y-disclosure",
+        "a11y-grid",
+        "a11y-accordion",
+        "a11y-carousel",
+        "a11y-error-summary"
+      ],
+      "pool": [
+        "a11y-alertdialog",
+        "a11y-dialog",
+        "a11y-combobox",
+        "a11y-button"
+      ],
+      "control": [
+        "a11y-alertdialog"
+      ],
+      "calibrated": [
+        "a11y-alertdialog"
+      ]
+    },
+    {
+      "id": "a11y-alertdialog-02",
+      "language": "en",
+      "expected": [
+        "a11y-alertdialog"
+      ],
+      "rank10": [
+        "a11y-alertdialog",
+        "a11y-dialog",
+        "a11y-disclosure",
+        "a11y-combobox",
+        "a11y-grid",
+        "a11y-button",
+        "a11y-accordion",
+        "a11y-listbox",
+        "a11y-tabs",
+        "a11y-error-summary"
+      ],
+      "pool": [
+        "a11y-alertdialog",
+        "a11y-dialog",
+        "a11y-disclosure",
+        "a11y-combobox"
+      ],
+      "control": [
+        "a11y-alertdialog"
+      ],
+      "calibrated": [
+        "a11y-alertdialog"
+      ]
+    },
+    {
+      "id": "a11y-alertdialog-03",
+      "language": "ar",
+      "expected": [
+        "a11y-alertdialog"
+      ],
+      "rank10": [
+        "a11y-alertdialog",
+        "a11y-disclosure",
+        "a11y-dialog",
+        "a11y-button",
+        "a11y-combobox",
+        "a11y-grid",
+        "a11y-accordion",
+        "a11y-tabs",
+        "a11y-carousel",
+        "a11y-tooltip"
+      ],
+      "pool": [
+        "a11y-alertdialog",
+        "a11y-disclosure",
+        "a11y-dialog",
+        "a11y-button"
+      ],
+      "control": [
+        "a11y-alertdialog",
+        "a11y-disclosure"
+      ],
+      "calibrated": [
+        "a11y-alertdialog"
+      ]
+    },
+    {
+      "id": "a11y-listbox-01",
+      "language": "en",
+      "expected": [
+        "a11y-listbox"
+      ],
+      "rank10": [
+        "a11y-listbox",
+        "a11y-grid",
+        "a11y-accordion",
+        "a11y-combobox",
+        "a11y-alertdialog",
+        "a11y-disclosure",
+        "a11y-button",
+        "a11y-dialog",
+        "a11y-error-summary",
+        "a11y-tabs"
+      ],
+      "pool": [
+        "a11y-listbox",
+        "a11y-grid",
+        "a11y-accordion",
+        "a11y-combobox"
+      ],
+      "control": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "calibrated": [
+        "a11y-listbox"
+      ]
+    },
+    {
+      "id": "a11y-listbox-02",
+      "language": "ar",
+      "expected": [
+        "a11y-listbox"
+      ],
+      "rank10": [
+        "a11y-combobox",
+        "a11y-listbox",
+        "a11y-error-summary",
+        "a11y-grid",
+        "a11y-accordion",
+        "a11y-dialog",
+        "a11y-carousel",
+        "a11y-tooltip",
+        "a11y-disclosure",
+        "a11y-button"
+      ],
+      "pool": [
+        "a11y-combobox",
+        "a11y-listbox",
+        "a11y-error-summary",
+        "a11y-grid"
+      ],
+      "control": [
+        "a11y-combobox",
+        "a11y-listbox"
+      ],
+      "calibrated": [
+        "a11y-combobox",
+        "a11y-listbox"
+      ]
+    },
+    {
+      "id": "a11y-listbox-03",
+      "language": "en",
+      "expected": [
+        "a11y-listbox"
+      ],
+      "rank10": [
+        "sre-etcd-backup",
+        "sre-sre-cascades",
+        "sre-aws-timeouts",
+        "gfx-dispersion",
+        "sre-quic-pto",
+        "sre-k8s-topology",
+        "gfx-volume",
+        "gfx-unlit",
+        "sre-sre-overload",
+        "sre-tls-early-data"
+      ],
+      "pool": [
+        "sre-etcd-backup",
+        "sre-sre-cascades",
+        "sre-aws-timeouts",
+        "gfx-dispersion"
+      ],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "a11y-button-01",
+      "language": "ar",
+      "expected": [
+        "a11y-button"
+      ],
+      "rank10": [
+        "a11y-button",
+        "a11y-disclosure",
+        "a11y-accordion",
+        "a11y-grid",
+        "a11y-combobox",
+        "a11y-alertdialog",
+        "a11y-tabs",
+        "a11y-listbox",
+        "a11y-carousel",
+        "a11y-dialog"
+      ],
+      "pool": [
+        "a11y-button",
+        "a11y-disclosure",
+        "a11y-accordion",
+        "a11y-grid"
+      ],
+      "control": [
+        "a11y-button",
+        "a11y-disclosure"
+      ],
+      "calibrated": [
+        "a11y-button"
+      ]
+    },
+    {
+      "id": "a11y-button-02",
+      "language": "en",
+      "expected": [
+        "a11y-button"
+      ],
+      "rank10": [
+        "a11y-button",
+        "a11y-disclosure",
+        "a11y-listbox",
+        "a11y-combobox",
+        "a11y-accordion",
+        "a11y-grid",
+        "a11y-alertdialog",
+        "a11y-carousel",
+        "a11y-tabs",
+        "a11y-tooltip"
+      ],
+      "pool": [
+        "a11y-button",
+        "a11y-disclosure",
+        "a11y-listbox",
+        "a11y-combobox"
+      ],
+      "control": [
+        "a11y-button"
+      ],
+      "calibrated": [
+        "a11y-button"
+      ]
+    },
+    {
+      "id": "a11y-button-03",
+      "language": "ar",
+      "expected": [
+        "a11y-button"
+      ],
+      "rank10": [
+        "a11y-button",
+        "a11y-grid",
+        "a11y-disclosure",
+        "a11y-combobox",
+        "a11y-accordion",
+        "a11y-alertdialog",
+        "a11y-tabs",
+        "a11y-carousel",
+        "a11y-dialog",
+        "a11y-listbox"
+      ],
+      "pool": [
+        "a11y-button",
+        "a11y-grid",
+        "a11y-disclosure",
+        "a11y-combobox"
+      ],
+      "control": [
+        "a11y-button"
+      ],
+      "calibrated": [
+        "a11y-button"
+      ]
+    },
+    {
+      "id": "a11y-disclosure-01",
+      "language": "en",
+      "expected": [
+        "a11y-disclosure"
+      ],
+      "rank10": [
+        "a11y-disclosure",
+        "a11y-button",
+        "a11y-grid",
+        "a11y-accordion",
+        "a11y-alertdialog",
+        "a11y-combobox",
+        "a11y-listbox",
+        "a11y-carousel",
+        "a11y-error-summary",
+        "a11y-dialog"
+      ],
+      "pool": [
+        "a11y-disclosure",
+        "a11y-button",
+        "a11y-grid",
+        "a11y-accordion"
+      ],
+      "control": [
+        "a11y-disclosure"
+      ],
+      "calibrated": [
+        "a11y-disclosure"
+      ]
+    },
+    {
+      "id": "a11y-disclosure-02",
+      "language": "ar",
+      "expected": [
+        "a11y-disclosure"
+      ],
+      "rank10": [
+        "a11y-disclosure",
+        "a11y-accordion",
+        "gfx-emissive-strength",
+        "a11y-button",
+        "gfx-unlit",
+        "a11y-tooltip",
+        "gfx-volume",
+        "gfx-transmission",
+        "a11y-listbox",
+        "gfx-anisotropy"
+      ],
+      "pool": [
+        "a11y-disclosure",
+        "a11y-accordion",
+        "gfx-emissive-strength",
+        "a11y-button"
+      ],
+      "control": [
+        "a11y-disclosure",
+        "a11y-button"
+      ],
+      "calibrated": [
+        "a11y-disclosure"
+      ]
+    },
+    {
+      "id": "a11y-disclosure-03",
+      "language": "en",
+      "expected": [
+        "a11y-disclosure"
+      ],
+      "rank10": [
+        "a11y-disclosure",
+        "a11y-accordion",
+        "a11y-button",
+        "a11y-tabs",
+        "a11y-grid",
+        "a11y-combobox",
+        "a11y-carousel",
+        "a11y-alertdialog",
+        "a11y-error-summary",
+        "a11y-listbox"
+      ],
+      "pool": [
+        "a11y-disclosure",
+        "a11y-accordion",
+        "a11y-button",
+        "a11y-tabs"
+      ],
+      "control": [
+        "a11y-disclosure"
+      ],
+      "calibrated": [
+        "a11y-disclosure"
+      ]
+    },
+    {
+      "id": "multi-01",
+      "language": "ar",
+      "expected": [
+        "gfx-clearcoat",
+        "gfx-specular"
+      ],
+      "rank10": [
+        "gfx-specular",
+        "gfx-ior",
+        "gfx-clearcoat",
+        "gfx-transmission",
+        "gfx-dispersion",
+        "gfx-sheen",
+        "gfx-unlit",
+        "gfx-anisotropy",
+        "gfx-volume",
+        "gfx-iridescence"
+      ],
+      "pool": [
+        "gfx-specular",
+        "gfx-ior",
+        "gfx-clearcoat",
+        "gfx-transmission"
+      ],
+      "control": [
+        "gfx-specular",
+        "gfx-clearcoat"
+      ],
+      "calibrated": [
+        "gfx-specular"
+      ]
+    },
+    {
+      "id": "multi-02",
+      "language": "en",
+      "expected": [
+        "gfx-transmission",
+        "gfx-volume"
+      ],
+      "rank10": [
+        "gfx-dispersion",
+        "gfx-sheen",
+        "gfx-ior",
+        "gfx-volume",
+        "gfx-specular",
+        "gfx-transmission",
+        "gfx-clearcoat",
+        "gfx-iridescence",
+        "gfx-emissive-strength",
+        "gfx-anisotropy"
+      ],
+      "pool": [
+        "gfx-dispersion",
+        "gfx-sheen",
+        "gfx-ior",
+        "gfx-volume"
+      ],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "multi-03",
+      "language": "ar",
+      "expected": [
+        "gfx-ior",
+        "gfx-dispersion"
+      ],
+      "rank10": [
+        "gfx-clearcoat",
+        "gfx-iridescence",
+        "gfx-emissive-strength",
+        "gfx-ior",
+        "gfx-specular",
+        "gfx-dispersion",
+        "gfx-sheen",
+        "gfx-volume",
+        "gfx-anisotropy",
+        "gfx-unlit"
+      ],
+      "pool": [
+        "gfx-clearcoat",
+        "gfx-iridescence",
+        "gfx-emissive-strength",
+        "gfx-ior"
+      ],
+      "control": [
+        "gfx-clearcoat"
+      ],
+      "calibrated": [
+        "gfx-clearcoat"
+      ]
+    },
+    {
+      "id": "multi-04",
+      "language": "en",
+      "expected": [
+        "gfx-anisotropy",
+        "gfx-sheen"
+      ],
+      "rank10": [
+        "gfx-ior",
+        "gfx-anisotropy",
+        "gfx-sheen",
+        "gfx-clearcoat",
+        "gfx-iridescence",
+        "gfx-specular",
+        "sre-http-retry-idempotency",
+        "sre-http-cache-current-age",
+        "gfx-dispersion",
+        "gfx-transmission"
+      ],
+      "pool": [
+        "gfx-ior",
+        "gfx-anisotropy",
+        "gfx-sheen",
+        "gfx-clearcoat"
+      ],
+      "control": [
+        "gfx-anisotropy",
+        "gfx-clearcoat"
+      ],
+      "calibrated": [
+        "gfx-anisotropy"
+      ]
+    },
+    {
+      "id": "multi-05",
+      "language": "ar",
+      "expected": [
+        "gfx-unlit",
+        "gfx-emissive-strength"
+      ],
+      "rank10": [
+        "gfx-unlit",
+        "gfx-iridescence",
+        "gfx-dispersion",
+        "a11y-grid",
+        "gfx-transmission",
+        "gfx-emissive-strength",
+        "gfx-sheen",
+        "gfx-ior",
+        "gfx-volume",
+        "a11y-disclosure"
+      ],
+      "pool": [
+        "gfx-unlit",
+        "gfx-iridescence",
+        "gfx-dispersion",
+        "a11y-grid"
+      ],
+      "control": [
+        "gfx-unlit",
+        "gfx-iridescence"
+      ],
+      "calibrated": [
+        "gfx-unlit",
+        "gfx-iridescence"
+      ]
+    },
+    {
+      "id": "multi-06",
+      "language": "en",
+      "expected": [
+        "gfx-texture-transform",
+        "gfx-iridescence"
+      ],
+      "rank10": [
+        "gfx-texture-transform",
+        "gfx-iridescence",
+        "gfx-anisotropy",
+        "gfx-ior",
+        "gfx-transmission",
+        "gfx-emissive-strength",
+        "gfx-unlit",
+        "gfx-specular",
+        "gfx-volume",
+        "gfx-dispersion"
+      ],
+      "pool": [
+        "gfx-texture-transform",
+        "gfx-iridescence",
+        "gfx-anisotropy",
+        "gfx-ior"
+      ],
+      "control": [
+        "gfx-texture-transform",
+        "gfx-iridescence"
+      ],
+      "calibrated": [
+        "gfx-texture-transform",
+        "gfx-iridescence"
+      ]
+    },
+    {
+      "id": "multi-07",
+      "language": "ar",
+      "expected": [
+        "sre-quic-pto",
+        "sre-aws-timeouts"
+      ],
+      "rank10": [
+        "sre-quic-pto",
+        "sre-aws-timeouts",
+        "sre-k8s-probes",
+        "sre-sre-cascades",
+        "sre-k8s-pdb",
+        "sre-k8s-topology",
+        "sre-http-retry-idempotency",
+        "sre-etcd-backup",
+        "sre-sre-overload",
+        "sre-cloudflare-control-plane"
+      ],
+      "pool": [
+        "sre-quic-pto",
+        "sre-aws-timeouts",
+        "sre-k8s-probes",
+        "sre-sre-cascades"
+      ],
+      "control": [
+        "sre-quic-pto",
+        "sre-aws-timeouts"
+      ],
+      "calibrated": [
+        "sre-quic-pto"
+      ]
+    },
+    {
+      "id": "multi-08",
+      "language": "en",
+      "expected": [
+        "sre-http-retry-idempotency",
+        "sre-tls-early-data"
+      ],
+      "rank10": [
+        "sre-tls-early-data",
+        "sre-sre-cascades",
+        "sre-http-retry-idempotency",
+        "sre-aws-timeouts",
+        "sre-quic-pto",
+        "sre-http-cache-current-age",
+        "sre-etcd-backup",
+        "sre-k8s-pdb",
+        "sre-k8s-probes",
+        "sre-k8s-topology"
+      ],
+      "pool": [
+        "sre-tls-early-data",
+        "sre-sre-cascades",
+        "sre-http-retry-idempotency",
+        "sre-aws-timeouts"
+      ],
+      "control": [
+        "sre-tls-early-data"
+      ],
+      "calibrated": [
+        "sre-tls-early-data"
+      ]
+    },
+    {
+      "id": "multi-09",
+      "language": "ar",
+      "expected": [
+        "sre-k8s-probes",
+        "sre-k8s-pdb"
+      ],
+      "rank10": [
+        "sre-k8s-probes",
+        "sre-k8s-pdb",
+        "sre-k8s-topology",
+        "sre-sre-cascades",
+        "sre-aws-timeouts",
+        "sre-quic-pto",
+        "sre-etcd-backup",
+        "sre-sre-overload",
+        "sre-cloudflare-control-plane",
+        "sre-tls-early-data"
+      ],
+      "pool": [
+        "sre-k8s-probes",
+        "sre-k8s-pdb",
+        "sre-k8s-topology",
+        "sre-sre-cascades"
+      ],
+      "control": [
+        "sre-k8s-probes",
+        "sre-k8s-pdb"
+      ],
+      "calibrated": [
+        "sre-k8s-probes",
+        "sre-k8s-pdb"
+      ]
+    },
+    {
+      "id": "multi-10",
+      "language": "en",
+      "expected": [
+        "sre-k8s-topology",
+        "sre-k8s-pdb"
+      ],
+      "rank10": [
+        "sre-k8s-pdb",
+        "sre-k8s-topology",
+        "gfx-sheen",
+        "gfx-iridescence",
+        "sre-k8s-probes",
+        "sre-etcd-backup",
+        "sre-quic-pto",
+        "sre-sre-cascades",
+        "sre-tls-early-data",
+        "gfx-clearcoat"
+      ],
+      "pool": [
+        "sre-k8s-pdb",
+        "sre-k8s-topology",
+        "gfx-sheen",
+        "gfx-iridescence"
+      ],
+      "control": [
+        "sre-k8s-pdb"
+      ],
+      "calibrated": [
+        "sre-k8s-pdb"
+      ]
+    },
+    {
+      "id": "multi-11",
+      "language": "ar",
+      "expected": [
+        "sre-sre-overload",
+        "sre-sre-cascades"
+      ],
+      "rank10": [
+        "a11y-button",
+        "sre-http-retry-idempotency",
+        "sre-sre-cascades",
+        "sre-aws-timeouts",
+        "sre-http-cache-current-age",
+        "a11y-dialog",
+        "a11y-alertdialog",
+        "a11y-carousel",
+        "sre-tls-early-data",
+        "a11y-combobox"
+      ],
+      "pool": [
+        "a11y-button",
+        "sre-http-retry-idempotency",
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "control": [
+        "a11y-button",
+        "sre-http-retry-idempotency"
+      ],
+      "calibrated": [
+        "a11y-button",
+        "sre-sre-cascades"
+      ]
+    },
+    {
+      "id": "multi-12",
+      "language": "en",
+      "expected": [
+        "sre-etcd-backup",
+        "sre-cloudflare-control-plane"
+      ],
+      "rank10": [
+        "sre-etcd-backup",
+        "gfx-dispersion",
+        "sre-aws-timeouts",
+        "sre-cloudflare-control-plane",
+        "sre-quic-pto",
+        "gfx-unlit",
+        "gfx-sheen",
+        "gfx-volume",
+        "sre-sre-cascades",
+        "sre-k8s-pdb"
+      ],
+      "pool": [
+        "sre-etcd-backup",
+        "gfx-dispersion",
+        "sre-aws-timeouts",
+        "sre-cloudflare-control-plane"
+      ],
+      "control": [
+        "sre-etcd-backup",
+        "sre-cloudflare-control-plane"
+      ],
+      "calibrated": [
+        "sre-etcd-backup"
+      ]
+    },
+    {
+      "id": "multi-13",
+      "language": "ar",
+      "expected": [
+        "a11y-dialog",
+        "a11y-alertdialog"
+      ],
+      "rank10": [
+        "a11y-alertdialog",
+        "a11y-dialog",
+        "a11y-combobox",
+        "a11y-button",
+        "a11y-error-summary",
+        "a11y-tabs",
+        "a11y-disclosure",
+        "a11y-accordion",
+        "a11y-grid",
+        "a11y-carousel"
+      ],
+      "pool": [
+        "a11y-alertdialog",
+        "a11y-dialog",
+        "a11y-combobox",
+        "a11y-button"
+      ],
+      "control": [
+        "a11y-alertdialog",
+        "a11y-dialog"
+      ],
+      "calibrated": [
+        "a11y-alertdialog",
+        "a11y-dialog"
+      ]
+    },
+    {
+      "id": "multi-14",
+      "language": "en",
+      "expected": [
+        "a11y-accordion",
+        "a11y-disclosure"
+      ],
+      "rank10": [
+        "gfx-dispersion",
+        "gfx-emissive-strength",
+        "sre-cloudflare-control-plane",
+        "gfx-volume",
+        "sre-sre-overload",
+        "gfx-unlit",
+        "sre-k8s-topology",
+        "gfx-anisotropy",
+        "sre-sre-cascades",
+        "sre-k8s-probes"
+      ],
+      "pool": [
+        "gfx-dispersion",
+        "gfx-emissive-strength",
+        "sre-cloudflare-control-plane",
+        "gfx-volume"
+      ],
+      "control": [
+        "gfx-dispersion"
+      ],
+      "calibrated": [
+        "gfx-dispersion"
+      ]
+    },
+    {
+      "id": "multi-15",
+      "language": "ar",
+      "expected": [
+        "a11y-grid",
+        "a11y-combobox"
+      ],
+      "rank10": [
+        "a11y-combobox",
+        "a11y-listbox",
+        "a11y-grid",
+        "a11y-error-summary",
+        "a11y-tooltip",
+        "a11y-dialog",
+        "a11y-accordion",
+        "a11y-carousel",
+        "a11y-disclosure",
+        "a11y-tabs"
+      ],
+      "pool": [
+        "a11y-combobox",
+        "a11y-listbox",
+        "a11y-grid",
+        "a11y-error-summary"
+      ],
+      "control": [
+        "a11y-combobox",
+        "a11y-listbox"
+      ],
+      "calibrated": [
+        "a11y-combobox"
+      ]
+    },
+    {
+      "id": "multi-16",
+      "language": "en",
+      "expected": [
+        "a11y-tabs",
+        "a11y-carousel"
+      ],
+      "rank10": [
+        "a11y-carousel",
+        "a11y-tabs",
+        "sre-sre-overload",
+        "sre-k8s-probes",
+        "sre-quic-pto",
+        "sre-tls-early-data",
+        "a11y-button",
+        "a11y-grid",
+        "a11y-tooltip",
+        "sre-cloudflare-control-plane"
+      ],
+      "pool": [
+        "a11y-carousel",
+        "a11y-tabs",
+        "sre-sre-overload",
+        "sre-k8s-probes"
+      ],
+      "control": [
+        "a11y-carousel",
+        "a11y-tabs"
+      ],
+      "calibrated": [
+        "a11y-carousel",
+        "a11y-tabs"
+      ]
+    },
+    {
+      "id": "multi-17",
+      "language": "ar",
+      "expected": [
+        "a11y-tooltip",
+        "a11y-button"
+      ],
+      "rank10": [
+        "gfx-volume",
+        "a11y-tabs",
+        "a11y-button",
+        "a11y-accordion",
+        "a11y-tooltip",
+        "a11y-disclosure",
+        "a11y-dialog",
+        "a11y-combobox",
+        "gfx-dispersion",
+        "gfx-transmission"
+      ],
+      "pool": [
+        "gfx-volume",
+        "a11y-tabs",
+        "a11y-button",
+        "a11y-accordion"
+      ],
+      "control": [
+        "gfx-volume",
+        "a11y-tabs"
+      ],
+      "calibrated": [
+        "gfx-volume",
+        "a11y-button"
+      ]
+    },
+    {
+      "id": "multi-18",
+      "language": "en",
+      "expected": [
+        "a11y-listbox",
+        "a11y-combobox"
+      ],
+      "rank10": [
+        "a11y-listbox",
+        "a11y-combobox",
+        "a11y-tooltip",
+        "a11y-disclosure",
+        "a11y-tabs",
+        "a11y-grid",
+        "a11y-dialog",
+        "a11y-carousel",
+        "a11y-accordion",
+        "a11y-error-summary"
+      ],
+      "pool": [
+        "a11y-listbox",
+        "a11y-combobox",
+        "a11y-tooltip",
+        "a11y-disclosure"
+      ],
+      "control": [
+        "a11y-listbox",
+        "a11y-combobox"
+      ],
+      "calibrated": [
+        "a11y-listbox",
+        "a11y-combobox"
+      ]
+    },
+    {
+      "id": "negative-gfx-01",
+      "language": "ar",
+      "expected": [],
+      "rank10": [],
+      "pool": [],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "negative-gfx-02",
+      "language": "en",
+      "expected": [],
+      "rank10": [],
+      "pool": [],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "negative-gfx-03",
+      "language": "ar",
+      "expected": [],
+      "rank10": [
+        "gfx-specular",
+        "gfx-unlit",
+        "gfx-ior",
+        "gfx-sheen",
+        "gfx-clearcoat",
+        "gfx-emissive-strength",
+        "gfx-volume",
+        "gfx-iridescence",
+        "gfx-dispersion",
+        "gfx-texture-transform"
+      ],
+      "pool": [
+        "gfx-specular",
+        "gfx-unlit",
+        "gfx-ior",
+        "gfx-sheen"
+      ],
+      "control": [
+        "gfx-specular"
+      ],
+      "calibrated": [
+        "gfx-specular"
+      ]
+    },
+    {
+      "id": "negative-gfx-04",
+      "language": "en",
+      "expected": [],
+      "rank10": [
+        "gfx-dispersion",
+        "gfx-anisotropy",
+        "gfx-unlit",
+        "gfx-volume",
+        "gfx-emissive-strength",
+        "gfx-transmission",
+        "gfx-texture-transform",
+        "gfx-clearcoat",
+        "gfx-specular",
+        "gfx-iridescence"
+      ],
+      "pool": [
+        "gfx-dispersion",
+        "gfx-anisotropy",
+        "gfx-unlit",
+        "gfx-volume"
+      ],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "negative-gfx-05",
+      "language": "ar",
+      "expected": [],
+      "rank10": [
+        "sre-k8s-probes",
+        "a11y-carousel",
+        "sre-k8s-pdb",
+        "a11y-listbox",
+        "a11y-combobox",
+        "sre-k8s-topology",
+        "a11y-tooltip",
+        "sre-sre-overload",
+        "a11y-grid",
+        "sre-sre-cascades"
+      ],
+      "pool": [
+        "sre-k8s-probes",
+        "a11y-carousel",
+        "sre-k8s-pdb",
+        "a11y-listbox"
+      ],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "negative-gfx-06",
+      "language": "en",
+      "expected": [],
+      "rank10": [
+        "gfx-iridescence",
+        "gfx-volume",
+        "gfx-ior",
+        "gfx-anisotropy",
+        "gfx-specular",
+        "gfx-emissive-strength",
+        "gfx-dispersion",
+        "gfx-transmission",
+        "gfx-unlit",
+        "gfx-sheen"
+      ],
+      "pool": [
+        "gfx-iridescence",
+        "gfx-volume",
+        "gfx-ior",
+        "gfx-anisotropy"
+      ],
+      "control": [],
+      "calibrated": [
+        "gfx-iridescence"
+      ]
+    },
+    {
+      "id": "negative-gfx-07",
+      "language": "ar",
+      "expected": [],
+      "rank10": [
+        "a11y-disclosure",
+        "a11y-accordion",
+        "gfx-specular",
+        "gfx-ior",
+        "gfx-iridescence",
+        "a11y-error-summary",
+        "a11y-combobox",
+        "gfx-volume",
+        "gfx-anisotropy",
+        "a11y-tabs"
+      ],
+      "pool": [
+        "a11y-disclosure",
+        "a11y-accordion",
+        "gfx-specular",
+        "gfx-ior"
+      ],
+      "control": [],
+      "calibrated": [
+        "a11y-disclosure"
+      ]
+    },
+    {
+      "id": "negative-gfx-08",
+      "language": "en",
+      "expected": [],
+      "rank10": [
+        "sre-http-cache-current-age",
+        "gfx-dispersion",
+        "gfx-iridescence",
+        "sre-k8s-topology",
+        "gfx-volume",
+        "sre-etcd-backup",
+        "gfx-sheen",
+        "sre-k8s-pdb",
+        "gfx-emissive-strength",
+        "sre-sre-overload"
+      ],
+      "pool": [
+        "sre-http-cache-current-age",
+        "gfx-dispersion",
+        "gfx-iridescence",
+        "sre-k8s-topology"
+      ],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "negative-sre-01",
+      "language": "ar",
+      "expected": [],
+      "rank10": [],
+      "pool": [],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "negative-sre-02",
+      "language": "en",
+      "expected": [],
+      "rank10": [],
+      "pool": [],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "negative-sre-03",
+      "language": "ar",
+      "expected": [],
+      "rank10": [
+        "sre-sre-overload",
+        "sre-k8s-topology",
+        "sre-sre-cascades",
+        "sre-quic-pto",
+        "sre-aws-timeouts",
+        "a11y-alertdialog",
+        "a11y-dialog",
+        "sre-k8s-probes",
+        "a11y-tabs",
+        "sre-http-retry-idempotency"
+      ],
+      "pool": [
+        "sre-sre-overload",
+        "sre-k8s-topology",
+        "sre-sre-cascades",
+        "sre-quic-pto"
+      ],
+      "control": [
+        "sre-k8s-topology"
+      ],
+      "calibrated": [
+        "sre-sre-overload",
+        "sre-k8s-topology"
+      ]
+    },
+    {
+      "id": "negative-sre-04",
+      "language": "en",
+      "expected": [],
+      "rank10": [
+        "sre-tls-early-data",
+        "sre-http-cache-current-age",
+        "sre-sre-cascades",
+        "gfx-volume",
+        "sre-aws-timeouts",
+        "gfx-dispersion",
+        "sre-quic-pto",
+        "gfx-emissive-strength",
+        "sre-k8s-pdb",
+        "sre-sre-overload"
+      ],
+      "pool": [
+        "sre-tls-early-data",
+        "sre-http-cache-current-age",
+        "sre-sre-cascades",
+        "gfx-volume"
+      ],
+      "control": [
+        "sre-tls-early-data"
+      ],
+      "calibrated": [
+        "sre-tls-early-data"
+      ]
+    },
+    {
+      "id": "negative-sre-05",
+      "language": "ar",
+      "expected": [],
+      "rank10": [
+        "gfx-ior",
+        "sre-k8s-topology",
+        "gfx-iridescence",
+        "gfx-specular",
+        "sre-k8s-probes",
+        "gfx-anisotropy",
+        "sre-k8s-pdb",
+        "sre-sre-cascades",
+        "gfx-sheen",
+        "sre-tls-early-data"
+      ],
+      "pool": [
+        "gfx-ior",
+        "sre-k8s-topology",
+        "gfx-iridescence",
+        "gfx-specular"
+      ],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "negative-sre-06",
+      "language": "en",
+      "expected": [],
+      "rank10": [
+        "gfx-unlit",
+        "gfx-dispersion",
+        "sre-k8s-topology",
+        "gfx-volume",
+        "sre-k8s-pdb",
+        "gfx-emissive-strength",
+        "sre-quic-pto",
+        "gfx-texture-transform",
+        "sre-sre-overload",
+        "sre-http-retry-idempotency"
+      ],
+      "pool": [
+        "gfx-unlit",
+        "gfx-dispersion",
+        "sre-k8s-topology",
+        "gfx-volume"
+      ],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "negative-sre-07",
+      "language": "ar",
+      "expected": [],
+      "rank10": [
+        "a11y-listbox",
+        "sre-sre-cascades",
+        "sre-aws-timeouts",
+        "sre-quic-pto",
+        "sre-k8s-topology",
+        "a11y-dialog",
+        "sre-sre-overload",
+        "a11y-disclosure",
+        "sre-k8s-pdb",
+        "a11y-combobox"
+      ],
+      "pool": [
+        "a11y-listbox",
+        "sre-sre-cascades",
+        "sre-aws-timeouts",
+        "sre-quic-pto"
+      ],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "negative-sre-08",
+      "language": "en",
+      "expected": [],
+      "rank10": [
+        "gfx-dispersion",
+        "gfx-specular",
+        "gfx-volume",
+        "sre-k8s-topology",
+        "sre-http-cache-current-age",
+        "gfx-iridescence",
+        "gfx-ior",
+        "sre-cloudflare-control-plane",
+        "gfx-emissive-strength",
+        "sre-k8s-pdb"
+      ],
+      "pool": [
+        "gfx-dispersion",
+        "gfx-specular",
+        "gfx-volume",
+        "sre-k8s-topology"
+      ],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "negative-a11y-01",
+      "language": "ar",
+      "expected": [],
+      "rank10": [],
+      "pool": [],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "negative-a11y-02",
+      "language": "en",
+      "expected": [],
+      "rank10": [
+        "gfx-dispersion",
+        "sre-k8s-topology",
+        "gfx-volume",
+        "sre-cloudflare-control-plane",
+        "gfx-emissive-strength",
+        "sre-sre-overload",
+        "gfx-ior",
+        "sre-http-retry-idempotency",
+        "gfx-anisotropy",
+        "sre-http-cache-current-age"
+      ],
+      "pool": [
+        "gfx-dispersion",
+        "sre-k8s-topology",
+        "gfx-volume",
+        "sre-cloudflare-control-plane"
+      ],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "negative-a11y-03",
+      "language": "ar",
+      "expected": [],
+      "rank10": [
+        "a11y-listbox",
+        "a11y-tabs",
+        "a11y-disclosure",
+        "a11y-carousel",
+        "a11y-tooltip",
+        "a11y-dialog",
+        "a11y-error-summary",
+        "a11y-combobox",
+        "a11y-grid",
+        "a11y-accordion"
+      ],
+      "pool": [
+        "a11y-listbox",
+        "a11y-tabs",
+        "a11y-disclosure",
+        "a11y-carousel"
+      ],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "negative-a11y-04",
+      "language": "en",
+      "expected": [],
+      "rank10": [
+        "sre-cloudflare-control-plane",
+        "a11y-button",
+        "sre-k8s-pdb",
+        "a11y-grid",
+        "sre-k8s-probes",
+        "a11y-combobox",
+        "a11y-error-summary",
+        "sre-http-retry-idempotency",
+        "a11y-alertdialog",
+        "sre-quic-pto"
+      ],
+      "pool": [
+        "sre-cloudflare-control-plane",
+        "a11y-button",
+        "sre-k8s-pdb",
+        "a11y-grid"
+      ],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "negative-a11y-05",
+      "language": "ar",
+      "expected": [],
+      "rank10": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts",
+        "sre-k8s-topology",
+        "a11y-carousel",
+        "sre-quic-pto",
+        "a11y-tabs",
+        "sre-k8s-pdb",
+        "a11y-error-summary",
+        "a11y-listbox",
+        "sre-tls-early-data"
+      ],
+      "pool": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts",
+        "sre-k8s-topology",
+        "a11y-carousel"
+      ],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "negative-a11y-06",
+      "language": "en",
+      "expected": [],
+      "rank10": [
+        "a11y-listbox",
+        "gfx-iridescence",
+        "gfx-texture-transform",
+        "a11y-grid",
+        "gfx-clearcoat",
+        "gfx-sheen",
+        "a11y-disclosure",
+        "gfx-unlit",
+        "a11y-accordion",
+        "gfx-dispersion"
+      ],
+      "pool": [
+        "a11y-listbox",
+        "gfx-iridescence",
+        "gfx-texture-transform",
+        "a11y-grid"
+      ],
+      "control": [],
+      "calibrated": [
+        "a11y-listbox"
+      ]
+    },
+    {
+      "id": "negative-a11y-07",
+      "language": "ar",
+      "expected": [],
+      "rank10": [
+        "sre-http-retry-idempotency",
+        "a11y-button",
+        "a11y-disclosure",
+        "a11y-combobox",
+        "a11y-accordion",
+        "sre-http-cache-current-age",
+        "sre-tls-early-data",
+        "a11y-tabs",
+        "a11y-carousel",
+        "sre-etcd-backup"
+      ],
+      "pool": [
+        "sre-http-retry-idempotency",
+        "a11y-button",
+        "a11y-disclosure",
+        "a11y-combobox"
+      ],
+      "control": [],
+      "calibrated": []
+    },
+    {
+      "id": "negative-a11y-08",
+      "language": "en",
+      "expected": [],
+      "rank10": [
+        "gfx-ior",
+        "gfx-dispersion",
+        "gfx-volume",
+        "sre-sre-overload",
+        "gfx-unlit",
+        "sre-k8s-pdb",
+        "gfx-specular",
+        "sre-cloudflare-control-plane",
+        "sre-k8s-topology",
+        "gfx-transmission"
+      ],
+      "pool": [
+        "gfx-ior",
+        "gfx-dispersion",
+        "gfx-volume",
+        "sre-sre-overload"
+      ],
+      "control": [],
+      "calibrated": []
+    }
+  ],
+  "repeated_timing": {
+    "rounds": [
+      {
+        "arms": {
+          "control": {
+            "n": 24,
+            "p50": 20.5507,
+            "p95": 23.4682,
+            "min": 0.2091,
+            "max": 23.586
+          },
+          "calibrated": {
+            "n": 24,
+            "p50": 21.3323,
+            "p95": 25.3325,
+            "min": 0.2011,
+            "max": 25.4057
+          }
+        },
+        "gate": {
+          "n": 22,
+          "p50": 1.2568,
+          "p95": 1.45,
+          "min": 1.1171,
+          "max": 1.4634
+        },
+        "gate_calls": 22,
+        "classified_candidates": 88,
+        "operational_errors": 0
+      },
+      {
+        "arms": {
+          "control": {
+            "n": 24,
+            "p50": 20.294,
+            "p95": 22.9679,
+            "min": 0.2222,
+            "max": 23.5711
+          },
+          "calibrated": {
+            "n": 24,
+            "p50": 21.2314,
+            "p95": 24.6143,
+            "min": 0.207,
+            "max": 24.7852
+          }
+        },
+        "gate": {
+          "n": 22,
+          "p50": 1.2839,
+          "p95": 1.4237,
+          "min": 1.1185,
+          "max": 1.4356
+        },
+        "gate_calls": 22,
+        "classified_candidates": 88,
+        "operational_errors": 0
+      },
+      {
+        "arms": {
+          "control": {
+            "n": 24,
+            "p50": 19.6845,
+            "p95": 22.6087,
+            "min": 0.2134,
+            "max": 23.4531
+          },
+          "calibrated": {
+            "n": 24,
+            "p50": 20.7034,
+            "p95": 24.3714,
+            "min": 0.1885,
+            "max": 25.2308
+          }
+        },
+        "gate": {
+          "n": 22,
+          "p50": 1.2234,
+          "p95": 1.3597,
+          "min": 1.1338,
+          "max": 1.4652
+        },
+        "gate_calls": 22,
+        "classified_candidates": 88,
+        "operational_errors": 0
+      },
+      {
+        "arms": {
+          "control": {
+            "n": 24,
+            "p50": 20.2361,
+            "p95": 23.4453,
+            "min": 0.199,
+            "max": 24.6581
+          },
+          "calibrated": {
+            "n": 24,
+            "p50": 21.3554,
+            "p95": 24.8929,
+            "min": 0.184,
+            "max": 25.7378
+          }
+        },
+        "gate": {
+          "n": 22,
+          "p50": 1.2414,
+          "p95": 1.3413,
+          "min": 1.108,
+          "max": 1.3445
+        },
+        "gate_calls": 22,
+        "classified_candidates": 88,
+        "operational_errors": 0
+      },
+      {
+        "arms": {
+          "control": {
+            "n": 24,
+            "p50": 19.4842,
+            "p95": 23.4452,
+            "min": 0.2024,
+            "max": 24.058
+          },
+          "calibrated": {
+            "n": 24,
+            "p50": 20.7481,
+            "p95": 24.7368,
+            "min": 0.2063,
+            "max": 25.1833
+          }
+        },
+        "gate": {
+          "n": 22,
+          "p50": 1.2153,
+          "p95": 1.319,
+          "min": 1.0687,
+          "max": 1.4163
+        },
+        "gate_calls": 22,
+        "classified_candidates": 88,
+        "operational_errors": 0
+      }
+    ],
+    "profile_pairs": 8,
+    "profile_total_ms": 397.93,
+    "hotspots": [
+      {
+        "file": "onnxruntime_inference_collection.py",
+        "line": 383,
+        "name": "run",
+        "self_ms": 180.535
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<method 'execute' of 'sqlite3.Connection' objects>",
+        "self_ms": 45.772
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<method 'encode' of 'tokenizers.Tokenizer' objects>",
+        "self_ms": 22.987
+      },
+      {
+        "file": "decoder.py",
+        "line": 351,
+        "name": "raw_decode",
+        "self_ms": 10.736
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<method 'join' of 'str' objects>",
+        "self_ms": 9.72
+      },
+      {
+        "file": "calibration.py",
+        "line": 23,
+        "name": "<genexpr>",
+        "self_ms": 8.825
+      },
+      {
+        "file": "retrieval.py",
+        "line": 45,
+        "name": "terms",
+        "self_ms": 7.774
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<method 'findall' of 're.Pattern' objects>",
+        "self_ms": 7.759
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "name": "<built-in method builtins.sum>",
+        "self_ms": 4.851
+      },
+      {
+        "file": "calibration.py",
+        "line": 27,
+        "name": "<genexpr>",
+        "self_ms": 4.505
+      }
+    ]
+  }
+}

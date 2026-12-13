@@ -1,0 +1,10 @@
+[Unit]
+Description=فحص تغييرات Agent OS كل دقيقة
+
+[Timer]
+OnStartupSec=60s
+OnUnitInactiveSec=60s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

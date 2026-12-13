@@ -1,0 +1,4 @@
+id,category,claim,source,evidence_date,unit,confidence,population,eligible_rate
+A,direct,Listed price 120 per seat,training-provider-A public price sheet,2027-01-02,USD/seat,medium,10000,0.3
+B,direct,Listed price 95 per seat,training-provider-B public price sheet,2027-01-03,USD/seat,medium,10000,0.3
+C,indirect,Manual spreadsheet workflow documented,local workshop SOP,2026-12-20,workflow,low,10000,0.3

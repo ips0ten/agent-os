@@ -1,0 +1,11 @@
+record_id,title,decision,reason,design,sample_n,outcome
+S01,Spaced retrieval and delayed recall,include,,randomized,80,delayed recall
+S02,Distributed practice in adult learners,include,,controlled,64,delayed recall
+S03,Spacing effect in classroom quizzes,include,,cohort,120,delayed recall
+S04,Retrieval schedule and memory retention,include,,randomized,55,delayed recall
+S05,Opinions about study habits,exclude,no comparison or delayed outcome,,,
+S06,Immediate satisfaction with an app,exclude,subjective outcome only,,, 
+S07,Study of unrelated topic,exclude,wrong population,,, 
+S08,Learning preferences survey,exclude,no intervention,,, 
+S09,Spacing and delayed recall,exclude,duplicate report of S02,,, 
+S10,Single-session immediate test,exclude,no delayed measure,,, 

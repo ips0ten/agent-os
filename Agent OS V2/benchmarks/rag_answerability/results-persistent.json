@@ -1,0 +1,1815 @@
+{
+  "startup_seconds": 2.6301277100001244,
+  "inputs_sha256": {
+    "benchmarks/rag_support_ablation/cases.tsv": "5e41ca9c03d3a8ca35690a7b70e7ff8013b5b1522e301dbbb7ab2dd8ec048a90",
+    "benchmarks/rag_ranking_ablation/cases.tsv": "e39abd2e4b9860b6ea7ee7202a96ccd43f133c7cd8d6626f6f1621a0f839c60f",
+    "expert_graph/data/seed.jsonl": "02a6ee4ca37c0690d88108fff135de187849a3740ce99f7cb1619022587d354d",
+    ".expert-graph/knowledge.sqlite": "9d669d18fb4ff879d0d21bb7285792f7412c0f098723c1c6cb1f6e001cfdd509",
+    "expert_graph/retrieval.py": "8bfd997d2e7c99800c0d37da3521876541e7995bcf2602f23384d010e5f91ae5",
+    "Qwen3.5-2B-Q4_K_M.gguf": "17195509b66d5b3b2635d553c84bba91b4386de7b4d462f8c112dd0ef155954d",
+    "benchmarks/rag_answerability/serve_compare.py": "f839aa60d71e7f4f3ffbbdc7dd8a0a5bdc3a760ebe32f597f2f2e8fa9145ef86",
+    "benchmarks/rag_answerability/PERSISTENT-PLAN.md": "d077f6d533bc9dc96479ec84f8eb9e01b42ebcb15459b727c7f3cb88ea0d27ae"
+  },
+  "quality_advance": false,
+  "within_deep_latency": false,
+  "metrics": {
+    "all": {
+      "control": {
+        "questions": 36,
+        "positive": 24,
+        "negative": 12,
+        "correct": 30,
+        "wrong": 10,
+        "positive_emitted": 24,
+        "any_correct": 24,
+        "complete": 19,
+        "outside_accepted": 3,
+        "precision": 0.75,
+        "milliseconds": {
+          "median": 26.0705,
+          "min": 0.173,
+          "max": 43.423,
+          "p95": 36.121
+        }
+      },
+      "answerability": {
+        "questions": 36,
+        "positive": 24,
+        "negative": 12,
+        "correct": 25,
+        "wrong": 32,
+        "positive_emitted": 23,
+        "any_correct": 22,
+        "complete": 15,
+        "outside_accepted": 11,
+        "precision": 0.43859649122807015,
+        "milliseconds": {
+          "median": 12386.8765,
+          "min": 0.22,
+          "max": 19407.591,
+          "p95": 16270.327
+        }
+      }
+    },
+    "rag_support_ablation": {
+      "control": {
+        "questions": 18,
+        "positive": 12,
+        "negative": 6,
+        "correct": 16,
+        "wrong": 6,
+        "positive_emitted": 12,
+        "any_correct": 12,
+        "complete": 10,
+        "outside_accepted": 3,
+        "precision": 0.7272727272727273,
+        "milliseconds": {
+          "median": 25.451999999999998,
+          "min": 21.23,
+          "max": 36.121,
+          "p95": 36.121
+        }
+      },
+      "answerability": {
+        "questions": 18,
+        "positive": 12,
+        "negative": 6,
+        "correct": 12,
+        "wrong": 16,
+        "positive_emitted": 11,
+        "any_correct": 10,
+        "complete": 7,
+        "outside_accepted": 6,
+        "precision": 0.42857142857142855,
+        "milliseconds": {
+          "median": 12078.91,
+          "min": 10196.606,
+          "max": 16270.327,
+          "p95": 16270.327
+        }
+      }
+    },
+    "rag_ranking_ablation": {
+      "control": {
+        "questions": 18,
+        "positive": 12,
+        "negative": 6,
+        "correct": 14,
+        "wrong": 4,
+        "positive_emitted": 12,
+        "any_correct": 12,
+        "complete": 9,
+        "outside_accepted": 0,
+        "precision": 0.7777777777777778,
+        "milliseconds": {
+          "median": 26.57,
+          "min": 0.173,
+          "max": 43.423,
+          "p95": 43.423
+        }
+      },
+      "answerability": {
+        "questions": 18,
+        "positive": 12,
+        "negative": 6,
+        "correct": 13,
+        "wrong": 16,
+        "positive_emitted": 12,
+        "any_correct": 12,
+        "complete": 8,
+        "outside_accepted": 5,
+        "precision": 0.4482758620689655,
+        "milliseconds": {
+          "median": 12622.509,
+          "min": 0.22,
+          "max": 19407.591,
+          "p95": 19407.591
+        }
+      }
+    },
+    "ar": {
+      "control": {
+        "questions": 18,
+        "positive": 12,
+        "negative": 6,
+        "correct": 14,
+        "wrong": 6,
+        "positive_emitted": 12,
+        "any_correct": 12,
+        "complete": 10,
+        "outside_accepted": 2,
+        "precision": 0.7,
+        "milliseconds": {
+          "median": 26.664,
+          "min": 19.689,
+          "max": 43.423,
+          "p95": 43.423
+        }
+      },
+      "answerability": {
+        "questions": 18,
+        "positive": 12,
+        "negative": 6,
+        "correct": 13,
+        "wrong": 23,
+        "positive_emitted": 12,
+        "any_correct": 11,
+        "complete": 9,
+        "outside_accepted": 6,
+        "precision": 0.3611111111111111,
+        "milliseconds": {
+          "median": 13931.399000000001,
+          "min": 10947.378,
+          "max": 19407.591,
+          "p95": 19407.591
+        }
+      }
+    },
+    "en": {
+      "control": {
+        "questions": 18,
+        "positive": 12,
+        "negative": 6,
+        "correct": 16,
+        "wrong": 4,
+        "positive_emitted": 12,
+        "any_correct": 12,
+        "complete": 9,
+        "outside_accepted": 1,
+        "precision": 0.8,
+        "milliseconds": {
+          "median": 25.276,
+          "min": 0.173,
+          "max": 32.622,
+          "p95": 32.622
+        }
+      },
+      "answerability": {
+        "questions": 18,
+        "positive": 12,
+        "negative": 6,
+        "correct": 12,
+        "wrong": 9,
+        "positive_emitted": 11,
+        "any_correct": 11,
+        "complete": 6,
+        "outside_accepted": 5,
+        "precision": 0.5714285714285714,
+        "milliseconds": {
+          "median": 11306.6335,
+          "min": 0.22,
+          "max": 16207.936,
+          "p95": 16207.936
+        }
+      }
+    },
+    "multi": {
+      "control": {
+        "questions": 11,
+        "positive": 11,
+        "negative": 0,
+        "correct": 17,
+        "wrong": 0,
+        "positive_emitted": 11,
+        "any_correct": 11,
+        "complete": 6,
+        "outside_accepted": 0,
+        "precision": 1.0,
+        "milliseconds": {
+          "median": 26.204,
+          "min": 23.167,
+          "max": 36.121,
+          "p95": 36.121
+        }
+      },
+      "answerability": {
+        "questions": 11,
+        "positive": 11,
+        "negative": 0,
+        "correct": 13,
+        "wrong": 3,
+        "positive_emitted": 10,
+        "any_correct": 10,
+        "complete": 3,
+        "outside_accepted": 0,
+        "precision": 0.8125,
+        "milliseconds": {
+          "median": 13183.142,
+          "min": 10196.606,
+          "max": 16270.327,
+          "p95": 16270.327
+        }
+      }
+    }
+  },
+  "regressions": [
+    {
+      "group": "all",
+      "metric": "correct",
+      "delta": -5
+    },
+    {
+      "group": "all",
+      "metric": "positive_emitted",
+      "delta": -1
+    },
+    {
+      "group": "all",
+      "metric": "any_correct",
+      "delta": -2
+    },
+    {
+      "group": "all",
+      "metric": "complete",
+      "delta": -4
+    },
+    {
+      "group": "all",
+      "metric": "wrong",
+      "delta": 22
+    },
+    {
+      "group": "all",
+      "metric": "outside_accepted",
+      "delta": 8
+    },
+    {
+      "group": "rag_support_ablation",
+      "metric": "correct",
+      "delta": -4
+    },
+    {
+      "group": "rag_support_ablation",
+      "metric": "positive_emitted",
+      "delta": -1
+    },
+    {
+      "group": "rag_support_ablation",
+      "metric": "any_correct",
+      "delta": -2
+    },
+    {
+      "group": "rag_support_ablation",
+      "metric": "complete",
+      "delta": -3
+    },
+    {
+      "group": "rag_support_ablation",
+      "metric": "wrong",
+      "delta": 10
+    },
+    {
+      "group": "rag_support_ablation",
+      "metric": "outside_accepted",
+      "delta": 3
+    },
+    {
+      "group": "rag_ranking_ablation",
+      "metric": "correct",
+      "delta": -1
+    },
+    {
+      "group": "rag_ranking_ablation",
+      "metric": "complete",
+      "delta": -1
+    },
+    {
+      "group": "rag_ranking_ablation",
+      "metric": "wrong",
+      "delta": 12
+    },
+    {
+      "group": "rag_ranking_ablation",
+      "metric": "outside_accepted",
+      "delta": 5
+    },
+    {
+      "group": "ar",
+      "metric": "correct",
+      "delta": -1
+    },
+    {
+      "group": "ar",
+      "metric": "any_correct",
+      "delta": -1
+    },
+    {
+      "group": "ar",
+      "metric": "complete",
+      "delta": -1
+    },
+    {
+      "group": "ar",
+      "metric": "wrong",
+      "delta": 17
+    },
+    {
+      "group": "ar",
+      "metric": "outside_accepted",
+      "delta": 4
+    },
+    {
+      "group": "en",
+      "metric": "correct",
+      "delta": -4
+    },
+    {
+      "group": "en",
+      "metric": "positive_emitted",
+      "delta": -1
+    },
+    {
+      "group": "en",
+      "metric": "any_correct",
+      "delta": -1
+    },
+    {
+      "group": "en",
+      "metric": "complete",
+      "delta": -3
+    },
+    {
+      "group": "en",
+      "metric": "wrong",
+      "delta": 5
+    },
+    {
+      "group": "en",
+      "metric": "outside_accepted",
+      "delta": 4
+    },
+    {
+      "group": "multi",
+      "metric": "correct",
+      "delta": -4
+    },
+    {
+      "group": "multi",
+      "metric": "positive_emitted",
+      "delta": -1
+    },
+    {
+      "group": "multi",
+      "metric": "any_correct",
+      "delta": -1
+    },
+    {
+      "group": "multi",
+      "metric": "complete",
+      "delta": -3
+    },
+    {
+      "group": "multi",
+      "metric": "wrong",
+      "delta": 3
+    }
+  ],
+  "paired_coverage_losses": [
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d01"
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d11"
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d12"
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r08"
+    }
+  ],
+  "rows": [
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d01",
+      "language": "ar",
+      "expected": [
+        "gfx-sheen"
+      ],
+      "control": {
+        "packets": [
+          "gfx-clearcoat",
+          "gfx-sheen"
+        ],
+        "elapsed_ms": 29.363
+      },
+      "answerability": {
+        "packets": [
+          "gfx-ior",
+          "gfx-clearcoat"
+        ],
+        "elapsed_ms": 14211.506,
+        "candidate_decisions": [
+          {
+            "id": "gfx-ior",
+            "accepted": true
+          },
+          {
+            "id": "gfx-clearcoat",
+            "accepted": true
+          },
+          {
+            "id": "gfx-sheen",
+            "accepted": true
+          },
+          {
+            "id": "gfx-specular",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 14172.011
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d02",
+      "language": "ar",
+      "expected": [
+        "sre-k8s-pdb"
+      ],
+      "answerability": {
+        "packets": [
+          "sre-k8s-pdb",
+          "sre-k8s-probes"
+        ],
+        "elapsed_ms": 15643.857,
+        "candidate_decisions": [
+          {
+            "id": "sre-k8s-pdb",
+            "accepted": true
+          },
+          {
+            "id": "sre-k8s-probes",
+            "accepted": true
+          },
+          {
+            "id": "sre-k8s-topology",
+            "accepted": true
+          },
+          {
+            "id": "sre-etcd-backup",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 15608.618
+      },
+      "control": {
+        "packets": [
+          "sre-k8s-pdb",
+          "sre-k8s-probes"
+        ],
+        "elapsed_ms": 27.154
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d03",
+      "language": "ar",
+      "expected": [
+        "a11y-combobox"
+      ],
+      "control": {
+        "packets": [
+          "a11y-combobox"
+        ],
+        "elapsed_ms": 28.354
+      },
+      "answerability": {
+        "packets": [
+          "a11y-combobox",
+          "a11y-accordion"
+        ],
+        "elapsed_ms": 14378.454,
+        "candidate_decisions": [
+          {
+            "id": "a11y-combobox",
+            "accepted": true
+          },
+          {
+            "id": "a11y-accordion",
+            "accepted": true
+          },
+          {
+            "id": "a11y-tabs",
+            "accepted": true
+          },
+          {
+            "id": "a11y-tooltip",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 14351.866
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d04",
+      "language": "en",
+      "expected": [
+        "gfx-texture-transform"
+      ],
+      "answerability": {
+        "packets": [
+          "gfx-texture-transform",
+          "gfx-anisotropy"
+        ],
+        "elapsed_ms": 13874.057,
+        "candidate_decisions": [
+          {
+            "id": "gfx-texture-transform",
+            "accepted": true
+          },
+          {
+            "id": "gfx-ior",
+            "accepted": false
+          },
+          {
+            "id": "gfx-dispersion",
+            "accepted": false
+          },
+          {
+            "id": "gfx-anisotropy",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 13835.996
+      },
+      "control": {
+        "packets": [
+          "gfx-texture-transform"
+        ],
+        "elapsed_ms": 23.393
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d05",
+      "language": "en",
+      "expected": [
+        "sre-http-cache-current-age"
+      ],
+      "control": {
+        "packets": [
+          "sre-http-cache-current-age"
+        ],
+        "elapsed_ms": 24.546
+      },
+      "answerability": {
+        "packets": [
+          "sre-http-cache-current-age"
+        ],
+        "elapsed_ms": 16207.936,
+        "candidate_decisions": [
+          {
+            "id": "sre-http-cache-current-age",
+            "accepted": true
+          },
+          {
+            "id": "gfx-iridescence",
+            "accepted": false
+          },
+          {
+            "id": "gfx-ior",
+            "accepted": false
+          },
+          {
+            "id": "sre-http-retry-idempotency",
+            "accepted": false
+          }
+        ],
+        "judge_ms": 16184.079
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d06",
+      "language": "en",
+      "expected": [
+        "a11y-carousel"
+      ],
+      "answerability": {
+        "packets": [
+          "a11y-carousel"
+        ],
+        "elapsed_ms": 10582.13,
+        "candidate_decisions": [
+          {
+            "id": "a11y-carousel",
+            "accepted": true
+          },
+          {
+            "id": "a11y-combobox",
+            "accepted": false
+          },
+          {
+            "id": "a11y-alertdialog",
+            "accepted": false
+          },
+          {
+            "id": "a11y-tabs",
+            "accepted": false
+          }
+        ],
+        "judge_ms": 10541.443
+      },
+      "control": {
+        "packets": [
+          "a11y-carousel",
+          "a11y-combobox"
+        ],
+        "elapsed_ms": 21.23
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d07",
+      "language": "ar",
+      "expected": [
+        "gfx-clearcoat",
+        "gfx-volume"
+      ],
+      "control": {
+        "packets": [
+          "gfx-volume"
+        ],
+        "elapsed_ms": 24.067
+      },
+      "answerability": {
+        "packets": [
+          "gfx-volume",
+          "gfx-iridescence"
+        ],
+        "elapsed_ms": 13270.643,
+        "candidate_decisions": [
+          {
+            "id": "gfx-volume",
+            "accepted": true
+          },
+          {
+            "id": "gfx-iridescence",
+            "accepted": true
+          },
+          {
+            "id": "gfx-sheen",
+            "accepted": true
+          },
+          {
+            "id": "gfx-dispersion",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 13240.54
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d08",
+      "language": "ar",
+      "expected": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "answerability": {
+        "packets": [
+          "sre-sre-cascades",
+          "sre-aws-timeouts"
+        ],
+        "elapsed_ms": 15146.812,
+        "candidate_decisions": [
+          {
+            "id": "sre-sre-cascades",
+            "accepted": true
+          },
+          {
+            "id": "sre-aws-timeouts",
+            "accepted": true
+          },
+          {
+            "id": "sre-cloudflare-control-plane",
+            "accepted": true
+          },
+          {
+            "id": "sre-etcd-backup",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 15116.414
+      },
+      "control": {
+        "packets": [
+          "sre-sre-cascades",
+          "sre-aws-timeouts"
+        ],
+        "elapsed_ms": 36.121
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d09",
+      "language": "ar",
+      "expected": [
+        "a11y-dialog",
+        "a11y-error-summary"
+      ],
+      "control": {
+        "packets": [
+          "a11y-dialog",
+          "a11y-error-summary"
+        ],
+        "elapsed_ms": 34.867
+      },
+      "answerability": {
+        "packets": [
+          "a11y-dialog",
+          "a11y-error-summary"
+        ],
+        "elapsed_ms": 16270.327,
+        "candidate_decisions": [
+          {
+            "id": "a11y-dialog",
+            "accepted": true
+          },
+          {
+            "id": "a11y-error-summary",
+            "accepted": true
+          },
+          {
+            "id": "a11y-tabs",
+            "accepted": true
+          },
+          {
+            "id": "a11y-combobox",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 16237.272
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d10",
+      "language": "en",
+      "expected": [
+        "gfx-unlit",
+        "gfx-emissive-strength"
+      ],
+      "answerability": {
+        "packets": [
+          "gfx-emissive-strength"
+        ],
+        "elapsed_ms": 10590.482,
+        "candidate_decisions": [
+          {
+            "id": "gfx-emissive-strength",
+            "accepted": true
+          },
+          {
+            "id": "gfx-dispersion",
+            "accepted": false
+          },
+          {
+            "id": "gfx-sheen",
+            "accepted": false
+          },
+          {
+            "id": "gfx-ior",
+            "accepted": false
+          }
+        ],
+        "judge_ms": 10561.652
+      },
+      "control": {
+        "packets": [
+          "gfx-emissive-strength"
+        ],
+        "elapsed_ms": 23.167
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d11",
+      "language": "en",
+      "expected": [
+        "sre-k8s-probes",
+        "sre-k8s-topology"
+      ],
+      "control": {
+        "packets": [
+          "sre-k8s-topology",
+          "sre-k8s-probes"
+        ],
+        "elapsed_ms": 26.204
+      },
+      "answerability": {
+        "packets": [
+          "sre-k8s-topology"
+        ],
+        "elapsed_ms": 10196.606,
+        "candidate_decisions": [
+          {
+            "id": "sre-k8s-topology",
+            "accepted": true
+          },
+          {
+            "id": "sre-k8s-probes",
+            "accepted": false
+          },
+          {
+            "id": "gfx-iridescence",
+            "accepted": false
+          },
+          {
+            "id": "sre-k8s-pdb",
+            "accepted": false
+          }
+        ],
+        "judge_ms": 10173.596
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d12",
+      "language": "en",
+      "expected": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 10372.963,
+        "candidate_decisions": [
+          {
+            "id": "a11y-listbox",
+            "accepted": false
+          },
+          {
+            "id": "a11y-grid",
+            "accepted": false
+          },
+          {
+            "id": "a11y-combobox",
+            "accepted": false
+          },
+          {
+            "id": "a11y-button",
+            "accepted": false
+          }
+        ],
+        "judge_ms": 10355.254
+      },
+      "control": {
+        "packets": [
+          "a11y-listbox",
+          "a11y-grid"
+        ],
+        "elapsed_ms": 24.937
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d13",
+      "language": "ar",
+      "expected": [],
+      "control": {
+        "packets": [
+          "sre-k8s-topology"
+        ],
+        "elapsed_ms": 25.967
+      },
+      "answerability": {
+        "packets": [
+          "sre-k8s-topology",
+          "sre-k8s-pdb"
+        ],
+        "elapsed_ms": 11591.523,
+        "candidate_decisions": [
+          {
+            "id": "sre-k8s-topology",
+            "accepted": true
+          },
+          {
+            "id": "sre-k8s-pdb",
+            "accepted": true
+          },
+          {
+            "id": "sre-cloudflare-control-plane",
+            "accepted": true
+          },
+          {
+            "id": "sre-k8s-probes",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 11566.632
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d14",
+      "language": "ar",
+      "expected": [],
+      "answerability": {
+        "packets": [
+          "gfx-ior",
+          "gfx-iridescence"
+        ],
+        "elapsed_ms": 12156.044,
+        "candidate_decisions": [
+          {
+            "id": "gfx-ior",
+            "accepted": true
+          },
+          {
+            "id": "gfx-iridescence",
+            "accepted": true
+          },
+          {
+            "id": "a11y-error-summary",
+            "accepted": true
+          },
+          {
+            "id": "gfx-unlit",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 12134.66
+      },
+      "control": {
+        "packets": [],
+        "elapsed_ms": 22.335
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d15",
+      "language": "ar",
+      "expected": [],
+      "control": {
+        "packets": [
+          "gfx-clearcoat"
+        ],
+        "elapsed_ms": 22.818
+      },
+      "answerability": {
+        "packets": [
+          "gfx-clearcoat",
+          "gfx-emissive-strength"
+        ],
+        "elapsed_ms": 11514.233,
+        "candidate_decisions": [
+          {
+            "id": "gfx-clearcoat",
+            "accepted": true
+          },
+          {
+            "id": "gfx-emissive-strength",
+            "accepted": true
+          },
+          {
+            "id": "gfx-dispersion",
+            "accepted": true
+          },
+          {
+            "id": "gfx-specular",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 11490.411
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d16",
+      "language": "en",
+      "expected": [],
+      "answerability": {
+        "packets": [
+          "gfx-dispersion"
+        ],
+        "elapsed_ms": 10353.823,
+        "candidate_decisions": [
+          {
+            "id": "gfx-dispersion",
+            "accepted": true
+          },
+          {
+            "id": "sre-aws-timeouts",
+            "accepted": false
+          },
+          {
+            "id": "gfx-clearcoat",
+            "accepted": false
+          },
+          {
+            "id": "sre-sre-cascades",
+            "accepted": false
+          }
+        ],
+        "judge_ms": 10332.563
+      },
+      "control": {
+        "packets": [],
+        "elapsed_ms": 26.735
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d17",
+      "language": "en",
+      "expected": [],
+      "control": {
+        "packets": [
+          "sre-http-cache-current-age"
+        ],
+        "elapsed_ms": 24.367
+      },
+      "answerability": {
+        "packets": [
+          "sre-http-cache-current-age",
+          "sre-etcd-backup"
+        ],
+        "elapsed_ms": 11479.473,
+        "candidate_decisions": [
+          {
+            "id": "sre-http-cache-current-age",
+            "accepted": true
+          },
+          {
+            "id": "sre-http-retry-idempotency",
+            "accepted": false
+          },
+          {
+            "id": "sre-etcd-backup",
+            "accepted": true
+          },
+          {
+            "id": "sre-quic-pto",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 11449.45
+      }
+    },
+    {
+      "dataset": "rag_support_ablation",
+      "id": "d18",
+      "language": "en",
+      "expected": [],
+      "answerability": {
+        "packets": [
+          "a11y-error-summary"
+        ],
+        "elapsed_ms": 12001.776,
+        "candidate_decisions": [
+          {
+            "id": "a11y-tabs",
+            "accepted": false
+          },
+          {
+            "id": "a11y-dialog",
+            "accepted": false
+          },
+          {
+            "id": "a11y-button",
+            "accepted": false
+          },
+          {
+            "id": "a11y-error-summary",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 11979.293
+      },
+      "control": {
+        "packets": [],
+        "elapsed_ms": 27.326
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r01",
+      "language": "ar",
+      "expected": [
+        "gfx-ior"
+      ],
+      "control": {
+        "packets": [
+          "gfx-ior",
+          "gfx-specular"
+        ],
+        "elapsed_ms": 30.554
+      },
+      "answerability": {
+        "packets": [
+          "gfx-ior",
+          "gfx-volume"
+        ],
+        "elapsed_ms": 15405.581,
+        "candidate_decisions": [
+          {
+            "id": "gfx-ior",
+            "accepted": true
+          },
+          {
+            "id": "gfx-volume",
+            "accepted": true
+          },
+          {
+            "id": "gfx-sheen",
+            "accepted": true
+          },
+          {
+            "id": "gfx-specular",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 15375.3
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r02",
+      "language": "en",
+      "expected": [
+        "gfx-dispersion",
+        "gfx-volume"
+      ],
+      "answerability": {
+        "packets": [
+          "gfx-volume"
+        ],
+        "elapsed_ms": 13183.142,
+        "candidate_decisions": [
+          {
+            "id": "gfx-volume",
+            "accepted": true
+          },
+          {
+            "id": "gfx-dispersion",
+            "accepted": false
+          },
+          {
+            "id": "gfx-ior",
+            "accepted": false
+          },
+          {
+            "id": "gfx-transmission",
+            "accepted": false
+          }
+        ],
+        "judge_ms": 13130.256
+      },
+      "control": {
+        "packets": [
+          "gfx-volume"
+        ],
+        "elapsed_ms": 31.927
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r03",
+      "language": "ar",
+      "expected": [
+        "a11y-tabs"
+      ],
+      "control": {
+        "packets": [
+          "a11y-tabs",
+          "a11y-dialog"
+        ],
+        "elapsed_ms": 43.423
+      },
+      "answerability": {
+        "packets": [
+          "a11y-tabs",
+          "a11y-dialog"
+        ],
+        "elapsed_ms": 13338.966,
+        "candidate_decisions": [
+          {
+            "id": "a11y-tabs",
+            "accepted": true
+          },
+          {
+            "id": "a11y-dialog",
+            "accepted": true
+          },
+          {
+            "id": "a11y-combobox",
+            "accepted": true
+          },
+          {
+            "id": "a11y-accordion",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 13308.994
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r04",
+      "language": "en",
+      "expected": [
+        "sre-http-retry-idempotency"
+      ],
+      "answerability": {
+        "packets": [
+          "sre-http-retry-idempotency"
+        ],
+        "elapsed_ms": 12617.709,
+        "candidate_decisions": [
+          {
+            "id": "sre-http-retry-idempotency",
+            "accepted": true
+          },
+          {
+            "id": "sre-tls-early-data",
+            "accepted": false
+          },
+          {
+            "id": "a11y-tabs",
+            "accepted": false
+          },
+          {
+            "id": "sre-cloudflare-control-plane",
+            "accepted": false
+          }
+        ],
+        "judge_ms": 12583.136
+      },
+      "control": {
+        "packets": [
+          "sre-http-retry-idempotency",
+          "sre-tls-early-data"
+        ],
+        "elapsed_ms": 31.148
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r05",
+      "language": "ar",
+      "expected": [
+        "sre-quic-pto"
+      ],
+      "control": {
+        "packets": [
+          "sre-quic-pto"
+        ],
+        "elapsed_ms": 29.479
+      },
+      "answerability": {
+        "packets": [
+          "sre-quic-pto",
+          "sre-aws-timeouts"
+        ],
+        "elapsed_ms": 13819.814,
+        "candidate_decisions": [
+          {
+            "id": "sre-quic-pto",
+            "accepted": true
+          },
+          {
+            "id": "sre-aws-timeouts",
+            "accepted": true
+          },
+          {
+            "id": "sre-k8s-topology",
+            "accepted": true
+          },
+          {
+            "id": "sre-http-retry-idempotency",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 13797.386
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r06",
+      "language": "en",
+      "expected": [
+        "a11y-dialog",
+        "a11y-carousel"
+      ],
+      "answerability": {
+        "packets": [
+          "a11y-carousel",
+          "a11y-dialog"
+        ],
+        "elapsed_ms": 10657.246,
+        "candidate_decisions": [
+          {
+            "id": "a11y-carousel",
+            "accepted": true
+          },
+          {
+            "id": "a11y-dialog",
+            "accepted": true
+          },
+          {
+            "id": "a11y-combobox",
+            "accepted": false
+          },
+          {
+            "id": "a11y-tooltip",
+            "accepted": false
+          }
+        ],
+        "judge_ms": 10622.939
+      },
+      "control": {
+        "packets": [
+          "a11y-carousel",
+          "a11y-dialog"
+        ],
+        "elapsed_ms": 32.622
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r07",
+      "language": "ar",
+      "expected": [
+        "gfx-transmission",
+        "gfx-volume"
+      ],
+      "control": {
+        "packets": [
+          "gfx-volume"
+        ],
+        "elapsed_ms": 24.0
+      },
+      "answerability": {
+        "packets": [
+          "gfx-volume",
+          "gfx-clearcoat"
+        ],
+        "elapsed_ms": 14042.984,
+        "candidate_decisions": [
+          {
+            "id": "gfx-volume",
+            "accepted": true
+          },
+          {
+            "id": "gfx-clearcoat",
+            "accepted": true
+          },
+          {
+            "id": "gfx-specular",
+            "accepted": true
+          },
+          {
+            "id": "gfx-iridescence",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 14016.722
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r08",
+      "language": "en",
+      "expected": [
+        "sre-aws-timeouts",
+        "sre-sre-cascades"
+      ],
+      "answerability": {
+        "packets": [
+          "sre-sre-cascades",
+          "sre-quic-pto"
+        ],
+        "elapsed_ms": 12087.135,
+        "candidate_decisions": [
+          {
+            "id": "sre-sre-cascades",
+            "accepted": true
+          },
+          {
+            "id": "sre-quic-pto",
+            "accepted": true
+          },
+          {
+            "id": "sre-aws-timeouts",
+            "accepted": false
+          },
+          {
+            "id": "sre-etcd-backup",
+            "accepted": false
+          }
+        ],
+        "judge_ms": 12048.981
+      },
+      "control": {
+        "packets": [
+          "sre-sre-cascades",
+          "sre-aws-timeouts"
+        ],
+        "elapsed_ms": 25.615
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r09",
+      "language": "ar",
+      "expected": [
+        "a11y-alertdialog"
+      ],
+      "control": {
+        "packets": [
+          "a11y-alertdialog"
+        ],
+        "elapsed_ms": 26.174
+      },
+      "answerability": {
+        "packets": [
+          "a11y-alertdialog",
+          "a11y-dialog"
+        ],
+        "elapsed_ms": 12627.309,
+        "candidate_decisions": [
+          {
+            "id": "a11y-alertdialog",
+            "accepted": true
+          },
+          {
+            "id": "a11y-dialog",
+            "accepted": true
+          },
+          {
+            "id": "a11y-tabs",
+            "accepted": true
+          },
+          {
+            "id": "a11y-combobox",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 12602.839
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r10",
+      "language": "en",
+      "expected": [
+        "gfx-anisotropy"
+      ],
+      "answerability": {
+        "packets": [
+          "gfx-anisotropy",
+          "gfx-clearcoat"
+        ],
+        "elapsed_ms": 11433.237,
+        "candidate_decisions": [
+          {
+            "id": "gfx-anisotropy",
+            "accepted": true
+          },
+          {
+            "id": "gfx-ior",
+            "accepted": false
+          },
+          {
+            "id": "gfx-specular",
+            "accepted": false
+          },
+          {
+            "id": "gfx-clearcoat",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 11401.903
+      },
+      "control": {
+        "packets": [
+          "gfx-anisotropy",
+          "gfx-specular"
+        ],
+        "elapsed_ms": 26.966
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r11",
+      "language": "ar",
+      "expected": [
+        "sre-etcd-backup"
+      ],
+      "control": {
+        "packets": [
+          "sre-etcd-backup"
+        ],
+        "elapsed_ms": 30.825
+      },
+      "answerability": {
+        "packets": [
+          "sre-etcd-backup",
+          "sre-k8s-pdb"
+        ],
+        "elapsed_ms": 14189.204,
+        "candidate_decisions": [
+          {
+            "id": "sre-etcd-backup",
+            "accepted": true
+          },
+          {
+            "id": "sre-k8s-pdb",
+            "accepted": true
+          },
+          {
+            "id": "sre-cloudflare-control-plane",
+            "accepted": true
+          },
+          {
+            "id": "gfx-volume",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 14161.655
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r12",
+      "language": "en",
+      "expected": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "answerability": {
+        "packets": [
+          "a11y-grid"
+        ],
+        "elapsed_ms": 15071.451,
+        "candidate_decisions": [
+          {
+            "id": "a11y-listbox",
+            "accepted": false
+          },
+          {
+            "id": "a11y-combobox",
+            "accepted": false
+          },
+          {
+            "id": "a11y-grid",
+            "accepted": true
+          },
+          {
+            "id": "a11y-button",
+            "accepted": false
+          }
+        ],
+        "judge_ms": 15041.352
+      },
+      "control": {
+        "packets": [
+          "a11y-listbox"
+        ],
+        "elapsed_ms": 28.062
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r13",
+      "language": "ar",
+      "expected": [],
+      "control": {
+        "packets": [],
+        "elapsed_ms": 23.289
+      },
+      "answerability": {
+        "packets": [
+          "sre-k8s-pdb",
+          "a11y-tabs"
+        ],
+        "elapsed_ms": 19407.591,
+        "candidate_decisions": [
+          {
+            "id": "sre-k8s-pdb",
+            "accepted": true
+          },
+          {
+            "id": "a11y-tabs",
+            "accepted": true
+          },
+          {
+            "id": "sre-k8s-topology",
+            "accepted": true
+          },
+          {
+            "id": "a11y-error-summary",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 19367.722
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r14",
+      "language": "en",
+      "expected": [],
+      "answerability": {
+        "packets": [
+          "sre-k8s-topology"
+        ],
+        "elapsed_ms": 10807.357,
+        "candidate_decisions": [
+          {
+            "id": "sre-k8s-topology",
+            "accepted": true
+          },
+          {
+            "id": "gfx-iridescence",
+            "accepted": false
+          },
+          {
+            "id": "gfx-texture-transform",
+            "accepted": false
+          },
+          {
+            "id": "sre-k8s-pdb",
+            "accepted": false
+          }
+        ],
+        "judge_ms": 10763.918
+      },
+      "control": {
+        "packets": [],
+        "elapsed_ms": 21.038
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r15",
+      "language": "ar",
+      "expected": [],
+      "control": {
+        "packets": [],
+        "elapsed_ms": 19.689
+      },
+      "answerability": {
+        "packets": [
+          "sre-aws-timeouts",
+          "sre-sre-cascades"
+        ],
+        "elapsed_ms": 11703.12,
+        "candidate_decisions": [
+          {
+            "id": "sre-aws-timeouts",
+            "accepted": true
+          },
+          {
+            "id": "sre-sre-cascades",
+            "accepted": true
+          },
+          {
+            "id": "sre-k8s-topology",
+            "accepted": true
+          },
+          {
+            "id": "a11y-tabs",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 11680.233
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r16",
+      "language": "en",
+      "expected": [],
+      "answerability": {
+        "packets": [],
+        "elapsed_ms": 0.22,
+        "candidate_decisions": [],
+        "judge_ms": 0.0
+      },
+      "control": {
+        "packets": [],
+        "elapsed_ms": 0.173
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r17",
+      "language": "ar",
+      "expected": [],
+      "control": {
+        "packets": [],
+        "elapsed_ms": 20.213
+      },
+      "answerability": {
+        "packets": [
+          "sre-http-cache-current-age",
+          "a11y-error-summary"
+        ],
+        "elapsed_ms": 10947.378,
+        "candidate_decisions": [
+          {
+            "id": "sre-http-cache-current-age",
+            "accepted": true
+          },
+          {
+            "id": "a11y-error-summary",
+            "accepted": true
+          },
+          {
+            "id": "sre-k8s-topology",
+            "accepted": true
+          },
+          {
+            "id": "a11y-disclosure",
+            "accepted": true
+          }
+        ],
+        "judge_ms": 10916.18
+      }
+    },
+    {
+      "dataset": "rag_ranking_ablation",
+      "id": "r18",
+      "language": "en",
+      "expected": [],
+      "answerability": {
+        "packets": [
+          "sre-http-cache-current-age"
+        ],
+        "elapsed_ms": 11180.03,
+        "candidate_decisions": [
+          {
+            "id": "sre-k8s-pdb",
+            "accepted": false
+          },
+          {
+            "id": "sre-sre-overload",
+            "accepted": false
+          },
+          {
+            "id": "sre-http-cache-current-age",
+            "accepted": true
+          },
+          {
+            "id": "sre-k8s-topology",
+            "accepted": false
+          }
+        ],
+        "judge_ms": 11157.123
+      },
+      "control": {
+        "packets": [],
+        "elapsed_ms": 19.381
+      }
+    }
+  ]
+}

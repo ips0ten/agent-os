@@ -1,0 +1,114 @@
+--- expert_graph/retrieval.py
++++ expert_graph/retrieval.py
+@@ -5,6 +5,7 @@
+ from datetime import date, datetime, timezone
+ import json
+ import re
++from statistics import median
+ from struct import unpack
+ from time import perf_counter
+ 
+@@ -46,6 +47,36 @@
+             if len(t) >= 2 and t not in STOP}
+ 
+ 
++_BOUNDARIES = (re.compile(r"[;؛\n]|[.?!؟](?=\s)"),
++               re.compile(r"\s+(?:and|versus|whereas|ثم|بينما|و)\s+", re.I))
++
++
++def _facets(query):
++    for boundary in _BOUNDARIES:
++        splits = sorted(boundary.finditer(query), key=lambda m: abs(len(query) - m.start() - m.end()))
++        for match in splits:
++            left, right = query[:match.start()].strip(), query[match.end():].strip()
++            if len(terms(left)) >= 2 and len(terms(right)) >= 2:
++                return left, right
++    return (query,)
++
++
++def _semantic_winner(neighbours):
++    if not neighbours:
++        return None
++    rowid, distance = min(neighbours, key=lambda item: (item[1], item[0]))
++    if distance > (0.52 if len(neighbours) < 3 else 0.63):
++        return None
++    cosine = 1 - distance**2 / 2
++    if len(neighbours) >= 3:
++        similarities = [1 - d**2 / 2 for _, d in neighbours]
++        background = median(similarities)
++        mad = median(abs(s - background) for s in similarities)
++        if cosine - background < 1.5 * max(0.01, mad):
++            return None
++    return rowid, cosine
++
++
+ def _unit_vector(raw):
+     return unpack("<384f", raw)
+ 
+@@ -72,7 +103,10 @@
+ 
+ 
+ class Retriever:
+-    def __init__(self, db, model_dir=None, workspace_profile=None):
++    def __init__(self, db, model_dir=None, workspace_profile=None, *, strategy="control"):
++        if strategy not in ("control", "semantic_facets"):
++            raise ValueError("unknown retrieval strategy")
++        self.strategy = strategy
+         self.db = db
+         self.profile = workspace_profile or ""
+         with closing(connect(db, readonly=True)) as conn:
+@@ -128,6 +162,31 @@
+             dense = dense[:25]
+         return lexical, dense
+ 
++    def _semantic_selection(self, conn, facets, rows, distances):
++        by_domain = defaultdict(list)
++        for rowid, distance in distances.items():
++            by_domain[rows[rowid]["domain"]].append((rowid, distance))
++        selected = {}
++        for facet in facets:
++            vector = self.encoder.encode_query(facet) if len(facets) > 1 and by_domain else None
++            winners = []
++            for domain, neighbours in by_domain.items():
++                if vector is not None:
++                    _, table = TABLES[domain]
++                    marks = ','.join('?' for _ in neighbours)
++                    neighbours = conn.execute(
++                        f"SELECT rowid, vec_distance_L2(embedding, ?) FROM {table} "
++                        f"WHERE workspace_profile=? AND rowid IN ({marks})",
++                        (vector, self.profile, *(i for i, _ in neighbours)),
++                    ).fetchall()
++                winner = _semantic_winner(neighbours)
++                if winner:
++                    winners.append(winner)
++            if winners:
++                rowid, score = min(winners, key=lambda item: (-item[1], item[0]))
++                selected[rowid] = max(score, selected.get(rowid, 0))
++        return selected
++
+     def _rows(self, conn, ids):
+         if not ids:
+             return {}
+@@ -212,10 +271,20 @@
+                 bonuses = self._expand(conn, top, rows, filters) if args.get("mode") == "deep" else {}
+                 for rowid, bonus in bonuses.items():
+                     scores[rowid] = min(1, scores.get(rowid, 0.30) + bonus)
++                selection = None
++                if self.strategy == "semantic_facets":
++                    multiple = args.get("mode") == "deep" and args.get("top_k", 4) > 1
++                    facets = _facets(query) if multiple else (query,)
++                    selection = self._semantic_selection(conn, facets, rows, distances)
+             ranked = sorted(scores, key=lambda i: (-scores[i], distances.get(i, 2), i))
++            if selection is not None:
++                grounded = sorted(selection, key=lambda i: (-selection[i], i))
++                ranked = grounded + [i for i in ranked if i not in selection]
++                scores.update(selection)
++            else:
++                grounded = []
+             diagnostic = [rows[i]["id"] for i in ranked[:diagnostic_k]]
+-            grounded = []
+-            for rowid in ranked:
++            for rowid in ranked if selection is None else ():
+                 distance = distances.get(rowid, 2)
+                 record = rows[rowid]
+                 own_terms = terms(" ".join([record["entity"], *record["aliases"], *record["claim"].values()]))

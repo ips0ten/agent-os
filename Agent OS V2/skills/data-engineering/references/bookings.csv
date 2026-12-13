@@ -1,0 +1,4 @@
+booking_id,center_id,service_day,status,seats
+B001,C1,2027-01-02,confirmed,12
+B002,C1,2027-01-02,cancelled,5
+B003,C2,2027-01-03,confirmed,8

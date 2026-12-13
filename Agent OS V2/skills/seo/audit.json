@@ -1,0 +1,103 @@
+{
+  "scope": {
+    "market": "SA",
+    "languages": ["ar", "en"],
+    "cutoff": "2027-01-14"
+  },
+  "robots": {
+    "allow": ["/"],
+    "disallow": ["/internal/"]
+  },
+  "sitemap_urls": [
+    "https://example.test/ar/",
+    "https://example.test/en/",
+    "https://example.test/ar/guide/",
+    "https://example.test/en/guide/"
+  ],
+  "redirects": {
+    "https://example.test/old/guide/": "https://example.test/ar/guide/"
+  },
+  "pages": [
+    {
+      "url": "https://example.test/ar/",
+      "lang": "ar",
+      "indexable": true,
+      "title": "الرئيسية",
+      "meta_description": "صفحة الموقع العربية.",
+      "h1_count": 1,
+      "canonical": "https://example.test/ar/",
+      "hreflang": {
+        "ar": "https://example.test/ar/",
+        "en": "https://example.test/en/"
+      },
+      "internal_links": [
+        "https://example.test/en/",
+        "https://example.test/ar/guide/"
+      ]
+    },
+    {
+      "url": "https://example.test/en/",
+      "lang": "en",
+      "indexable": true,
+      "title": "Home",
+      "meta_description": "English home page.",
+      "h1_count": 1,
+      "canonical": "https://example.test/en/",
+      "hreflang": {
+        "ar": "https://example.test/ar/",
+        "en": "https://example.test/en/"
+      },
+      "internal_links": [
+        "https://example.test/ar/",
+        "https://example.test/ar/guide/"
+      ]
+    },
+    {
+      "url": "https://example.test/ar/guide/",
+      "lang": "ar",
+      "indexable": true,
+      "title": "دليل التسجيل",
+      "meta_description": "دليل التسجيل العربي.",
+      "h1_count": 1,
+      "canonical": "https://example.test/ar/guide/",
+      "hreflang": {
+        "ar": "https://example.test/ar/guide/",
+        "en": "https://example.test/en/guide/"
+      },
+      "internal_links": [
+        "https://example.test/en/guide/",
+        "https://example.test/en/"
+      ]
+    },
+    {
+      "url": "https://example.test/en/guide/",
+      "lang": "en",
+      "indexable": true,
+      "title": "Registration guide",
+      "meta_description": "English registration guide.",
+      "h1_count": 1,
+      "canonical": "https://example.test/en/guide/",
+      "hreflang": {
+        "ar": "https://example.test/ar/guide/",
+        "en": "https://example.test/en/guide/"
+      },
+      "internal_links": [
+        "https://example.test/ar/guide/",
+        "https://example.test/ar/"
+      ]
+    },
+    {
+      "url": "https://example.test/ar/private-orphan/",
+      "lang": "ar",
+      "indexable": true,
+      "title": "صفحة يتيمة",
+      "meta_description": "صفحة عربية غير مرتبطة.",
+      "h1_count": 1,
+      "canonical": "https://example.test/ar/private-orphan/",
+      "hreflang": {
+        "ar": "https://example.test/ar/private-orphan/"
+      },
+      "internal_links": []
+    }
+  ]
+}

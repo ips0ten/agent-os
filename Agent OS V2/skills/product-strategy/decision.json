@@ -1,0 +1,5 @@
+{"budget": 10, "weights": {"value": 3, "speed": 1}, "options": [
+  {"name":"المسح", "cost":8, "value":5, "speed":2},
+  {"name":"الكشف", "cost":3, "value":3, "speed":5},
+  {"name":"التكامل", "cost":15, "value":5, "speed":5}
+]}

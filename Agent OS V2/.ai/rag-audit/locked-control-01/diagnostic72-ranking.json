@@ -1,0 +1,48 @@
+{
+  "certified": false,
+  "purpose": "post-run descriptive analysis on seed-authored diagnostic cases; no engine tuning or acceptance",
+  "response_sha256": "a80406099f7f71e57fe2e9faffdffc8d47cabad2512e8fb6bfd348e1ec4f3af7",
+  "binds_to": {
+    "questions": "61b2321c0ac9dc94be2cc55089c31b658960ce97008eee6457fdf1cc1b424c61",
+    "labels": "15b3e067842ae04b711054a19116707fef769890dc79d876180644ebd1f80a62",
+    "predictions": "91cb32ea75657d59ed4d5f95d675882ac06c01bc8cfaf29cc1c405af4ac9dfbc",
+    "sources": "02a6ee4ca37c0690d88108fff135de187849a3740ce99f7cb1619022587d354d"
+  },
+  "groups": {
+    "all": {
+      "answerable": 54,
+      "macro_recall_at_10": 0.9814814814814815,
+      "required_domains_all_searched": 54,
+      "all_expected_in_top10": 53,
+      "all_expected_packets_ignoring_provenance": 45
+    },
+    "ar": {
+      "answerable": 27,
+      "macro_recall_at_10": 0.9629629629629629,
+      "required_domains_all_searched": 27,
+      "all_expected_in_top10": 26,
+      "all_expected_packets_ignoring_provenance": 21
+    },
+    "en": {
+      "answerable": 27,
+      "macro_recall_at_10": 1.0,
+      "required_domains_all_searched": 27,
+      "all_expected_in_top10": 27,
+      "all_expected_packets_ignoring_provenance": 24
+    },
+    "multi_step": {
+      "answerable": 13,
+      "macro_recall_at_10": 1.0,
+      "required_domains_all_searched": 13,
+      "all_expected_in_top10": 13,
+      "all_expected_packets_ignoring_provenance": 6
+    },
+    "single_step": {
+      "answerable": 41,
+      "macro_recall_at_10": 0.975609756097561,
+      "required_domains_all_searched": 41,
+      "all_expected_in_top10": 40,
+      "all_expected_packets_ignoring_provenance": 39
+    }
+  }
+}

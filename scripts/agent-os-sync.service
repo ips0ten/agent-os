@@ -1,0 +1,10 @@
+[Unit]
+Description=مزامنة Agent OS مع GitHub
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/agent-os
+ExecStart=/usr/bin/python3 -I -B %h/.local/lib/agent-os/github-sync.py
+UMask=0077
+NoNewPrivileges=true
+TimeoutStartSec=180

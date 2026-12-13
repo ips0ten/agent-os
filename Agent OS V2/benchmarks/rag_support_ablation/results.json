@@ -1,0 +1,391 @@
+{
+  "manifest_sha256": "a58da61c4183946aecdc22941660546ac01677ca8dbd2e1b06d7574a241d2109",
+  "runner_sha256": "5fe5dfd65b8f2d19aedfbefcec9d41b73d2b905083632b846f0d9d61114340ad",
+  "python": "3.13.18",
+  "libraries": {
+    "onnxruntime": "1.32.0",
+    "numpy": "2.5.5",
+    "sqlite-vec": "0.1.9",
+    "tokenizers": "0.23.3"
+  },
+  "metrics": {
+    "all": {
+      "control": {
+        "questions": 18,
+        "positive": 12,
+        "negative": 6,
+        "correct": 16,
+        "wrong": 6,
+        "covered": 12,
+        "relevant": 12,
+        "complete": 10,
+        "outside": 3
+      },
+      "alternative": {
+        "questions": 18,
+        "positive": 12,
+        "negative": 6,
+        "correct": 16,
+        "wrong": 6,
+        "covered": 12,
+        "relevant": 12,
+        "complete": 10,
+        "outside": 3
+      }
+    },
+    "ar": {
+      "control": {
+        "questions": 9,
+        "positive": 6,
+        "negative": 3,
+        "correct": 8,
+        "wrong": 4,
+        "covered": 6,
+        "relevant": 6,
+        "complete": 5,
+        "outside": 2
+      },
+      "alternative": {
+        "questions": 9,
+        "positive": 6,
+        "negative": 3,
+        "correct": 8,
+        "wrong": 4,
+        "covered": 6,
+        "relevant": 6,
+        "complete": 5,
+        "outside": 2
+      }
+    },
+    "en": {
+      "control": {
+        "questions": 9,
+        "positive": 6,
+        "negative": 3,
+        "correct": 8,
+        "wrong": 2,
+        "covered": 6,
+        "relevant": 6,
+        "complete": 5,
+        "outside": 1
+      },
+      "alternative": {
+        "questions": 9,
+        "positive": 6,
+        "negative": 3,
+        "correct": 8,
+        "wrong": 2,
+        "covered": 6,
+        "relevant": 6,
+        "complete": 5,
+        "outside": 1
+      }
+    },
+    "outside": {
+      "control": {
+        "questions": 6,
+        "positive": 0,
+        "negative": 6,
+        "correct": 0,
+        "wrong": 3,
+        "covered": 0,
+        "relevant": 0,
+        "complete": 0,
+        "outside": 3
+      },
+      "alternative": {
+        "questions": 6,
+        "positive": 0,
+        "negative": 6,
+        "correct": 0,
+        "wrong": 3,
+        "covered": 0,
+        "relevant": 0,
+        "complete": 0,
+        "outside": 3
+      }
+    },
+    "single": {
+      "control": {
+        "questions": 6,
+        "positive": 6,
+        "negative": 0,
+        "correct": 6,
+        "wrong": 3,
+        "covered": 6,
+        "relevant": 6,
+        "complete": 6,
+        "outside": 0
+      },
+      "alternative": {
+        "questions": 6,
+        "positive": 6,
+        "negative": 0,
+        "correct": 6,
+        "wrong": 3,
+        "covered": 6,
+        "relevant": 6,
+        "complete": 6,
+        "outside": 0
+      }
+    },
+    "multi": {
+      "control": {
+        "questions": 6,
+        "positive": 6,
+        "negative": 0,
+        "correct": 10,
+        "wrong": 0,
+        "covered": 6,
+        "relevant": 6,
+        "complete": 4,
+        "outside": 0
+      },
+      "alternative": {
+        "questions": 6,
+        "positive": 6,
+        "negative": 0,
+        "correct": 10,
+        "wrong": 0,
+        "covered": 6,
+        "relevant": 6,
+        "complete": 4,
+        "outside": 0
+      }
+    }
+  },
+  "regressions": [],
+  "advance": false,
+  "rows": [
+    {
+      "id": "d01",
+      "language": "ar",
+      "expected": [
+        "gfx-sheen"
+      ],
+      "control": [
+        "gfx-clearcoat",
+        "gfx-sheen"
+      ],
+      "alternative": [
+        "gfx-clearcoat",
+        "gfx-sheen"
+      ]
+    },
+    {
+      "id": "d02",
+      "language": "ar",
+      "expected": [
+        "sre-k8s-pdb"
+      ],
+      "control": [
+        "sre-k8s-pdb",
+        "sre-k8s-probes"
+      ],
+      "alternative": [
+        "sre-k8s-pdb",
+        "sre-k8s-probes"
+      ]
+    },
+    {
+      "id": "d03",
+      "language": "ar",
+      "expected": [
+        "a11y-combobox"
+      ],
+      "control": [
+        "a11y-combobox"
+      ],
+      "alternative": [
+        "a11y-combobox"
+      ]
+    },
+    {
+      "id": "d04",
+      "language": "en",
+      "expected": [
+        "gfx-texture-transform"
+      ],
+      "control": [
+        "gfx-texture-transform"
+      ],
+      "alternative": [
+        "gfx-texture-transform"
+      ]
+    },
+    {
+      "id": "d05",
+      "language": "en",
+      "expected": [
+        "sre-http-cache-current-age"
+      ],
+      "control": [
+        "sre-http-cache-current-age"
+      ],
+      "alternative": [
+        "sre-http-cache-current-age"
+      ]
+    },
+    {
+      "id": "d06",
+      "language": "en",
+      "expected": [
+        "a11y-carousel"
+      ],
+      "control": [
+        "a11y-carousel",
+        "a11y-combobox"
+      ],
+      "alternative": [
+        "a11y-carousel",
+        "a11y-combobox"
+      ]
+    },
+    {
+      "id": "d07",
+      "language": "ar",
+      "expected": [
+        "gfx-clearcoat",
+        "gfx-volume"
+      ],
+      "control": [
+        "gfx-volume"
+      ],
+      "alternative": [
+        "gfx-volume"
+      ]
+    },
+    {
+      "id": "d08",
+      "language": "ar",
+      "expected": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "control": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "alternative": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ]
+    },
+    {
+      "id": "d09",
+      "language": "ar",
+      "expected": [
+        "a11y-dialog",
+        "a11y-error-summary"
+      ],
+      "control": [
+        "a11y-dialog",
+        "a11y-error-summary"
+      ],
+      "alternative": [
+        "a11y-dialog",
+        "a11y-error-summary"
+      ]
+    },
+    {
+      "id": "d10",
+      "language": "en",
+      "expected": [
+        "gfx-unlit",
+        "gfx-emissive-strength"
+      ],
+      "control": [
+        "gfx-emissive-strength"
+      ],
+      "alternative": [
+        "gfx-emissive-strength"
+      ]
+    },
+    {
+      "id": "d11",
+      "language": "en",
+      "expected": [
+        "sre-k8s-probes",
+        "sre-k8s-topology"
+      ],
+      "control": [
+        "sre-k8s-topology",
+        "sre-k8s-probes"
+      ],
+      "alternative": [
+        "sre-k8s-topology",
+        "sre-k8s-probes"
+      ]
+    },
+    {
+      "id": "d12",
+      "language": "en",
+      "expected": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "control": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "alternative": [
+        "a11y-listbox",
+        "a11y-grid"
+      ]
+    },
+    {
+      "id": "d13",
+      "language": "ar",
+      "expected": [],
+      "control": [
+        "sre-k8s-topology"
+      ],
+      "alternative": [
+        "sre-k8s-topology"
+      ]
+    },
+    {
+      "id": "d14",
+      "language": "ar",
+      "expected": [],
+      "control": [],
+      "alternative": []
+    },
+    {
+      "id": "d15",
+      "language": "ar",
+      "expected": [],
+      "control": [
+        "gfx-clearcoat"
+      ],
+      "alternative": [
+        "gfx-clearcoat"
+      ]
+    },
+    {
+      "id": "d16",
+      "language": "en",
+      "expected": [],
+      "control": [],
+      "alternative": []
+    },
+    {
+      "id": "d17",
+      "language": "en",
+      "expected": [],
+      "control": [
+        "sre-http-cache-current-age"
+      ],
+      "alternative": [
+        "sre-http-cache-current-age"
+      ]
+    },
+    {
+      "id": "d18",
+      "language": "en",
+      "expected": [],
+      "control": [],
+      "alternative": []
+    }
+  ]
+}

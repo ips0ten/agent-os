@@ -1,0 +1,23 @@
+{
+  "contract_id": "booking-api-v2",
+  "api": {
+    "endpoint": "GET /bookings/{id}",
+    "response_model": {"booking_id": "str", "display_name": "str", "seats": "int", "service_day": "str"},
+    "storage_model": {"booking_id": "str", "display_name": "str", "name": "str", "seats": "int", "service_day": "str", "internal_notes": "str"}
+  },
+  "data_bounds": {
+    "grain": "one row per booking_id",
+    "key": "booking_id",
+    "nullable_fields": [],
+    "pii_fields": ["display_name"]
+  },
+  "migration": {
+    "rename": {"from": "name", "to": "display_name"},
+    "phases": [
+      {"name": "add_column", "upgrade": "ALTER TABLE bookings ADD COLUMN display_name text", "downgrade": "ALTER TABLE bookings DROP COLUMN display_name", "data_rollback": "none; new column is empty"},
+      {"name": "backfill", "upgrade": "UPDATE bookings SET display_name = name", "downgrade": "not reversible; keep name populated", "data_rollback": "keep name populated until the drop gate"},
+      {"name": "dual_read_write", "upgrade": "read and write display_name, mirror to name", "downgrade": "read from name again", "data_rollback": "name stays populated during overlap"},
+      {"name": "drop_old_column", "upgrade": "ALTER TABLE bookings DROP COLUMN name", "downgrade": "recreate name from display_name", "data_rollback": "tested restore plan required before execution"}
+    ]
+  }
+}

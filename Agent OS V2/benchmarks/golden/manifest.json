@@ -1,0 +1,35 @@
+{
+  "format": "agent-os-v2-golden-manifest-v1",
+  "suite_id": "agent-os-v2-local-baseline-candidates",
+  "algorithm": "sha256",
+  "tracked_files": {
+    "suite.json": {
+      "bytes": 36805,
+      "sha256": "9b3d218e19d234f1c63fd3d0426c07d626afce79f667905ee98d6f7cfbca2873"
+    },
+    "negative_cases.json": {
+      "bytes": 4432,
+      "sha256": "e06f35bad6cd79d41edb9052e3dcf1874ce7968c791fd3ed4a59dc3247b701a3"
+    },
+    "README.md": {
+      "bytes": 7235,
+      "sha256": "7f63a264a7755b534c907b12a9e85663c33b6a1b2e8dc4fa6bbf61060ba2db89"
+    }
+  },
+  "case_fingerprints": {
+    "golden-01": "7e7860d6dc9767a7e857807d170881b1a99a784d7efbb8be7bb0d85122d9b584",
+    "golden-02": "3a4f5f4d44f5dc87dc6f0556a2edbee404d30fbdc81084574dece553823a52dd",
+    "golden-03": "4a69e6d26fe57ceaa6be81076180d42d141ba945918dc06fba84b5e2d0692b90",
+    "golden-04": "e82cf2a130e3f7ac253fef5b5145c02c0fe0b6307da993c1d2cfd63c693263a3",
+    "golden-05": "fa19bb72b4fe91d0234f78c837d601786d2f6feb3aab521e2b6a6e12ce01f6d7",
+    "golden-06": "de61f132759e716056c65ed7c5afec28727cd365dda97ddaa1db9ba359bd17bb",
+    "golden-07": "da8451d2096b20253a0e56276c4517ea3cadb95485f2e4b551cc52490b80eb7c",
+    "golden-08": "a7987b044b5d63407ac8d69d0e62a01938e15b616ffa64f9e3da9208ab962bf0",
+    "golden-09": "1839b429771e0a1bcaeeb2a520ea6a77156e007a9c756d32714b9fe71b6b9ac2",
+    "golden-10": "3709f3da0c58afdec057d36bc1a483847ecf0d8b959d9fd0ce44eefeb2c297d5",
+    "golden-11": "dea72a4a08aeedea646a445f1dd141d4bc82ad87ce785f19d664da5d1be4e885",
+    "golden-12": "795ca7f11df2bf33e48edc4f16bc19bd5a781859527886add4ac26e53b73e727"
+  },
+  "canonicalization": "json-sort-keys-compact-utf8-for-derived-values;raw-bytes-for-file-digests",
+  "suite_sha256": "93e6dd89b92f442b5764f90396eb22963dc4c4662d7fd386d5818abdf383f7b7"
+}

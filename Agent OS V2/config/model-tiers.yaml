@@ -1,0 +1,4 @@
+{
+  "fast": {"agent": "agent-os-v2-fast", "model": "gpt-6-luna", "model_reasoning_effort": "low"},
+  "deep": {"agent": "agent-os-v2-deep", "model": "gpt-6.2-astra", "model_reasoning_effort": "high"}
+}

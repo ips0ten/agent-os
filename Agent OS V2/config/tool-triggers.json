@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "tooling_layers": {
+    "cli_scripts": "المهام المتكررة والفحوصات الحتمية بصفر عبء Schema عبر scripts/*.py",
+    "code_mode": "تصفية البيانات الكبيرة برمجياً بأدوات مقيدة قبل إرجاعها إلى السياق دون فتح shell عام",
+    "mcp_contracts": "حصر MCP في الواجهات الموحّدة مثل query_expert_graph v1.0"
+  },
+  "kv_cache_discipline": {
+    "stable_prefix": [
+      "AGENTS.md",
+      "INDEX.md"
+    ],
+    "forbid_dynamic_timestamps_in_prefix": true,
+    "append_only_events": true,
+    "tool_result_clearing": "تنظيف مخرجات الأدوات القديمة بعد تثبيت مراجعها أو روابطها حيث يدعم المضيف ذلك"
+  },
+  "mandatory_triggers": [
+    {
+      "tool": "query_expert_graph",
+      "required_when": [
+        "يتوقف قرار تخصصي أو معماري أو أمني أو معياري على دليل موثق مشمول بنطاق الفهرس",
+        "وجود صياغة سؤال تخصصي في spec-and-critique يتطلب إسناداً من RAG"
+      ],
+      "forbidden_when": [
+        "تحية صرفة (fast)",
+        "سؤال مكتفٍ بمدخلاته أو فحص حتمي محلي لا يتطلب استرجاعاً معرفياً"
+      ],
+      "modes": {
+        "fast": "hybrid",
+        "deep": "mix"
+      }
+    },
+    {
+      "tool": "structural_code_analysis",
+      "candidates": [
+        "ast-grep",
+        "tree-sitter",
+        "lsp"
+      ],
+      "required_when": [
+        "تتبع رموز أو استدعاءات أو علاقات كود عبر عدة ملفات حيث تتوفر الأدوات"
+      ],
+      "fallback": "بحث نصي منضبط (rg/grep) مع تصريح صريح عند غياب أدوات AST/LSP"
+    }
+  ]
+}

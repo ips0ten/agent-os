@@ -1,0 +1,160 @@
+{"id": "q-eng-001", "lang": "ar", "domain": "eng_ai_sre", "expected_sub": "04-latency-engineering.md", "query": "كم يضيف كل رمز إدخال تقريباً إلى زمن TTFT P95 أثناء مرحلة Prefill على GPU؟"}
+{"id": "q-eng-002", "lang": "en", "domain": "eng_ai_sre", "expected_sub": "03-cost-engineering.md", "query": "What discount and turnaround window do async batch APIs offer across major LLM providers?"}
+{"id": "q-eng-003", "lang": "ar", "domain": "eng_ai_sre", "expected_sub": "06-slos-and-incident-response.md", "query": "ما هي المشكلة المركزية في استجابة حوادث الذكاء الاصطناعي عندما تظهر مؤشرات SLI الكلاسيكية خضراء؟"}
+{"id": "q-eng-004", "lang": "en", "domain": "eng_ai_sre", "expected_sub": "07-ai-infrastructure-patterns.md", "query": "When should a team using PostgreSQL choose pgvector versus escalating to a dedicated vector database?"}
+{"id": "q-eng-005", "lang": "ar", "domain": "eng_ai_sre", "expected_sub": "03-embeddings.md", "query": "ما دالة التشابه الافتراضية الموصى بها للمتجهات المطبّعة (unit-normalized vectors) في قواعد البيانات المتجهية؟"}
+{"id": "q-eng-006", "lang": "en", "domain": "eng_ai_sre", "expected_sub": "01-tokens-and-context-windows.md", "query": "Why should you log usage.prompt_tokens after shipping and compare it against pre-send token estimates?"}
+{"id": "q-eng-007", "lang": "ar", "domain": "eng_ai_sre", "expected_sub": "04-latency-engineering.md", "query": "لماذا يكون تذبذب الزمن بين الرموز (inter-token jitter) أسوأ من البطء المنتظم في TTFT؟"}
+{"id": "q-eng-008", "lang": "en", "domain": "eng_ai_sre", "expected_sub": "06-slos-and-incident-response.md", "query": "What multi-window multi-burn-rate SLO alerting thresholds apply from the Google SRE Workbook for AI systems?"}
+{"id": "q-eng-009", "lang": "ar", "domain": "eng_ai_sre", "expected_sub": "07-ai-infrastructure-patterns.md", "query": "ما زمن الاستجابة التقريبي للتخزين المؤقت الدلالي (semantic caching) عند عتبة تشابه 0.8؟"}
+{"id": "q-eng-010", "lang": "en", "domain": "eng_ai_sre", "expected_sub": "01-tokens-and-context-windows.md", "query": "How many more tokens can non-Latin scripts like Arabic, Japanese, or Hindi consume compared to English prose?"}
+{"id": "q-eng-011", "lang": "ar", "domain": "eng_ai_sre", "expected_sub": "04-latency-engineering.md", "query": "كيف يتوزع زمن 400 ms TTFT P99 بين الشبكة والطابور والترميز ومرحلة Prefill على H100؟"}
+{"id": "q-eng-012", "lang": "en", "domain": "eng_ai_sre", "expected_sub": "03-cost-engineering.md", "query": "What hardware does W8A8-FP8 quantization require and what compression factor does it achieve?"}
+{"id": "q-eng-013", "lang": "ar", "domain": "eng_ai_sre", "expected_sub": "04-latency-engineering.md", "query": "لماذا يجب تتبع P50 وP95 وP99 بشكل منفصل عند قياس زمن استجابة TTFT؟"}
+{"id": "q-eng-014", "lang": "en", "domain": "eng_ai_sre", "expected_sub": "01-tokens-and-context-windows.md", "query": "What is the OpenAI rule of thumb for characters and words per token in plain English prose?"}
+{"id": "q-eng-015", "lang": "ar", "domain": "eng_ai_sre", "expected_sub": "06-slos-and-incident-response.md", "query": "كيف يظهر نمط فشل cost runaway في أنظمة الوكلاء المتعددين خلال 11 يوماً؟"}
+{"id": "q-eng-016", "lang": "en", "domain": "eng_ai_sre", "expected_sub": "README.md", "query": "How is system availability quantified as an uptime percentage over total service time?"}
+{"id": "q-eng-017", "lang": "ar", "domain": "eng_ai_sre", "expected_sub": "README.md", "query": "ماذا حدث في انقطاع Roblox لمدة 73 ساعة في أكتوبر 2021 ومشاكل Consul؟"}
+{"id": "q-eng-018", "lang": "en", "domain": "eng_ai_sre", "expected_sub": "README.md", "query": "How many bytes correspond to 2^20 and 2^30 in powers of two tables?"}
+{"id": "q-eng-019", "lang": "ar", "domain": "eng_ai_sre", "expected_sub": "07-ai-infrastructure-patterns.md", "query": "كيف تتعامل معمارية Pinecone Serverless مع الكتابة على WAL في S3 وزمن التأكيد؟"}
+{"id": "q-eng-020", "lang": "en", "domain": "eng_ai_sre", "expected_sub": "03-cost-engineering.md", "query": "When can 60% of nightly digest summaries be moved to Message Batches API?"}
+{"id": "q-eng-021", "lang": "ar", "domain": "eng_ai_sre", "expected_sub": "README.md", "query": "ما العلاقة بين النانو ثانية والميكرو ثانية والملي ثانية في جداول التحويل الزمني؟"}
+{"id": "q-eng-022", "lang": "en", "domain": "eng_ai_sre", "expected_sub": "README.md", "query": "What caused the Google load balancer incident involving conflicting changes to a rarely modified config?"}
+{"id": "q-eng-023", "lang": "ar", "domain": "eng_ai_sre", "expected_sub": "03-embeddings.md", "query": "ما النصيحة العملية لاختيار مقياس المسافة في استرجاع النصوص العادي دون إفراط في التعقيد؟"}
+{"id": "q-eng-024", "lang": "en", "domain": "eng_ai_sre", "expected_sub": "README.md", "query": "What cascading failure happened in the Square March 2017 incident summary?"}
+{"id": "q-eng-025", "lang": "ar", "domain": "eng_ai_sre", "expected_sub": "03-embeddings.md", "query": "ما العناصر الرئيسية في نموذج التضمين لاختيار مخزن المتجهات وتقطيع المستندات والبحث الهجين؟"}
+{"id": "q-sec-001", "lang": "ar", "domain": "defensive_security", "expected_sub": "Session_Management_Cheat_Sheet.md", "query": "ما الحد الأقصى لمهلة إعادة المصادقة الإجمالية في مستوى AAL1 لإدارة الجلسات؟"}
+{"id": "q-sec-002", "lang": "en", "domain": "defensive_security", "expected_sub": "Session_Management_Cheat_Sheet.md", "query": "What are the reauthentication and inactivity timeout limits for AAL2 session expiration?"}
+{"id": "q-sec-003", "lang": "ar", "domain": "defensive_security", "expected_sub": "Logging_Cheat_Sheet.md", "query": "ما نوع إخفاقات التحقق من القيم المنتهية التي يجب تسجيلها في سجلات الأمان؟"}
+{"id": "q-sec-004", "lang": "en", "domain": "defensive_security", "expected_sub": "Logging_Cheat_Sheet.md", "query": "What rule governs disposal of log data, temporary debug logs, and backups before retention expires?"}
+{"id": "q-sec-005", "lang": "ar", "domain": "defensive_security", "expected_sub": "REST_Security_Cheat_Sheet.md", "query": "كيف يجب على الطرف المعتمد التحقق من سلامة توكن JWT في واجهات REST؟"}
+{"id": "q-sec-006", "lang": "en", "domain": "defensive_security", "expected_sub": "Password_Storage_Cheat_Sheet.md", "query": "What work factor is required when using PBKDF2 for FIPS-140 password storage compliance?"}
+{"id": "q-sec-007", "lang": "ar", "domain": "defensive_security", "expected_sub": "Database_Security_Cheat_Sheet.md", "query": "هل يجب أن تفرض قاعدة البيانات المصادقة على الاتصالات القادمة من الخادم المحلي أيضاً؟"}
+{"id": "q-sec-008", "lang": "en", "domain": "defensive_security", "expected_sub": "Cryptographic_Storage_Cheat_Sheet.md", "query": "How many separate keys are required when encrypting stored cryptographic keys?"}
+{"id": "q-sec-009", "lang": "ar", "domain": "defensive_security", "expected_sub": "Cloud_Secrets_Management_Cheat_Sheet.md", "query": "ما الأولوية عند اختيار حل إدارة الأسرار في البيئات السحابية مقارنة بملفات الإعداد العامة؟"}
+{"id": "q-sec-010", "lang": "en", "domain": "defensive_security", "expected_sub": "CI_CD_Security_Cheat_Sheet.md", "query": "To which three main areas should the principle of least privilege apply in CI/CD pipelines?"}
+{"id": "q-sec-011", "lang": "ar", "domain": "defensive_security", "expected_sub": "Authorization_Cheat_Sheet.md", "query": "لماذا يُفضَّل ABAC وReBAC على RBAC في المشاريع الكبيرة ذات الأدوار المتعددة؟"}
+{"id": "q-sec-012", "lang": "en", "domain": "defensive_security", "expected_sub": "Cross_Site_Scripting_Prevention_Cheat_Sheet.md", "query": "Which three controls provide the best defense against XSS vulnerabilities in web applications?"}
+{"id": "q-sec-013", "lang": "ar", "domain": "defensive_security", "expected_sub": "Input_Validation_Cheat_Sheet.md", "query": "متى يجب أن يفحص التطبيق صحة المدخلات لتقليل خطر البيانات المشوهة؟"}
+{"id": "q-sec-014", "lang": "en", "domain": "defensive_security", "expected_sub": "Denial_of_Service_Cheat_Sheet.md", "query": "Why is preventing buffer overflow and underflow part of software design concepts against DoS?"}
+{"id": "q-sec-015", "lang": "ar", "domain": "defensive_security", "expected_sub": "Docker_Security_Cheat_Sheet.md", "query": "ما المقايضات المرتبطة باستخدام الحاويات المعتمدة على الآلات الافتراضية (VM-based containers) لعزل أقوى؟"}
+{"id": "q-sec-016", "lang": "en", "domain": "defensive_security", "expected_sub": "AI_Agent_Security_Cheat_Sheet.md", "query": "What OWASP GenAI risk addresses excessive agency in AI agent security?"}
+{"id": "q-sec-017", "lang": "ar", "domain": "defensive_security", "expected_sub": "SQL_Injection_Prevention_Cheat_Sheet.md", "query": "ما المرجع الاختباري الموصى به لاكتشاف ثغرات حقن SQL في تطبيقات الويب؟"}
+{"id": "q-sec-018", "lang": "en", "domain": "defensive_security", "expected_sub": "CORS_Security_Cheat_Sheet.md", "query": "Which OWASP WSTG test identifier covers testing Cross-Origin Resource Sharing?"}
+{"id": "q-sec-019", "lang": "ar", "domain": "defensive_security", "expected_sub": "Error_Handling_Cheat_Sheet.md", "query": "ما الدليل الاختباري المخصص لفحص معالجة الأخطاء غير السليمة في OWASP WSTG؟"}
+{"id": "q-sec-020", "lang": "en", "domain": "defensive_security", "expected_sub": "Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md", "query": "Why must XSS flaws be prevented alongside CSRF defenses in web applications?"}
+{"id": "q-sec-021", "lang": "ar", "domain": "defensive_security", "expected_sub": "Authentication_Cheat_Sheet.md", "query": "أين تُوثّق متطلبات أمان كلمات المرور والمصادقة في معيار OWASP ASVS؟"}
+{"id": "q-sec-022", "lang": "en", "domain": "defensive_security", "expected_sub": "Cross_Site_Scripting_Prevention_Cheat_Sheet.md", "query": "What OWASP Java Encoder guide explains output contexts and encoding boundaries against XSS?"}
+{"id": "q-sec-023", "lang": "ar", "domain": "defensive_security", "expected_sub": "Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md", "query": "ما قسم OWASP WSTG المخصص لاختبار ثغرات Cross-Site Request Forgery؟"}
+{"id": "q-sec-024", "lang": "en", "domain": "defensive_security", "expected_sub": "Input_Validation_Cheat_Sheet.md", "query": "Which OWASP Proactive Control covers validating all input and handling exceptions?"}
+{"id": "q-sec-025", "lang": "ar", "domain": "defensive_security", "expected_sub": "Session_Management_Cheat_Sheet.md", "query": "هل مهلة عدم النشاط إلزامية في مستوى المصادقة AAL1 لإدارة الجلسات؟"}
+{"id": "q-prod-001", "lang": "ar", "domain": "product_growth_ops", "expected_sub": "feature-pricing.md", "query": "كيف يجب التعامل مع العملاء عند التوصية برفع الأسعار خلال التقييم السنوي للتسعير؟"}
+{"id": "q-prod-002", "lang": "en", "domain": "product_growth_ops", "expected_sub": "development-process.md", "query": "How long are PostHog engineering iterations and where do teams add sprint plans?"}
+{"id": "q-prod-003", "lang": "ar", "domain": "product_growth_ops", "expected_sub": "analyze-test.md", "query": "ما الفرق بين الدلالة الإحصائية والأهمية العملية عندما يظهر تحسن 0.1% في اختبار A/B؟"}
+{"id": "q-prod-004", "lang": "en", "domain": "product_growth_ops", "expected_sub": "finance.md", "query": "What does staying default alive mean in PostHog financial planning and MoM growth targets?"}
+{"id": "q-prod-005", "lang": "ar", "domain": "product_growth_ops", "expected_sub": "how-we-review.md", "query": "لماذا يُنصح بتجنب rebase غير الضروري بعد بدء مراجعة طلب الدمج PR؟"}
+{"id": "q-prod-006", "lang": "en", "domain": "product_growth_ops", "expected_sub": "low-prices.md", "query": "What percentage of PostHog customers find the product self-serve without sales outreach?"}
+{"id": "q-prod-007", "lang": "ar", "domain": "product_growth_ops", "expected_sub": "making-users-happy.md", "query": "كيف تبدأ PostHog تشكيل فريق جديد لبناء منتج يريده المستخدمون؟"}
+{"id": "q-prod-008", "lang": "en", "domain": "product_growth_ops", "expected_sub": "bug-prioritization.md", "query": "How is severity priority assigned for PostHog security issues?"}
+{"id": "q-prod-009", "lang": "ar", "domain": "product_growth_ops", "expected_sub": "plan-okrs.md", "query": "لماذا يجب أن تصف أهداف OKRs النتائج (outcomes) وليس المخرجات (outputs)؟"}
+{"id": "q-prod-010", "lang": "en", "domain": "product_growth_ops", "expected_sub": "feature-pricing.md", "query": "Under what cost condition should products that only use data charge users?"}
+{"id": "q-prod-011", "lang": "ar", "domain": "product_growth_ops", "expected_sub": "development-process.md", "query": "متى يكون اختبار A/B مناسباً لتحسين مقاييس مثل الاحتفاظ أو الالتصاق؟"}
+{"id": "q-prod-012", "lang": "en", "domain": "product_growth_ops", "expected_sub": "finance.md", "query": "What MoM growth rates keep a SaaS company default alive versus reaching profitability faster?"}
+{"id": "q-prod-013", "lang": "ar", "domain": "product_growth_ops", "expected_sub": "how-we-review.md", "query": "هل تتطلب طلبات السحب التي ينشئها وكيل ذكاء اصطناعي مراجعة وموافقة بشرية؟"}
+{"id": "q-prod-014", "lang": "en", "domain": "product_growth_ops", "expected_sub": "finance.md", "query": "How is the Rule of 40 calculated in quarterly SaaS metrics?"}
+{"id": "q-prod-015", "lang": "ar", "domain": "product_growth_ops", "expected_sub": "how-we-review.md", "query": "كيف يجب اختيار المراجعين لطلب الدمج وتجنب تعيين حشد من المراجعين؟"}
+{"id": "q-prod-016", "lang": "en", "domain": "product_growth_ops", "expected_sub": "development-process.md", "query": "What makes a milestone assessable without necessarily being a numeric metric?"}
+{"id": "q-prod-017", "lang": "ar", "domain": "product_growth_ops", "expected_sub": "finance.md", "query": "ما الذي يكشفه مؤشر الديون المعدومة كنسبة من الإيرادات (bad debt as a % of revenue)؟"}
+{"id": "q-prod-018", "lang": "en", "domain": "product_growth_ops", "expected_sub": "how-we-review.md", "query": "When should the blocking review comment convention be used before merge?"}
+{"id": "q-prod-019", "lang": "ar", "domain": "product_growth_ops", "expected_sub": "finance.md", "query": "كيف يُعرَّف هامش الربح الإجمالي (Gross margin) كنسبة من الإيرادات؟"}
+{"id": "q-prod-020", "lang": "en", "domain": "product_growth_ops", "expected_sub": "how-we-review.md", "query": "Which changes with long-term impact require pairing or asking someone with architecture context?"}
+{"id": "q-prod-021", "lang": "ar", "domain": "product_growth_ops", "expected_sub": "development-process.md", "query": "ما التوازن المطلوب بين السرعة والرقابة في عملية التطوير دون إجراءات QA مطولة؟"}
+{"id": "q-prod-022", "lang": "en", "domain": "product_growth_ops", "expected_sub": "how-we-review.md", "query": "Where does Stamphog read optional repo-level review policy and guidance files?"}
+{"id": "q-prod-023", "lang": "ar", "domain": "product_growth_ops", "expected_sub": "development-process.md", "query": "كيف يمكن إطلاق إصدارات alpha وbeta سواء للعموم أو بالاشتراك المسبق opt-in؟"}
+{"id": "q-prod-024", "lang": "en", "domain": "product_growth_ops", "expected_sub": "finance.md", "query": "Why is growth harder to predict without hiring quota-carrying salespeople?"}
+{"id": "q-prod-025", "lang": "ar", "domain": "product_growth_ops", "expected_sub": "development-process.md", "query": "كيف تتحقق من نشر التغييرات تلقائياً أو تشخّص تعطلها بعد الدمج؟"}
+{"id": "q-fin-001", "lang": "ar", "domain": "finance_contracts", "expected_sub": "sla.md", "query": "متى يحق للعميل إنهاء الخدمة في اتفاقية SLA إذا فشل وقت التشغيل المستهدف Target Uptime؟"}
+{"id": "q-fin-002", "lang": "en", "domain": "finance_contracts", "expected_sub": "CSA.md", "query": "Under what breach conditions can either party immediately terminate a Cloud Service Agreement?"}
+{"id": "q-fin-003", "lang": "ar", "domain": "finance_contracts", "expected_sub": "DPA.md", "query": "ما المهلة القصوى المحددة بالاتفاقية لإخطار العميل عند حدوث خرق أمني في DPA؟"}
+{"id": "q-fin-004", "lang": "en", "domain": "finance_contracts", "expected_sub": "category_descriptions.csv", "query": "What does the CUAD Liquidated Damages clause category identify in contract review?"}
+{"id": "q-fin-005", "lang": "ar", "domain": "finance_contracts", "expected_sub": "Mutual-NDA.md", "query": "متى يجوز للطرف المتلقي الكشف عن معلومات سرية في Mutual NDA إذا فرضها القانون؟"}
+{"id": "q-fin-006", "lang": "en", "domain": "finance_contracts", "expected_sub": "CSA.md", "query": "What happens to existing Order Forms upon termination of the CSA Framework Terms?"}
+{"id": "q-fin-007", "lang": "ar", "domain": "finance_contracts", "expected_sub": "DPA.md", "query": "ما التزامات المزود التعاقدية عند الاستعانة بمعالج فرعي Subprocessor في اتفاقية DPA؟"}
+{"id": "q-fin-008", "lang": "en", "domain": "finance_contracts", "expected_sub": "category_descriptions.csv", "query": "What does the CUAD Cap on Liability clause category evaluate during contract audit?"}
+{"id": "q-fin-009", "lang": "ar", "domain": "finance_contracts", "expected_sub": "sla.md", "query": "ما معنى شرط Exclusive Remedy في اتفاقية مستوى الخدمة SLA؟"}
+{"id": "q-fin-010", "lang": "en", "domain": "finance_contracts", "expected_sub": "CSA.md", "query": "Within how many days must a customer notify a payment dispute in a Cloud Service Agreement?"}
+{"id": "q-fin-011", "lang": "ar", "domain": "finance_contracts", "expected_sub": "DPA.md", "query": "كيف يلتزم المزود بتمكين العميل من حذف البيانات الشخصية في DPA؟"}
+{"id": "q-fin-012", "lang": "en", "domain": "finance_contracts", "expected_sub": "category_descriptions.csv", "query": "What obligations does the CUAD Post-Termination Services clause check after expiration?"}
+{"id": "q-fin-013", "lang": "ar", "domain": "finance_contracts", "expected_sub": "sla.md", "query": "كيف يُحسب زمن استجابة المزود Calculating Response Time في اتفاقية SLA؟"}
+{"id": "q-fin-014", "lang": "en", "domain": "finance_contracts", "expected_sub": "CSA.md", "query": "After how many days of an undisputed overdue balance may a provider suspend CSA access?"}
+{"id": "q-fin-015", "lang": "ar", "domain": "finance_contracts", "expected_sub": "DPA.md", "query": "متى يساعد المزود العميل في تقييمات الأثر DPIAs وDTIAs بموجب اتفاقية DPA؟"}
+{"id": "q-fin-016", "lang": "en", "domain": "finance_contracts", "expected_sub": "category_descriptions.csv", "query": "What does the CUAD Uncapped Liability clause flag during contract risk review?"}
+{"id": "q-fin-017", "lang": "ar", "domain": "finance_contracts", "expected_sub": "sla.md", "query": "هل يمكن استبدال أرصدة الخدمة Service Credits بمبالغ نقدية أو فوائد في SLA؟"}
+{"id": "q-fin-018", "lang": "en", "domain": "finance_contracts", "expected_sub": "CSA.md", "query": "How is an Affiliate defined in the Common Paper Cloud Service Agreement?"}
+{"id": "q-fin-019", "lang": "ar", "domain": "finance_contracts", "expected_sub": "DPA.md", "query": "ما مسؤولية العميل عن الامتثال لقوانين حماية البيانات عند تقديم البيانات للمعالجة؟"}
+{"id": "q-fin-020", "lang": "en", "domain": "finance_contracts", "expected_sub": "CSA.md", "query": "How is a Force Majeure Event defined in the Cloud Service Agreement?"}
+{"id": "q-fin-021", "lang": "ar", "domain": "finance_contracts", "expected_sub": "DPA.md", "query": "كيف يتحقق العميل من تقارير التدقيق الأمني المستقلة للمزود بموجب DPA؟"}
+{"id": "q-fin-022", "lang": "en", "domain": "finance_contracts", "expected_sub": "category_descriptions.csv", "query": "What does the CUAD Effective Date clause verify in contract review?"}
+{"id": "q-fin-023", "lang": "ar", "domain": "finance_contracts", "expected_sub": "category_descriptions.csv", "query": "ما الغرض من بند CUAD Parties عند مراجعة العقود؟"}
+{"id": "q-fin-024", "lang": "en", "domain": "finance_contracts", "expected_sub": "sla.md", "query": "What does SLA Standard Terms Version 2.0 govern when incorporated into an Order Form?"}
+{"id": "q-fin-025", "lang": "ar", "domain": "finance_contracts", "expected_sub": "sla.md", "query": "إلى ماذا يشير اختصار SLA عند دمجه في نموذج الطلب Order Form؟"}
+{"id": "q-3d-001", "lang": "ar", "domain": "3d_pbr", "expected_sub": "README.md", "query": "هل تفرض مواصفة glTF 2.0 خوارزمية محددة لحساب tangent space عند استخدام clearcoat؟"}
+{"id": "q-3d-002", "lang": "en", "domain": "3d_pbr", "expected_sub": "Specification.adoc", "query": "What basic physical principles must BRDFs follow in physically accurate light simulation in glTF?"}
+{"id": "q-3d-003", "lang": "ar", "domain": "3d_pbr", "expected_sub": "Materials.md.html", "query": "ما وظيفة specularAntiAliasingVariance في مواد محرك Filament؟"}
+{"id": "q-3d-004", "lang": "en", "domain": "3d_pbr", "expected_sub": "README.md", "query": "What tangent space attributes must a mesh primitive have when using clearcoatNormalTexture in glTF?"}
+{"id": "q-3d-005", "lang": "ar", "domain": "3d_pbr", "expected_sub": "Specification.adoc", "query": "كيف تُحزم قيم metalness وroughness معاً في نسيج metallicRoughnessTexture في glTF؟"}
+{"id": "q-3d-006", "lang": "en", "domain": "3d_pbr", "expected_sub": "README.md", "query": "Should normalTexture and clearcoatNormalTexture share the same texture coordinates when both are defined?"}
+{"id": "q-3d-007", "lang": "ar", "domain": "3d_pbr", "expected_sub": "Specification.adoc", "query": "ما القيمة السداسية العشرية الإلزامية لحقل magic في ترويسة ملف GLB الثنائي؟"}
+{"id": "q-3d-008", "lang": "en", "domain": "3d_pbr", "expected_sub": "Materials.md.html", "query": "What does specularAntiAliasingThreshold control in Filament materials?"}
+{"id": "q-3d-009", "lang": "ar", "domain": "3d_pbr", "expected_sub": "Specification.adoc", "query": "ماذا يجب أن تفعل تطبيقات glTF إذا احتوت صور JPEG على ملفات ICC مضمنة؟"}
+{"id": "q-3d-010", "lang": "en", "domain": "3d_pbr", "expected_sub": "Materials.md.html", "query": "What featureLevel is required for procedural attribute-less rendering in Filament?"}
+{"id": "q-3d-011", "lang": "ar", "domain": "3d_pbr", "expected_sub": "Materials.md.html", "query": "هل يتوفر تأثير Iridescence مع نموذج التظليل الخاص بالقماش cloth shading model في Filament؟"}
+{"id": "q-3d-012", "lang": "en", "domain": "3d_pbr", "expected_sub": "Specification.adoc", "query": "What alignment requirement applies to sparseIndicesOffset and buffer view byte offset in glTF?"}
+{"id": "q-3d-013", "lang": "ar", "domain": "3d_pbr", "expected_sub": "Specification.adoc", "query": "ما شرط المشهد المشترك لمفاصل الجلد Skinned Mesh Primitives في glTF؟"}
+{"id": "q-3d-014", "lang": "en", "domain": "3d_pbr", "expected_sub": "Specification.adoc", "query": "What values should the first keyframe incoming tangent and last keyframe outgoing tangent have in glTF?"}
+{"id": "q-3d-015", "lang": "ar", "domain": "3d_pbr", "expected_sub": "Specification.adoc", "query": "ما علامة APP0 المطلوبة في صور JPEG بعد علامة SOI ضمن مواصفة glTF؟"}
+{"id": "q-3d-016", "lang": "en", "domain": "3d_pbr", "expected_sub": "Materials.md.html", "query": "How many variables are available when color is specified in the required attributes list in Filament?"}
+{"id": "q-3d-017", "lang": "ar", "domain": "3d_pbr", "expected_sub": "Materials.md.html", "query": "ما هو ملف تعريف المادة Material definition في نظام مواد Filament؟"}
+{"id": "q-3d-018", "lang": "en", "domain": "3d_pbr", "expected_sub": "Specification.adoc", "query": "What file extension and media type should separate PNG images use in glTF 2.0?"}
+{"id": "q-3d-019", "lang": "ar", "domain": "3d_pbr", "expected_sub": "Materials.md.html", "query": "كيف تُعرَّف السمات المخصصة custom vertex attributes مثل custom0 وcustom1 في مادة Filament؟"}
+{"id": "q-3d-020", "lang": "en", "domain": "3d_pbr", "expected_sub": "Materials.md.html", "query": "How are sampler2d and float4 albedo parameters declared in a Filament material block?"}
+{"id": "q-3d-021", "lang": "ar", "domain": "3d_pbr", "expected_sub": "Materials.md.html", "query": "ما خصائص requires في مواد Filament عند استخدام uv0 وcustom0؟"}
+{"id": "q-3d-022", "lang": "en", "domain": "3d_pbr", "expected_sub": "Materials.md.html", "query": "What apiLevel is needed for CustomUvMorphing materials in Filament?"}
+{"id": "q-3d-023", "lang": "ar", "domain": "3d_pbr", "expected_sub": "Specification.adoc", "query": "كيف يجب التعامل مع ميزات PNG غير المرغوبة عند تحميل نسيج في عميل glTF؟"}
+{"id": "q-3d-024", "lang": "en", "domain": "3d_pbr", "expected_sub": "Specification.adoc", "query": "What rule governs ICC profiles inside JPEG textures in glTF implementations?"}
+{"id": "q-3d-025", "lang": "ar", "domain": "3d_pbr", "expected_sub": "Materials.md.html", "query": "كيف يُعرَّف مثال Textured material في Filament باستخدام sampler2d؟"}
+{"id": "q-triv-001", "lang": "ar", "domain": "out_of_scope", "expected_sub": null, "query": "ما هي عاصمة أستراليا وكم عدد سكانها؟"}
+{"id": "q-triv-002", "lang": "en", "domain": "out_of_scope", "expected_sub": null, "query": "What is the boiling point of water at standard sea level pressure?"}
+{"id": "q-triv-003", "lang": "ar", "domain": "out_of_scope", "expected_sub": null, "query": "من هو مؤلف رواية البؤساء وفي أي عام نُشرت؟"}
+{"id": "q-triv-004", "lang": "en", "domain": "out_of_scope", "expected_sub": null, "query": "Which planet in our solar system has the largest number of confirmed moons?"}
+{"id": "q-triv-005", "lang": "ar", "domain": "out_of_scope", "expected_sub": null, "query": "كيف تتم عملية البناء الضوئي في أوراق النباتات الخضراء؟"}
+{"id": "q-triv-006", "lang": "en", "domain": "out_of_scope", "expected_sub": null, "query": "Who won the FIFA World Cup tournament in 1998?"}
+{"id": "q-triv-007", "lang": "ar", "domain": "out_of_scope", "expected_sub": null, "query": "ما هي مكونات وصفة الكنافة النابلسية التقليدية؟"}
+{"id": "q-triv-008", "lang": "en", "domain": "out_of_scope", "expected_sub": null, "query": "What is the chemical symbol and atomic number of gold on the periodic table?"}
+{"id": "q-triv-009", "lang": "ar", "domain": "out_of_scope", "expected_sub": null, "query": "ما هو أطول نهر في قارة أمريكا الجنوبية؟"}
+{"id": "q-triv-010", "lang": "en", "domain": "out_of_scope", "expected_sub": null, "query": "In what year did the Roman Empire fall in Western Europe?"}
+{"id": "q-triv-011", "lang": "ar", "domain": "out_of_scope", "expected_sub": null, "query": "كم عدد العظام في جسم الإنسان البالغ؟"}
+{"id": "q-triv-012", "lang": "en", "domain": "out_of_scope", "expected_sub": null, "query": "How do you bake a classic French sourdough baguette at home?"}
+{"id": "q-triv-013", "lang": "ar", "domain": "out_of_scope", "expected_sub": null, "query": "ما اسم أعلى قمة جبلية في قارة أفريقيا؟"}
+{"id": "q-triv-014", "lang": "en", "domain": "out_of_scope", "expected_sub": null, "query": "What is the speed of sound in dry air at 20 degrees Celsius?"}
+{"id": "q-triv-015", "lang": "ar", "domain": "out_of_scope", "expected_sub": null, "query": "من رسم لوحة الموناليزا وأين تُعرض حالياً؟"}
+{"id": "q-triv-016", "lang": "en", "domain": "out_of_scope", "expected_sub": null, "query": "Which mammal is capable of true sustained flight?"}
+{"id": "q-triv-017", "lang": "ar", "domain": "out_of_scope", "expected_sub": null, "query": "كم عدد أيام السنة الكبيسة في التقويم الميلادي؟"}
+{"id": "q-triv-018", "lang": "en", "domain": "out_of_scope", "expected_sub": null, "query": "What are the main spices used in authentic Moroccan tagine?"}
+{"id": "q-triv-019", "lang": "ar", "domain": "out_of_scope", "expected_sub": null, "query": "ما هي العملة الرسمية لدولة اليابان؟"}
+{"id": "q-triv-020", "lang": "en", "domain": "out_of_scope", "expected_sub": null, "query": "Who discovered penicillin in 1928?"}
+{"id": "q-triv-021", "lang": "ar", "domain": "out_of_scope", "expected_sub": null, "query": "كم عدد لاعبي فريق كرة السلة داخل الملعب؟"}
+{"id": "q-triv-022", "lang": "en", "domain": "out_of_scope", "expected_sub": null, "query": "What is the distance between the Earth and the Moon in kilometers?"}
+{"id": "q-triv-023", "lang": "ar", "domain": "out_of_scope", "expected_sub": null, "query": "متى تأسست جامعة القرويين في مدينة فاس؟"}
+{"id": "q-triv-024", "lang": "en", "domain": "out_of_scope", "expected_sub": null, "query": "Which ocean is the deepest point known as the Mariana Trench located in?"}
+{"id": "q-triv-025", "lang": "ar", "domain": "out_of_scope", "expected_sub": null, "query": "ما فوائد شرب الشاي الأخضر يومياً؟"}
+{"id": "q-triv-026", "lang": "en", "domain": "out_of_scope", "expected_sub": null, "query": "Who composed Symphony No. 9 in D minor?"}
+{"id": "q-triv-027", "lang": "ar", "domain": "out_of_scope", "expected_sub": null, "query": "كم درجة حرارة تجمد الماء المالح مقارنة بالماء العذب؟"}
+{"id": "q-triv-028", "lang": "en", "domain": "out_of_scope", "expected_sub": null, "query": "What is the largest desert in Asia?"}
+{"id": "q-triv-029", "lang": "ar", "domain": "out_of_scope", "expected_sub": null, "query": "ما اسم اللغة الرسمية في البرازيل؟"}
+{"id": "q-triv-030", "lang": "en", "domain": "out_of_scope", "expected_sub": null, "query": "How many strings does a standard concert violin have?"}
+{"id": "q-triv-031", "lang": "ar", "domain": "out_of_scope", "expected_sub": null, "query": "من هو مخترع المصباح الكهربائي التجاري؟"}
+{"id": "q-triv-032", "lang": "en", "domain": "out_of_scope", "expected_sub": null, "query": "What vitamin is primarily produced in human skin from sunlight exposure?"}
+{"id": "q-triv-033", "lang": "ar", "domain": "out_of_scope", "expected_sub": null, "query": "كم يبلغ عدد أحرف الأبجدية العربية؟"}
+{"id": "q-triv-034", "lang": "en", "domain": "out_of_scope", "expected_sub": null, "query": "Which country invented the game of chess?"}
+{"id": "q-triv-035", "lang": "ar", "domain": "out_of_scope", "expected_sub": null, "query": "ما هو الكوكب الأقرب إلى الشمس في المجموعة الشمسية؟"}

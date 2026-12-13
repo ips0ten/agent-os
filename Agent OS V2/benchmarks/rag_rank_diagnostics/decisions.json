@@ -1,0 +1,5249 @@
+{
+  "expected_decisions": {
+    "positive_errors": {
+      "support_rejected": 13,
+      "packet_cap": 5,
+      "emitted": 3,
+      "not_ranked": 2
+    },
+    "controls": {
+      "emitted": 17
+    }
+  },
+  "paired_queries": 150,
+  "paired_digest": "a54fbcbc9e5f4930e4da18a33dcf1e4a5e4520092a002a78c579f19efb03da43",
+  "rows": {
+    "gfx-clearcoat-01": {
+      "expected": [
+        "gfx-clearcoat"
+      ],
+      "emitted": [
+        "gfx-clearcoat"
+      ],
+      "cap": 1,
+      "candidates": {
+        "gfx-clearcoat": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            369,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "gfx-specular": {
+          "rank": 2,
+          "lexical": 4,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-sheen": {
+          "rank": 3,
+          "lexical": 2,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-emissive-strength": {
+          "rank": 4,
+          "lexical": 5,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-dispersion": {
+          "rank": 5,
+          "lexical": 3,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-ior": {
+          "rank": 6,
+          "lexical": 6,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-iridescence": {
+          "rank": 7,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-volume": {
+          "rank": 8,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-transmission": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-unlit": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-anisotropy": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-texture-transform": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "gfx-clearcoat-03": {
+      "expected": [
+        "gfx-clearcoat"
+      ],
+      "emitted": [
+        "sre-k8s-pdb"
+      ],
+      "cap": 1,
+      "candidates": {
+        "sre-k8s-pdb": {
+          "rank": 1,
+          "lexical": 2,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            369,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "gfx-specular": {
+          "rank": 2,
+          "lexical": 4,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-ior": {
+          "rank": 3,
+          "lexical": 1,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-transmission": {
+          "rank": 4,
+          "lexical": 3,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-clearcoat": {
+          "rank": 5,
+          "lexical": 6,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-etcd-backup": {
+          "rank": 6,
+          "lexical": 3,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-unlit": {
+          "rank": 7,
+          "lexical": 2,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-dispersion": {
+          "rank": 8,
+          "lexical": 5,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-retry-idempotency": {
+          "rank": 9,
+          "lexical": 1,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-anisotropy": {
+          "rank": 10,
+          "lexical": 7,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-probes": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-topology": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-sre-overload": {
+          "rank": 13,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-iridescence": {
+          "rank": 14,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-quic-pto": {
+          "rank": 15,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-sheen": {
+          "rank": 16,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-cloudflare-control-plane": {
+          "rank": 17,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-tls-early-data": {
+          "rank": 18,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-volume": {
+          "rank": 19,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-aws-timeouts": {
+          "rank": 20,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-sre-cascades": {
+          "rank": 21,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-emissive-strength": {
+          "rank": 22,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-texture-transform": {
+          "rank": 23,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-cache-current-age": {
+          "rank": 24,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "gfx-anisotropy-02": {
+      "expected": [
+        "gfx-anisotropy"
+      ],
+      "emitted": [
+        "gfx-specular"
+      ],
+      "cap": 1,
+      "candidates": {
+        "gfx-specular": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            375,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "gfx-clearcoat": {
+          "rank": 2,
+          "lexical": 2,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": null,
+          "decision": "packet_cap"
+        },
+        "gfx-anisotropy": {
+          "rank": 3,
+          "lexical": 3,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-emissive-strength": {
+          "rank": 4,
+          "lexical": 5,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-dispersion": {
+          "rank": 5,
+          "lexical": 4,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-ior": {
+          "rank": 6,
+          "lexical": 6,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-iridescence": {
+          "rank": 7,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-transmission": {
+          "rank": 8,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-sheen": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-volume": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-unlit": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-texture-transform": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "gfx-sheen-01": {
+      "expected": [
+        "gfx-sheen"
+      ],
+      "emitted": [
+        "gfx-specular"
+      ],
+      "cap": 1,
+      "candidates": {
+        "gfx-specular": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            375,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "gfx-ior": {
+          "rank": 2,
+          "lexical": 3,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-transmission": {
+          "rank": 3,
+          "lexical": 2,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-emissive-strength": {
+          "rank": 4,
+          "lexical": null,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-clearcoat": {
+          "rank": 5,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-dispersion": {
+          "rank": 6,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-sheen": {
+          "rank": 7,
+          "lexical": null,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-iridescence": {
+          "rank": 8,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-volume": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-anisotropy": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-texture-transform": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-unlit": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "gfx-sheen-03": {
+      "expected": [
+        "gfx-sheen"
+      ],
+      "emitted": [
+        "gfx-sheen"
+      ],
+      "cap": 1,
+      "candidates": {
+        "gfx-sheen": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            364,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "gfx-transmission": {
+          "rank": 2,
+          "lexical": 2,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-volume": {
+          "rank": 3,
+          "lexical": null,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-iridescence": {
+          "rank": 4,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-clearcoat": {
+          "rank": 5,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-unlit": {
+          "rank": 6,
+          "lexical": null,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-anisotropy": {
+          "rank": 7,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-specular": {
+          "rank": 8,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-ior": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-emissive-strength": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-dispersion": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-texture-transform": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "gfx-dispersion-01": {
+      "expected": [
+        "gfx-dispersion"
+      ],
+      "emitted": [
+        "gfx-dispersion"
+      ],
+      "cap": 1,
+      "candidates": {
+        "gfx-dispersion": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            367,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "a11y-disclosure": {
+          "rank": 2,
+          "lexical": 1,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": null,
+          "decision": "packet_cap"
+        },
+        "gfx-ior": {
+          "rank": 3,
+          "lexical": 2,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-accordion": {
+          "rank": 4,
+          "lexical": 2,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-dialog": {
+          "rank": 5,
+          "lexical": 3,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-unlit": {
+          "rank": 6,
+          "lexical": null,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-listbox": {
+          "rank": 7,
+          "lexical": null,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-volume": {
+          "rank": 8,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tabs": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-specular": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-combobox": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tooltip": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-iridescence": {
+          "rank": 13,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-grid": {
+          "rank": 14,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-clearcoat": {
+          "rank": 15,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-button": {
+          "rank": 16,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-transmission": {
+          "rank": 17,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-sheen": {
+          "rank": 18,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-carousel": {
+          "rank": 19,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-emissive-strength": {
+          "rank": 20,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-error-summary": {
+          "rank": 21,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-anisotropy": {
+          "rank": 22,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-texture-transform": {
+          "rank": 23,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-alertdialog": {
+          "rank": 24,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "gfx-dispersion-03": {
+      "expected": [
+        "gfx-dispersion"
+      ],
+      "emitted": [
+        "gfx-ior"
+      ],
+      "cap": 1,
+      "candidates": {
+        "gfx-ior": {
+          "rank": 1,
+          "lexical": 2,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            370,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "gfx-dispersion": {
+          "rank": 2,
+          "lexical": 5,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-emissive-strength": {
+          "rank": 3,
+          "lexical": 3,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-transmission": {
+          "rank": 4,
+          "lexical": 1,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-clearcoat": {
+          "rank": 5,
+          "lexical": 4,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-specular": {
+          "rank": 6,
+          "lexical": 6,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-volume": {
+          "rank": 7,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-iridescence": {
+          "rank": 8,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-anisotropy": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-texture-transform": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-unlit": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-sheen": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "gfx-unlit-02": {
+      "expected": [
+        "gfx-unlit"
+      ],
+      "emitted": [
+        "gfx-clearcoat"
+      ],
+      "cap": 1,
+      "candidates": {
+        "gfx-clearcoat": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            369,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "gfx-emissive-strength": {
+          "rank": 2,
+          "lexical": 4,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-unlit": {
+          "rank": 3,
+          "lexical": 2,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-transmission": {
+          "rank": 4,
+          "lexical": 5,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-specular": {
+          "rank": 5,
+          "lexical": 8,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-dispersion": {
+          "rank": 6,
+          "lexical": 7,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-anisotropy": {
+          "rank": 7,
+          "lexical": 3,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-sheen": {
+          "rank": 8,
+          "lexical": 6,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-ior": {
+          "rank": 9,
+          "lexical": 9,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-iridescence": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-volume": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-texture-transform": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "sre-k8s-pdb-01": {
+      "expected": [
+        "sre-k8s-pdb"
+      ],
+      "emitted": [
+        "sre-k8s-topology"
+      ],
+      "cap": 1,
+      "candidates": {
+        "sre-k8s-topology": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            394,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "sre-k8s-pdb": {
+          "rank": 2,
+          "lexical": 3,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": null,
+          "decision": "packet_cap"
+        },
+        "sre-k8s-probes": {
+          "rank": 3,
+          "lexical": 2,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-quic-pto": {
+          "rank": 4,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-etcd-backup": {
+          "rank": 5,
+          "lexical": null,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-tls-early-data": {
+          "rank": 6,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-aws-timeouts": {
+          "rank": 7,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-sre-overload": {
+          "rank": 8,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-sre-cascades": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-cloudflare-control-plane": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-retry-idempotency": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-cache-current-age": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "sre-k8s-pdb-03": {
+      "expected": [
+        "sre-k8s-pdb"
+      ],
+      "emitted": [
+        "sre-k8s-pdb"
+      ],
+      "cap": 1,
+      "candidates": {
+        "sre-k8s-pdb": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            367,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "a11y-accordion": {
+          "rank": 2,
+          "lexical": 1,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-cache-current-age": {
+          "rank": 3,
+          "lexical": 2,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-disclosure": {
+          "rank": 4,
+          "lexical": null,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-probes": {
+          "rank": 5,
+          "lexical": null,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tooltip": {
+          "rank": 6,
+          "lexical": null,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-sre-cascades": {
+          "rank": 7,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-combobox": {
+          "rank": 8,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-cloudflare-control-plane": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-alertdialog": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-sre-overload": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-dialog": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-quic-pto": {
+          "rank": 13,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-carousel": {
+          "rank": 14,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-aws-timeouts": {
+          "rank": 15,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-button": {
+          "rank": 16,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-etcd-backup": {
+          "rank": 17,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-error-summary": {
+          "rank": 18,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-topology": {
+          "rank": 19,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-listbox": {
+          "rank": 20,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-retry-idempotency": {
+          "rank": 21,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-tls-early-data": {
+          "rank": 22,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tabs": {
+          "rank": 23,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-grid": {
+          "rank": 24,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "sre-sre-overload-03": {
+      "expected": [
+        "sre-sre-overload"
+      ],
+      "emitted": [
+        "sre-sre-cascades"
+      ],
+      "cap": 1,
+      "candidates": {
+        "sre-sre-cascades": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            340,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "a11y-error-summary": {
+          "rank": 2,
+          "lexical": 1,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-sre-overload": {
+          "rank": 3,
+          "lexical": 3,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": null,
+          "decision": "packet_cap"
+        },
+        "sre-aws-timeouts": {
+          "rank": 4,
+          "lexical": 2,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-listbox": {
+          "rank": 5,
+          "lexical": 2,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-cloudflare-control-plane": {
+          "rank": 6,
+          "lexical": 4,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-alertdialog": {
+          "rank": 7,
+          "lexical": null,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-retry-idempotency": {
+          "rank": 8,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-dialog": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-pdb": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-carousel": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tabs": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-topology": {
+          "rank": 13,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-button": {
+          "rank": 14,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-cache-current-age": {
+          "rank": 15,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-grid": {
+          "rank": 16,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-quic-pto": {
+          "rank": 17,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-disclosure": {
+          "rank": 18,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-tls-early-data": {
+          "rank": 19,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tooltip": {
+          "rank": 20,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-probes": {
+          "rank": 21,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-combobox": {
+          "rank": 22,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-etcd-backup": {
+          "rank": 23,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-accordion": {
+          "rank": 24,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "sre-aws-timeouts-02": {
+      "expected": [
+        "sre-aws-timeouts"
+      ],
+      "emitted": [
+        "sre-aws-timeouts"
+      ],
+      "cap": 1,
+      "candidates": {
+        "sre-aws-timeouts": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            372,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "sre-sre-cascades": {
+          "rank": 2,
+          "lexical": 2,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": null,
+          "decision": "packet_cap"
+        },
+        "sre-http-retry-idempotency": {
+          "rank": 3,
+          "lexical": 4,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-sre-overload": {
+          "rank": 4,
+          "lexical": 3,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-tls-early-data": {
+          "rank": 5,
+          "lexical": 5,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-probes": {
+          "rank": 6,
+          "lexical": 6,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-cloudflare-control-plane": {
+          "rank": 7,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-pdb": {
+          "rank": 8,
+          "lexical": null,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-etcd-backup": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-quic-pto": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-cache-current-age": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-topology": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "a11y-accordion-01": {
+      "expected": [
+        "a11y-accordion"
+      ],
+      "emitted": [
+        "a11y-accordion"
+      ],
+      "cap": 1,
+      "candidates": {
+        "a11y-accordion": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            339,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "a11y-disclosure": {
+          "rank": 2,
+          "lexical": 2,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": null,
+          "decision": "packet_cap"
+        },
+        "a11y-listbox": {
+          "rank": 3,
+          "lexical": 4,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-carousel": {
+          "rank": 4,
+          "lexical": 6,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-dialog": {
+          "rank": 5,
+          "lexical": 3,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-button": {
+          "rank": 6,
+          "lexical": 9,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-alertdialog": {
+          "rank": 7,
+          "lexical": 7,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-combobox": {
+          "rank": 8,
+          "lexical": 10,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-error-summary": {
+          "rank": 9,
+          "lexical": 5,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-grid": {
+          "rank": 10,
+          "lexical": 11,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tooltip": {
+          "rank": 11,
+          "lexical": 8,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tabs": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "a11y-tabs-01": {
+      "expected": [
+        "a11y-tabs"
+      ],
+      "emitted": [
+        "a11y-combobox"
+      ],
+      "cap": 1,
+      "candidates": {
+        "a11y-combobox": {
+          "rank": 1,
+          "lexical": 3,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            341,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "a11y-grid": {
+          "rank": 2,
+          "lexical": 2,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": null,
+          "decision": "packet_cap"
+        },
+        "a11y-tabs": {
+          "rank": 3,
+          "lexical": 1,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": null,
+          "decision": "packet_cap"
+        },
+        "a11y-button": {
+          "rank": 4,
+          "lexical": 5,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tooltip": {
+          "rank": 5,
+          "lexical": 4,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-disclosure": {
+          "rank": 6,
+          "lexical": 9,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-carousel": {
+          "rank": 7,
+          "lexical": 6,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-accordion": {
+          "rank": 8,
+          "lexical": 10,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-dialog": {
+          "rank": 9,
+          "lexical": 8,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-error-summary": {
+          "rank": 10,
+          "lexical": 7,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-listbox": {
+          "rank": 11,
+          "lexical": 12,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-alertdialog": {
+          "rank": 12,
+          "lexical": 11,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "a11y-tabs-03": {
+      "expected": [
+        "a11y-tabs"
+      ],
+      "emitted": [
+        "a11y-tabs"
+      ],
+      "cap": 1,
+      "candidates": {
+        "a11y-tabs": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            331,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "sre-http-retry-idempotency": {
+          "rank": 2,
+          "lexical": 1,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-sre-overload": {
+          "rank": 3,
+          "lexical": 2,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-carousel": {
+          "rank": 4,
+          "lexical": 2,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-button": {
+          "rank": 5,
+          "lexical": 3,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-grid": {
+          "rank": 6,
+          "lexical": null,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-tls-early-data": {
+          "rank": 7,
+          "lexical": null,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-combobox": {
+          "rank": 8,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-quic-pto": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tooltip": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-topology": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-sre-cascades": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-dialog": {
+          "rank": 13,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-pdb": {
+          "rank": 14,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-alertdialog": {
+          "rank": 15,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-aws-timeouts": {
+          "rank": 16,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-listbox": {
+          "rank": 17,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-cloudflare-control-plane": {
+          "rank": 18,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-error-summary": {
+          "rank": 19,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-probes": {
+          "rank": 20,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-disclosure": {
+          "rank": 21,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-cache-current-age": {
+          "rank": 22,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-accordion": {
+          "rank": 23,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-etcd-backup": {
+          "rank": 24,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "a11y-listbox-02": {
+      "expected": [
+        "a11y-listbox"
+      ],
+      "emitted": [
+        "a11y-combobox"
+      ],
+      "cap": 1,
+      "candidates": {
+        "a11y-combobox": {
+          "rank": 1,
+          "lexical": 2,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            344,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "a11y-listbox": {
+          "rank": 2,
+          "lexical": 1,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": null,
+          "decision": "packet_cap"
+        },
+        "a11y-error-summary": {
+          "rank": 3,
+          "lexical": 6,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-grid": {
+          "rank": 4,
+          "lexical": 3,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-accordion": {
+          "rank": 5,
+          "lexical": 4,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-dialog": {
+          "rank": 6,
+          "lexical": 5,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-carousel": {
+          "rank": 7,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tooltip": {
+          "rank": 8,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-disclosure": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-button": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tabs": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-alertdialog": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "multi-01": {
+      "expected": [
+        "gfx-clearcoat",
+        "gfx-specular"
+      ],
+      "emitted": [
+        "gfx-specular",
+        "gfx-clearcoat"
+      ],
+      "cap": 2,
+      "candidates": {
+        "gfx-specular": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            375,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "gfx-ior": {
+          "rank": 2,
+          "lexical": 7,
+          "dense": 9,
+          "graph_bonus": 0.2,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-clearcoat": {
+          "rank": 3,
+          "lexical": 2,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            674,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "gfx-transmission": {
+          "rank": 4,
+          "lexical": 4,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-dispersion": {
+          "rank": 5,
+          "lexical": 3,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-sheen": {
+          "rank": 6,
+          "lexical": 6,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-unlit": {
+          "rank": 7,
+          "lexical": 5,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-anisotropy": {
+          "rank": 8,
+          "lexical": 8,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-volume": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 5,
+          "graph_bonus": 0.2,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-iridescence": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-texture-transform": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-emissive-strength": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "multi-03": {
+      "expected": [
+        "gfx-ior",
+        "gfx-dispersion"
+      ],
+      "emitted": [
+        "gfx-clearcoat"
+      ],
+      "cap": 2,
+      "candidates": {
+        "gfx-clearcoat": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            369,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "gfx-iridescence": {
+          "rank": 2,
+          "lexical": 3,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-emissive-strength": {
+          "rank": 3,
+          "lexical": 6,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-ior": {
+          "rank": 4,
+          "lexical": 2,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-specular": {
+          "rank": 5,
+          "lexical": 5,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-dispersion": {
+          "rank": 6,
+          "lexical": 4,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-sheen": {
+          "rank": 7,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": 0.2,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-volume": {
+          "rank": 8,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-anisotropy": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-unlit": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-texture-transform": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-transmission": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "multi-04": {
+      "expected": [
+        "gfx-anisotropy",
+        "gfx-sheen"
+      ],
+      "emitted": [
+        "gfx-anisotropy",
+        "gfx-clearcoat"
+      ],
+      "cap": 2,
+      "candidates": {
+        "gfx-ior": {
+          "rank": 1,
+          "lexical": 7,
+          "dense": 5,
+          "graph_bonus": 0.2,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-anisotropy": {
+          "rank": 2,
+          "lexical": 2,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            386,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "gfx-sheen": {
+          "rank": 3,
+          "lexical": 3,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-clearcoat": {
+          "rank": 4,
+          "lexical": 1,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            679,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "gfx-iridescence": {
+          "rank": 5,
+          "lexical": 5,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-specular": {
+          "rank": 6,
+          "lexical": 4,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-retry-idempotency": {
+          "rank": 7,
+          "lexical": 2,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-cache-current-age": {
+          "rank": 8,
+          "lexical": 1,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-dispersion": {
+          "rank": 9,
+          "lexical": 9,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-transmission": {
+          "rank": 10,
+          "lexical": 6,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-unlit": {
+          "rank": 11,
+          "lexical": 8,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-emissive-strength": {
+          "rank": 12,
+          "lexical": 10,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-topology": {
+          "rank": 13,
+          "lexical": null,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-cloudflare-control-plane": {
+          "rank": 14,
+          "lexical": null,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-quic-pto": {
+          "rank": 15,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-pdb": {
+          "rank": 16,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-aws-timeouts": {
+          "rank": 17,
+          "lexical": null,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-sre-overload": {
+          "rank": 18,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-texture-transform": {
+          "rank": 19,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-etcd-backup": {
+          "rank": 20,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-volume": {
+          "rank": 21,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-probes": {
+          "rank": 22,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-sre-cascades": {
+          "rank": 23,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-tls-early-data": {
+          "rank": 24,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "multi-05": {
+      "expected": [
+        "gfx-unlit",
+        "gfx-emissive-strength"
+      ],
+      "emitted": [
+        "gfx-unlit",
+        "gfx-iridescence"
+      ],
+      "cap": 2,
+      "candidates": {
+        "gfx-unlit": {
+          "rank": 1,
+          "lexical": 2,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            375,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "gfx-iridescence": {
+          "rank": 2,
+          "lexical": 1,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            678,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "gfx-dispersion": {
+          "rank": 3,
+          "lexical": 5,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-grid": {
+          "rank": 4,
+          "lexical": 1,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-transmission": {
+          "rank": 5,
+          "lexical": 4,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-emissive-strength": {
+          "rank": 6,
+          "lexical": 3,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-sheen": {
+          "rank": 7,
+          "lexical": 6,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-ior": {
+          "rank": 8,
+          "lexical": 7,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-volume": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 5,
+          "graph_bonus": 0.2,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-disclosure": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-button": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-clearcoat": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-accordion": {
+          "rank": 13,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-texture-transform": {
+          "rank": 14,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-dialog": {
+          "rank": 15,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-combobox": {
+          "rank": 16,
+          "lexical": null,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-alertdialog": {
+          "rank": 17,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-specular": {
+          "rank": 18,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tooltip": {
+          "rank": 19,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-listbox": {
+          "rank": 20,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-carousel": {
+          "rank": 21,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tabs": {
+          "rank": 22,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-anisotropy": {
+          "rank": 23,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-error-summary": {
+          "rank": 24,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "multi-06": {
+      "expected": [
+        "gfx-texture-transform",
+        "gfx-iridescence"
+      ],
+      "emitted": [
+        "gfx-texture-transform",
+        "gfx-iridescence"
+      ],
+      "cap": 2,
+      "candidates": {
+        "gfx-texture-transform": {
+          "rank": 1,
+          "lexical": 2,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            360,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "gfx-iridescence": {
+          "rank": 2,
+          "lexical": 1,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            659,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "gfx-anisotropy": {
+          "rank": 3,
+          "lexical": 3,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-ior": {
+          "rank": 4,
+          "lexical": 5,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-transmission": {
+          "rank": 5,
+          "lexical": 4,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-emissive-strength": {
+          "rank": 6,
+          "lexical": 6,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-unlit": {
+          "rank": 7,
+          "lexical": 7,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-specular": {
+          "rank": 8,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": 0.2,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-volume": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-dispersion": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-sheen": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-clearcoat": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "multi-07": {
+      "expected": [
+        "sre-quic-pto",
+        "sre-aws-timeouts"
+      ],
+      "emitted": [
+        "sre-quic-pto",
+        "sre-aws-timeouts"
+      ],
+      "cap": 2,
+      "candidates": {
+        "sre-quic-pto": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            350,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "sre-aws-timeouts": {
+          "rank": 2,
+          "lexical": 2,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            651,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "sre-k8s-probes": {
+          "rank": 3,
+          "lexical": 3,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-sre-cascades": {
+          "rank": 4,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": 0.2,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-pdb": {
+          "rank": 5,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-topology": {
+          "rank": 6,
+          "lexical": null,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-retry-idempotency": {
+          "rank": 7,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-etcd-backup": {
+          "rank": 8,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-sre-overload": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-cloudflare-control-plane": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-tls-early-data": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-cache-current-age": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "multi-11": {
+      "expected": [
+        "sre-sre-overload",
+        "sre-sre-cascades"
+      ],
+      "emitted": [
+        "a11y-button",
+        "sre-http-retry-idempotency"
+      ],
+      "cap": 2,
+      "candidates": {
+        "a11y-button": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            359,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "sre-http-retry-idempotency": {
+          "rank": 2,
+          "lexical": 3,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            645,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "sre-sre-cascades": {
+          "rank": 3,
+          "lexical": 1,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": null,
+          "decision": "packet_cap"
+        },
+        "sre-aws-timeouts": {
+          "rank": 4,
+          "lexical": 4,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-cache-current-age": {
+          "rank": 5,
+          "lexical": 2,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-dialog": {
+          "rank": 6,
+          "lexical": 7,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-alertdialog": {
+          "rank": 7,
+          "lexical": 6,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-carousel": {
+          "rank": 8,
+          "lexical": 4,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-tls-early-data": {
+          "rank": 9,
+          "lexical": 5,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-combobox": {
+          "rank": 10,
+          "lexical": 2,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tooltip": {
+          "rank": 11,
+          "lexical": 5,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-grid": {
+          "rank": 12,
+          "lexical": 3,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-etcd-backup": {
+          "rank": 13,
+          "lexical": 6,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-probes": {
+          "rank": 14,
+          "lexical": 7,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-quic-pto": {
+          "rank": 15,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": 0.2,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tabs": {
+          "rank": 16,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-sre-overload": {
+          "rank": 17,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-disclosure": {
+          "rank": 18,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-cloudflare-control-plane": {
+          "rank": 19,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-listbox": {
+          "rank": 20,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-pdb": {
+          "rank": 21,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-error-summary": {
+          "rank": 22,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-topology": {
+          "rank": 23,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-accordion": {
+          "rank": 24,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "multi-13": {
+      "expected": [
+        "a11y-dialog",
+        "a11y-alertdialog"
+      ],
+      "emitted": [
+        "a11y-alertdialog",
+        "a11y-dialog"
+      ],
+      "cap": 2,
+      "candidates": {
+        "a11y-alertdialog": {
+          "rank": 1,
+          "lexical": 2,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            342,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "a11y-dialog": {
+          "rank": 2,
+          "lexical": 1,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            611,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "a11y-combobox": {
+          "rank": 3,
+          "lexical": 5,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-button": {
+          "rank": 4,
+          "lexical": 6,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-error-summary": {
+          "rank": 5,
+          "lexical": 3,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tabs": {
+          "rank": 6,
+          "lexical": 4,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-disclosure": {
+          "rank": 7,
+          "lexical": 7,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-accordion": {
+          "rank": 8,
+          "lexical": 8,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-grid": {
+          "rank": 9,
+          "lexical": 9,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-carousel": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tooltip": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-listbox": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "multi-14": {
+      "expected": [
+        "a11y-accordion",
+        "a11y-disclosure"
+      ],
+      "emitted": [
+        "gfx-dispersion"
+      ],
+      "cap": 2,
+      "candidates": {
+        "gfx-dispersion": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            365,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "gfx-emissive-strength": {
+          "rank": 2,
+          "lexical": 2,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-cloudflare-control-plane": {
+          "rank": 3,
+          "lexical": null,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-volume": {
+          "rank": 4,
+          "lexical": null,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-sre-overload": {
+          "rank": 5,
+          "lexical": null,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-unlit": {
+          "rank": 6,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-topology": {
+          "rank": 7,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-anisotropy": {
+          "rank": 8,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-sre-cascades": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-probes": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-ior": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-pdb": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-texture-transform": {
+          "rank": 13,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-retry-idempotency": {
+          "rank": 14,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-sheen": {
+          "rank": 15,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-quic-pto": {
+          "rank": 16,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-transmission": {
+          "rank": 17,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-tls-early-data": {
+          "rank": 18,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-clearcoat": {
+          "rank": 19,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-etcd-backup": {
+          "rank": 20,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-specular": {
+          "rank": 21,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-aws-timeouts": {
+          "rank": 22,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-iridescence": {
+          "rank": 23,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-cache-current-age": {
+          "rank": 24,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "multi-15": {
+      "expected": [
+        "a11y-grid",
+        "a11y-combobox"
+      ],
+      "emitted": [
+        "a11y-combobox",
+        "a11y-listbox"
+      ],
+      "cap": 2,
+      "candidates": {
+        "a11y-combobox": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            342,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "a11y-listbox": {
+          "rank": 2,
+          "lexical": 3,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            635,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "a11y-grid": {
+          "rank": 3,
+          "lexical": 2,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-error-summary": {
+          "rank": 4,
+          "lexical": 7,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tooltip": {
+          "rank": 5,
+          "lexical": 6,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-dialog": {
+          "rank": 6,
+          "lexical": 5,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-accordion": {
+          "rank": 7,
+          "lexical": 4,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-carousel": {
+          "rank": 8,
+          "lexical": 8,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-disclosure": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tabs": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-button": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-alertdialog": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "multi-16": {
+      "expected": [
+        "a11y-tabs",
+        "a11y-carousel"
+      ],
+      "emitted": [
+        "a11y-carousel",
+        "a11y-tabs"
+      ],
+      "cap": 2,
+      "candidates": {
+        "a11y-carousel": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            324,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "a11y-tabs": {
+          "rank": 2,
+          "lexical": 2,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            577,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "sre-sre-overload": {
+          "rank": 3,
+          "lexical": 1,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-probes": {
+          "rank": 4,
+          "lexical": 5,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-quic-pto": {
+          "rank": 5,
+          "lexical": 3,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-tls-early-data": {
+          "rank": 6,
+          "lexical": 2,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-button": {
+          "rank": 7,
+          "lexical": 3,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-grid": {
+          "rank": 8,
+          "lexical": 8,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tooltip": {
+          "rank": 9,
+          "lexical": 7,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-cloudflare-control-plane": {
+          "rank": 10,
+          "lexical": 4,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-combobox": {
+          "rank": 11,
+          "lexical": 6,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-dialog": {
+          "rank": 12,
+          "lexical": 5,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-alertdialog": {
+          "rank": 13,
+          "lexical": 4,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-error-summary": {
+          "rank": 14,
+          "lexical": 9,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-listbox": {
+          "rank": 15,
+          "lexical": 10,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-aws-timeouts": {
+          "rank": 16,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": 0.2,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-sre-cascades": {
+          "rank": 17,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": 0.2,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-pdb": {
+          "rank": 18,
+          "lexical": null,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-retry-idempotency": {
+          "rank": 19,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-accordion": {
+          "rank": 20,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-disclosure": {
+          "rank": 21,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-etcd-backup": {
+          "rank": 22,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-topology": {
+          "rank": 23,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-cache-current-age": {
+          "rank": 24,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "multi-17": {
+      "expected": [
+        "a11y-tooltip",
+        "a11y-button"
+      ],
+      "emitted": [
+        "gfx-volume",
+        "a11y-tabs"
+      ],
+      "cap": 2,
+      "candidates": {
+        "gfx-volume": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            386,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "a11y-tabs": {
+          "rank": 2,
+          "lexical": 2,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            665,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "a11y-button": {
+          "rank": 3,
+          "lexical": 4,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-accordion": {
+          "rank": 4,
+          "lexical": 1,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": null,
+          "decision": "packet_cap"
+        },
+        "a11y-tooltip": {
+          "rank": 5,
+          "lexical": 5,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-disclosure": {
+          "rank": 6,
+          "lexical": 3,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-dialog": {
+          "rank": 7,
+          "lexical": 6,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-combobox": {
+          "rank": 8,
+          "lexical": 7,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-dispersion": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": 0.2,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-transmission": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-ior": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-iridescence": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-unlit": {
+          "rank": 13,
+          "lexical": null,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-texture-transform": {
+          "rank": 14,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-specular": {
+          "rank": 15,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-carousel": {
+          "rank": 16,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-listbox": {
+          "rank": 17,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-clearcoat": {
+          "rank": 18,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-alertdialog": {
+          "rank": 19,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-anisotropy": {
+          "rank": 20,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-grid": {
+          "rank": 21,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-emissive-strength": {
+          "rank": 22,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-error-summary": {
+          "rank": 23,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-sheen": {
+          "rank": 24,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "negative-gfx-03": {
+      "expected": [],
+      "emitted": [
+        "gfx-specular"
+      ],
+      "cap": 1,
+      "candidates": {
+        "gfx-specular": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            375,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "gfx-unlit": {
+          "rank": 2,
+          "lexical": 2,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-ior": {
+          "rank": 3,
+          "lexical": 3,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-clearcoat": {
+          "rank": 4,
+          "lexical": null,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-emissive-strength": {
+          "rank": 5,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-volume": {
+          "rank": 6,
+          "lexical": null,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-sheen": {
+          "rank": 7,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-iridescence": {
+          "rank": 8,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-dispersion": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-texture-transform": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-transmission": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-anisotropy": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "negative-sre-03": {
+      "expected": [],
+      "emitted": [
+        "sre-k8s-topology"
+      ],
+      "cap": 1,
+      "candidates": {
+        "sre-sre-overload": {
+          "rank": 1,
+          "lexical": 2,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-topology": {
+          "rank": 2,
+          "lexical": 1,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            401,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "sre-sre-cascades": {
+          "rank": 3,
+          "lexical": 3,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-alertdialog": {
+          "rank": 4,
+          "lexical": null,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-dialog": {
+          "rank": 5,
+          "lexical": null,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-probes": {
+          "rank": 6,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tabs": {
+          "rank": 7,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-retry-idempotency": {
+          "rank": 8,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-disclosure": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-pdb": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-carousel": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-tls-early-data": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-tooltip": {
+          "rank": 13,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-grid": {
+          "rank": 14,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-quic-pto": {
+          "rank": 15,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-error-summary": {
+          "rank": 16,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-aws-timeouts": {
+          "rank": 17,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-combobox": {
+          "rank": 18,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-cloudflare-control-plane": {
+          "rank": 19,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-button": {
+          "rank": 20,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-etcd-backup": {
+          "rank": 21,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-accordion": {
+          "rank": 22,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-cache-current-age": {
+          "rank": 23,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "a11y-listbox": {
+          "rank": 24,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    },
+    "negative-sre-04": {
+      "expected": [],
+      "emitted": [
+        "sre-tls-early-data"
+      ],
+      "cap": 1,
+      "candidates": {
+        "sre-tls-early-data": {
+          "rank": 1,
+          "lexical": 1,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": true,
+          "attempt": [
+            350,
+            892
+          ],
+          "decision": "emitted"
+        },
+        "sre-http-cache-current-age": {
+          "rank": 2,
+          "lexical": 3,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-sre-cascades": {
+          "rank": 3,
+          "lexical": 2,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-dispersion": {
+          "rank": 4,
+          "lexical": null,
+          "dense": 1,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-quic-pto": {
+          "rank": 5,
+          "lexical": null,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-emissive-strength": {
+          "rank": 6,
+          "lexical": null,
+          "dense": 2,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-pdb": {
+          "rank": 7,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-volume": {
+          "rank": 8,
+          "lexical": null,
+          "dense": 3,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-sre-overload": {
+          "rank": 9,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-specular": {
+          "rank": 10,
+          "lexical": null,
+          "dense": 4,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-topology": {
+          "rank": 11,
+          "lexical": null,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-texture-transform": {
+          "rank": 12,
+          "lexical": null,
+          "dense": 5,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-transmission": {
+          "rank": 13,
+          "lexical": null,
+          "dense": 6,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-cloudflare-control-plane": {
+          "rank": 14,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-ior": {
+          "rank": 15,
+          "lexical": null,
+          "dense": 7,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-http-retry-idempotency": {
+          "rank": 16,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-anisotropy": {
+          "rank": 17,
+          "lexical": null,
+          "dense": 8,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-etcd-backup": {
+          "rank": 18,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-iridescence": {
+          "rank": 19,
+          "lexical": null,
+          "dense": 9,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-k8s-probes": {
+          "rank": 20,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-sheen": {
+          "rank": 21,
+          "lexical": null,
+          "dense": 10,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "sre-aws-timeouts": {
+          "rank": 22,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-clearcoat": {
+          "rank": 23,
+          "lexical": null,
+          "dense": 11,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        },
+        "gfx-unlit": {
+          "rank": 24,
+          "lexical": null,
+          "dense": 12,
+          "graph_bonus": null,
+          "supported": false,
+          "attempt": null,
+          "decision": "support_rejected"
+        }
+      }
+    }
+  }
+}

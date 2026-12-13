@@ -1,0 +1,1961 @@
+{
+  "pins": {
+    "LIVE-PLAN.md": "17a97988a1b1e7083a55ac5420f67bb98e20eedde6f8034e65f1ac49b262a5d2",
+    "fusion.py": "45edd920e29525bec6cdad565da74998797156346a40fc09e6b12cfe9880f032",
+    "live.py": "0603ff1e1b5eed7100c7c09caec748088c52204c868c302799116ff909ddc2c0",
+    "seed.jsonl": "02a6ee4ca37c0690d88108fff135de187849a3740ce99f7cb1619022587d354d"
+  },
+  "source": {
+    "sha256": {
+      "benchmarks/rag_cross_encoder/PLAN.md": "eec3b7fbd4fa538ef12b7b382bf16c205e01323246b019d6bc4050d554112c94",
+      "benchmarks/rag_cross_encoder/encoder.py": "2f0a121c0f6c30df5d17d885352aa077c7a2658a3ad477291691581412e3f584",
+      "benchmarks/rag_cross_encoder/compare.py": "cad05a6ef5874a252ab88b82dd7eab83d0bdb4ac7a18b68ca7a2ac036ee0111b",
+      "expert_graph/data/seed.jsonl": "02a6ee4ca37c0690d88108fff135de187849a3740ce99f7cb1619022587d354d",
+      "expert_graph/data/questions.jsonl": "85c686f468f1a9ee0830d8cf80c3416502bb2bb08c04170b15e0fd42fd55ae99",
+      "expert_graph/retrieval.py": "9e4741f41a59c619df8b5208902f5474def2f1ac490272f50a43dfbdac68b9dd",
+      "expert_graph/db.py": "f355e1913aad5027c37b98a8f248c1ba5e81af69bdaa3a46752a176e8f48f6d2",
+      "expert_graph/model.py": "7924f4c76344a69e0dea31bf91a7eb4ac9ff29c3411850dfb1e72552b99a22f6",
+      "expert_graph/contract.py": "07902b811e88b15b67c59114a6904f519ff42972ee9624359065579ee1d7deb9",
+      "contracts/query_expert_graph.schema.json": "5214c81eceeea9e38fb1080fdebf48f7ff27bd22f38f6a0bfa5bb1039686840e",
+      ".expert-graph/knowledge.sqlite": "9d669d18fb4ff879d0d21bb7285792f7412c0f098723c1c6cb1f6e001cfdd509",
+      ".expert-graph/model/tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+      ".expert-graph/model/onnx/model_quantized.onnx": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193"
+    },
+    "model": {
+      "id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+      "sha256": {
+        "model.onnx": "6c2513767fb63d008a4377bef7a7a3555433d9436342bb53e35a3a72ffc52d4b",
+        "tokenizer.json": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626"
+      },
+      "intra_threads": 4,
+      "inter_threads": 1
+    },
+    "python": "3.13.18",
+    "platform": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+    "libraries": {
+      "onnxruntime": "1.32.0",
+      "tokenizers": "0.23.3",
+      "numpy": "2.5.5",
+      "sqlite-vec": "0.1.9",
+      "jsonschema": "4.26.0"
+    }
+  },
+  "changed": 0,
+  "metrics": {
+    "all": {
+      "control": {
+        "wrong": 10,
+        "negative_accepted": 3,
+        "correct": 30,
+        "positive_emitted": 24,
+        "any_correct": 24,
+        "complete": 19,
+        "positive": 24,
+        "negative": 12,
+        "expected": 35,
+        "abstained": 9,
+        "n": 36,
+        "emitted": 40,
+        "precision": 0.75,
+        "evidence_recall": 0.8571428571428571,
+        "positive_coverage": 1.0,
+        "correct_coverage": 1.0,
+        "completeness": 0.7916666666666666,
+        "negative_acceptance": 0.25
+      },
+      "replacement": {
+        "wrong": 10,
+        "negative_accepted": 3,
+        "correct": 30,
+        "positive_emitted": 24,
+        "any_correct": 24,
+        "complete": 19,
+        "positive": 24,
+        "negative": 12,
+        "expected": 35,
+        "abstained": 9,
+        "n": 36,
+        "emitted": 40,
+        "precision": 0.75,
+        "evidence_recall": 0.8571428571428571,
+        "positive_coverage": 1.0,
+        "correct_coverage": 1.0,
+        "completeness": 0.7916666666666666,
+        "negative_acceptance": 0.25
+      }
+    },
+    "rag_support_ablation": {
+      "control": {
+        "wrong": 6,
+        "negative_accepted": 3,
+        "correct": 16,
+        "positive_emitted": 12,
+        "any_correct": 12,
+        "complete": 10,
+        "positive": 12,
+        "negative": 6,
+        "expected": 18,
+        "abstained": 3,
+        "n": 18,
+        "emitted": 22,
+        "precision": 0.7272727272727273,
+        "evidence_recall": 0.8888888888888888,
+        "positive_coverage": 1.0,
+        "correct_coverage": 1.0,
+        "completeness": 0.8333333333333334,
+        "negative_acceptance": 0.5
+      },
+      "replacement": {
+        "wrong": 6,
+        "negative_accepted": 3,
+        "correct": 16,
+        "positive_emitted": 12,
+        "any_correct": 12,
+        "complete": 10,
+        "positive": 12,
+        "negative": 6,
+        "expected": 18,
+        "abstained": 3,
+        "n": 18,
+        "emitted": 22,
+        "precision": 0.7272727272727273,
+        "evidence_recall": 0.8888888888888888,
+        "positive_coverage": 1.0,
+        "correct_coverage": 1.0,
+        "completeness": 0.8333333333333334,
+        "negative_acceptance": 0.5
+      }
+    },
+    "rag_ranking_ablation": {
+      "control": {
+        "wrong": 4,
+        "negative_accepted": 0,
+        "correct": 14,
+        "positive_emitted": 12,
+        "any_correct": 12,
+        "complete": 9,
+        "positive": 12,
+        "negative": 6,
+        "expected": 17,
+        "abstained": 6,
+        "n": 18,
+        "emitted": 18,
+        "precision": 0.7777777777777778,
+        "evidence_recall": 0.8235294117647058,
+        "positive_coverage": 1.0,
+        "correct_coverage": 1.0,
+        "completeness": 0.75,
+        "negative_acceptance": 0.0
+      },
+      "replacement": {
+        "wrong": 4,
+        "negative_accepted": 0,
+        "correct": 14,
+        "positive_emitted": 12,
+        "any_correct": 12,
+        "complete": 9,
+        "positive": 12,
+        "negative": 6,
+        "expected": 17,
+        "abstained": 6,
+        "n": 18,
+        "emitted": 18,
+        "precision": 0.7777777777777778,
+        "evidence_recall": 0.8235294117647058,
+        "positive_coverage": 1.0,
+        "correct_coverage": 1.0,
+        "completeness": 0.75,
+        "negative_acceptance": 0.0
+      }
+    },
+    "ar": {
+      "control": {
+        "wrong": 6,
+        "negative_accepted": 2,
+        "correct": 14,
+        "positive_emitted": 12,
+        "any_correct": 12,
+        "complete": 10,
+        "positive": 12,
+        "negative": 6,
+        "expected": 16,
+        "abstained": 4,
+        "n": 18,
+        "emitted": 20,
+        "precision": 0.7,
+        "evidence_recall": 0.875,
+        "positive_coverage": 1.0,
+        "correct_coverage": 1.0,
+        "completeness": 0.8333333333333334,
+        "negative_acceptance": 0.3333333333333333
+      },
+      "replacement": {
+        "wrong": 6,
+        "negative_accepted": 2,
+        "correct": 14,
+        "positive_emitted": 12,
+        "any_correct": 12,
+        "complete": 10,
+        "positive": 12,
+        "negative": 6,
+        "expected": 16,
+        "abstained": 4,
+        "n": 18,
+        "emitted": 20,
+        "precision": 0.7,
+        "evidence_recall": 0.875,
+        "positive_coverage": 1.0,
+        "correct_coverage": 1.0,
+        "completeness": 0.8333333333333334,
+        "negative_acceptance": 0.3333333333333333
+      }
+    },
+    "en": {
+      "control": {
+        "wrong": 4,
+        "negative_accepted": 1,
+        "correct": 16,
+        "positive_emitted": 12,
+        "any_correct": 12,
+        "complete": 9,
+        "positive": 12,
+        "negative": 6,
+        "expected": 19,
+        "abstained": 5,
+        "n": 18,
+        "emitted": 20,
+        "precision": 0.8,
+        "evidence_recall": 0.8421052631578947,
+        "positive_coverage": 1.0,
+        "correct_coverage": 1.0,
+        "completeness": 0.75,
+        "negative_acceptance": 0.16666666666666666
+      },
+      "replacement": {
+        "wrong": 4,
+        "negative_accepted": 1,
+        "correct": 16,
+        "positive_emitted": 12,
+        "any_correct": 12,
+        "complete": 9,
+        "positive": 12,
+        "negative": 6,
+        "expected": 19,
+        "abstained": 5,
+        "n": 18,
+        "emitted": 20,
+        "precision": 0.8,
+        "evidence_recall": 0.8421052631578947,
+        "positive_coverage": 1.0,
+        "correct_coverage": 1.0,
+        "completeness": 0.75,
+        "negative_acceptance": 0.16666666666666666
+      }
+    },
+    "multi": {
+      "control": {
+        "wrong": 0,
+        "negative_accepted": 0,
+        "correct": 17,
+        "positive_emitted": 11,
+        "any_correct": 11,
+        "complete": 6,
+        "positive": 11,
+        "negative": 0,
+        "expected": 22,
+        "abstained": 0,
+        "n": 11,
+        "emitted": 17,
+        "precision": 1.0,
+        "evidence_recall": 0.7727272727272727,
+        "positive_coverage": 1.0,
+        "correct_coverage": 1.0,
+        "completeness": 0.5454545454545454,
+        "negative_acceptance": null
+      },
+      "replacement": {
+        "wrong": 0,
+        "negative_accepted": 0,
+        "correct": 17,
+        "positive_emitted": 11,
+        "any_correct": 11,
+        "complete": 6,
+        "positive": 11,
+        "negative": 0,
+        "expected": 22,
+        "abstained": 0,
+        "n": 11,
+        "emitted": 17,
+        "precision": 1.0,
+        "evidence_recall": 0.7727272727272727,
+        "positive_coverage": 1.0,
+        "correct_coverage": 1.0,
+        "completeness": 0.5454545454545454,
+        "negative_acceptance": null
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "d01",
+      "language": "ar",
+      "dataset": "rag_support_ablation",
+      "expected": [
+        "gfx-sheen"
+      ],
+      "control": [
+        "gfx-clearcoat",
+        "gfx-sheen"
+      ],
+      "replacement": [
+        "gfx-clearcoat",
+        "gfx-sheen"
+      ],
+      "candidate_count": 4,
+      "supported_count": 2,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "gfx-ior",
+          "rank": 1,
+          "logit": -8.341401100158691,
+          "lexical_rank": 6,
+          "dense_rank": 10,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-clearcoat",
+          "rank": 2,
+          "logit": -1.3754366636276245,
+          "lexical_rank": 2,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-sheen",
+          "rank": 3,
+          "logit": -2.524172067642212,
+          "lexical_rank": 1,
+          "dense_rank": 2,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-specular",
+          "rank": 4,
+          "logit": -4.0059027671813965,
+          "lexical_rank": 4,
+          "dense_rank": 3,
+          "ds_supported": false,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 129.937
+    },
+    {
+      "id": "d02",
+      "language": "ar",
+      "dataset": "rag_support_ablation",
+      "expected": [
+        "sre-k8s-pdb"
+      ],
+      "control": [
+        "sre-k8s-pdb",
+        "sre-k8s-probes"
+      ],
+      "replacement": [
+        "sre-k8s-pdb",
+        "sre-k8s-probes"
+      ],
+      "candidate_count": 4,
+      "supported_count": 2,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "sre-k8s-pdb",
+          "rank": 1,
+          "logit": -0.3109302818775177,
+          "lexical_rank": 2,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-k8s-probes",
+          "rank": 2,
+          "logit": -9.034612655639648,
+          "lexical_rank": 1,
+          "dense_rank": 2,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-k8s-topology",
+          "rank": 3,
+          "logit": -4.783480167388916,
+          "lexical_rank": 4,
+          "dense_rank": 3,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-etcd-backup",
+          "rank": 4,
+          "logit": -7.47158145904541,
+          "lexical_rank": 6,
+          "dense_rank": 4,
+          "ds_supported": false,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 136.634
+    },
+    {
+      "id": "d03",
+      "language": "ar",
+      "dataset": "rag_support_ablation",
+      "expected": [
+        "a11y-combobox"
+      ],
+      "control": [
+        "a11y-combobox"
+      ],
+      "replacement": [
+        "a11y-combobox"
+      ],
+      "candidate_count": 4,
+      "supported_count": 1,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "a11y-combobox",
+          "rank": 1,
+          "logit": -1.712548851966858,
+          "lexical_rank": 1,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-accordion",
+          "rank": 2,
+          "logit": -7.00409460067749,
+          "lexical_rank": 2,
+          "dense_rank": 9,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-tabs",
+          "rank": 3,
+          "logit": -6.531642913818359,
+          "lexical_rank": 3,
+          "dense_rank": 8,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-tooltip",
+          "rank": 4,
+          "logit": -6.075587749481201,
+          "lexical_rank": 4,
+          "dense_rank": 7,
+          "ds_supported": false,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 114.763
+    },
+    {
+      "id": "d04",
+      "language": "en",
+      "dataset": "rag_support_ablation",
+      "expected": [
+        "gfx-texture-transform"
+      ],
+      "control": [
+        "gfx-texture-transform"
+      ],
+      "replacement": [
+        "gfx-texture-transform"
+      ],
+      "candidate_count": 4,
+      "supported_count": 1,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "gfx-texture-transform",
+          "rank": 1,
+          "logit": -1.602002739906311,
+          "lexical_rank": 1,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-ior",
+          "rank": 2,
+          "logit": -7.903156280517578,
+          "lexical_rank": 7,
+          "dense_rank": 6,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-dispersion",
+          "rank": 3,
+          "logit": -6.149444103240967,
+          "lexical_rank": 4,
+          "dense_rank": 2,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-anisotropy",
+          "rank": 4,
+          "logit": -7.553431987762451,
+          "lexical_rank": 2,
+          "dense_rank": 5,
+          "ds_supported": false,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 98.083
+    },
+    {
+      "id": "d05",
+      "language": "en",
+      "dataset": "rag_support_ablation",
+      "expected": [
+        "sre-http-cache-current-age"
+      ],
+      "control": [
+        "sre-http-cache-current-age"
+      ],
+      "replacement": [
+        "sre-http-cache-current-age"
+      ],
+      "candidate_count": 4,
+      "supported_count": 4,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "sre-http-cache-current-age",
+          "rank": 1,
+          "logit": -7.83063268661499,
+          "lexical_rank": 1,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-iridescence",
+          "rank": 2,
+          "logit": -9.158167839050293,
+          "lexical_rank": 1,
+          "dense_rank": 2,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-ior",
+          "rank": 3,
+          "logit": -9.501614570617676,
+          "lexical_rank": 3,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-http-retry-idempotency",
+          "rank": 4,
+          "logit": -7.946352481842041,
+          "lexical_rank": 2,
+          "dense_rank": 2,
+          "ds_supported": true,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 107.247
+    },
+    {
+      "id": "d06",
+      "language": "en",
+      "dataset": "rag_support_ablation",
+      "expected": [
+        "a11y-carousel"
+      ],
+      "control": [
+        "a11y-carousel",
+        "a11y-combobox"
+      ],
+      "replacement": [
+        "a11y-carousel",
+        "a11y-combobox"
+      ],
+      "candidate_count": 4,
+      "supported_count": 2,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "a11y-carousel",
+          "rank": 1,
+          "logit": 7.262661933898926,
+          "lexical_rank": 1,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-combobox",
+          "rank": 2,
+          "logit": -3.0835232734680176,
+          "lexical_rank": 3,
+          "dense_rank": 2,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-alertdialog",
+          "rank": 3,
+          "logit": -8.43488883972168,
+          "lexical_rank": 2,
+          "dense_rank": 8,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-tabs",
+          "rank": 4,
+          "logit": -2.7623207569122314,
+          "lexical_rank": 6,
+          "dense_rank": 4,
+          "ds_supported": false,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 97.977
+    },
+    {
+      "id": "d07",
+      "language": "ar",
+      "dataset": "rag_support_ablation",
+      "expected": [
+        "gfx-clearcoat",
+        "gfx-volume"
+      ],
+      "control": [
+        "gfx-volume"
+      ],
+      "replacement": [
+        "gfx-volume"
+      ],
+      "candidate_count": 4,
+      "supported_count": 2,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "gfx-volume",
+          "rank": 1,
+          "logit": -4.101950168609619,
+          "lexical_rank": 1,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-iridescence",
+          "rank": 2,
+          "logit": -6.343210220336914,
+          "lexical_rank": 2,
+          "dense_rank": 3,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-sheen",
+          "rank": 3,
+          "logit": -6.232964515686035,
+          "lexical_rank": 3,
+          "dense_rank": 4,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-dispersion",
+          "rank": 4,
+          "logit": -7.651696681976318,
+          "lexical_rank": null,
+          "dense_rank": 7,
+          "ds_supported": false,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 123.351
+    },
+    {
+      "id": "d08",
+      "language": "ar",
+      "dataset": "rag_support_ablation",
+      "expected": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "control": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "replacement": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "candidate_count": 4,
+      "supported_count": 2,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "sre-sre-cascades",
+          "rank": 1,
+          "logit": 0.004870051518082619,
+          "lexical_rank": 1,
+          "dense_rank": 2,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-aws-timeouts",
+          "rank": 2,
+          "logit": 1.58636474609375,
+          "lexical_rank": 3,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-cloudflare-control-plane",
+          "rank": 3,
+          "logit": -6.755965232849121,
+          "lexical_rank": 2,
+          "dense_rank": 5,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-etcd-backup",
+          "rank": 4,
+          "logit": -7.269715785980225,
+          "lexical_rank": 7,
+          "dense_rank": 3,
+          "ds_supported": false,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 114.705
+    },
+    {
+      "id": "d09",
+      "language": "ar",
+      "dataset": "rag_support_ablation",
+      "expected": [
+        "a11y-dialog",
+        "a11y-error-summary"
+      ],
+      "control": [
+        "a11y-dialog",
+        "a11y-error-summary"
+      ],
+      "replacement": [
+        "a11y-dialog",
+        "a11y-error-summary"
+      ],
+      "candidate_count": 4,
+      "supported_count": 2,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "a11y-dialog",
+          "rank": 1,
+          "logit": -2.904654026031494,
+          "lexical_rank": 1,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-error-summary",
+          "rank": 2,
+          "logit": -3.25494647026062,
+          "lexical_rank": 3,
+          "dense_rank": 2,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-tabs",
+          "rank": 3,
+          "logit": -4.532808303833008,
+          "lexical_rank": 2,
+          "dense_rank": 9,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-combobox",
+          "rank": 4,
+          "logit": -4.536232948303223,
+          "lexical_rank": 4,
+          "dense_rank": 8,
+          "ds_supported": false,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 129.58
+    },
+    {
+      "id": "d10",
+      "language": "en",
+      "dataset": "rag_support_ablation",
+      "expected": [
+        "gfx-unlit",
+        "gfx-emissive-strength"
+      ],
+      "control": [
+        "gfx-emissive-strength"
+      ],
+      "replacement": [
+        "gfx-emissive-strength"
+      ],
+      "candidate_count": 4,
+      "supported_count": 1,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "gfx-emissive-strength",
+          "rank": 1,
+          "logit": -2.124657392501831,
+          "lexical_rank": 1,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-dispersion",
+          "rank": 2,
+          "logit": -6.380927085876465,
+          "lexical_rank": 9,
+          "dense_rank": 3,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-sheen",
+          "rank": 3,
+          "logit": -5.961139678955078,
+          "lexical_rank": 6,
+          "dense_rank": 6,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-ior",
+          "rank": 4,
+          "logit": -5.841512203216553,
+          "lexical_rank": 8,
+          "dense_rank": 8,
+          "ds_supported": false,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 106.434
+    },
+    {
+      "id": "d11",
+      "language": "en",
+      "dataset": "rag_support_ablation",
+      "expected": [
+        "sre-k8s-probes",
+        "sre-k8s-topology"
+      ],
+      "control": [
+        "sre-k8s-topology",
+        "sre-k8s-probes"
+      ],
+      "replacement": [
+        "sre-k8s-topology",
+        "sre-k8s-probes"
+      ],
+      "candidate_count": 4,
+      "supported_count": 3,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "sre-k8s-topology",
+          "rank": 1,
+          "logit": -4.259494304656982,
+          "lexical_rank": 2,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-k8s-probes",
+          "rank": 2,
+          "logit": 1.4380263090133667,
+          "lexical_rank": 1,
+          "dense_rank": 2,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-iridescence",
+          "rank": 3,
+          "logit": -10.027687072753906,
+          "lexical_rank": 1,
+          "dense_rank": 3,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-k8s-pdb",
+          "rank": 4,
+          "logit": -5.792326927185059,
+          "lexical_rank": 4,
+          "dense_rank": 3,
+          "ds_supported": false,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 150.96
+    },
+    {
+      "id": "d12",
+      "language": "en",
+      "dataset": "rag_support_ablation",
+      "expected": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "control": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "replacement": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "candidate_count": 4,
+      "supported_count": 2,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "a11y-listbox",
+          "rank": 1,
+          "logit": 3.4678540229797363,
+          "lexical_rank": 1,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-grid",
+          "rank": 2,
+          "logit": -5.912076950073242,
+          "lexical_rank": 2,
+          "dense_rank": 2,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-combobox",
+          "rank": 3,
+          "logit": -6.406298637390137,
+          "lexical_rank": 4,
+          "dense_rank": 3,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-button",
+          "rank": 4,
+          "logit": -8.123892784118652,
+          "lexical_rank": 3,
+          "dense_rank": 4,
+          "ds_supported": false,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 109.154
+    },
+    {
+      "id": "d13",
+      "language": "ar",
+      "dataset": "rag_support_ablation",
+      "expected": [],
+      "control": [
+        "sre-k8s-topology"
+      ],
+      "replacement": [
+        "sre-k8s-topology"
+      ],
+      "candidate_count": 4,
+      "supported_count": 2,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "sre-k8s-topology",
+          "rank": 1,
+          "logit": -5.768128395080566,
+          "lexical_rank": 2,
+          "dense_rank": 2,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-k8s-pdb",
+          "rank": 2,
+          "logit": -5.02642822265625,
+          "lexical_rank": 4,
+          "dense_rank": 1,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-cloudflare-control-plane",
+          "rank": 3,
+          "logit": -8.266541481018066,
+          "lexical_rank": 1,
+          "dense_rank": 4,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-k8s-probes",
+          "rank": 4,
+          "logit": -9.174464225769043,
+          "lexical_rank": 3,
+          "dense_rank": 3,
+          "ds_supported": true,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 125.008
+    },
+    {
+      "id": "d14",
+      "language": "ar",
+      "dataset": "rag_support_ablation",
+      "expected": [],
+      "control": [],
+      "replacement": [],
+      "candidate_count": 0,
+      "supported_count": 0,
+      "emit_blocked": 0,
+      "candidate_relations": [],
+      "latency_ms": 0.0
+    },
+    {
+      "id": "d15",
+      "language": "ar",
+      "dataset": "rag_support_ablation",
+      "expected": [],
+      "control": [
+        "gfx-clearcoat"
+      ],
+      "replacement": [
+        "gfx-clearcoat"
+      ],
+      "candidate_count": 4,
+      "supported_count": 2,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "gfx-clearcoat",
+          "rank": 1,
+          "logit": -4.331545829772949,
+          "lexical_rank": 1,
+          "dense_rank": 2,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-emissive-strength",
+          "rank": 2,
+          "logit": -5.456800937652588,
+          "lexical_rank": 4,
+          "dense_rank": 1,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-dispersion",
+          "rank": 3,
+          "logit": -5.518576622009277,
+          "lexical_rank": 2,
+          "dense_rank": 4,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-specular",
+          "rank": 4,
+          "logit": -5.570593357086182,
+          "lexical_rank": 3,
+          "dense_rank": 3,
+          "ds_supported": true,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 103.726
+    },
+    {
+      "id": "d16",
+      "language": "en",
+      "dataset": "rag_support_ablation",
+      "expected": [],
+      "control": [],
+      "replacement": [],
+      "candidate_count": 0,
+      "supported_count": 0,
+      "emit_blocked": 0,
+      "candidate_relations": [],
+      "latency_ms": 0.0
+    },
+    {
+      "id": "d17",
+      "language": "en",
+      "dataset": "rag_support_ablation",
+      "expected": [],
+      "control": [
+        "sre-http-cache-current-age"
+      ],
+      "replacement": [
+        "sre-http-cache-current-age"
+      ],
+      "candidate_count": 4,
+      "supported_count": 1,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "sre-http-cache-current-age",
+          "rank": 1,
+          "logit": -10.312000274658203,
+          "lexical_rank": 1,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-http-retry-idempotency",
+          "rank": 2,
+          "logit": -9.67817497253418,
+          "lexical_rank": 2,
+          "dense_rank": 7,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-etcd-backup",
+          "rank": 3,
+          "logit": -9.496024131774902,
+          "lexical_rank": 4,
+          "dense_rank": 6,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-quic-pto",
+          "rank": 4,
+          "logit": -9.96949577331543,
+          "lexical_rank": 3,
+          "dense_rank": 9,
+          "ds_supported": false,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 100.508
+    },
+    {
+      "id": "d18",
+      "language": "en",
+      "dataset": "rag_support_ablation",
+      "expected": [],
+      "control": [],
+      "replacement": [],
+      "candidate_count": 0,
+      "supported_count": 0,
+      "emit_blocked": 0,
+      "candidate_relations": [],
+      "latency_ms": 0.0
+    },
+    {
+      "id": "r01",
+      "language": "ar",
+      "dataset": "rag_ranking_ablation",
+      "expected": [
+        "gfx-ior"
+      ],
+      "control": [
+        "gfx-ior",
+        "gfx-specular"
+      ],
+      "replacement": [
+        "gfx-ior",
+        "gfx-specular"
+      ],
+      "candidate_count": 4,
+      "supported_count": 2,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "gfx-ior",
+          "rank": 1,
+          "logit": 0.4807285666465759,
+          "lexical_rank": 1,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-volume",
+          "rank": 2,
+          "logit": -5.76298189163208,
+          "lexical_rank": 9,
+          "dense_rank": 6,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-sheen",
+          "rank": 3,
+          "logit": -8.372391700744629,
+          "lexical_rank": 6,
+          "dense_rank": 8,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-specular",
+          "rank": 4,
+          "logit": 1.4853911399841309,
+          "lexical_rank": 2,
+          "dense_rank": 2,
+          "ds_supported": true,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 108.778
+    },
+    {
+      "id": "r02",
+      "language": "en",
+      "dataset": "rag_ranking_ablation",
+      "expected": [
+        "gfx-dispersion",
+        "gfx-volume"
+      ],
+      "control": [
+        "gfx-volume"
+      ],
+      "replacement": [
+        "gfx-volume"
+      ],
+      "candidate_count": 4,
+      "supported_count": 2,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "gfx-volume",
+          "rank": 1,
+          "logit": -4.77445125579834,
+          "lexical_rank": 1,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-dispersion",
+          "rank": 2,
+          "logit": -2.5528290271759033,
+          "lexical_rank": 2,
+          "dense_rank": 3,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-ior",
+          "rank": 3,
+          "logit": -5.571876049041748,
+          "lexical_rank": 3,
+          "dense_rank": 8,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-transmission",
+          "rank": 4,
+          "logit": -7.0360493659973145,
+          "lexical_rank": 6,
+          "dense_rank": 5,
+          "ds_supported": false,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 109.596
+    },
+    {
+      "id": "r03",
+      "language": "ar",
+      "dataset": "rag_ranking_ablation",
+      "expected": [
+        "a11y-tabs"
+      ],
+      "control": [
+        "a11y-tabs",
+        "a11y-dialog"
+      ],
+      "replacement": [
+        "a11y-tabs",
+        "a11y-dialog"
+      ],
+      "candidate_count": 4,
+      "supported_count": 2,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "a11y-tabs",
+          "rank": 1,
+          "logit": 3.0195810794830322,
+          "lexical_rank": 1,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-dialog",
+          "rank": 2,
+          "logit": -2.876744031906128,
+          "lexical_rank": 3,
+          "dense_rank": 2,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-combobox",
+          "rank": 3,
+          "logit": -3.0009474754333496,
+          "lexical_rank": 4,
+          "dense_rank": 9,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-accordion",
+          "rank": 4,
+          "logit": -5.961769104003906,
+          "lexical_rank": 2,
+          "dense_rank": 12,
+          "ds_supported": false,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 119.557
+    },
+    {
+      "id": "r04",
+      "language": "en",
+      "dataset": "rag_ranking_ablation",
+      "expected": [
+        "sre-http-retry-idempotency"
+      ],
+      "control": [
+        "sre-http-retry-idempotency",
+        "sre-tls-early-data"
+      ],
+      "replacement": [
+        "sre-http-retry-idempotency",
+        "sre-tls-early-data"
+      ],
+      "candidate_count": 4,
+      "supported_count": 2,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "sre-http-retry-idempotency",
+          "rank": 1,
+          "logit": 0.3156352937221527,
+          "lexical_rank": 1,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-tls-early-data",
+          "rank": 2,
+          "logit": -6.467459678649902,
+          "lexical_rank": 3,
+          "dense_rank": 2,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-tabs",
+          "rank": 3,
+          "logit": -9.058287620544434,
+          "lexical_rank": 1,
+          "dense_rank": 6,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-cloudflare-control-plane",
+          "rank": 4,
+          "logit": -7.665347099304199,
+          "lexical_rank": 7,
+          "dense_rank": 3,
+          "ds_supported": false,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 93.428
+    },
+    {
+      "id": "r05",
+      "language": "ar",
+      "dataset": "rag_ranking_ablation",
+      "expected": [
+        "sre-quic-pto"
+      ],
+      "control": [
+        "sre-quic-pto"
+      ],
+      "replacement": [
+        "sre-quic-pto"
+      ],
+      "candidate_count": 4,
+      "supported_count": 1,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "sre-quic-pto",
+          "rank": 1,
+          "logit": 6.450872421264648,
+          "lexical_rank": 1,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-aws-timeouts",
+          "rank": 2,
+          "logit": -4.539211273193359,
+          "lexical_rank": 2,
+          "dense_rank": 4,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-k8s-topology",
+          "rank": 3,
+          "logit": -6.337254524230957,
+          "lexical_rank": 5,
+          "dense_rank": 2,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-http-retry-idempotency",
+          "rank": 4,
+          "logit": -6.385668754577637,
+          "lexical_rank": 4,
+          "dense_rank": 7,
+          "ds_supported": false,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 122.623
+    },
+    {
+      "id": "r06",
+      "language": "en",
+      "dataset": "rag_ranking_ablation",
+      "expected": [
+        "a11y-dialog",
+        "a11y-carousel"
+      ],
+      "control": [
+        "a11y-carousel",
+        "a11y-dialog"
+      ],
+      "replacement": [
+        "a11y-carousel",
+        "a11y-dialog"
+      ],
+      "candidate_count": 4,
+      "supported_count": 2,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "a11y-carousel",
+          "rank": 1,
+          "logit": 1.9532870054244995,
+          "lexical_rank": 1,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-dialog",
+          "rank": 2,
+          "logit": -3.2520439624786377,
+          "lexical_rank": 2,
+          "dense_rank": 2,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-combobox",
+          "rank": 3,
+          "logit": -6.70040225982666,
+          "lexical_rank": 6,
+          "dense_rank": 3,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-tooltip",
+          "rank": 4,
+          "logit": -4.148728847503662,
+          "lexical_rank": 4,
+          "dense_rank": 6,
+          "ds_supported": false,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 103.208
+    },
+    {
+      "id": "r07",
+      "language": "ar",
+      "dataset": "rag_ranking_ablation",
+      "expected": [
+        "gfx-transmission",
+        "gfx-volume"
+      ],
+      "control": [
+        "gfx-volume"
+      ],
+      "replacement": [
+        "gfx-volume"
+      ],
+      "candidate_count": 4,
+      "supported_count": 1,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "gfx-volume",
+          "rank": 1,
+          "logit": -2.5688068866729736,
+          "lexical_rank": 1,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-clearcoat",
+          "rank": 2,
+          "logit": -3.9133920669555664,
+          "lexical_rank": 4,
+          "dense_rank": 3,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-specular",
+          "rank": 3,
+          "logit": -3.6619372367858887,
+          "lexical_rank": 3,
+          "dense_rank": 4,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-iridescence",
+          "rank": 4,
+          "logit": -5.420964241027832,
+          "lexical_rank": 2,
+          "dense_rank": 6,
+          "ds_supported": false,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 103.248
+    },
+    {
+      "id": "r08",
+      "language": "en",
+      "dataset": "rag_ranking_ablation",
+      "expected": [
+        "sre-aws-timeouts",
+        "sre-sre-cascades"
+      ],
+      "control": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "replacement": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "candidate_count": 4,
+      "supported_count": 3,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "sre-sre-cascades",
+          "rank": 1,
+          "logit": -1.3293871879577637,
+          "lexical_rank": 1,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-quic-pto",
+          "rank": 2,
+          "logit": -8.6077241897583,
+          "lexical_rank": 4,
+          "dense_rank": 11,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-aws-timeouts",
+          "rank": 3,
+          "logit": 1.5912277698516846,
+          "lexical_rank": 2,
+          "dense_rank": 2,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-etcd-backup",
+          "rank": 4,
+          "logit": -8.386537551879883,
+          "lexical_rank": 3,
+          "dense_rank": 3,
+          "ds_supported": true,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 100.996
+    },
+    {
+      "id": "r09",
+      "language": "ar",
+      "dataset": "rag_ranking_ablation",
+      "expected": [
+        "a11y-alertdialog"
+      ],
+      "control": [
+        "a11y-alertdialog"
+      ],
+      "replacement": [
+        "a11y-alertdialog"
+      ],
+      "candidate_count": 4,
+      "supported_count": 2,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "a11y-alertdialog",
+          "rank": 1,
+          "logit": 2.046738624572754,
+          "lexical_rank": 1,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-dialog",
+          "rank": 2,
+          "logit": -7.125700950622559,
+          "lexical_rank": 2,
+          "dense_rank": 2,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-tabs",
+          "rank": 3,
+          "logit": -7.947066307067871,
+          "lexical_rank": null,
+          "dense_rank": 3,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-combobox",
+          "rank": 4,
+          "logit": -8.797276496887207,
+          "lexical_rank": null,
+          "dense_rank": 4,
+          "ds_supported": false,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 98.993
+    },
+    {
+      "id": "r10",
+      "language": "en",
+      "dataset": "rag_ranking_ablation",
+      "expected": [
+        "gfx-anisotropy"
+      ],
+      "control": [
+        "gfx-anisotropy",
+        "gfx-specular"
+      ],
+      "replacement": [
+        "gfx-anisotropy",
+        "gfx-specular"
+      ],
+      "candidate_count": 4,
+      "supported_count": 3,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "gfx-anisotropy",
+          "rank": 1,
+          "logit": 4.545533180236816,
+          "lexical_rank": 1,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-ior",
+          "rank": 2,
+          "logit": -5.65921688079834,
+          "lexical_rank": 7,
+          "dense_rank": 8,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-specular",
+          "rank": 3,
+          "logit": -2.5661728382110596,
+          "lexical_rank": 3,
+          "dense_rank": 2,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-clearcoat",
+          "rank": 4,
+          "logit": 2.7661948204040527,
+          "lexical_rank": 2,
+          "dense_rank": 3,
+          "ds_supported": true,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 86.429
+    },
+    {
+      "id": "r11",
+      "language": "ar",
+      "dataset": "rag_ranking_ablation",
+      "expected": [
+        "sre-etcd-backup"
+      ],
+      "control": [
+        "sre-etcd-backup"
+      ],
+      "replacement": [
+        "sre-etcd-backup"
+      ],
+      "candidate_count": 4,
+      "supported_count": 1,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "sre-etcd-backup",
+          "rank": 1,
+          "logit": 8.66710376739502,
+          "lexical_rank": 1,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-k8s-pdb",
+          "rank": 2,
+          "logit": -8.576345443725586,
+          "lexical_rank": 2,
+          "dense_rank": 4,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "sre-cloudflare-control-plane",
+          "rank": 3,
+          "logit": -7.981095314025879,
+          "lexical_rank": 3,
+          "dense_rank": 10,
+          "ds_supported": false,
+          "scope_compatible": true
+        },
+        {
+          "id": "gfx-volume",
+          "rank": 4,
+          "logit": -7.970616817474365,
+          "lexical_rank": null,
+          "dense_rank": 2,
+          "ds_supported": false,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 100.672
+    },
+    {
+      "id": "r12",
+      "language": "en",
+      "dataset": "rag_ranking_ablation",
+      "expected": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "control": [
+        "a11y-listbox"
+      ],
+      "replacement": [
+        "a11y-listbox"
+      ],
+      "candidate_count": 4,
+      "supported_count": 3,
+      "emit_blocked": 0,
+      "candidate_relations": [
+        {
+          "id": "a11y-listbox",
+          "rank": 1,
+          "logit": 8.622099876403809,
+          "lexical_rank": 1,
+          "dense_rank": 1,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-combobox",
+          "rank": 2,
+          "logit": -5.441443920135498,
+          "lexical_rank": 3,
+          "dense_rank": 2,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-grid",
+          "rank": 3,
+          "logit": -5.650345325469971,
+          "lexical_rank": 2,
+          "dense_rank": 3,
+          "ds_supported": true,
+          "scope_compatible": true
+        },
+        {
+          "id": "a11y-button",
+          "rank": 4,
+          "logit": -8.617789268493652,
+          "lexical_rank": 5,
+          "dense_rank": 4,
+          "ds_supported": false,
+          "scope_compatible": true
+        }
+      ],
+      "latency_ms": 92.58
+    },
+    {
+      "id": "r13",
+      "language": "ar",
+      "dataset": "rag_ranking_ablation",
+      "expected": [],
+      "control": [],
+      "replacement": [],
+      "candidate_count": 0,
+      "supported_count": 0,
+      "emit_blocked": 0,
+      "candidate_relations": [],
+      "latency_ms": 0.0
+    },
+    {
+      "id": "r14",
+      "language": "en",
+      "dataset": "rag_ranking_ablation",
+      "expected": [],
+      "control": [],
+      "replacement": [],
+      "candidate_count": 0,
+      "supported_count": 0,
+      "emit_blocked": 0,
+      "candidate_relations": [],
+      "latency_ms": 0.0
+    },
+    {
+      "id": "r15",
+      "language": "ar",
+      "dataset": "rag_ranking_ablation",
+      "expected": [],
+      "control": [],
+      "replacement": [],
+      "candidate_count": 0,
+      "supported_count": 0,
+      "emit_blocked": 0,
+      "candidate_relations": [],
+      "latency_ms": 0.0
+    },
+    {
+      "id": "r16",
+      "language": "en",
+      "dataset": "rag_ranking_ablation",
+      "expected": [],
+      "control": [],
+      "replacement": [],
+      "candidate_count": 0,
+      "supported_count": 0,
+      "emit_blocked": 0,
+      "candidate_relations": [],
+      "latency_ms": 0.0
+    },
+    {
+      "id": "r17",
+      "language": "ar",
+      "dataset": "rag_ranking_ablation",
+      "expected": [],
+      "control": [],
+      "replacement": [],
+      "candidate_count": 0,
+      "supported_count": 0,
+      "emit_blocked": 0,
+      "candidate_relations": [],
+      "latency_ms": 0.0
+    },
+    {
+      "id": "r18",
+      "language": "en",
+      "dataset": "rag_ranking_ablation",
+      "expected": [],
+      "control": [],
+      "replacement": [],
+      "candidate_count": 0,
+      "supported_count": 0,
+      "emit_blocked": 0,
+      "candidate_relations": [],
+      "latency_ms": 0.0
+    }
+  ]
+}

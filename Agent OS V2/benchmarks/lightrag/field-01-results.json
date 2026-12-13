@@ -1,0 +1,976 @@
+{
+  "source_verified": 318,
+  "development_only": true,
+  "results": [
+    {
+      "stats": {
+        "threshold": 0.2,
+        "answered": 10,
+        "correct_top1": 8,
+        "recall_hits": 10,
+        "leaks": 33
+      },
+      "rows": [
+        {
+          "query": "What per-client retry ratio does Google SRE use for overload?",
+          "expected": [
+            "155a04dec998af7f5feb5dfadad57b82f1c87ec623dfccc732703e7fb9b911b0"
+          ],
+          "returned": [
+            "155a04dec998af7f5feb5dfadad57b82f1c87ec623dfccc732703e7fb9b911b0",
+            "d363eb85849b1e387351baf1368bf8f1d73375e9feac194bbca664bd666410b8",
+            "39c018f6d6fe8d3b07cdefe278a6d1eed2680386c0626808423300daf9c023ae",
+            "24738bb6171715392d5f43db7a8dfe261a05ea53144844e8387487a2d6547d4e",
+            "8b0175a5313c7f02494fc6744275ee0c79286cd868a61132a686d0f48ce22644",
+            "177b28a47ff09e765fcd54a46886b6a30c731b4d10a7422de8733eb60da01c65",
+            "c62ae76d1cfe982986db9dcd45ede101231c6b91d324f12b4e5ce47a10a54ca6",
+            "7dcbc574f7419db282c678ee95a870302069d49788e4cf2b383849189411bb1f",
+            "93db7a741b85c0a1d7a9d1f85405db495483274839914cf5001cb20dbde3259f",
+            "6089c3ef2512fbc8d645294288f89aa81a956f42bb3decaf30c94d4e9a06edf4"
+          ]
+        },
+        {
+          "query": "ما نسبة طلبات إعادة المحاولة المسموحة لكل عميل عند الحمل الزائد في Google SRE؟",
+          "expected": [
+            "155a04dec998af7f5feb5dfadad57b82f1c87ec623dfccc732703e7fb9b911b0"
+          ],
+          "returned": [
+            "155a04dec998af7f5feb5dfadad57b82f1c87ec623dfccc732703e7fb9b911b0",
+            "24738bb6171715392d5f43db7a8dfe261a05ea53144844e8387487a2d6547d4e",
+            "39c018f6d6fe8d3b07cdefe278a6d1eed2680386c0626808423300daf9c023ae",
+            "d363eb85849b1e387351baf1368bf8f1d73375e9feac194bbca664bd666410b8",
+            "b7d082bce4f0392e1d614e8339d4d16ed1fb992dc05b2c32348c36c76f18fea4",
+            "93db7a741b85c0a1d7a9d1f85405db495483274839914cf5001cb20dbde3259f",
+            "8b0175a5313c7f02494fc6744275ee0c79286cd868a61132a686d0f48ce22644",
+            "025974583f8c8325d5c277255f6b78596e4880ee788576a4b51dce91d14b977d",
+            "09620fba9e7177d95b4c5fd3c8dab3ffe74a2ff2d7ccfc3420dc904aa3d54123"
+          ]
+        },
+        {
+          "query": "Why did restoring GitHub MySQL backups from remote storage take hours?",
+          "expected": [
+            "08f048687c8db305b9a3edb8f0902400407646268d8fa54d2ce731d50d0955eb"
+          ],
+          "returned": [
+            "08f048687c8db305b9a3edb8f0902400407646268d8fa54d2ce731d50d0955eb",
+            "0989eba3fffcbd377afe3764358532ba1fd634d846e3f3f8822f4033b40b0370",
+            "6328cec81aad4ae23e0c46e07dc5b318ae64afe858b9a48ff84adfca7d0d7cef",
+            "0e87a33eadb2940980d7bfaa72db305e454de0a8e26f2bd0135cad8bff06f964",
+            "8e9a524ff63b7fee82edfbb4d32c0c0fc8c997603fb66a5404c1b0181637f3d7",
+            "d363eb85849b1e387351baf1368bf8f1d73375e9feac194bbca664bd666410b8",
+            "5e68225d4491ea24a18c98df528e4e6109e726d0fd6eb0bdda27d7a06f69fd1d",
+            "396e5a6dd60853f513f0c6c187afe1f479f5a07098871656e2528c3216ad321c",
+            "c7e84aea37c41a0c001d9d00b207cf5602f88ba1886e5f86b7f5ddfe5b26102c",
+            "387a5e10ce22e9a7db25588794339feade958ad1acdc3f8864602f08b2431afe"
+          ]
+        },
+        {
+          "query": "لماذا استغرقت استعادة نسخ GitHub MySQL الاحتياطية من التخزين البعيد ساعات؟",
+          "expected": [
+            "08f048687c8db305b9a3edb8f0902400407646268d8fa54d2ce731d50d0955eb"
+          ],
+          "returned": [
+            "08f048687c8db305b9a3edb8f0902400407646268d8fa54d2ce731d50d0955eb",
+            "0989eba3fffcbd377afe3764358532ba1fd634d846e3f3f8822f4033b40b0370",
+            "6328cec81aad4ae23e0c46e07dc5b318ae64afe858b9a48ff84adfca7d0d7cef",
+            "0e87a33eadb2940980d7bfaa72db305e454de0a8e26f2bd0135cad8bff06f964",
+            "5e68225d4491ea24a18c98df528e4e6109e726d0fd6eb0bdda27d7a06f69fd1d",
+            "c7e84aea37c41a0c001d9d00b207cf5602f88ba1886e5f86b7f5ddfe5b26102c",
+            "396e5a6dd60853f513f0c6c187afe1f479f5a07098871656e2528c3216ad321c",
+            "8e9a524ff63b7fee82edfbb4d32c0c0fc8c997603fb66a5404c1b0181637f3d7",
+            "b4e48ac34b12437c69069dd00242ba9d4fd5193403f4ed171ba575bffe48ce1f",
+            "387a5e10ce22e9a7db25588794339feade958ad1acdc3f8864602f08b2431afe"
+          ]
+        },
+        {
+          "query": "How did a gap in the staged rollout affect Cloudflare MCP locations?",
+          "expected": [
+            "c8ab9bbdccebe6c10292d84085bb7cbdcd27f8c2f10deed66acc186e515fb824",
+            "b4e48ac34b12437c69069dd00242ba9d4fd5193403f4ed171ba575bffe48ce1f"
+          ],
+          "returned": [
+            "c8ab9bbdccebe6c10292d84085bb7cbdcd27f8c2f10deed66acc186e515fb824",
+            "b4e48ac34b12437c69069dd00242ba9d4fd5193403f4ed171ba575bffe48ce1f",
+            "6591e22511869f229634118bf94f9ee8f4eab9efd1a2f9b9cbeabbadab656a03",
+            "ceb531f75ebb630674ff2be31bfd1c7c46369abd4ab1b50692f975cc363603f6",
+            "8e9a524ff63b7fee82edfbb4d32c0c0fc8c997603fb66a5404c1b0181637f3d7",
+            "c05f861c78cea6be174e4b9e65f12323c8a867e7b572a76de155e2e50ce9d10b",
+            "0e87a33eadb2940980d7bfaa72db305e454de0a8e26f2bd0135cad8bff06f964",
+            "e37f6c227834ad7a00e706357a0a737083185e485c1893aaf60c00ce8ca24003",
+            "c7e84aea37c41a0c001d9d00b207cf5602f88ba1886e5f86b7f5ddfe5b26102c"
+          ]
+        },
+        {
+          "query": "لماذا لم تكتشف مراحل النشر الأولى مشكلة مراكز Cloudflare MCP؟",
+          "expected": [
+            "c8ab9bbdccebe6c10292d84085bb7cbdcd27f8c2f10deed66acc186e515fb824",
+            "b4e48ac34b12437c69069dd00242ba9d4fd5193403f4ed171ba575bffe48ce1f"
+          ],
+          "returned": [
+            "c8ab9bbdccebe6c10292d84085bb7cbdcd27f8c2f10deed66acc186e515fb824",
+            "b4e48ac34b12437c69069dd00242ba9d4fd5193403f4ed171ba575bffe48ce1f",
+            "6591e22511869f229634118bf94f9ee8f4eab9efd1a2f9b9cbeabbadab656a03",
+            "ceb531f75ebb630674ff2be31bfd1c7c46369abd4ab1b50692f975cc363603f6",
+            "396e5a6dd60853f513f0c6c187afe1f479f5a07098871656e2528c3216ad321c",
+            "c7e84aea37c41a0c001d9d00b207cf5602f88ba1886e5f86b7f5ddfe5b26102c",
+            "369e6f7b76bdc27abc5eb92c08bd25984b34d97909020d992a7cce5146636284",
+            "8e9a524ff63b7fee82edfbb4d32c0c0fc8c997603fb66a5404c1b0181637f3d7",
+            "7cb56dab871ae085af93e4b626fe06f9d6cef07357e517f9d32cdc6377da6c1c"
+          ]
+        },
+        {
+          "query": "How should a Kubernetes startup probe accommodate slow container startup?",
+          "expected": [
+            "b20c88b99cd7c7dc591d5963fa86ecaa376a95d0c9d43e4f95b0796d398ee710"
+          ],
+          "returned": [
+            "9dd026a3659320c7388b18a819bcb08ef155ed0aee8b3c25264e3e3090ccb583",
+            "b20c88b99cd7c7dc591d5963fa86ecaa376a95d0c9d43e4f95b0796d398ee710",
+            "eb00a23c4cb2e6c5b2e7e51fba278e2e885302ff1381cadb515a07d49c70cb2a",
+            "d363eb85849b1e387351baf1368bf8f1d73375e9feac194bbca664bd666410b8",
+            "c05f861c78cea6be174e4b9e65f12323c8a867e7b572a76de155e2e50ce9d10b",
+            "dc6d533a523f75ac32c1457a4671b68384523d86f17b8198bb02e6d0499e6828",
+            "b6b7eb8efcac522afa6be8845bd88536908cfb1735d2e3c06e369d7ccab9d1dc",
+            "e24387f6a1135440c27b3f75ce5dfef6e2c7cf771f1e1a187a00a10b09c0bdf1"
+          ]
+        },
+        {
+          "query": "كيف نضبط startup probe في Kubernetes لحاوية تتأخر في بدء التشغيل؟",
+          "expected": [
+            "b20c88b99cd7c7dc591d5963fa86ecaa376a95d0c9d43e4f95b0796d398ee710"
+          ],
+          "returned": [
+            "9dd026a3659320c7388b18a819bcb08ef155ed0aee8b3c25264e3e3090ccb583",
+            "b20c88b99cd7c7dc591d5963fa86ecaa376a95d0c9d43e4f95b0796d398ee710",
+            "d363eb85849b1e387351baf1368bf8f1d73375e9feac194bbca664bd666410b8",
+            "eb00a23c4cb2e6c5b2e7e51fba278e2e885302ff1381cadb515a07d49c70cb2a",
+            "8a61bffe0cc0f1440fe160cecc5863bb8b7a66b4a1be4a7107f56d27d66bfb8e",
+            "b6b7eb8efcac522afa6be8845bd88536908cfb1735d2e3c06e369d7ccab9d1dc",
+            "bee098b457baf6d11b5986310c0c270c75489661a2b749028b4106c231038e5f",
+            "c05f861c78cea6be174e4b9e65f12323c8a867e7b572a76de155e2e50ce9d10b",
+            "dc6d533a523f75ac32c1457a4671b68384523d86f17b8198bb02e6d0499e6828",
+            "7704eff7a86ad2c6d76af734f47708e698bf78f310772167465f11d74a7e3e60"
+          ]
+        },
+        {
+          "query": "Can the local Android offline-first store lag behind the network and vice versa?",
+          "expected": [
+            "13ce6762837219669e606d241a40903f81d0811592f7995801407bbde58560ef"
+          ],
+          "returned": [
+            "13ce6762837219669e606d241a40903f81d0811592f7995801407bbde58560ef",
+            "c7e56a8bf10b3b3ed9ea77043f5e68b076b4997da4cff6c8c4ce89e1e35f6b0a",
+            "11f43a019b065c250c5e054002915f81335aa9d46e61f9e44b92bbee938cae95",
+            "396e5a6dd60853f513f0c6c187afe1f479f5a07098871656e2528c3216ad321c",
+            "26928cd12e8edb42772fe3e1a06c372a69aa40e37e9fc4d9201a57a36887c214",
+            "0e87a33eadb2940980d7bfaa72db305e454de0a8e26f2bd0135cad8bff06f964",
+            "4da8bafd6882a57c2015130ac8b04aa769af92c7b44f75d7d34931b7cb6bf01d",
+            "2eb750fbeb22dae9ad2fc619237c5ae9c69d0649ccebe3f48ce0bfafa0de3eea",
+            "f8a05df5cf7d78b7995ebd0c42a0699ec2e8321690b47c7a3aa261697dc40f88"
+          ]
+        },
+        {
+          "query": "لماذا قد تتأخر البيانات المحلية عن الشبكة أو العكس في تطبيق Android offline-first؟",
+          "expected": [
+            "13ce6762837219669e606d241a40903f81d0811592f7995801407bbde58560ef"
+          ],
+          "returned": [
+            "13ce6762837219669e606d241a40903f81d0811592f7995801407bbde58560ef",
+            "c7e56a8bf10b3b3ed9ea77043f5e68b076b4997da4cff6c8c4ce89e1e35f6b0a",
+            "11f43a019b065c250c5e054002915f81335aa9d46e61f9e44b92bbee938cae95",
+            "396e5a6dd60853f513f0c6c187afe1f479f5a07098871656e2528c3216ad321c",
+            "c8ab9bbdccebe6c10292d84085bb7cbdcd27f8c2f10deed66acc186e515fb824",
+            "0e87a33eadb2940980d7bfaa72db305e454de0a8e26f2bd0135cad8bff06f964",
+            "6328cec81aad4ae23e0c46e07dc5b318ae64afe858b9a48ff84adfca7d0d7cef",
+            "5f6ce6a2a9a64f003e2f67848e5bed32ef58459643e643a10eb14bbf747b14a5",
+            "516c311b567cf101ef061a70d2ceed6aaccc80aa0231bde9364ca8a91dcc8132",
+            "08f048687c8db305b9a3edb8f0902400407646268d8fa54d2ce731d50d0955eb"
+          ]
+        },
+        {
+          "query": "ما هي عاصمة أستراليا وكم عدد سكانها؟",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "What is the boiling point of water at standard sea level pressure?",
+          "expected": [],
+          "returned": [
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c",
+            "17e940db6aa1db0ea7372fc26e5236a4279fc35caf3a43af451b44d0549712da",
+            "e7540ae295acf6b5fffa4c1280336fcb88c9a1d871598ddd3c379288f843cc50",
+            "3b1250f3e6711cdba5f5ad41117a3f32d8c1721480d52c33660c11c053b3a10c",
+            "e7c6f2568627bc654ae9086d3dd2342664771d267163018c01b4f056e051d76b",
+            "4f4855a7230596cf3ae8bf5da35144003b3e02a64f1b859dc50b6d00c9b64913",
+            "9f6bee9fa67f4ee2c673da56078eb84a6d3b6373f6403cab87944819f0f885df",
+            "6eb891fd509f174bcfb9eaf2c368d86937d2f42809914addee2dc5c0a178c734"
+          ]
+        },
+        {
+          "query": "من هو مؤلف رواية البؤساء وفي أي عام نُشرت؟",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "Which planet in our solar system has the largest number of confirmed moons?",
+          "expected": [],
+          "returned": [
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c",
+            "b5bcbaff33cf5f8095cdffaae0bd86051f8e0c89b2dd377230e824bfd13b1ea8",
+            "c111f5325298aa3a49664dd6bc18d3dd531e245ce75c728d3425501a3e06e3d1",
+            "e7540ae295acf6b5fffa4c1280336fcb88c9a1d871598ddd3c379288f843cc50",
+            "fc038cf4483c0e86de74f56a50f6c5b32e52a50a82433ca74dd2bd0a6d5af322",
+            "516c311b567cf101ef061a70d2ceed6aaccc80aa0231bde9364ca8a91dcc8132",
+            "9f6bee9fa67f4ee2c673da56078eb84a6d3b6373f6403cab87944819f0f885df"
+          ]
+        },
+        {
+          "query": "كيف تتم عملية البناء الضوئي في أوراق النباتات الخضراء؟",
+          "expected": [],
+          "returned": [
+            "4a7ffa844c6a612a39a2ad292bbe28f0367a8aecf28beedb3e2f477d73798208",
+            "6ced0df848a06e48ecdff4ae3913f52add1edb5b6423d0b0a9cea43ba8eeb3ea",
+            "28911c254d995fa51b2ec6392297583c6d4646a8d1c37762853f40798985d30d",
+            "2efb86eaaf159e9fa91f7a801f1ec7b0706593129fe9211898f1401119e07fc6",
+            "450ff7c235ac80051414953bc44ef0d70c13dc46535297e071b7a5d852d28f39",
+            "d6b46a95c13bbec32bc1620dae5b86dd72ee44fe786c7f806e8c1e919affbd38",
+            "e020c135b61481357237efeb0d4505d0f4de3e4cec0a307c82fba47cb3737dea",
+            "c126487c92a6a599306743f0a5d9ed12231a2508c9c1c766b48bd4097c6e79a5"
+          ]
+        },
+        {
+          "query": "Who won the FIFA World Cup tournament in 1998?",
+          "expected": [],
+          "returned": [
+            "11f43a019b065c250c5e054002915f81335aa9d46e61f9e44b92bbee938cae95"
+          ]
+        },
+        {
+          "query": "ما هي مكونات وصفة الكنافة النابلسية التقليدية؟",
+          "expected": [],
+          "returned": [
+            "934631cdeb747afb653bfd76e56eae83321ffc92bd4c51dd26073a90619bc16a",
+            "415c55cb487556fabb1167d6fdcdeecd28152971ebcfd979523e89985690fc28",
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c",
+            "b533600465d3cb946451fc4b59bbeb0ddcc08f1e04dac477b02c718a356289db",
+            "5ceb1f1f556d052de4c22b5bb5342ba29d6a8cd2486b14245dfb51a11df46547",
+            "4f4855a7230596cf3ae8bf5da35144003b3e02a64f1b859dc50b6d00c9b64913",
+            "e7540ae295acf6b5fffa4c1280336fcb88c9a1d871598ddd3c379288f843cc50",
+            "8dd745a4da220daa537a23941e7d1560de75e8bcb91a7a2bb0f8f279d60c2481"
+          ]
+        },
+        {
+          "query": "What is the chemical symbol and atomic number of gold on the periodic table?",
+          "expected": [],
+          "returned": [
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c",
+            "17e940db6aa1db0ea7372fc26e5236a4279fc35caf3a43af451b44d0549712da",
+            "7dcbc574f7419db282c678ee95a870302069d49788e4cf2b383849189411bb1f",
+            "e7540ae295acf6b5fffa4c1280336fcb88c9a1d871598ddd3c379288f843cc50",
+            "177b28a47ff09e765fcd54a46886b6a30c731b4d10a7422de8733eb60da01c65",
+            "b5bcbaff33cf5f8095cdffaae0bd86051f8e0c89b2dd377230e824bfd13b1ea8",
+            "c111f5325298aa3a49664dd6bc18d3dd531e245ce75c728d3425501a3e06e3d1",
+            "8697bf46bd746856acb277883efeec9dbcb1b3cffcb0c7384626c9a5e0823753"
+          ]
+        },
+        {
+          "query": "ما هو أطول نهر في قارة أمريكا الجنوبية؟",
+          "expected": [],
+          "returned": [
+            "fd077334d098f5b6d45d88f415991dd7324b024b78ed9d7db8ab4006b8afddbd",
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c",
+            "807189282ad4046550534af689b1c1f641a7bd7f3f50f337c2264e88366017c8",
+            "e7540ae295acf6b5fffa4c1280336fcb88c9a1d871598ddd3c379288f843cc50",
+            "f5d45bdfcbf0105f97f68ad2bb0e46b78db64406fdaa0a4c2d91747b39a8fa83",
+            "b5bcbaff33cf5f8095cdffaae0bd86051f8e0c89b2dd377230e824bfd13b1ea8",
+            "2eb750fbeb22dae9ad2fc619237c5ae9c69d0649ccebe3f48ce0bfafa0de3eea",
+            "17e940db6aa1db0ea7372fc26e5236a4279fc35caf3a43af451b44d0549712da"
+          ]
+        },
+        {
+          "query": "In what year did the Roman Empire fall in Western Europe?",
+          "expected": [],
+          "returned": [
+            "8e9a524ff63b7fee82edfbb4d32c0c0fc8c997603fb66a5404c1b0181637f3d7",
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c",
+            "17e940db6aa1db0ea7372fc26e5236a4279fc35caf3a43af451b44d0549712da",
+            "396e5a6dd60853f513f0c6c187afe1f479f5a07098871656e2528c3216ad321c",
+            "7dcbc574f7419db282c678ee95a870302069d49788e4cf2b383849189411bb1f",
+            "ff63e5c4a7eb6c413665f8d20a3eebb7f168a953aab88478fa73c919519870fc",
+            "177b28a47ff09e765fcd54a46886b6a30c731b4d10a7422de8733eb60da01c65",
+            "6328cec81aad4ae23e0c46e07dc5b318ae64afe858b9a48ff84adfca7d0d7cef"
+          ]
+        },
+        {
+          "query": "كم عدد العظام في جسم الإنسان البالغ؟",
+          "expected": [],
+          "returned": [
+            "ab72e6f07fce686e99ba40bbb672335ef27da4aa29ea12536bdd8fc09b8467c3",
+            "b7d082bce4f0392e1d614e8339d4d16ed1fb992dc05b2c32348c36c76f18fea4",
+            "fc038cf4483c0e86de74f56a50f6c5b32e52a50a82433ca74dd2bd0a6d5af322"
+          ]
+        },
+        {
+          "query": "How do you bake a classic French sourdough baguette at home?",
+          "expected": [],
+          "returned": [
+            "415c55cb487556fabb1167d6fdcdeecd28152971ebcfd979523e89985690fc28",
+            "6859bd39d612849a4b90f8f044cc18251f95a36088f942adfa8520edc97759b0",
+            "8dfdeceaf04048aeb06a436353a2e5d64397bc299e8f6d3d6f84fd8499448274",
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c",
+            "807189282ad4046550534af689b1c1f641a7bd7f3f50f337c2264e88366017c8",
+            "63f1b95a3e170c6341758e81185778972f125f4d90df338bc3ba87333a1e3223",
+            "e7540ae295acf6b5fffa4c1280336fcb88c9a1d871598ddd3c379288f843cc50",
+            "20034bfedebec0111f4ad76de4d8a6f2d447b8740268d995e0c3c0e6a366a15d"
+          ]
+        },
+        {
+          "query": "ما اسم أعلى قمة جبلية في قارة أفريقيا؟",
+          "expected": [],
+          "returned": [
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c",
+            "e7c6f2568627bc654ae9086d3dd2342664771d267163018c01b4f056e051d76b",
+            "807189282ad4046550534af689b1c1f641a7bd7f3f50f337c2264e88366017c8",
+            "9f6bee9fa67f4ee2c673da56078eb84a6d3b6373f6403cab87944819f0f885df",
+            "e7540ae295acf6b5fffa4c1280336fcb88c9a1d871598ddd3c379288f843cc50",
+            "8499cc2909071181b6469e8250727168dafb6d09edfab0a2d4154afe608e61f8",
+            "fd077334d098f5b6d45d88f415991dd7324b024b78ed9d7db8ab4006b8afddbd"
+          ]
+        },
+        {
+          "query": "What is the speed of sound in dry air at 20 degrees Celsius?",
+          "expected": [],
+          "returned": [
+            "4589d99e843b5454fc0cb232ce6025ad27d54b21473c4a6ef4af99f912c993d4",
+            "dcd0f7d8bf7573cd9032628fe1152fef321761259b9547198cb3c8bdeee37607",
+            "fd077334d098f5b6d45d88f415991dd7324b024b78ed9d7db8ab4006b8afddbd",
+            "17e940db6aa1db0ea7372fc26e5236a4279fc35caf3a43af451b44d0549712da",
+            "0248497f8de3939458a061970acbcac0deb1a19b60014e7240895460bd501230",
+            "f5d45bdfcbf0105f97f68ad2bb0e46b78db64406fdaa0a4c2d91747b39a8fa83",
+            "e745922ebdbfb152fb8933b29ad1ef221902be7d49e06a640ee39a497b6daf91",
+            "807189282ad4046550534af689b1c1f641a7bd7f3f50f337c2264e88366017c8",
+            "7dcbc574f7419db282c678ee95a870302069d49788e4cf2b383849189411bb1f"
+          ]
+        },
+        {
+          "query": "من رسم لوحة الموناليزا وأين تُعرض حالياً؟",
+          "expected": [],
+          "returned": [
+            "8fe8391159d45292a5e53c1e51e2717f7d5a6e4e40a33083de2c045453a204c5",
+            "9a06ab23bf4a3a3daceb6d4809898756c740eb3c82a0ebce03e0afee7f6b0890",
+            "4a7ffa844c6a612a39a2ad292bbe28f0367a8aecf28beedb3e2f477d73798208",
+            "c111f5325298aa3a49664dd6bc18d3dd531e245ce75c728d3425501a3e06e3d1",
+            "2eb750fbeb22dae9ad2fc619237c5ae9c69d0649ccebe3f48ce0bfafa0de3eea",
+            "382ef127e9675117a771f6a95ed6202355b248e412fed8bc6bb2f226ba7674ca",
+            "807189282ad4046550534af689b1c1f641a7bd7f3f50f337c2264e88366017c8",
+            "5ceb1f1f556d052de4c22b5bb5342ba29d6a8cd2486b14245dfb51a11df46547"
+          ]
+        },
+        {
+          "query": "Which mammal is capable of true sustained flight?",
+          "expected": [],
+          "returned": [
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c",
+            "807189282ad4046550534af689b1c1f641a7bd7f3f50f337c2264e88366017c8",
+            "5ceb1f1f556d052de4c22b5bb5342ba29d6a8cd2486b14245dfb51a11df46547",
+            "e7540ae295acf6b5fffa4c1280336fcb88c9a1d871598ddd3c379288f843cc50",
+            "b5bcbaff33cf5f8095cdffaae0bd86051f8e0c89b2dd377230e824bfd13b1ea8",
+            "02e519b58a13fce2d41244b49fa2ce057cea3a77e8fdd3b0b983887eb1d1ae61",
+            "fd077334d098f5b6d45d88f415991dd7324b024b78ed9d7db8ab4006b8afddbd",
+            "17e940db6aa1db0ea7372fc26e5236a4279fc35caf3a43af451b44d0549712da"
+          ]
+        },
+        {
+          "query": "كم عدد أيام السنة الكبيسة في التقويم الميلادي؟",
+          "expected": [],
+          "returned": [
+            "21853caf697e7ad1143b7ffb533375cabd67a8d907e41fa6852dd41e37760d4d",
+            "934631cdeb747afb653bfd76e56eae83321ffc92bd4c51dd26073a90619bc16a",
+            "9333146ec1534c00dec6c355797b2241f42ba89d3c698ffe58fb075715ba70e3",
+            "b51bcd272608ca19c61e7f49b988fb95422d31e861d19eaa9bb6541196e37880",
+            "f5d45bdfcbf0105f97f68ad2bb0e46b78db64406fdaa0a4c2d91747b39a8fa83",
+            "387a5e10ce22e9a7db25588794339feade958ad1acdc3f8864602f08b2431afe",
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c",
+            "b5bcbaff33cf5f8095cdffaae0bd86051f8e0c89b2dd377230e824bfd13b1ea8",
+            "fc038cf4483c0e86de74f56a50f6c5b32e52a50a82433ca74dd2bd0a6d5af322",
+            "7dcbc574f7419db282c678ee95a870302069d49788e4cf2b383849189411bb1f"
+          ]
+        },
+        {
+          "query": "What are the main spices used in authentic Moroccan tagine?",
+          "expected": [],
+          "returned": [
+            "807189282ad4046550534af689b1c1f641a7bd7f3f50f337c2264e88366017c8",
+            "e7540ae295acf6b5fffa4c1280336fcb88c9a1d871598ddd3c379288f843cc50",
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c",
+            "5ceb1f1f556d052de4c22b5bb5342ba29d6a8cd2486b14245dfb51a11df46547",
+            "8dfdeceaf04048aeb06a436353a2e5d64397bc299e8f6d3d6f84fd8499448274",
+            "8dd745a4da220daa537a23941e7d1560de75e8bcb91a7a2bb0f8f279d60c2481",
+            "b5bcbaff33cf5f8095cdffaae0bd86051f8e0c89b2dd377230e824bfd13b1ea8",
+            "415c55cb487556fabb1167d6fdcdeecd28152971ebcfd979523e89985690fc28"
+          ]
+        },
+        {
+          "query": "ما هي العملة الرسمية لدولة اليابان؟",
+          "expected": [],
+          "returned": [
+            "0f09f9b7bd0a39daf6200b9ceb0cd89982fa78553261c553d0bb35926183db7b",
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c"
+          ]
+        },
+        {
+          "query": "Who discovered penicillin in 1928?",
+          "expected": [],
+          "returned": [
+            "cf0b7c0a4fbb6b6d2d4c7b36503eb579a2625b376314b345db226fdba82c00d8",
+            "e37f6c227834ad7a00e706357a0a737083185e485c1893aaf60c00ce8ca24003",
+            "c7e84aea37c41a0c001d9d00b207cf5602f88ba1886e5f86b7f5ddfe5b26102c",
+            "6591e22511869f229634118bf94f9ee8f4eab9efd1a2f9b9cbeabbadab656a03",
+            "7dc741f76e18ba6c2fa0ec2e411640fa37cd9fbcfcdcf409621574d9dd0b726a",
+            "415c55cb487556fabb1167d6fdcdeecd28152971ebcfd979523e89985690fc28",
+            "5d5c4b453236c71042282755ff476d478033ded6e440a9cc610a76d59e8fc4fd",
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c",
+            "387a5e10ce22e9a7db25588794339feade958ad1acdc3f8864602f08b2431afe",
+            "b533600465d3cb946451fc4b59bbeb0ddcc08f1e04dac477b02c718a356289db"
+          ]
+        },
+        {
+          "query": "كم عدد لاعبي فريق كرة السلة داخل الملعب؟",
+          "expected": [],
+          "returned": [
+            "e020c135b61481357237efeb0d4505d0f4de3e4cec0a307c82fba47cb3737dea",
+            "fd28b04011f8aa56d1f30f030fe6882fb3d371ccec48656772c21c3b7fd49798",
+            "8b0175a5313c7f02494fc6744275ee0c79286cd868a61132a686d0f48ce22644",
+            "c62ae76d1cfe982986db9dcd45ede101231c6b91d324f12b4e5ce47a10a54ca6",
+            "4a7ffa844c6a612a39a2ad292bbe28f0367a8aecf28beedb3e2f477d73798208",
+            "b7d082bce4f0392e1d614e8339d4d16ed1fb992dc05b2c32348c36c76f18fea4",
+            "fc038cf4483c0e86de74f56a50f6c5b32e52a50a82433ca74dd2bd0a6d5af322",
+            "ed13af16e023662fc8663bf2376f02496fff9e79c4b891e35e53edb0f48b8edf",
+            "e25ae9df87ba1f5a111ef8591c1ab0ef8982dfe9beb8ea419344c0d4f6f21f93",
+            "3d40bcbc80d83173f2fde22da7addb5031fc44695ab93fc4ae032074ff3fe222"
+          ]
+        },
+        {
+          "query": "What is the distance between the Earth and the Moon in kilometers?",
+          "expected": [],
+          "returned": [
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c",
+            "e7540ae295acf6b5fffa4c1280336fcb88c9a1d871598ddd3c379288f843cc50",
+            "2eb750fbeb22dae9ad2fc619237c5ae9c69d0649ccebe3f48ce0bfafa0de3eea",
+            "3b1250f3e6711cdba5f5ad41117a3f32d8c1721480d52c33660c11c053b3a10c",
+            "807189282ad4046550534af689b1c1f641a7bd7f3f50f337c2264e88366017c8",
+            "9333146ec1534c00dec6c355797b2241f42ba89d3c698ffe58fb075715ba70e3",
+            "7dcbc574f7419db282c678ee95a870302069d49788e4cf2b383849189411bb1f",
+            "17e940db6aa1db0ea7372fc26e5236a4279fc35caf3a43af451b44d0549712da"
+          ]
+        },
+        {
+          "query": "متى تأسست جامعة القرويين في مدينة فاس؟",
+          "expected": [],
+          "returned": [
+            "9dd026a3659320c7388b18a819bcb08ef155ed0aee8b3c25264e3e3090ccb583"
+          ]
+        },
+        {
+          "query": "Which ocean is the deepest point known as the Mariana Trench located in?",
+          "expected": [],
+          "returned": [
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c",
+            "e7540ae295acf6b5fffa4c1280336fcb88c9a1d871598ddd3c379288f843cc50",
+            "b533600465d3cb946451fc4b59bbeb0ddcc08f1e04dac477b02c718a356289db",
+            "37ed82050181f06a3e7bf4cce82b6976daacc1eb28ed98a0ea851a61515413ab",
+            "807189282ad4046550534af689b1c1f641a7bd7f3f50f337c2264e88366017c8",
+            "dec35882e99ca10e6749eee837d94d216b8de9cafb93a537baac046d5cf0b3c6",
+            "6eb891fd509f174bcfb9eaf2c368d86937d2f42809914addee2dc5c0a178c734",
+            "17e940db6aa1db0ea7372fc26e5236a4279fc35caf3a43af451b44d0549712da"
+          ]
+        },
+        {
+          "query": "ما فوائد شرب الشاي الأخضر يومياً؟",
+          "expected": [],
+          "returned": [
+            "516c311b567cf101ef061a70d2ceed6aaccc80aa0231bde9364ca8a91dcc8132",
+            "2efb86eaaf159e9fa91f7a801f1ec7b0706593129fe9211898f1401119e07fc6",
+            "dec35882e99ca10e6749eee837d94d216b8de9cafb93a537baac046d5cf0b3c6",
+            "c7e56a8bf10b3b3ed9ea77043f5e68b076b4997da4cff6c8c4ce89e1e35f6b0a",
+            "4a7ffa844c6a612a39a2ad292bbe28f0367a8aecf28beedb3e2f477d73798208"
+          ]
+        },
+        {
+          "query": "Who composed Symphony No. 9 in D minor?",
+          "expected": [],
+          "returned": [
+            "4589d99e843b5454fc0cb232ce6025ad27d54b21473c4a6ef4af99f912c993d4",
+            "dcd0f7d8bf7573cd9032628fe1152fef321761259b9547198cb3c8bdeee37607",
+            "15e12c5711b4522af4abf613fa5117bddad75df45e15b90c937782ae299d5170",
+            "17e940db6aa1db0ea7372fc26e5236a4279fc35caf3a43af451b44d0549712da",
+            "7dcbc574f7419db282c678ee95a870302069d49788e4cf2b383849189411bb1f",
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c",
+            "807189282ad4046550534af689b1c1f641a7bd7f3f50f337c2264e88366017c8"
+          ]
+        },
+        {
+          "query": "كم درجة حرارة تجمد الماء المالح مقارنة بالماء العذب؟",
+          "expected": [],
+          "returned": [
+            "2df9fc2011e6f15593bf4ea10106f486ecadd856eeecdffee31fc42ccad1535b",
+            "9c4de97d48d2915a55ea409d26e8b712a876b50fb7b07285e58c20de0894310c",
+            "5ceb1f1f556d052de4c22b5bb5342ba29d6a8cd2486b14245dfb51a11df46547",
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c",
+            "95eb1f3c4b36ea19c96782775c3bb3791205207ae8bff87fd0993f3920a9f1cf",
+            "6eb891fd509f174bcfb9eaf2c368d86937d2f42809914addee2dc5c0a178c734"
+          ]
+        },
+        {
+          "query": "What is the largest desert in Asia?",
+          "expected": [],
+          "returned": [
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c",
+            "807189282ad4046550534af689b1c1f641a7bd7f3f50f337c2264e88366017c8",
+            "b5bcbaff33cf5f8095cdffaae0bd86051f8e0c89b2dd377230e824bfd13b1ea8",
+            "e7540ae295acf6b5fffa4c1280336fcb88c9a1d871598ddd3c379288f843cc50",
+            "fd077334d098f5b6d45d88f415991dd7324b024b78ed9d7db8ab4006b8afddbd",
+            "8dd745a4da220daa537a23941e7d1560de75e8bcb91a7a2bb0f8f279d60c2481",
+            "9f6bee9fa67f4ee2c673da56078eb84a6d3b6373f6403cab87944819f0f885df",
+            "17e940db6aa1db0ea7372fc26e5236a4279fc35caf3a43af451b44d0549712da"
+          ]
+        },
+        {
+          "query": "ما اسم اللغة الرسمية في البرازيل؟",
+          "expected": [],
+          "returned": [
+            "807189282ad4046550534af689b1c1f641a7bd7f3f50f337c2264e88366017c8",
+            "8dd745a4da220daa537a23941e7d1560de75e8bcb91a7a2bb0f8f279d60c2481",
+            "ea8840f4e85a299f75655ea8d08f8b94866b83f6c61eedaf4f8f6b728872d3e7",
+            "8dfdeceaf04048aeb06a436353a2e5d64397bc299e8f6d3d6f84fd8499448274",
+            "d12b926c7821cd6b85490726f0fbdaa1dc0a72a85039e92b99db39d46d2f23a2",
+            "b5bcbaff33cf5f8095cdffaae0bd86051f8e0c89b2dd377230e824bfd13b1ea8",
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c",
+            "e7540ae295acf6b5fffa4c1280336fcb88c9a1d871598ddd3c379288f843cc50"
+          ]
+        },
+        {
+          "query": "How many strings does a standard concert violin have?",
+          "expected": [],
+          "returned": [
+            "fd077334d098f5b6d45d88f415991dd7324b024b78ed9d7db8ab4006b8afddbd",
+            "f5d45bdfcbf0105f97f68ad2bb0e46b78db64406fdaa0a4c2d91747b39a8fa83",
+            "807189282ad4046550534af689b1c1f641a7bd7f3f50f337c2264e88366017c8",
+            "90ee4cc42dd436da0af8392e49b7138a5d62e0f370f2319c883d64923e38a460",
+            "17e940db6aa1db0ea7372fc26e5236a4279fc35caf3a43af451b44d0549712da",
+            "0248497f8de3939458a061970acbcac0deb1a19b60014e7240895460bd501230",
+            "4589d99e843b5454fc0cb232ce6025ad27d54b21473c4a6ef4af99f912c993d4",
+            "dcd0f7d8bf7573cd9032628fe1152fef321761259b9547198cb3c8bdeee37607"
+          ]
+        },
+        {
+          "query": "من هو مخترع المصباح الكهربائي التجاري؟",
+          "expected": [],
+          "returned": [
+            "b533600465d3cb946451fc4b59bbeb0ddcc08f1e04dac477b02c718a356289db",
+            "6eb891fd509f174bcfb9eaf2c368d86937d2f42809914addee2dc5c0a178c734",
+            "41c2b29f6a7a66f70bc12f377b176232b7917a56a1c5a5d5490cab7a297a8686",
+            "ff63e5c4a7eb6c413665f8d20a3eebb7f168a953aab88478fa73c919519870fc",
+            "6ced0df848a06e48ecdff4ae3913f52add1edb5b6423d0b0a9cea43ba8eeb3ea",
+            "3d40bcbc80d83173f2fde22da7addb5031fc44695ab93fc4ae032074ff3fe222",
+            "1c466374033a5af2dc64f6557594b1104efa1a26e072e1008704869252f149f1",
+            "73002fce94154a92505f958bc301fe5d92b1de69a1cc1ce5269641270364a901",
+            "143fe6812d8ecee745980a7f32389747a55a63ab1fa2ba9df603fc9ded67672d"
+          ]
+        },
+        {
+          "query": "What vitamin is primarily produced in human skin from sunlight exposure?",
+          "expected": [],
+          "returned": [
+            "2efb86eaaf159e9fa91f7a801f1ec7b0706593129fe9211898f1401119e07fc6",
+            "96ab37fcca6454c72110159bb6115bb937262d78c039d95286f5e2abe0b0d8d6",
+            "516c311b567cf101ef061a70d2ceed6aaccc80aa0231bde9364ca8a91dcc8132",
+            "8fe8391159d45292a5e53c1e51e2717f7d5a6e4e40a33083de2c045453a204c5",
+            "d6b46a95c13bbec32bc1620dae5b86dd72ee44fe786c7f806e8c1e919affbd38",
+            "415c55cb487556fabb1167d6fdcdeecd28152971ebcfd979523e89985690fc28",
+            "2eb750fbeb22dae9ad2fc619237c5ae9c69d0649ccebe3f48ce0bfafa0de3eea",
+            "64ed8d829ad95474897d362620f498dfbc81b98d6465e66dfc91e80398476153",
+            "807189282ad4046550534af689b1c1f641a7bd7f3f50f337c2264e88366017c8"
+          ]
+        },
+        {
+          "query": "كم يبلغ عدد أحرف الأبجدية العربية؟",
+          "expected": [],
+          "returned": [
+            "8dfdeceaf04048aeb06a436353a2e5d64397bc299e8f6d3d6f84fd8499448274",
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c",
+            "807189282ad4046550534af689b1c1f641a7bd7f3f50f337c2264e88366017c8",
+            "5521a5a80edc90b76b5ec622d31710e224a20198fb9d4bb07e748b2a23d5772b",
+            "fd077334d098f5b6d45d88f415991dd7324b024b78ed9d7db8ab4006b8afddbd",
+            "fc038cf4483c0e86de74f56a50f6c5b32e52a50a82433ca74dd2bd0a6d5af322",
+            "9c4de97d48d2915a55ea409d26e8b712a876b50fb7b07285e58c20de0894310c",
+            "b5bcbaff33cf5f8095cdffaae0bd86051f8e0c89b2dd377230e824bfd13b1ea8",
+            "90ee4cc42dd436da0af8392e49b7138a5d62e0f370f2319c883d64923e38a460"
+          ]
+        },
+        {
+          "query": "Which country invented the game of chess?",
+          "expected": [],
+          "returned": [
+            "e7540ae295acf6b5fffa4c1280336fcb88c9a1d871598ddd3c379288f843cc50",
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c",
+            "b5bcbaff33cf5f8095cdffaae0bd86051f8e0c89b2dd377230e824bfd13b1ea8",
+            "3b1250f3e6711cdba5f5ad41117a3f32d8c1721480d52c33660c11c053b3a10c",
+            "807189282ad4046550534af689b1c1f641a7bd7f3f50f337c2264e88366017c8",
+            "ff63e5c4a7eb6c413665f8d20a3eebb7f168a953aab88478fa73c919519870fc",
+            "8dd745a4da220daa537a23941e7d1560de75e8bcb91a7a2bb0f8f279d60c2481",
+            "11f43a019b065c250c5e054002915f81335aa9d46e61f9e44b92bbee938cae95",
+            "02e519b58a13fce2d41244b49fa2ce057cea3a77e8fdd3b0b983887eb1d1ae61",
+            "df54dbc0c8bf2c0fbf3a6dcabbf8e1190d9b7812c9e42f21055a9cb5a7008b50"
+          ]
+        },
+        {
+          "query": "ما هو الكوكب الأقرب إلى الشمس في المجموعة الشمسية؟",
+          "expected": [],
+          "returned": [
+            "7e9aa7d4c3212609996be3310e18fdbed0c64eab5e76369d4476ac010165a26c",
+            "bee098b457baf6d11b5986310c0c270c75489661a2b749028b4106c231038e5f",
+            "e7540ae295acf6b5fffa4c1280336fcb88c9a1d871598ddd3c379288f843cc50",
+            "e020c135b61481357237efeb0d4505d0f4de3e4cec0a307c82fba47cb3737dea",
+            "dec35882e99ca10e6749eee837d94d216b8de9cafb93a537baac046d5cf0b3c6",
+            "e24387f6a1135440c27b3f75ce5dfef6e2c7cf771f1e1a187a00a10b09c0bdf1",
+            "6859bd39d612849a4b90f8f044cc18251f95a36088f942adfa8520edc97759b0",
+            "516c311b567cf101ef061a70d2ceed6aaccc80aa0231bde9364ca8a91dcc8132",
+            "9dd026a3659320c7388b18a819bcb08ef155ed0aee8b3c25264e3e3090ccb583",
+            "ff63e5c4a7eb6c413665f8d20a3eebb7f168a953aab88478fa73c919519870fc"
+          ]
+        }
+      ]
+    },
+    {
+      "stats": {
+        "threshold": 0.5,
+        "answered": 10,
+        "correct_top1": 8,
+        "recall_hits": 10,
+        "leaks": 0
+      },
+      "rows": [
+        {
+          "query": "What per-client retry ratio does Google SRE use for overload?",
+          "expected": [
+            "155a04dec998af7f5feb5dfadad57b82f1c87ec623dfccc732703e7fb9b911b0"
+          ],
+          "returned": [
+            "155a04dec998af7f5feb5dfadad57b82f1c87ec623dfccc732703e7fb9b911b0",
+            "d363eb85849b1e387351baf1368bf8f1d73375e9feac194bbca664bd666410b8",
+            "39c018f6d6fe8d3b07cdefe278a6d1eed2680386c0626808423300daf9c023ae",
+            "24738bb6171715392d5f43db7a8dfe261a05ea53144844e8387487a2d6547d4e",
+            "8b0175a5313c7f02494fc6744275ee0c79286cd868a61132a686d0f48ce22644",
+            "177b28a47ff09e765fcd54a46886b6a30c731b4d10a7422de8733eb60da01c65",
+            "c62ae76d1cfe982986db9dcd45ede101231c6b91d324f12b4e5ce47a10a54ca6",
+            "7dcbc574f7419db282c678ee95a870302069d49788e4cf2b383849189411bb1f",
+            "93db7a741b85c0a1d7a9d1f85405db495483274839914cf5001cb20dbde3259f",
+            "6089c3ef2512fbc8d645294288f89aa81a956f42bb3decaf30c94d4e9a06edf4"
+          ]
+        },
+        {
+          "query": "ما نسبة طلبات إعادة المحاولة المسموحة لكل عميل عند الحمل الزائد في Google SRE؟",
+          "expected": [
+            "155a04dec998af7f5feb5dfadad57b82f1c87ec623dfccc732703e7fb9b911b0"
+          ],
+          "returned": [
+            "155a04dec998af7f5feb5dfadad57b82f1c87ec623dfccc732703e7fb9b911b0",
+            "24738bb6171715392d5f43db7a8dfe261a05ea53144844e8387487a2d6547d4e",
+            "39c018f6d6fe8d3b07cdefe278a6d1eed2680386c0626808423300daf9c023ae",
+            "d363eb85849b1e387351baf1368bf8f1d73375e9feac194bbca664bd666410b8"
+          ]
+        },
+        {
+          "query": "Why did restoring GitHub MySQL backups from remote storage take hours?",
+          "expected": [
+            "08f048687c8db305b9a3edb8f0902400407646268d8fa54d2ce731d50d0955eb"
+          ],
+          "returned": [
+            "08f048687c8db305b9a3edb8f0902400407646268d8fa54d2ce731d50d0955eb",
+            "0989eba3fffcbd377afe3764358532ba1fd634d846e3f3f8822f4033b40b0370",
+            "6328cec81aad4ae23e0c46e07dc5b318ae64afe858b9a48ff84adfca7d0d7cef",
+            "0e87a33eadb2940980d7bfaa72db305e454de0a8e26f2bd0135cad8bff06f964",
+            "8e9a524ff63b7fee82edfbb4d32c0c0fc8c997603fb66a5404c1b0181637f3d7",
+            "d363eb85849b1e387351baf1368bf8f1d73375e9feac194bbca664bd666410b8",
+            "5e68225d4491ea24a18c98df528e4e6109e726d0fd6eb0bdda27d7a06f69fd1d",
+            "396e5a6dd60853f513f0c6c187afe1f479f5a07098871656e2528c3216ad321c",
+            "c7e84aea37c41a0c001d9d00b207cf5602f88ba1886e5f86b7f5ddfe5b26102c"
+          ]
+        },
+        {
+          "query": "لماذا استغرقت استعادة نسخ GitHub MySQL الاحتياطية من التخزين البعيد ساعات؟",
+          "expected": [
+            "08f048687c8db305b9a3edb8f0902400407646268d8fa54d2ce731d50d0955eb"
+          ],
+          "returned": [
+            "08f048687c8db305b9a3edb8f0902400407646268d8fa54d2ce731d50d0955eb",
+            "0989eba3fffcbd377afe3764358532ba1fd634d846e3f3f8822f4033b40b0370",
+            "6328cec81aad4ae23e0c46e07dc5b318ae64afe858b9a48ff84adfca7d0d7cef",
+            "0e87a33eadb2940980d7bfaa72db305e454de0a8e26f2bd0135cad8bff06f964"
+          ]
+        },
+        {
+          "query": "How did a gap in the staged rollout affect Cloudflare MCP locations?",
+          "expected": [
+            "c8ab9bbdccebe6c10292d84085bb7cbdcd27f8c2f10deed66acc186e515fb824",
+            "b4e48ac34b12437c69069dd00242ba9d4fd5193403f4ed171ba575bffe48ce1f"
+          ],
+          "returned": [
+            "c8ab9bbdccebe6c10292d84085bb7cbdcd27f8c2f10deed66acc186e515fb824",
+            "b4e48ac34b12437c69069dd00242ba9d4fd5193403f4ed171ba575bffe48ce1f",
+            "6591e22511869f229634118bf94f9ee8f4eab9efd1a2f9b9cbeabbadab656a03",
+            "ceb531f75ebb630674ff2be31bfd1c7c46369abd4ab1b50692f975cc363603f6",
+            "8e9a524ff63b7fee82edfbb4d32c0c0fc8c997603fb66a5404c1b0181637f3d7",
+            "c05f861c78cea6be174e4b9e65f12323c8a867e7b572a76de155e2e50ce9d10b",
+            "0e87a33eadb2940980d7bfaa72db305e454de0a8e26f2bd0135cad8bff06f964",
+            "e37f6c227834ad7a00e706357a0a737083185e485c1893aaf60c00ce8ca24003",
+            "c7e84aea37c41a0c001d9d00b207cf5602f88ba1886e5f86b7f5ddfe5b26102c"
+          ]
+        },
+        {
+          "query": "لماذا لم تكتشف مراحل النشر الأولى مشكلة مراكز Cloudflare MCP؟",
+          "expected": [
+            "c8ab9bbdccebe6c10292d84085bb7cbdcd27f8c2f10deed66acc186e515fb824",
+            "b4e48ac34b12437c69069dd00242ba9d4fd5193403f4ed171ba575bffe48ce1f"
+          ],
+          "returned": [
+            "c8ab9bbdccebe6c10292d84085bb7cbdcd27f8c2f10deed66acc186e515fb824",
+            "b4e48ac34b12437c69069dd00242ba9d4fd5193403f4ed171ba575bffe48ce1f",
+            "6591e22511869f229634118bf94f9ee8f4eab9efd1a2f9b9cbeabbadab656a03"
+          ]
+        },
+        {
+          "query": "How should a Kubernetes startup probe accommodate slow container startup?",
+          "expected": [
+            "b20c88b99cd7c7dc591d5963fa86ecaa376a95d0c9d43e4f95b0796d398ee710"
+          ],
+          "returned": [
+            "9dd026a3659320c7388b18a819bcb08ef155ed0aee8b3c25264e3e3090ccb583",
+            "b20c88b99cd7c7dc591d5963fa86ecaa376a95d0c9d43e4f95b0796d398ee710",
+            "eb00a23c4cb2e6c5b2e7e51fba278e2e885302ff1381cadb515a07d49c70cb2a",
+            "d363eb85849b1e387351baf1368bf8f1d73375e9feac194bbca664bd666410b8",
+            "c05f861c78cea6be174e4b9e65f12323c8a867e7b572a76de155e2e50ce9d10b",
+            "dc6d533a523f75ac32c1457a4671b68384523d86f17b8198bb02e6d0499e6828",
+            "b6b7eb8efcac522afa6be8845bd88536908cfb1735d2e3c06e369d7ccab9d1dc",
+            "e24387f6a1135440c27b3f75ce5dfef6e2c7cf771f1e1a187a00a10b09c0bdf1"
+          ]
+        },
+        {
+          "query": "كيف نضبط startup probe في Kubernetes لحاوية تتأخر في بدء التشغيل؟",
+          "expected": [
+            "b20c88b99cd7c7dc591d5963fa86ecaa376a95d0c9d43e4f95b0796d398ee710"
+          ],
+          "returned": [
+            "9dd026a3659320c7388b18a819bcb08ef155ed0aee8b3c25264e3e3090ccb583",
+            "b20c88b99cd7c7dc591d5963fa86ecaa376a95d0c9d43e4f95b0796d398ee710",
+            "d363eb85849b1e387351baf1368bf8f1d73375e9feac194bbca664bd666410b8",
+            "eb00a23c4cb2e6c5b2e7e51fba278e2e885302ff1381cadb515a07d49c70cb2a",
+            "8a61bffe0cc0f1440fe160cecc5863bb8b7a66b4a1be4a7107f56d27d66bfb8e",
+            "b6b7eb8efcac522afa6be8845bd88536908cfb1735d2e3c06e369d7ccab9d1dc",
+            "bee098b457baf6d11b5986310c0c270c75489661a2b749028b4106c231038e5f",
+            "c05f861c78cea6be174e4b9e65f12323c8a867e7b572a76de155e2e50ce9d10b",
+            "dc6d533a523f75ac32c1457a4671b68384523d86f17b8198bb02e6d0499e6828"
+          ]
+        },
+        {
+          "query": "Can the local Android offline-first store lag behind the network and vice versa?",
+          "expected": [
+            "13ce6762837219669e606d241a40903f81d0811592f7995801407bbde58560ef"
+          ],
+          "returned": [
+            "13ce6762837219669e606d241a40903f81d0811592f7995801407bbde58560ef",
+            "c7e56a8bf10b3b3ed9ea77043f5e68b076b4997da4cff6c8c4ce89e1e35f6b0a",
+            "11f43a019b065c250c5e054002915f81335aa9d46e61f9e44b92bbee938cae95",
+            "396e5a6dd60853f513f0c6c187afe1f479f5a07098871656e2528c3216ad321c"
+          ]
+        },
+        {
+          "query": "لماذا قد تتأخر البيانات المحلية عن الشبكة أو العكس في تطبيق Android offline-first؟",
+          "expected": [
+            "13ce6762837219669e606d241a40903f81d0811592f7995801407bbde58560ef"
+          ],
+          "returned": [
+            "13ce6762837219669e606d241a40903f81d0811592f7995801407bbde58560ef",
+            "c7e56a8bf10b3b3ed9ea77043f5e68b076b4997da4cff6c8c4ce89e1e35f6b0a"
+          ]
+        },
+        {
+          "query": "ما هي عاصمة أستراليا وكم عدد سكانها؟",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "What is the boiling point of water at standard sea level pressure?",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "من هو مؤلف رواية البؤساء وفي أي عام نُشرت؟",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "Which planet in our solar system has the largest number of confirmed moons?",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "كيف تتم عملية البناء الضوئي في أوراق النباتات الخضراء؟",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "Who won the FIFA World Cup tournament in 1998?",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "ما هي مكونات وصفة الكنافة النابلسية التقليدية؟",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "What is the chemical symbol and atomic number of gold on the periodic table?",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "ما هو أطول نهر في قارة أمريكا الجنوبية؟",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "In what year did the Roman Empire fall in Western Europe?",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "كم عدد العظام في جسم الإنسان البالغ؟",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "How do you bake a classic French sourdough baguette at home?",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "ما اسم أعلى قمة جبلية في قارة أفريقيا؟",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "What is the speed of sound in dry air at 20 degrees Celsius?",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "من رسم لوحة الموناليزا وأين تُعرض حالياً؟",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "Which mammal is capable of true sustained flight?",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "كم عدد أيام السنة الكبيسة في التقويم الميلادي؟",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "What are the main spices used in authentic Moroccan tagine?",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "ما هي العملة الرسمية لدولة اليابان؟",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "Who discovered penicillin in 1928?",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "كم عدد لاعبي فريق كرة السلة داخل الملعب؟",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "What is the distance between the Earth and the Moon in kilometers?",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "متى تأسست جامعة القرويين في مدينة فاس؟",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "Which ocean is the deepest point known as the Mariana Trench located in?",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "ما فوائد شرب الشاي الأخضر يومياً؟",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "Who composed Symphony No. 9 in D minor?",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "كم درجة حرارة تجمد الماء المالح مقارنة بالماء العذب؟",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "What is the largest desert in Asia?",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "ما اسم اللغة الرسمية في البرازيل؟",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "How many strings does a standard concert violin have?",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "من هو مخترع المصباح الكهربائي التجاري؟",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "What vitamin is primarily produced in human skin from sunlight exposure?",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "كم يبلغ عدد أحرف الأبجدية العربية؟",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "Which country invented the game of chess?",
+          "expected": [],
+          "returned": []
+        },
+        {
+          "query": "ما هو الكوكب الأقرب إلى الشمس في المجموعة الشمسية؟",
+          "expected": [],
+          "returned": []
+        }
+      ]
+    }
+  ]
+}

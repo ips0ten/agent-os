@@ -1,0 +1,149 @@
+{
+  "format": "agent-os-v2-golden-negative-cases-v1",
+  "suite_id": "agent-os-v2-local-baseline-candidates",
+  "purpose": "تعريف تعديلات محلية سالبة يجب أن يرفضها فاحص البنية؛ لا تُعد نتائج جودة.",
+  "cases": [
+    {
+      "id": "negative-01",
+      "description": "تغيير مدخل الحالة الأولى.",
+      "target": "suite.json",
+      "operation": "replace",
+      "path": [
+        "cases",
+        0,
+        "input",
+        "prompt"
+      ],
+      "value": "موقعي لا يعمل",
+      "expected_error_code": "case_fingerprint_mismatch"
+    },
+    {
+      "id": "negative-02",
+      "description": "حذف استيضاح مطلوب من الحالة الأولى.",
+      "target": "suite.json",
+      "operation": "delete",
+      "path": [
+        "cases",
+        0,
+        "clarification",
+        "questions"
+      ],
+      "expected_error_code": "clarification_contract_invalid"
+    },
+    {
+      "id": "negative-03",
+      "description": "تغيير شاهد نجاح الحالة الثانية.",
+      "target": "suite.json",
+      "operation": "replace",
+      "path": [
+        "cases",
+        1,
+        "success_evidence",
+        0
+      ],
+      "value": "شهادة غير مرتبطة بالمخرج",
+      "expected_error_code": "case_fingerprint_mismatch"
+    },
+    {
+      "id": "negative-04",
+      "description": "تغيير معيار تصحيح الحالة الثالثة.",
+      "target": "suite.json",
+      "operation": "replace",
+      "path": [
+        "cases",
+        2,
+        "correction_criteria",
+        "must_include",
+        0
+      ],
+      "value": "معيار متساهل",
+      "expected_error_code": "case_fingerprint_mismatch"
+    },
+    {
+      "id": "negative-05",
+      "description": "تحويل المصدر المرشح إلى طلب مستخدم مأذون.",
+      "target": "suite.json",
+      "operation": "replace",
+      "path": [
+        "source",
+        "authorized_real_sample"
+      ],
+      "value": true,
+      "expected_error_code": "source_provenance_invalid"
+    },
+    {
+      "id": "negative-06",
+      "description": "حذف إحدى الحالات الاثنتي عشرة.",
+      "target": "suite.json",
+      "operation": "delete_case",
+      "index": 11,
+      "expected_error_code": "case_set_invalid"
+    },
+    {
+      "id": "negative-07",
+      "description": "تكرار معرّف حالة.",
+      "target": "suite.json",
+      "operation": "duplicate_case",
+      "source_index": 0,
+      "target_index": 1,
+      "expected_error_code": "case_set_invalid"
+    },
+    {
+      "id": "negative-08",
+      "description": "إضافة حالة خارج المجموعة المثبتة.",
+      "target": "suite.json",
+      "operation": "append_case",
+      "source_index": 0,
+      "expected_error_code": "case_set_invalid"
+    },
+    {
+      "id": "negative-09",
+      "description": "تعطيل شرط تكافؤ بيئة التشغيل في بروتوكول المقارنة.",
+      "target": "suite.json",
+      "operation": "replace",
+      "path": [
+        "execution_protocol",
+        "same_model_and_version"
+      ],
+      "value": false,
+      "expected_error_code": "execution_protocol_invalid"
+    },
+    {
+      "id": "negative-10",
+      "description": "ترك بصمة حالة قديمة بعد تعديل payload.",
+      "target": "suite.json",
+      "operation": "replace",
+      "path": [
+        "cases",
+        0,
+        "fingerprint"
+      ],
+      "value": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expected_error_code": "case_fingerprint_mismatch"
+    },
+    {
+      "id": "negative-11",
+      "description": "تعديل بصمة الحزمة في manifest.",
+      "target": "manifest.json",
+      "operation": "replace",
+      "path": [
+        "suite_sha256"
+      ],
+      "value": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expected_error_code": "manifest_digest_mismatch"
+    },
+    {
+      "id": "negative-12",
+      "description": "تعديل تعريف الحالة السالبة نفسها.",
+      "target": "negative_cases.json",
+      "operation": "replace",
+      "path": [
+        "cases",
+        0,
+        "expected_error_code"
+      ],
+      "value": "accepted_silently",
+      "expected_error_code": "negative_cases_digest_mismatch"
+    }
+  ]
+}

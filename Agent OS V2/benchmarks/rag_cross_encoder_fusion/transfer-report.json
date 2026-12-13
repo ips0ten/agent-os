@@ -1,0 +1,1394 @@
+{
+  "source_sha256": "0d57de8ce2be359df04097768131958197c5c28de51ac411700dbb829eb1434a",
+  "n": 36,
+  "signals": {
+    "candidate_count": 140,
+    "missing_independent_ds_values": 140,
+    "missing_scope_compatibility_values": 140
+  },
+  "metrics": {
+    "all": {
+      "control": {
+        "n": 36,
+        "positive": 24,
+        "negative": 12,
+        "expected": 35,
+        "correct": 30,
+        "wrong": 10,
+        "emitted": 40,
+        "positive_emitted": 24,
+        "positive_correct": 24,
+        "complete": 19,
+        "negative_accepted": 3,
+        "abstained": 9,
+        "packets": 40,
+        "precision": 0.75,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.7916666666666666,
+        "negative_acceptance": 0.25,
+        "abstention_rate": 0.25
+      },
+      "cross_encoder": {
+        "n": 36,
+        "positive": 24,
+        "negative": 12,
+        "expected": 35,
+        "correct": 31,
+        "wrong": 39,
+        "emitted": 70,
+        "positive_emitted": 24,
+        "positive_correct": 24,
+        "complete": 20,
+        "negative_accepted": 11,
+        "abstained": 1,
+        "packets": 70,
+        "precision": 0.44285714285714284,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.8333333333333334,
+        "negative_acceptance": 0.9166666666666666,
+        "abstention_rate": 0.027777777777777776
+      },
+      "fusion": {
+        "n": 36,
+        "positive": 24,
+        "negative": 12,
+        "expected": 35,
+        "correct": 30,
+        "wrong": 10,
+        "emitted": 40,
+        "positive_emitted": 24,
+        "positive_correct": 24,
+        "complete": 19,
+        "negative_accepted": 3,
+        "abstained": 9,
+        "packets": 40,
+        "precision": 0.75,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.7916666666666666,
+        "negative_acceptance": 0.25,
+        "abstention_rate": 0.25
+      },
+      "veto": {
+        "n": 36,
+        "positive": 24,
+        "negative": 12,
+        "expected": 35,
+        "correct": 30,
+        "wrong": 10,
+        "emitted": 40,
+        "positive_emitted": 24,
+        "positive_correct": 24,
+        "complete": 19,
+        "negative_accepted": 3,
+        "abstained": 9,
+        "packets": 40,
+        "precision": 0.75,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.7916666666666666,
+        "negative_acceptance": 0.25,
+        "abstention_rate": 0.25
+      }
+    },
+    "rag_ranking_ablation": {
+      "control": {
+        "n": 18,
+        "positive": 12,
+        "negative": 6,
+        "expected": 17,
+        "correct": 14,
+        "wrong": 4,
+        "emitted": 18,
+        "positive_emitted": 12,
+        "positive_correct": 12,
+        "complete": 9,
+        "negative_accepted": 0,
+        "abstained": 6,
+        "packets": 18,
+        "precision": 0.7777777777777778,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.75,
+        "negative_acceptance": 0.0,
+        "abstention_rate": 0.3333333333333333
+      },
+      "cross_encoder": {
+        "n": 18,
+        "positive": 12,
+        "negative": 6,
+        "expected": 17,
+        "correct": 15,
+        "wrong": 19,
+        "emitted": 34,
+        "positive_emitted": 12,
+        "positive_correct": 12,
+        "complete": 10,
+        "negative_accepted": 5,
+        "abstained": 1,
+        "packets": 34,
+        "precision": 0.4411764705882353,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.8333333333333334,
+        "negative_acceptance": 0.8333333333333334,
+        "abstention_rate": 0.05555555555555555
+      },
+      "fusion": {
+        "n": 18,
+        "positive": 12,
+        "negative": 6,
+        "expected": 17,
+        "correct": 14,
+        "wrong": 4,
+        "emitted": 18,
+        "positive_emitted": 12,
+        "positive_correct": 12,
+        "complete": 9,
+        "negative_accepted": 0,
+        "abstained": 6,
+        "packets": 18,
+        "precision": 0.7777777777777778,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.75,
+        "negative_acceptance": 0.0,
+        "abstention_rate": 0.3333333333333333
+      },
+      "veto": {
+        "n": 18,
+        "positive": 12,
+        "negative": 6,
+        "expected": 17,
+        "correct": 14,
+        "wrong": 4,
+        "emitted": 18,
+        "positive_emitted": 12,
+        "positive_correct": 12,
+        "complete": 9,
+        "negative_accepted": 0,
+        "abstained": 6,
+        "packets": 18,
+        "precision": 0.7777777777777778,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.75,
+        "negative_acceptance": 0.0,
+        "abstention_rate": 0.3333333333333333
+      }
+    },
+    "rag_support_ablation": {
+      "control": {
+        "n": 18,
+        "positive": 12,
+        "negative": 6,
+        "expected": 18,
+        "correct": 16,
+        "wrong": 6,
+        "emitted": 22,
+        "positive_emitted": 12,
+        "positive_correct": 12,
+        "complete": 10,
+        "negative_accepted": 3,
+        "abstained": 3,
+        "packets": 22,
+        "precision": 0.7272727272727273,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.8333333333333334,
+        "negative_acceptance": 0.5,
+        "abstention_rate": 0.16666666666666666
+      },
+      "cross_encoder": {
+        "n": 18,
+        "positive": 12,
+        "negative": 6,
+        "expected": 18,
+        "correct": 16,
+        "wrong": 20,
+        "emitted": 36,
+        "positive_emitted": 12,
+        "positive_correct": 12,
+        "complete": 10,
+        "negative_accepted": 6,
+        "abstained": 0,
+        "packets": 36,
+        "precision": 0.4444444444444444,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.8333333333333334,
+        "negative_acceptance": 1.0,
+        "abstention_rate": 0.0
+      },
+      "fusion": {
+        "n": 18,
+        "positive": 12,
+        "negative": 6,
+        "expected": 18,
+        "correct": 16,
+        "wrong": 6,
+        "emitted": 22,
+        "positive_emitted": 12,
+        "positive_correct": 12,
+        "complete": 10,
+        "negative_accepted": 3,
+        "abstained": 3,
+        "packets": 22,
+        "precision": 0.7272727272727273,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.8333333333333334,
+        "negative_acceptance": 0.5,
+        "abstention_rate": 0.16666666666666666
+      },
+      "veto": {
+        "n": 18,
+        "positive": 12,
+        "negative": 6,
+        "expected": 18,
+        "correct": 16,
+        "wrong": 6,
+        "emitted": 22,
+        "positive_emitted": 12,
+        "positive_correct": 12,
+        "complete": 10,
+        "negative_accepted": 3,
+        "abstained": 3,
+        "packets": 22,
+        "precision": 0.7272727272727273,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.8333333333333334,
+        "negative_acceptance": 0.5,
+        "abstention_rate": 0.16666666666666666
+      }
+    },
+    "ar": {
+      "control": {
+        "n": 18,
+        "positive": 12,
+        "negative": 6,
+        "expected": 16,
+        "correct": 14,
+        "wrong": 6,
+        "emitted": 20,
+        "positive_emitted": 12,
+        "positive_correct": 12,
+        "complete": 10,
+        "negative_accepted": 2,
+        "abstained": 4,
+        "packets": 20,
+        "precision": 0.7,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.8333333333333334,
+        "negative_acceptance": 0.3333333333333333,
+        "abstention_rate": 0.2222222222222222
+      },
+      "cross_encoder": {
+        "n": 18,
+        "positive": 12,
+        "negative": 6,
+        "expected": 16,
+        "correct": 14,
+        "wrong": 22,
+        "emitted": 36,
+        "positive_emitted": 12,
+        "positive_correct": 12,
+        "complete": 10,
+        "negative_accepted": 6,
+        "abstained": 0,
+        "packets": 36,
+        "precision": 0.3888888888888889,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.8333333333333334,
+        "negative_acceptance": 1.0,
+        "abstention_rate": 0.0
+      },
+      "fusion": {
+        "n": 18,
+        "positive": 12,
+        "negative": 6,
+        "expected": 16,
+        "correct": 14,
+        "wrong": 6,
+        "emitted": 20,
+        "positive_emitted": 12,
+        "positive_correct": 12,
+        "complete": 10,
+        "negative_accepted": 2,
+        "abstained": 4,
+        "packets": 20,
+        "precision": 0.7,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.8333333333333334,
+        "negative_acceptance": 0.3333333333333333,
+        "abstention_rate": 0.2222222222222222
+      },
+      "veto": {
+        "n": 18,
+        "positive": 12,
+        "negative": 6,
+        "expected": 16,
+        "correct": 14,
+        "wrong": 6,
+        "emitted": 20,
+        "positive_emitted": 12,
+        "positive_correct": 12,
+        "complete": 10,
+        "negative_accepted": 2,
+        "abstained": 4,
+        "packets": 20,
+        "precision": 0.7,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.8333333333333334,
+        "negative_acceptance": 0.3333333333333333,
+        "abstention_rate": 0.2222222222222222
+      }
+    },
+    "en": {
+      "control": {
+        "n": 18,
+        "positive": 12,
+        "negative": 6,
+        "expected": 19,
+        "correct": 16,
+        "wrong": 4,
+        "emitted": 20,
+        "positive_emitted": 12,
+        "positive_correct": 12,
+        "complete": 9,
+        "negative_accepted": 1,
+        "abstained": 5,
+        "packets": 20,
+        "precision": 0.8,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.75,
+        "negative_acceptance": 0.16666666666666666,
+        "abstention_rate": 0.2777777777777778
+      },
+      "cross_encoder": {
+        "n": 18,
+        "positive": 12,
+        "negative": 6,
+        "expected": 19,
+        "correct": 17,
+        "wrong": 17,
+        "emitted": 34,
+        "positive_emitted": 12,
+        "positive_correct": 12,
+        "complete": 10,
+        "negative_accepted": 5,
+        "abstained": 1,
+        "packets": 34,
+        "precision": 0.5,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.8333333333333334,
+        "negative_acceptance": 0.8333333333333334,
+        "abstention_rate": 0.05555555555555555
+      },
+      "fusion": {
+        "n": 18,
+        "positive": 12,
+        "negative": 6,
+        "expected": 19,
+        "correct": 16,
+        "wrong": 4,
+        "emitted": 20,
+        "positive_emitted": 12,
+        "positive_correct": 12,
+        "complete": 9,
+        "negative_accepted": 1,
+        "abstained": 5,
+        "packets": 20,
+        "precision": 0.8,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.75,
+        "negative_acceptance": 0.16666666666666666,
+        "abstention_rate": 0.2777777777777778
+      },
+      "veto": {
+        "n": 18,
+        "positive": 12,
+        "negative": 6,
+        "expected": 19,
+        "correct": 16,
+        "wrong": 4,
+        "emitted": 20,
+        "positive_emitted": 12,
+        "positive_correct": 12,
+        "complete": 9,
+        "negative_accepted": 1,
+        "abstained": 5,
+        "packets": 20,
+        "precision": 0.8,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.75,
+        "negative_acceptance": 0.16666666666666666,
+        "abstention_rate": 0.2777777777777778
+      }
+    },
+    "multi_evidence": {
+      "control": {
+        "n": 11,
+        "positive": 11,
+        "negative": 0,
+        "expected": 22,
+        "correct": 17,
+        "wrong": 0,
+        "emitted": 17,
+        "positive_emitted": 11,
+        "positive_correct": 11,
+        "complete": 6,
+        "negative_accepted": 0,
+        "abstained": 0,
+        "packets": 17,
+        "precision": 1.0,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.5454545454545454,
+        "negative_acceptance": null,
+        "abstention_rate": 0.0
+      },
+      "cross_encoder": {
+        "n": 11,
+        "positive": 11,
+        "negative": 0,
+        "expected": 22,
+        "correct": 18,
+        "wrong": 4,
+        "emitted": 22,
+        "positive_emitted": 11,
+        "positive_correct": 11,
+        "complete": 7,
+        "negative_accepted": 0,
+        "abstained": 0,
+        "packets": 22,
+        "precision": 0.8181818181818182,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.6363636363636364,
+        "negative_acceptance": null,
+        "abstention_rate": 0.0
+      },
+      "fusion": {
+        "n": 11,
+        "positive": 11,
+        "negative": 0,
+        "expected": 22,
+        "correct": 17,
+        "wrong": 0,
+        "emitted": 17,
+        "positive_emitted": 11,
+        "positive_correct": 11,
+        "complete": 6,
+        "negative_accepted": 0,
+        "abstained": 0,
+        "packets": 17,
+        "precision": 1.0,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.5454545454545454,
+        "negative_acceptance": null,
+        "abstention_rate": 0.0
+      },
+      "veto": {
+        "n": 11,
+        "positive": 11,
+        "negative": 0,
+        "expected": 22,
+        "correct": 17,
+        "wrong": 0,
+        "emitted": 17,
+        "positive_emitted": 11,
+        "positive_correct": 11,
+        "complete": 6,
+        "negative_accepted": 0,
+        "abstained": 0,
+        "packets": 17,
+        "precision": 1.0,
+        "positive_coverage_any": 1.0,
+        "positive_coverage_correct": 1.0,
+        "completeness": 0.5454545454545454,
+        "negative_acceptance": null,
+        "abstention_rate": 0.0
+      }
+    }
+  },
+  "deltas_vs_control": {
+    "all": {
+      "fusion": {
+        "correct": 0,
+        "wrong": 0,
+        "emitted": 0,
+        "positive_emitted": 0,
+        "positive_correct": 0,
+        "complete": 0,
+        "negative_accepted": 0,
+        "abstained": 0
+      },
+      "veto": {
+        "correct": 0,
+        "wrong": 0,
+        "emitted": 0,
+        "positive_emitted": 0,
+        "positive_correct": 0,
+        "complete": 0,
+        "negative_accepted": 0,
+        "abstained": 0
+      }
+    },
+    "rag_ranking_ablation": {
+      "fusion": {
+        "correct": 0,
+        "wrong": 0,
+        "emitted": 0,
+        "positive_emitted": 0,
+        "positive_correct": 0,
+        "complete": 0,
+        "negative_accepted": 0,
+        "abstained": 0
+      },
+      "veto": {
+        "correct": 0,
+        "wrong": 0,
+        "emitted": 0,
+        "positive_emitted": 0,
+        "positive_correct": 0,
+        "complete": 0,
+        "negative_accepted": 0,
+        "abstained": 0
+      }
+    },
+    "rag_support_ablation": {
+      "fusion": {
+        "correct": 0,
+        "wrong": 0,
+        "emitted": 0,
+        "positive_emitted": 0,
+        "positive_correct": 0,
+        "complete": 0,
+        "negative_accepted": 0,
+        "abstained": 0
+      },
+      "veto": {
+        "correct": 0,
+        "wrong": 0,
+        "emitted": 0,
+        "positive_emitted": 0,
+        "positive_correct": 0,
+        "complete": 0,
+        "negative_accepted": 0,
+        "abstained": 0
+      }
+    },
+    "ar": {
+      "fusion": {
+        "correct": 0,
+        "wrong": 0,
+        "emitted": 0,
+        "positive_emitted": 0,
+        "positive_correct": 0,
+        "complete": 0,
+        "negative_accepted": 0,
+        "abstained": 0
+      },
+      "veto": {
+        "correct": 0,
+        "wrong": 0,
+        "emitted": 0,
+        "positive_emitted": 0,
+        "positive_correct": 0,
+        "complete": 0,
+        "negative_accepted": 0,
+        "abstained": 0
+      }
+    },
+    "en": {
+      "fusion": {
+        "correct": 0,
+        "wrong": 0,
+        "emitted": 0,
+        "positive_emitted": 0,
+        "positive_correct": 0,
+        "complete": 0,
+        "negative_accepted": 0,
+        "abstained": 0
+      },
+      "veto": {
+        "correct": 0,
+        "wrong": 0,
+        "emitted": 0,
+        "positive_emitted": 0,
+        "positive_correct": 0,
+        "complete": 0,
+        "negative_accepted": 0,
+        "abstained": 0
+      }
+    },
+    "multi_evidence": {
+      "fusion": {
+        "correct": 0,
+        "wrong": 0,
+        "emitted": 0,
+        "positive_emitted": 0,
+        "positive_correct": 0,
+        "complete": 0,
+        "negative_accepted": 0,
+        "abstained": 0
+      },
+      "veto": {
+        "correct": 0,
+        "wrong": 0,
+        "emitted": 0,
+        "positive_emitted": 0,
+        "positive_correct": 0,
+        "complete": 0,
+        "negative_accepted": 0,
+        "abstained": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "d01",
+      "dataset": "rag_support_ablation",
+      "language": "ar",
+      "expected": [
+        "gfx-sheen"
+      ],
+      "control": [
+        "gfx-clearcoat",
+        "gfx-sheen"
+      ],
+      "cross_encoder": [
+        "gfx-clearcoat",
+        "gfx-sheen"
+      ],
+      "fusion": [
+        "gfx-clearcoat",
+        "gfx-sheen"
+      ],
+      "veto": [
+        "gfx-clearcoat",
+        "gfx-sheen"
+      ]
+    },
+    {
+      "id": "d02",
+      "dataset": "rag_support_ablation",
+      "language": "ar",
+      "expected": [
+        "sre-k8s-pdb"
+      ],
+      "control": [
+        "sre-k8s-pdb",
+        "sre-k8s-probes"
+      ],
+      "cross_encoder": [
+        "sre-k8s-pdb",
+        "sre-k8s-topology"
+      ],
+      "fusion": [
+        "sre-k8s-pdb",
+        "sre-k8s-probes"
+      ],
+      "veto": [
+        "sre-k8s-pdb",
+        "sre-k8s-probes"
+      ]
+    },
+    {
+      "id": "d03",
+      "dataset": "rag_support_ablation",
+      "language": "ar",
+      "expected": [
+        "a11y-combobox"
+      ],
+      "control": [
+        "a11y-combobox"
+      ],
+      "cross_encoder": [
+        "a11y-combobox",
+        "a11y-tooltip"
+      ],
+      "fusion": [
+        "a11y-combobox"
+      ],
+      "veto": [
+        "a11y-combobox"
+      ]
+    },
+    {
+      "id": "d04",
+      "dataset": "rag_support_ablation",
+      "language": "en",
+      "expected": [
+        "gfx-texture-transform"
+      ],
+      "control": [
+        "gfx-texture-transform"
+      ],
+      "cross_encoder": [
+        "gfx-texture-transform",
+        "gfx-dispersion"
+      ],
+      "fusion": [
+        "gfx-texture-transform"
+      ],
+      "veto": [
+        "gfx-texture-transform"
+      ]
+    },
+    {
+      "id": "d05",
+      "dataset": "rag_support_ablation",
+      "language": "en",
+      "expected": [
+        "sre-http-cache-current-age"
+      ],
+      "control": [
+        "sre-http-cache-current-age"
+      ],
+      "cross_encoder": [
+        "sre-http-cache-current-age",
+        "sre-http-retry-idempotency"
+      ],
+      "fusion": [
+        "sre-http-cache-current-age"
+      ],
+      "veto": [
+        "sre-http-cache-current-age"
+      ]
+    },
+    {
+      "id": "d06",
+      "dataset": "rag_support_ablation",
+      "language": "en",
+      "expected": [
+        "a11y-carousel"
+      ],
+      "control": [
+        "a11y-carousel",
+        "a11y-combobox"
+      ],
+      "cross_encoder": [
+        "a11y-carousel",
+        "a11y-tabs"
+      ],
+      "fusion": [
+        "a11y-carousel",
+        "a11y-combobox"
+      ],
+      "veto": [
+        "a11y-carousel",
+        "a11y-combobox"
+      ]
+    },
+    {
+      "id": "d07",
+      "dataset": "rag_support_ablation",
+      "language": "ar",
+      "expected": [
+        "gfx-clearcoat",
+        "gfx-volume"
+      ],
+      "control": [
+        "gfx-volume"
+      ],
+      "cross_encoder": [
+        "gfx-volume",
+        "gfx-sheen"
+      ],
+      "fusion": [
+        "gfx-volume"
+      ],
+      "veto": [
+        "gfx-volume"
+      ]
+    },
+    {
+      "id": "d08",
+      "dataset": "rag_support_ablation",
+      "language": "ar",
+      "expected": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "control": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "cross_encoder": [
+        "sre-aws-timeouts",
+        "sre-sre-cascades"
+      ],
+      "fusion": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "veto": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ]
+    },
+    {
+      "id": "d09",
+      "dataset": "rag_support_ablation",
+      "language": "ar",
+      "expected": [
+        "a11y-dialog",
+        "a11y-error-summary"
+      ],
+      "control": [
+        "a11y-dialog",
+        "a11y-error-summary"
+      ],
+      "cross_encoder": [
+        "a11y-dialog",
+        "a11y-error-summary"
+      ],
+      "fusion": [
+        "a11y-dialog",
+        "a11y-error-summary"
+      ],
+      "veto": [
+        "a11y-dialog",
+        "a11y-error-summary"
+      ]
+    },
+    {
+      "id": "d10",
+      "dataset": "rag_support_ablation",
+      "language": "en",
+      "expected": [
+        "gfx-unlit",
+        "gfx-emissive-strength"
+      ],
+      "control": [
+        "gfx-emissive-strength"
+      ],
+      "cross_encoder": [
+        "gfx-emissive-strength",
+        "gfx-ior"
+      ],
+      "fusion": [
+        "gfx-emissive-strength"
+      ],
+      "veto": [
+        "gfx-emissive-strength"
+      ]
+    },
+    {
+      "id": "d11",
+      "dataset": "rag_support_ablation",
+      "language": "en",
+      "expected": [
+        "sre-k8s-probes",
+        "sre-k8s-topology"
+      ],
+      "control": [
+        "sre-k8s-topology",
+        "sre-k8s-probes"
+      ],
+      "cross_encoder": [
+        "sre-k8s-probes",
+        "sre-k8s-topology"
+      ],
+      "fusion": [
+        "sre-k8s-topology",
+        "sre-k8s-probes"
+      ],
+      "veto": [
+        "sre-k8s-topology",
+        "sre-k8s-probes"
+      ]
+    },
+    {
+      "id": "d12",
+      "dataset": "rag_support_ablation",
+      "language": "en",
+      "expected": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "control": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "cross_encoder": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "fusion": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "veto": [
+        "a11y-listbox",
+        "a11y-grid"
+      ]
+    },
+    {
+      "id": "d13",
+      "dataset": "rag_support_ablation",
+      "language": "ar",
+      "expected": [],
+      "control": [
+        "sre-k8s-topology"
+      ],
+      "cross_encoder": [
+        "sre-k8s-pdb",
+        "sre-k8s-topology"
+      ],
+      "fusion": [
+        "sre-k8s-topology"
+      ],
+      "veto": [
+        "sre-k8s-topology"
+      ]
+    },
+    {
+      "id": "d14",
+      "dataset": "rag_support_ablation",
+      "language": "ar",
+      "expected": [],
+      "control": [],
+      "cross_encoder": [
+        "gfx-iridescence",
+        "gfx-unlit"
+      ],
+      "fusion": [],
+      "veto": []
+    },
+    {
+      "id": "d15",
+      "dataset": "rag_support_ablation",
+      "language": "ar",
+      "expected": [],
+      "control": [
+        "gfx-clearcoat"
+      ],
+      "cross_encoder": [
+        "gfx-clearcoat",
+        "gfx-emissive-strength"
+      ],
+      "fusion": [
+        "gfx-clearcoat"
+      ],
+      "veto": [
+        "gfx-clearcoat"
+      ]
+    },
+    {
+      "id": "d16",
+      "dataset": "rag_support_ablation",
+      "language": "en",
+      "expected": [],
+      "control": [],
+      "cross_encoder": [
+        "gfx-clearcoat",
+        "gfx-dispersion"
+      ],
+      "fusion": [],
+      "veto": []
+    },
+    {
+      "id": "d17",
+      "dataset": "rag_support_ablation",
+      "language": "en",
+      "expected": [],
+      "control": [
+        "sre-http-cache-current-age"
+      ],
+      "cross_encoder": [
+        "sre-etcd-backup",
+        "sre-http-retry-idempotency"
+      ],
+      "fusion": [
+        "sre-http-cache-current-age"
+      ],
+      "veto": [
+        "sre-http-cache-current-age"
+      ]
+    },
+    {
+      "id": "d18",
+      "dataset": "rag_support_ablation",
+      "language": "en",
+      "expected": [],
+      "control": [],
+      "cross_encoder": [
+        "a11y-dialog",
+        "a11y-button"
+      ],
+      "fusion": [],
+      "veto": []
+    },
+    {
+      "id": "r01",
+      "dataset": "rag_ranking_ablation",
+      "language": "ar",
+      "expected": [
+        "gfx-ior"
+      ],
+      "control": [
+        "gfx-ior",
+        "gfx-specular"
+      ],
+      "cross_encoder": [
+        "gfx-specular",
+        "gfx-ior"
+      ],
+      "fusion": [
+        "gfx-ior",
+        "gfx-specular"
+      ],
+      "veto": [
+        "gfx-ior",
+        "gfx-specular"
+      ]
+    },
+    {
+      "id": "r02",
+      "dataset": "rag_ranking_ablation",
+      "language": "en",
+      "expected": [
+        "gfx-dispersion",
+        "gfx-volume"
+      ],
+      "control": [
+        "gfx-volume"
+      ],
+      "cross_encoder": [
+        "gfx-dispersion",
+        "gfx-volume"
+      ],
+      "fusion": [
+        "gfx-volume"
+      ],
+      "veto": [
+        "gfx-volume"
+      ]
+    },
+    {
+      "id": "r03",
+      "dataset": "rag_ranking_ablation",
+      "language": "ar",
+      "expected": [
+        "a11y-tabs"
+      ],
+      "control": [
+        "a11y-tabs",
+        "a11y-dialog"
+      ],
+      "cross_encoder": [
+        "a11y-tabs",
+        "a11y-dialog"
+      ],
+      "fusion": [
+        "a11y-tabs",
+        "a11y-dialog"
+      ],
+      "veto": [
+        "a11y-tabs",
+        "a11y-dialog"
+      ]
+    },
+    {
+      "id": "r04",
+      "dataset": "rag_ranking_ablation",
+      "language": "en",
+      "expected": [
+        "sre-http-retry-idempotency"
+      ],
+      "control": [
+        "sre-http-retry-idempotency",
+        "sre-tls-early-data"
+      ],
+      "cross_encoder": [
+        "sre-http-retry-idempotency",
+        "sre-tls-early-data"
+      ],
+      "fusion": [
+        "sre-http-retry-idempotency",
+        "sre-tls-early-data"
+      ],
+      "veto": [
+        "sre-http-retry-idempotency",
+        "sre-tls-early-data"
+      ]
+    },
+    {
+      "id": "r05",
+      "dataset": "rag_ranking_ablation",
+      "language": "ar",
+      "expected": [
+        "sre-quic-pto"
+      ],
+      "control": [
+        "sre-quic-pto"
+      ],
+      "cross_encoder": [
+        "sre-quic-pto",
+        "sre-aws-timeouts"
+      ],
+      "fusion": [
+        "sre-quic-pto"
+      ],
+      "veto": [
+        "sre-quic-pto"
+      ]
+    },
+    {
+      "id": "r06",
+      "dataset": "rag_ranking_ablation",
+      "language": "en",
+      "expected": [
+        "a11y-dialog",
+        "a11y-carousel"
+      ],
+      "control": [
+        "a11y-carousel",
+        "a11y-dialog"
+      ],
+      "cross_encoder": [
+        "a11y-carousel",
+        "a11y-dialog"
+      ],
+      "fusion": [
+        "a11y-carousel",
+        "a11y-dialog"
+      ],
+      "veto": [
+        "a11y-carousel",
+        "a11y-dialog"
+      ]
+    },
+    {
+      "id": "r07",
+      "dataset": "rag_ranking_ablation",
+      "language": "ar",
+      "expected": [
+        "gfx-transmission",
+        "gfx-volume"
+      ],
+      "control": [
+        "gfx-volume"
+      ],
+      "cross_encoder": [
+        "gfx-volume",
+        "gfx-specular"
+      ],
+      "fusion": [
+        "gfx-volume"
+      ],
+      "veto": [
+        "gfx-volume"
+      ]
+    },
+    {
+      "id": "r08",
+      "dataset": "rag_ranking_ablation",
+      "language": "en",
+      "expected": [
+        "sre-aws-timeouts",
+        "sre-sre-cascades"
+      ],
+      "control": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "cross_encoder": [
+        "sre-aws-timeouts",
+        "sre-sre-cascades"
+      ],
+      "fusion": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "veto": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ]
+    },
+    {
+      "id": "r09",
+      "dataset": "rag_ranking_ablation",
+      "language": "ar",
+      "expected": [
+        "a11y-alertdialog"
+      ],
+      "control": [
+        "a11y-alertdialog"
+      ],
+      "cross_encoder": [
+        "a11y-alertdialog",
+        "a11y-dialog"
+      ],
+      "fusion": [
+        "a11y-alertdialog"
+      ],
+      "veto": [
+        "a11y-alertdialog"
+      ]
+    },
+    {
+      "id": "r10",
+      "dataset": "rag_ranking_ablation",
+      "language": "en",
+      "expected": [
+        "gfx-anisotropy"
+      ],
+      "control": [
+        "gfx-anisotropy",
+        "gfx-specular"
+      ],
+      "cross_encoder": [
+        "gfx-anisotropy",
+        "gfx-clearcoat"
+      ],
+      "fusion": [
+        "gfx-anisotropy",
+        "gfx-specular"
+      ],
+      "veto": [
+        "gfx-anisotropy",
+        "gfx-specular"
+      ]
+    },
+    {
+      "id": "r11",
+      "dataset": "rag_ranking_ablation",
+      "language": "ar",
+      "expected": [
+        "sre-etcd-backup"
+      ],
+      "control": [
+        "sre-etcd-backup"
+      ],
+      "cross_encoder": [
+        "sre-etcd-backup",
+        "gfx-volume"
+      ],
+      "fusion": [
+        "sre-etcd-backup"
+      ],
+      "veto": [
+        "sre-etcd-backup"
+      ]
+    },
+    {
+      "id": "r12",
+      "dataset": "rag_ranking_ablation",
+      "language": "en",
+      "expected": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "control": [
+        "a11y-listbox"
+      ],
+      "cross_encoder": [
+        "a11y-listbox",
+        "a11y-combobox"
+      ],
+      "fusion": [
+        "a11y-listbox"
+      ],
+      "veto": [
+        "a11y-listbox"
+      ]
+    },
+    {
+      "id": "r13",
+      "dataset": "rag_ranking_ablation",
+      "language": "ar",
+      "expected": [],
+      "control": [],
+      "cross_encoder": [
+        "a11y-error-summary",
+        "sre-k8s-pdb"
+      ],
+      "fusion": [],
+      "veto": []
+    },
+    {
+      "id": "r14",
+      "dataset": "rag_ranking_ablation",
+      "language": "en",
+      "expected": [],
+      "control": [],
+      "cross_encoder": [
+        "sre-k8s-topology",
+        "gfx-texture-transform"
+      ],
+      "fusion": [],
+      "veto": []
+    },
+    {
+      "id": "r15",
+      "dataset": "rag_ranking_ablation",
+      "language": "ar",
+      "expected": [],
+      "control": [],
+      "cross_encoder": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "fusion": [],
+      "veto": []
+    },
+    {
+      "id": "r16",
+      "dataset": "rag_ranking_ablation",
+      "language": "en",
+      "expected": [],
+      "control": [],
+      "cross_encoder": [],
+      "fusion": [],
+      "veto": []
+    },
+    {
+      "id": "r17",
+      "dataset": "rag_ranking_ablation",
+      "language": "ar",
+      "expected": [],
+      "control": [],
+      "cross_encoder": [
+        "sre-http-cache-current-age",
+        "a11y-disclosure"
+      ],
+      "fusion": [],
+      "veto": []
+    },
+    {
+      "id": "r18",
+      "dataset": "rag_ranking_ablation",
+      "language": "en",
+      "expected": [],
+      "control": [],
+      "cross_encoder": [
+        "sre-k8s-pdb",
+        "sre-k8s-topology"
+      ],
+      "fusion": [],
+      "veto": []
+    }
+  ],
+  "decision": "negative: no explicit fusion improvement; retain control",
+  "limitations": [
+    "replay is not evidence of live latency or live packet equivalence",
+    "missing independent DS or scope signals fail closed",
+    "labels were used only to score and constrain veto, never to select replacements"
+  ]
+}

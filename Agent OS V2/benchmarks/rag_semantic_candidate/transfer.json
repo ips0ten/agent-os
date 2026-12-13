@@ -1,0 +1,592 @@
+{
+  "split": "transfer",
+  "manifest_sha256": "ed626a4587a5955a07b1c79015887323a3d45786595b7e0d4b7eb9ca92998b0d",
+  "repeats": 5,
+  "environment": {
+    "python": "3.13.18",
+    "cpu_affinity": 16,
+    "libraries": {
+      "onnxruntime": "1.32.0",
+      "sqlite-vec": "0.1.9",
+      "numpy": "2.5.5",
+      "tokenizers": "0.23.3"
+    }
+  },
+  "timing_scope": "warm search, concurrency=1",
+  "metrics": {
+    "all": {
+      "control": {
+        "positive": 12,
+        "negative": 6,
+        "correct": 14,
+        "emitted": 18,
+        "wrong": 4,
+        "precision": 0.7777777777777778,
+        "covered": 12,
+        "relevant": 12,
+        "complete": 9,
+        "outside": 0
+      },
+      "semantic_facets": {
+        "positive": 12,
+        "negative": 6,
+        "correct": 14,
+        "emitted": 17,
+        "wrong": 3,
+        "precision": 0.8235294117647058,
+        "covered": 12,
+        "relevant": 12,
+        "complete": 9,
+        "outside": 2
+      }
+    },
+    "ar": {
+      "control": {
+        "positive": 6,
+        "negative": 3,
+        "correct": 6,
+        "emitted": 8,
+        "wrong": 2,
+        "precision": 0.75,
+        "covered": 6,
+        "relevant": 6,
+        "complete": 5,
+        "outside": 0
+      },
+      "semantic_facets": {
+        "positive": 6,
+        "negative": 3,
+        "correct": 6,
+        "emitted": 8,
+        "wrong": 2,
+        "precision": 0.75,
+        "covered": 6,
+        "relevant": 6,
+        "complete": 5,
+        "outside": 1
+      }
+    },
+    "en": {
+      "control": {
+        "positive": 6,
+        "negative": 3,
+        "correct": 8,
+        "emitted": 10,
+        "wrong": 2,
+        "precision": 0.8,
+        "covered": 6,
+        "relevant": 6,
+        "complete": 4,
+        "outside": 0
+      },
+      "semantic_facets": {
+        "positive": 6,
+        "negative": 3,
+        "correct": 8,
+        "emitted": 9,
+        "wrong": 1,
+        "precision": 0.8888888888888888,
+        "covered": 6,
+        "relevant": 6,
+        "complete": 4,
+        "outside": 1
+      }
+    },
+    "all_multi": {
+      "control": {
+        "positive": 5,
+        "negative": 0,
+        "correct": 7,
+        "emitted": 7,
+        "wrong": 0,
+        "precision": 1.0,
+        "covered": 5,
+        "relevant": 5,
+        "complete": 2,
+        "outside": 0
+      },
+      "semantic_facets": {
+        "positive": 5,
+        "negative": 0,
+        "correct": 7,
+        "emitted": 7,
+        "wrong": 0,
+        "precision": 1.0,
+        "covered": 5,
+        "relevant": 5,
+        "complete": 2,
+        "outside": 0
+      }
+    },
+    "ar_multi": {
+      "control": {
+        "positive": 1,
+        "negative": 0,
+        "correct": 1,
+        "emitted": 1,
+        "wrong": 0,
+        "precision": 1.0,
+        "covered": 1,
+        "relevant": 1,
+        "complete": 0,
+        "outside": 0
+      },
+      "semantic_facets": {
+        "positive": 1,
+        "negative": 0,
+        "correct": 1,
+        "emitted": 1,
+        "wrong": 0,
+        "precision": 1.0,
+        "covered": 1,
+        "relevant": 1,
+        "complete": 0,
+        "outside": 0
+      }
+    },
+    "en_multi": {
+      "control": {
+        "positive": 4,
+        "negative": 0,
+        "correct": 6,
+        "emitted": 6,
+        "wrong": 0,
+        "precision": 1.0,
+        "covered": 4,
+        "relevant": 4,
+        "complete": 2,
+        "outside": 0
+      },
+      "semantic_facets": {
+        "positive": 4,
+        "negative": 0,
+        "correct": 6,
+        "emitted": 6,
+        "wrong": 0,
+        "precision": 1.0,
+        "covered": 4,
+        "relevant": 4,
+        "complete": 2,
+        "outside": 0
+      }
+    }
+  },
+  "timing": {
+    "control": {
+      "cycles": [
+        {
+          "p50_ms": 20.767,
+          "p95_ms": 25.476
+        },
+        {
+          "p50_ms": 21.46,
+          "p95_ms": 23.626
+        },
+        {
+          "p50_ms": 19.167,
+          "p95_ms": 24.32
+        },
+        {
+          "p50_ms": 20.456,
+          "p95_ms": 23.455
+        },
+        {
+          "p50_ms": 21.238,
+          "p95_ms": 24.013
+        }
+      ],
+      "median_p95_ms": 24.013,
+      "range_p95_ms": [
+        23.455,
+        25.476
+      ]
+    },
+    "semantic_facets": {
+      "cycles": [
+        {
+          "p50_ms": 19.254,
+          "p95_ms": 47.186
+        },
+        {
+          "p50_ms": 20.514,
+          "p95_ms": 43.921
+        },
+        {
+          "p50_ms": 18.548,
+          "p95_ms": 44.224
+        },
+        {
+          "p50_ms": 19.585,
+          "p95_ms": 42.929
+        },
+        {
+          "p50_ms": 19.933,
+          "p95_ms": 44.944
+        }
+      ],
+      "median_p95_ms": 44.224,
+      "range_p95_ms": [
+        42.929,
+        47.186
+      ]
+    }
+  },
+  "changed_pairs": 8,
+  "failures": [
+    "all:outside",
+    "ar:outside",
+    "en:outside",
+    "precision<95%"
+  ],
+  "advance": false,
+  "rows": [
+    {
+      "id": "r01",
+      "language": "ar",
+      "expected": [
+        "gfx-ior"
+      ],
+      "status": {
+        "control": "ok",
+        "semantic_facets": "ok"
+      },
+      "control": [
+        "gfx-ior",
+        "gfx-specular"
+      ],
+      "domains": [
+        "graphics.rendering"
+      ],
+      "semantic_facets": [
+        "gfx-ior",
+        "gfx-volume"
+      ]
+    },
+    {
+      "id": "r02",
+      "language": "en",
+      "expected": [
+        "gfx-dispersion",
+        "gfx-volume"
+      ],
+      "status": {
+        "semantic_facets": "ok",
+        "control": "ok"
+      },
+      "semantic_facets": [
+        "gfx-volume"
+      ],
+      "domains": [
+        "graphics.rendering"
+      ],
+      "control": [
+        "gfx-volume"
+      ]
+    },
+    {
+      "id": "r03",
+      "language": "ar",
+      "expected": [
+        "a11y-tabs"
+      ],
+      "status": {
+        "control": "ok",
+        "semantic_facets": "ok"
+      },
+      "control": [
+        "a11y-tabs",
+        "a11y-dialog"
+      ],
+      "domains": [
+        "design.accessibility"
+      ],
+      "semantic_facets": [
+        "a11y-tabs"
+      ]
+    },
+    {
+      "id": "r04",
+      "language": "en",
+      "expected": [
+        "sre-http-retry-idempotency"
+      ],
+      "status": {
+        "semantic_facets": "ok",
+        "control": "ok"
+      },
+      "semantic_facets": [
+        "sre-http-retry-idempotency"
+      ],
+      "domains": [
+        "infra.reliability",
+        "design.accessibility"
+      ],
+      "control": [
+        "sre-http-retry-idempotency",
+        "sre-tls-early-data"
+      ]
+    },
+    {
+      "id": "r05",
+      "language": "ar",
+      "expected": [
+        "sre-quic-pto"
+      ],
+      "status": {
+        "control": "ok",
+        "semantic_facets": "ok"
+      },
+      "control": [
+        "sre-quic-pto"
+      ],
+      "domains": [
+        "infra.reliability"
+      ],
+      "semantic_facets": [
+        "sre-quic-pto"
+      ]
+    },
+    {
+      "id": "r06",
+      "language": "en",
+      "expected": [
+        "a11y-dialog",
+        "a11y-carousel"
+      ],
+      "status": {
+        "semantic_facets": "ok",
+        "control": "ok"
+      },
+      "semantic_facets": [
+        "a11y-carousel"
+      ],
+      "domains": [
+        "design.accessibility"
+      ],
+      "control": [
+        "a11y-carousel",
+        "a11y-dialog"
+      ]
+    },
+    {
+      "id": "r07",
+      "language": "ar",
+      "expected": [
+        "gfx-transmission",
+        "gfx-volume"
+      ],
+      "status": {
+        "control": "ok",
+        "semantic_facets": "ok"
+      },
+      "control": [
+        "gfx-volume"
+      ],
+      "domains": [
+        "graphics.rendering"
+      ],
+      "semantic_facets": [
+        "gfx-volume"
+      ]
+    },
+    {
+      "id": "r08",
+      "language": "en",
+      "expected": [
+        "sre-aws-timeouts",
+        "sre-sre-cascades"
+      ],
+      "status": {
+        "semantic_facets": "ok",
+        "control": "ok"
+      },
+      "semantic_facets": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ],
+      "domains": [
+        "infra.reliability"
+      ],
+      "control": [
+        "sre-sre-cascades",
+        "sre-aws-timeouts"
+      ]
+    },
+    {
+      "id": "r09",
+      "language": "ar",
+      "expected": [
+        "a11y-alertdialog"
+      ],
+      "status": {
+        "control": "ok",
+        "semantic_facets": "ok"
+      },
+      "control": [
+        "a11y-alertdialog"
+      ],
+      "domains": [
+        "design.accessibility"
+      ],
+      "semantic_facets": [
+        "a11y-alertdialog"
+      ]
+    },
+    {
+      "id": "r10",
+      "language": "en",
+      "expected": [
+        "gfx-anisotropy"
+      ],
+      "status": {
+        "semantic_facets": "ok",
+        "control": "ok"
+      },
+      "semantic_facets": [
+        "gfx-anisotropy"
+      ],
+      "domains": [
+        "graphics.rendering"
+      ],
+      "control": [
+        "gfx-anisotropy",
+        "gfx-specular"
+      ]
+    },
+    {
+      "id": "r11",
+      "language": "ar",
+      "expected": [
+        "sre-etcd-backup"
+      ],
+      "status": {
+        "control": "ok",
+        "semantic_facets": "ok"
+      },
+      "control": [
+        "sre-etcd-backup"
+      ],
+      "domains": [
+        "infra.reliability",
+        "graphics.rendering"
+      ],
+      "semantic_facets": [
+        "sre-etcd-backup"
+      ]
+    },
+    {
+      "id": "r12",
+      "language": "en",
+      "expected": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "status": {
+        "semantic_facets": "ok",
+        "control": "ok"
+      },
+      "semantic_facets": [
+        "a11y-listbox",
+        "a11y-grid"
+      ],
+      "domains": [
+        "design.accessibility",
+        "infra.reliability"
+      ],
+      "control": [
+        "a11y-listbox"
+      ]
+    },
+    {
+      "id": "r13",
+      "language": "ar",
+      "expected": [],
+      "status": {
+        "control": "needs_scope",
+        "semantic_facets": "ok"
+      },
+      "control": [],
+      "domains": [
+        "infra.reliability",
+        "design.accessibility"
+      ],
+      "semantic_facets": [
+        "sre-k8s-pdb"
+      ]
+    },
+    {
+      "id": "r14",
+      "language": "en",
+      "expected": [],
+      "status": {
+        "semantic_facets": "needs_scope",
+        "control": "needs_scope"
+      },
+      "semantic_facets": [],
+      "domains": [
+        "graphics.rendering",
+        "infra.reliability"
+      ],
+      "control": []
+    },
+    {
+      "id": "r15",
+      "language": "ar",
+      "expected": [],
+      "status": {
+        "control": "needs_scope",
+        "semantic_facets": "needs_scope"
+      },
+      "control": [],
+      "domains": [
+        "design.accessibility",
+        "infra.reliability"
+      ],
+      "semantic_facets": []
+    },
+    {
+      "id": "r16",
+      "language": "en",
+      "expected": [],
+      "status": {
+        "semantic_facets": "no_evidence",
+        "control": "no_evidence"
+      },
+      "semantic_facets": [],
+      "domains": [],
+      "control": []
+    },
+    {
+      "id": "r17",
+      "language": "ar",
+      "expected": [],
+      "status": {
+        "control": "needs_scope",
+        "semantic_facets": "needs_scope"
+      },
+      "control": [],
+      "domains": [
+        "design.accessibility",
+        "infra.reliability"
+      ],
+      "semantic_facets": []
+    },
+    {
+      "id": "r18",
+      "language": "en",
+      "expected": [],
+      "status": {
+        "semantic_facets": "ok",
+        "control": "needs_scope"
+      },
+      "semantic_facets": [
+        "sre-k8s-pdb"
+      ],
+      "domains": [
+        "infra.reliability",
+        "graphics.rendering"
+      ],
+      "control": []
+    }
+  ]
+}

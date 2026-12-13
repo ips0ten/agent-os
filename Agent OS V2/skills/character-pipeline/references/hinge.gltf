@@ -1,0 +1,33 @@
+{
+  "asset": {"version":"2.0","generator":"Agent OS V2","extras":{"source":"Original local two-segment rig fixture","unit":"meter"}},
+  "scene": 0,
+  "scenes": [{"nodes":[0,2]}],
+  "nodes": [{"name":"Root","children":[1]}, {"name":"Elbow","translation":[0,1,0]}, {"name":"Figure","mesh":0,"skin":0}],
+  "meshes": [{"name":"Hinge","primitives":[{"attributes":{"POSITION":0,"NORMAL":1,"TEXCOORD_0":2,"JOINTS_0":3,"WEIGHTS_0":4},"indices":5,"material":0}]}],
+  "skins": [{"name":"Two bones","skeleton":0,"joints":[0,1],"inverseBindMatrices":6}],
+  "materials": [{"name":"Ochre","doubleSided":true,"pbrMetallicRoughness":{"baseColorFactor":[0.752942,0.351533,0.051269,1],"metallicFactor":0,"roughnessFactor":1}}],
+  "animations": [{"name":"Bend","channels":[{"sampler":0,"target":{"node":1,"path":"rotation"}}],"samplers":[{"input":7,"output":8,"interpolation":"LINEAR"}]}],
+  "accessors": [
+    {"bufferView":0,"componentType":5126,"type":"VEC3","count":6,"min":[-0.25,0,0],"max":[0.25,2,0]},
+    {"bufferView":1,"componentType":5126,"type":"VEC3","count":6},
+    {"bufferView":2,"componentType":5126,"type":"VEC2","count":6},
+    {"bufferView":3,"componentType":5121,"type":"VEC4","count":6},
+    {"bufferView":4,"componentType":5126,"type":"VEC4","count":6},
+    {"bufferView":5,"componentType":5123,"type":"SCALAR","count":12},
+    {"bufferView":6,"componentType":5126,"type":"MAT4","count":2},
+    {"bufferView":7,"componentType":5126,"type":"SCALAR","count":2,"min":[0],"max":[1]},
+    {"bufferView":8,"componentType":5126,"type":"VEC4","count":2}
+  ],
+  "bufferViews": [
+    {"buffer":0,"byteOffset":0,"byteLength":72,"target":34962},
+    {"buffer":0,"byteOffset":72,"byteLength":72,"target":34962},
+    {"buffer":0,"byteOffset":144,"byteLength":48,"target":34962},
+    {"buffer":0,"byteOffset":192,"byteLength":24,"target":34962},
+    {"buffer":0,"byteOffset":216,"byteLength":96,"target":34962},
+    {"buffer":0,"byteOffset":312,"byteLength":24,"target":34963},
+    {"buffer":0,"byteOffset":336,"byteLength":128},
+    {"buffer":0,"byteOffset":464,"byteLength":8},
+    {"buffer":0,"byteOffset":472,"byteLength":32}
+  ],
+  "buffers": [{"byteLength":504,"uri":"data:application/octet-stream;base64,AACAvgAAAAAAAAAAAACAPgAAAAAAAAAAAACAvgAAgD8AAAAAAACAPgAAgD8AAAAAAACAvgAAAEAAAAAAAACAPgAAAEAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAAA/AACAPwAAAD8AAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAQAAAAEAAAEAAAABAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAAAAAAAA/AAAAPwAAAAAAAAAAAAAAPwAAAD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAAAAABAAIAAgABAAMAAgADAAQABAADAAUAAACAPwAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAAAAAAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAIC/AAAAAAAAgD8AAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAPMENT/zBDU/"}]
+}

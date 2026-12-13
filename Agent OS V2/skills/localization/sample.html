@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+  <style>
+    .card { padding-inline-start: 1rem; text-align: start; }
+    .mixed { unicode-bidi: isolate; }
+    .target { min-inline-size: 24px; min-block-size: 24px; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card" data-locale="ar" lang="ar" dir="rtl">
+      <h1>ورشة التسجيل الآمن</h1>
+      <p>لوحة المعلومات: رقم الطلب <bdi class="mixed" dir="auto">42</bdi></p>
+      <p><time datetime="2027-01-14">2027-01-14</time></p>
+      <p><a href="https://example.test/orders/42"><bdi class="mixed" dir="auto">https://example.test/orders/42</bdi></a></p>
+      <a class="target" href="#details" aria-label="التسجيل">التسجيل</a>
+      <figure>
+        <figcaption>شرح التسجيل في الورشة</figcaption>
+      </figure>
+    </section>
+
+    <section class="card" data-locale="en" lang="en" dir="ltr">
+      <h1>Secure registration workshop</h1>
+      <p>Dashboard: order number <bdi class="mixed" dir="auto">42</bdi></p>
+      <p><time datetime="2027-01-14">2027-01-14</time></p>
+      <p><a href="https://example.test/orders/42"><bdi class="mixed" dir="auto">https://example.test/orders/42</bdi></a></p>
+      <a class="target" href="#details" aria-label="Registration">Registration</a>
+      <figure>
+        <figcaption>Registration walkthrough</figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>

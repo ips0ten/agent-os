@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شخصية Hinge المحلية</title>
+<h1>شخصية Hinge في وضع الراحة</h1>
+<p>اختر ملف hinge.gltf المحلي. يعرض المشهد الشبكة دون تشغيل حركة المفصل.</p>
+<label>أصل glTF <input id="asset" type="file" accept=".gltf"></label>
+<p><label>دوران المشهد <input id="angle" type="range" min="-90" max="90" value="0" disabled></label> <button id="close" disabled>أغلق المشهد</button></p>
+<canvas id="scene" width="256" height="256" aria-label="شبكة الشخصية في وضع الراحة" hidden></canvas>
+<img id="poster" src="../../blender-production/references/bend-preview.svg" width="256" height="256" alt="صورة بديلة للشخصية في نهاية الحركة؛ ينثني المفصل إلى اليسار">
+<p id="status" role="status">صورة بديلة في وضع الثني.</p>
+<noscript>يتطلب العارض JavaScript. تبقى الصورة متاحة دونه.</noscript>
+<script src="mesh.js" defer></script>
+<script src="viewer.js" defer></script>
+</html>

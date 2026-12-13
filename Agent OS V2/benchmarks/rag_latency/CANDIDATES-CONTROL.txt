@@ -1,0 +1,35 @@
+def _candidates(self, conn, domain, query_terms, vector, filters):
+    fts, vec = TABLES[domain]
+    expression = " OR ".join(f'"{word}"' for word in sorted(query_terms)[:80])
+    lexical = []
+    if expression:
+        sql = (
+            f"SELECT e.rowid, e.payload FROM {fts} JOIN evidence e ON e.rowid={fts}.rowid "
+            f"WHERE {fts} MATCH ? AND e.workspace_profile=? ORDER BY bm25({fts}, 3.0, 1.0, 1.0)"
+        )
+        for rowid, payload in conn.execute(sql, (expression, self.profile)):
+            if _matches(json.loads(payload), filters):
+                lexical.append(rowid)
+                if len(lexical) == 25:
+                    break
+    temporal = conn.execute(
+        "SELECT 1 FROM evidence WHERE workspace_profile=? AND domain=? AND "
+        "(json_extract(payload,'$.valid_from') IS NOT NULL OR json_extract(payload,'$.valid_to') IS NOT NULL) LIMIT 1",
+        (self.profile, domain),
+    ).fetchone()
+    if not filters and not temporal:
+        dense = conn.execute(
+            f"SELECT rowid, distance FROM {vec} WHERE embedding MATCH ? "
+            "AND workspace_profile=? AND k=25 ORDER BY distance", (vector, self.profile),
+        ).fetchall()
+    else:
+        dense = []
+        sql = f"""SELECT e.rowid, e.payload, v.embedding FROM evidence e
+                  JOIN {vec} v ON v.rowid=e.rowid WHERE e.workspace_profile=? AND e.domain=?"""
+        for rowid, payload, raw in conn.execute(sql, (self.profile, domain)):
+            if _matches(json.loads(payload), filters):
+                distance, = conn.execute("SELECT vec_distance_L2(?, ?)", (vector, raw)).fetchone()
+                dense.append((rowid, distance))
+        dense.sort(key=lambda pair: pair[1])
+        dense = dense[:25]
+    return lexical, dense

@@ -1,0 +1,14 @@
+{
+  "deliverables": [
+    {"id": "D1", "owner": "Lina", "acceptance": "approved project brief", "status": "in_progress"},
+    {"id": "D2", "owner": "Omar", "acceptance": "working prototype passes smoke check", "status": "in_progress"},
+    {"id": "D3", "owner": "Maya", "acceptance": "pilot feedback summary", "status": "queued"},
+    {"id": "D4", "owner": "Sam", "acceptance": "handoff checklist signed off", "status": "queued"}
+  ],
+  "wip_limit": 2,
+  "risks": [
+    {"signal": "Client brief not approved by Friday", "owner": "Lina", "mitigation": "Freeze D2 scope until approval", "decision": "freeze D2"},
+    {"signal": "Prototype smoke check fails twice", "owner": "Omar", "mitigation": "Reserve one day for defect triage", "decision": "resume after green smoke check"},
+    {"signal": "Pilot participants fall below five", "owner": "Maya", "mitigation": "Recruit two backups", "decision": "freeze D3 until five confirm"}
+  ]
+}

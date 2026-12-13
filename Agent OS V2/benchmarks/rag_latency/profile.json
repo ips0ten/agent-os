@@ -1,0 +1,567 @@
+{
+  "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78:f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193:0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+  "runtime_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "benchmark.py": "21e5c5441ece7ba20b34421e787b6abe7bba0addeb929f2ce2ef6aebe4fbf5d3",
+    "contract.py": "07902b811e88b15b67c59114a6904f519ff42972ee9624359065579ee1d7deb9",
+    "db.py": "f355e1913aad5027c37b98a8f248c1ba5e81af69bdaa3a46752a176e8f48f6d2",
+    "diagnose_citations.py": "f4af3bd3003ee6e8aad4f4dba496fd3c2f454ed86082e47e09e1c9f70fdcf954",
+    "gate.py": "03c99c3b19f93ade4ef5d5081d76dde74da3568da89bd202df8e60e0e7a66dc5",
+    "ingest.py": "3931d582c371e6aa5f279322a3075e448be2c574c17f326d9169e0f10e3db5c7",
+    "local_llm.py": "b369479a3467a5819338f7a58e582c96d8f1df481a8a3594e32e482f20cec168",
+    "model.py": "7924f4c76344a69e0dea31bf91a7eb4ac9ff29c3411850dfb1e72552b99a22f6",
+    "query_cli.py": "bdd70509345a5737d1fbcabcbfb5413a36541ad24d1d2125f44d9c833863fbbb",
+    "retrieval.py": "8bfd997d2e7c99800c0d37da3521876541e7995bcf2602f23384d010e5f91ae5",
+    "server.py": "257cb2ea96eca8f15117ce372985f4a607982d8e0860fde09c87d91075884569",
+    "query_expert_graph.schema.json": "5214c81eceeea9e38fb1080fdebf48f7ff27bd22f38f6a0bfa5bb1039686840e"
+  },
+  "scale_rows": 20000,
+  "packages": {
+    "mcp": "1.30.0",
+    "onnxruntime": "1.32.0",
+    "sqlite-vec": "0.1.9",
+    "tokenizers": "0.23.3"
+  },
+  "python": "3.13.18",
+  "sqlite": "3.54.1",
+  "cpu_count": 16,
+  "parallel_requests": 4,
+  "samples_per_mode": 150,
+  "questions_sha256": "82f37977ec7c96053e09b49c5c08221cd5222169c51be13e9764dd219c210d2c",
+  "runs": [
+    {
+      "dataset": "seed",
+      "db_bytes": 5079040,
+      "variant": "profile",
+      "initialize_ms": 11409.687,
+      "first_ms": 43.19,
+      "stdio_ms": {
+        "fast": {
+          "p50": 61.592,
+          "p95": 85.938,
+          "max": 99.03
+        },
+        "deep": {
+          "p50": 79.788,
+          "p95": 104.28,
+          "max": 120.436
+        }
+      },
+      "server_rss_mib": {
+        "ready": 803.30859375,
+        "after": 817.98046875,
+        "peak": 918.41796875
+      },
+      "responses": {
+        "ok": 244,
+        "needs_scope": 30,
+        "no_evidence": 26
+      },
+      "errors": 0,
+      "wire_sha256": "8b7f41e2f801f0f52272dc31f5973c0377c4643f0750a3c84422d38d6bc37847",
+      "ranking_sha256": "91396fd58d0a804e4d3dc8ae7f97e7a8bddd86b7436163d86f517bc7d4af245c",
+      "host_load": [
+        5.25927734375,
+        3.361328125,
+        2.70654296875
+      ],
+      "stages": {
+        "fast": {
+          "all": {
+            "_candidates": {
+              "mean_ms": 9.724,
+              "p95_ms": 20.637
+            },
+            "_route": {
+              "mean_ms": 0.239,
+              "p95_ms": 0.351
+            },
+            "_rows": {
+              "mean_ms": 5.449,
+              "p95_ms": 14.177
+            },
+            "close": {
+              "mean_ms": 1.042,
+              "p95_ms": 4.763
+            },
+            "connect": {
+              "mean_ms": 1.717,
+              "p95_ms": 4.514
+            },
+            "dense_knn_sql": {
+              "mean_ms": 4.674,
+              "p95_ms": 11.668
+            },
+            "encode_query": {
+              "mean_ms": 29.927,
+              "p95_ms": 46.197
+            },
+            "lexical_sql": {
+              "mean_ms": 3.463,
+              "p95_ms": 9.597
+            },
+            "other_sql": {
+              "mean_ms": 6.209,
+              "p95_ms": 14.163
+            },
+            "search_wall": {
+              "mean_ms": 54.129,
+              "p95_ms": 79.645
+            },
+            "temporal_probe_sql": {
+              "mean_ms": 0.725,
+              "p95_ms": 2.269
+            },
+            "token_count": {
+              "mean_ms": 1.275,
+              "p95_ms": 2.396
+            },
+            "worker_cpu": {
+              "mean_ms": 40.468,
+              "p95_ms": 57.374
+            }
+          },
+          "end_to_end_top_5pct": {
+            "_candidates": {
+              "mean_ms": 17.19,
+              "p95_ms": 25.715
+            },
+            "_route": {
+              "mean_ms": 0.222,
+              "p95_ms": 0.351
+            },
+            "_rows": {
+              "mean_ms": 8.867,
+              "p95_ms": 14.926
+            },
+            "close": {
+              "mean_ms": 1.823,
+              "p95_ms": 6.119
+            },
+            "connect": {
+              "mean_ms": 2.134,
+              "p95_ms": 5.873
+            },
+            "dense_knn_sql": {
+              "mean_ms": 8.714,
+              "p95_ms": 17.814
+            },
+            "encode_query": {
+              "mean_ms": 47.143,
+              "p95_ms": 57.823
+            },
+            "lexical_sql": {
+              "mean_ms": 6.334,
+              "p95_ms": 13.457
+            },
+            "other_sql": {
+              "mean_ms": 9.333,
+              "p95_ms": 16.041
+            },
+            "search_wall": {
+              "mean_ms": 85.537,
+              "p95_ms": 92.793
+            },
+            "temporal_probe_sql": {
+              "mean_ms": 0.811,
+              "p95_ms": 1.722
+            },
+            "token_count": {
+              "mean_ms": 1.789,
+              "p95_ms": 2.921
+            },
+            "worker_cpu": {
+              "mean_ms": 61.253,
+              "p95_ms": 67.556
+            }
+          }
+        },
+        "deep": {
+          "all": {
+            "_candidates": {
+              "mean_ms": 9.809,
+              "p95_ms": 20.463
+            },
+            "_expand": {
+              "mean_ms": 15.56,
+              "p95_ms": 29.536
+            },
+            "_route": {
+              "mean_ms": 0.215,
+              "p95_ms": 0.296
+            },
+            "_rows": {
+              "mean_ms": 5.79,
+              "p95_ms": 12.495
+            },
+            "close": {
+              "mean_ms": 1.798,
+              "p95_ms": 5.394
+            },
+            "connect": {
+              "mean_ms": 1.622,
+              "p95_ms": 3.672
+            },
+            "dense_knn_sql": {
+              "mean_ms": 5.037,
+              "p95_ms": 12.493
+            },
+            "encode_query": {
+              "mean_ms": 29.029,
+              "p95_ms": 42.253
+            },
+            "lexical_sql": {
+              "mean_ms": 3.134,
+              "p95_ms": 8.307
+            },
+            "other_sql": {
+              "mean_ms": 19.552,
+              "p95_ms": 33.525
+            },
+            "search_wall": {
+              "mean_ms": 70.181,
+              "p95_ms": 99.259
+            },
+            "temporal_probe_sql": {
+              "mean_ms": 0.767,
+              "p95_ms": 2.196
+            },
+            "token_count": {
+              "mean_ms": 1.39,
+              "p95_ms": 3.145
+            },
+            "worker_cpu": {
+              "mean_ms": 45.763,
+              "p95_ms": 59.783
+            }
+          },
+          "end_to_end_top_5pct": {
+            "_candidates": {
+              "mean_ms": 15.172,
+              "p95_ms": 25.336
+            },
+            "_expand": {
+              "mean_ms": 27.837,
+              "p95_ms": 37.58
+            },
+            "_route": {
+              "mean_ms": 0.209,
+              "p95_ms": 0.28
+            },
+            "_rows": {
+              "mean_ms": 9.45,
+              "p95_ms": 14.748
+            },
+            "close": {
+              "mean_ms": 4.34,
+              "p95_ms": 15.408
+            },
+            "connect": {
+              "mean_ms": 1.507,
+              "p95_ms": 3.653
+            },
+            "dense_knn_sql": {
+              "mean_ms": 8.339,
+              "p95_ms": 14.305
+            },
+            "encode_query": {
+              "mean_ms": 34.984,
+              "p95_ms": 40.96
+            },
+            "lexical_sql": {
+              "mean_ms": 4.5,
+              "p95_ms": 8.776
+            },
+            "other_sql": {
+              "mean_ms": 34.577,
+              "p95_ms": 44.549
+            },
+            "search_wall": {
+              "mean_ms": 103.643,
+              "p95_ms": 113.28
+            },
+            "temporal_probe_sql": {
+              "mean_ms": 1.092,
+              "p95_ms": 2.148
+            },
+            "token_count": {
+              "mean_ms": 3.36,
+              "p95_ms": 9.986
+            },
+            "worker_cpu": {
+              "mean_ms": 60.057,
+              "p95_ms": 66.066
+            }
+          }
+        }
+      }
+    },
+    {
+      "dataset": "scaled",
+      "db_bytes": 102719488,
+      "variant": "profile",
+      "initialize_ms": 8429.828,
+      "first_ms": 61.091,
+      "stdio_ms": {
+        "fast": {
+          "p50": 99.795,
+          "p95": 177.747,
+          "max": 236.895
+        },
+        "deep": {
+          "p50": 130.521,
+          "p95": 248.912,
+          "max": 274.786
+        }
+      },
+      "server_rss_mib": {
+        "ready": 803.265625,
+        "after": 826.58984375,
+        "peak": 918.73828125
+      },
+      "responses": {
+        "ok": 246,
+        "needs_scope": 30,
+        "no_evidence": 24
+      },
+      "errors": 0,
+      "wire_sha256": "a06e53b993ebbb3fba55cfdf722d5f094485728a7f307c6c7742b099ffc24020",
+      "ranking_sha256": "f2a42150a64a2acc79903ed52da5df277d317398bd40fc5ca9af5427b68b700e",
+      "host_load": [
+        6.55419921875,
+        3.76416015625,
+        2.85302734375
+      ],
+      "stages": {
+        "fast": {
+          "all": {
+            "_candidates": {
+              "mean_ms": 49.748,
+              "p95_ms": 108.995
+            },
+            "_route": {
+              "mean_ms": 0.235,
+              "p95_ms": 0.346
+            },
+            "_rows": {
+              "mean_ms": 15.503,
+              "p95_ms": 29.25
+            },
+            "close": {
+              "mean_ms": 0.851,
+              "p95_ms": 3.067
+            },
+            "connect": {
+              "mean_ms": 1.403,
+              "p95_ms": 3.161
+            },
+            "dense_knn_sql": {
+              "mean_ms": 17.055,
+              "p95_ms": 33.819
+            },
+            "encode_query": {
+              "mean_ms": 29.025,
+              "p95_ms": 44.653
+            },
+            "lexical_sql": {
+              "mean_ms": 29.919,
+              "p95_ms": 85.867
+            },
+            "other_sql": {
+              "mean_ms": 14.281,
+              "p95_ms": 26.423
+            },
+            "search_wall": {
+              "mean_ms": 103.591,
+              "p95_ms": 171.305
+            },
+            "temporal_probe_sql": {
+              "mean_ms": 0.439,
+              "p95_ms": 1.563
+            },
+            "token_count": {
+              "mean_ms": 1.336,
+              "p95_ms": 2.674
+            },
+            "worker_cpu": {
+              "mean_ms": 90.894,
+              "p95_ms": 154.179
+            }
+          },
+          "end_to_end_top_5pct": {
+            "_candidates": {
+              "mean_ms": 122.537,
+              "p95_ms": 176.681
+            },
+            "_route": {
+              "mean_ms": 0.26,
+              "p95_ms": 0.374
+            },
+            "_rows": {
+              "mean_ms": 18.681,
+              "p95_ms": 35.752
+            },
+            "close": {
+              "mean_ms": 0.564,
+              "p95_ms": 0.74
+            },
+            "connect": {
+              "mean_ms": 1.224,
+              "p95_ms": 1.993
+            },
+            "dense_knn_sql": {
+              "mean_ms": 20.203,
+              "p95_ms": 33.748
+            },
+            "encode_query": {
+              "mean_ms": 35.864,
+              "p95_ms": 44.653
+            },
+            "lexical_sql": {
+              "mean_ms": 95.642,
+              "p95_ms": 144.676
+            },
+            "other_sql": {
+              "mean_ms": 16.814,
+              "p95_ms": 32.422
+            },
+            "search_wall": {
+              "mean_ms": 187.318,
+              "p95_ms": 227.657
+            },
+            "temporal_probe_sql": {
+              "mean_ms": 0.422,
+              "p95_ms": 1.14
+            },
+            "token_count": {
+              "mean_ms": 1.447,
+              "p95_ms": 2.822
+            },
+            "worker_cpu": {
+              "mean_ms": 168.596,
+              "p95_ms": 214.821
+            }
+          }
+        },
+        "deep": {
+          "all": {
+            "_candidates": {
+              "mean_ms": 60.112,
+              "p95_ms": 152.444
+            },
+            "_expand": {
+              "mean_ms": 14.299,
+              "p95_ms": 40.202
+            },
+            "_route": {
+              "mean_ms": 0.237,
+              "p95_ms": 0.348
+            },
+            "_rows": {
+              "mean_ms": 18.226,
+              "p95_ms": 35.448
+            },
+            "close": {
+              "mean_ms": 1.567,
+              "p95_ms": 6.8
+            },
+            "connect": {
+              "mean_ms": 1.552,
+              "p95_ms": 3.49
+            },
+            "dense_knn_sql": {
+              "mean_ms": 19.405,
+              "p95_ms": 38.135
+            },
+            "encode_query": {
+              "mean_ms": 28.028,
+              "p95_ms": 50.359
+            },
+            "lexical_sql": {
+              "mean_ms": 37.711,
+              "p95_ms": 131.4
+            },
+            "other_sql": {
+              "mean_ms": 27.503,
+              "p95_ms": 56.971
+            },
+            "search_wall": {
+              "mean_ms": 132.032,
+              "p95_ms": 242.783
+            },
+            "temporal_probe_sql": {
+              "mean_ms": 0.448,
+              "p95_ms": 1.699
+            },
+            "token_count": {
+              "mean_ms": 1.639,
+              "p95_ms": 4.422
+            },
+            "worker_cpu": {
+              "mean_ms": 107.455,
+              "p95_ms": 205.722
+            }
+          },
+          "end_to_end_top_5pct": {
+            "_candidates": {
+              "mean_ms": 143.074,
+              "p95_ms": 190.815
+            },
+            "_expand": {
+              "mean_ms": 25.254,
+              "p95_ms": 46.685
+            },
+            "_route": {
+              "mean_ms": 0.272,
+              "p95_ms": 0.326
+            },
+            "_rows": {
+              "mean_ms": 29.384,
+              "p95_ms": 36.052
+            },
+            "close": {
+              "mean_ms": 2.058,
+              "p95_ms": 9.475
+            },
+            "connect": {
+              "mean_ms": 1.283,
+              "p95_ms": 2.453
+            },
+            "dense_knn_sql": {
+              "mean_ms": 27.498,
+              "p95_ms": 38.135
+            },
+            "encode_query": {
+              "mean_ms": 41.343,
+              "p95_ms": 59.066
+            },
+            "lexical_sql": {
+              "mean_ms": 109.122,
+              "p95_ms": 162.439
+            },
+            "other_sql": {
+              "mean_ms": 44.284,
+              "p95_ms": 63.581
+            },
+            "search_wall": {
+              "mean_ms": 252.989,
+              "p95_ms": 266.996
+            },
+            "temporal_probe_sql": {
+              "mean_ms": 0.361,
+              "p95_ms": 1.012
+            },
+            "token_count": {
+              "mean_ms": 2.307,
+              "p95_ms": 5.824
+            },
+            "worker_cpu": {
+              "mean_ms": 211.275,
+              "p95_ms": 224.07
+            }
+          }
+        }
+      }
+    }
+  ]
+}

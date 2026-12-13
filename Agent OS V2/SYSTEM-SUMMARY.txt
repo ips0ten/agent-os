@@ -1,0 +1,163 @@
+====================================================================
+ملخص النظام الشامل — Agent OS & Agent OS V2
+التاريخ: 2026-12-12
+المسار الرئيسي: /home/amro/عمل/مشاريع/agent-os
+مسار الحزمة المرقّاة: /home/amro/عمل/مشاريع/agent-os/Agent OS V2
+====================================================================
+
+أولاً: نظرة عامة على ما أُنجز حتى الآن
+--------------------------------------------------------------------
+1. ترقية حزمة `Agent OS V2` من 34 مهارة إلى 46 مهارة فريدة المخرج:
+   - Wave 1 (النواة الأساسية): 6 مهارات أساسية + مسارا `fast`/`deep` + 6 أدوار.
+   - Wave 2A (الهندسة والأتمتة): 6 مهارات + 3 خطوط سير (`safe-change.md`، `launch-saas.md`، `reliable-automation.md`).
+   - Wave 2B (الإنتاج المتقدم): 7 مهارات + خط إنتاج (`programmatic-production.md`).
+   - Wave 2C (الأعمال والبيانات والتعليم واللغات): 13 مهارة + 4 خطوط سير (`social-reactivation.md`، `academy-launch.md`، `market-research.md`، `proposal-pricing.md`).
+   - Wave 3 (التطور المنضبط): مهارتا `skill-radar` و`skill-retro` + قالب الاقتراح `templates/skill-proposal.md`.
+   - ترقية الإنتاج (Production Upgrade):
+     * إضافة مهارة `social-media` الموحدة بـ 14 مسار منصة مستقل (7 منصات أولوية + 6 منصات دفعة ثانية، مع فصل مساري WhatsApp إلى `channels` و`business`).
+     * إضافة 11 مهارة تخصصية جديدة بعد تدقيق مصادر مفتوحة المصدر (`PRODUCTION-SKILL-SOURCES-01..04.md`) مع فاحص واختبارات سلبية لكل منها:
+       `document-suite`, `backend-and-database`, `mobile-development`, `ai-agent-engineering`,
+       `performance-and-observability`, `brand-and-visual-design`, `human-writing-and-comms`,
+       `growth-cro-and-analytics`, `customer-ops-and-onboarding`, `context-and-session-ops`,
+       `linux-sysadmin-and-local-infra`.
+     * ترقية `spec-and-critique` (أسئلة مدعومة بأدلة RAG، بوابة الخطة المبسطة بلغة بشرية `Human-Readable Plan Gate`، فرز `Core / High-ROI Upgrade / Not Needed Yet`، وبطاقة `Expert Micro-Brief` من 2–3 أسطر).
+     * ترقية `software-delivery` (إجراءات `gh-fix-ci` و`gh-address-comments`).
+
+2. دمج الآليات الهندسية الثماني في نواة `Agent OS V2`:
+   - (1) طبقات الأدوات (`CLI + Code Mode + MCP`): مهام متكررة عبر `scripts/*.py`، تصفية برمجية، وحصر MCP في عقد `query_expert_graph v1.0`.
+   - (2) انضباط `KV-Cache`: ثبات مقدمة `AGENTS.md` و`INDEX.md` دون تواريخ/ساعات متغيرة في الأعلى، سياق ملحق، وتنظيف نتائج الأدوات القديمة (`config/tool-triggers.json`).
+   - (3) القراءة المتوازية والكتابة المتسلسلة: عدة `scout` للقراءة المتوازية، و`builder` واحد متسلسل لكل مجموعة ملفات مترابطة (`agents/*.md`، `templates/SubagentContextPacket.md`، `templates/HANDOFF.md`).
+   - (4) تطور `ACE` (`Generate -> Reflect -> Curate`) في `skills/skill-retro/SKILL.md`: تعديل تراكمي ذري لقاعدة مرقمة مع شاهد دون إعادة تلخيص `SKILL.md` بالكامل.
+   - (5) الثوابت الآلية (`Mechanical Invariants`) في `scripts/check.py` + اختبارات سلبية في `scripts/test_invariants.py`: فحص 35 كلمة في `INDEX.md`، ملكية المخرجات، الروابط المحلية، ثبات المقدمة، `config/rag.toml`، `coverage/catalog.json`، وسلامة `.ai/memory/`.
+   - (6) قواعد التفعيل الإلزامي (`config/tool-triggers.json`، `AGENTS.md`، `ROUTING.md`): متى يُستدعى `query_expert_graph` وأدوات التحليل الهيكلي (`ast-grep`/`Tree-sitter`/`LSP`) ومتى يُمتنع عنها.
+   - (7) الذاكرة الزمنية المترابطة (`A-MEM`): في `skills/structured-memory/references/temporal_memory.py` و`.ai/memory/notes.jsonl` بحقول `valid_from` و`supersedes` و`links`، مع كشف الدورات ومنع الأسرار وحقن التعليمات.
+   - (8) مقياس الثبات `Golden V2 pass^3`: حزمة الـ 10 مهام في `benchmarks/golden/v2_suite.json` والمقيّم `benchmarks/golden/eval_pass3.py` (مع بقاء الحزمة التاريخية ذات الـ 12 حالة وبصماتها في `suite.json` و`verify.py` سليمة).
+
+3. معمارية `LightRAG` والتغذية والاختبار الحي عند الطلب:
+   - تثبيت `lightrag-hku==1.5.8` داخل البيئة المعزولة `.expert-graph/venv` (دون خدمات خلفية).
+   - تثبيت `ollama v0.40.22` محلياً في `~/.local/bin/ollama` (دون خدمة `systemd`) مع سكربت `scripts/with_ollama.sh` الذي يشغّل `ollama serve` مؤقتاً أثناء تنفيذ الأمر ويوقفه فور الخروج حتى لا يستهلك الرام.
+   - سحب نموذج التضمين `qwen3-embedding:0.6b` (`dim=1024`) محلياً.
+   - بناء واجهات التكامل: `config/rag.toml`، `rag/lightrag_adapter/__init__.py`، غلاف MCP المتكافئ `rag/lightrag_adapter/mcp_server.py`، `scripts/rag_query.py`، وبوابة التغذية `scripts/rag_ingest.py` (بوابة `Anti-Wikipedia` + `Contextual Retrieval` + تصفية الأسرار والـPII والحقن).
+   - تجهيز خطة التوسعة `rag/corpus/plan.json` (7 مجالات منها السوشيال ميديا) وتصفية الدفعة البذرية الأولى `rag/corpus/seed-pilot.jsonl` -> `rag/corpus/staging-pilot.jsonl` (12/12 وحدة مقبولة)، ثم سحب وتصفية 51 مصدراً أولياً عبر `scripts/fetch_seed_corpus.py` (`3,727` مقطعاً مستخرجاً -> **1,442 وحدة موثقة ومجتازة لبوابة Anti-Wikipedia** في `rag/corpus/corpus-v1-staging.jsonl`: `735` في `infra.reliability`، `280` في `security.defensive`، `222` في `graphics.rendering`، `135` في `design.accessibility`، `40` في `growth.social_media`، `15` في `business.growth_pricing`، و`15` في `education.academics`).
+   - فهرسة جميع الوحدات الـ **1,442** في `.expert-graph/lightrag-staging/v1-staging/` عبر `scripts/rag_index_staging.py`، وربط `scripts/rag_query.py` و`mcp_server.py` بالاسترجاع الحي من الفهرس.
+   - تشغيل الاستعلام الحي باللغتين على فهرس الـ 1,442 وحدة (`WCAG 2.2`، `WhatsApp Business opt-in الموافقة المسبقة`، و`ASVS/OpenTelemetry`) مع التحقق من إسناد `uri`/`locator`/`revision`/`span_hash` وعقد `query_expert_graph v1.0`.
+   - حالة الرام بعد الانتهاء: `ZERO_OLLAMA_IN_RAM` (لا توجد عمليات Ollama تعمل في الخلفية).
+
+4. خريطة التغطية الشاملة:
+   - ملف `coverage/catalog.json` يصنّف 6 نطاقات مخرجات (`software_and_infra`، `design_and_production`، `writing_and_languages`، `business_and_operations`، `education_research_data`، `crafts_and_professions`) لتوسيع المعرفة أو المهارات عند الطلب دون تضخم.
+
+
+ثانياً: ما هو موجود في النظام حالياً (الجرد الفعلي)
+--------------------------------------------------------------------
+[A] مستودع الجذر (`/home/amro/عمل/مشاريع/agent-os`):
+- `AGENTS.md`: البوابة الافتراضية على الجهاز.
+- `skills/` (9 مهارات نواة عالمية):
+  `deep-research`, `find-project-skills`, `meta-skill-builder`, `security-guardrails`,
+  `spec-and-critique`, `structured-memory`, `subagent-delegation`,
+  `systematic-debugging`, `verification-before-completion`.
+- `agents/` (6 أدوار): `orchestrator.md`, `scout.md`, `builder.md`, `verifier.md`, `growth.md`, `optimizer.md`.
+- `scripts/` (8 سكربتات منظومة):
+  `doctor.sh`, `init-project.sh`, `link-global-skills.sh`, `meta-audit-hook.sh`,
+  `sync-codex.sh`, `sync-openbot.sh`, `sync-opencode.sh`, `use-legacy-skill.sh`.
+
+[B] حزمة `Agent OS V2` (`/home/amro/عمل/مشاريع/agent-os/Agent OS V2`):
+1. ملفات التوجيه والإعداد والعقود:
+   - `AGENTS.md`, `ROUTING.md`, `INDEX.md`, `README.md`
+   - `config/routes.json` (46 مخرجاً فريداً)، `config/model-tiers.yaml`، `config/tool-triggers.json`، `config/rag.toml`
+   - `contracts/query_expert_graph.schema.json`
+   - `coverage/catalog.json`
+   - `adapters/t3-pi/`, `adapters/t3-omp/`, `.codex/agents/agent-os-v2-fast.toml`, `.codex/agents/agent-os-v2-deep.toml`
+
+2. جدول المخرجات الـ 46 وملاكها في `config/routes.json`:
+   - `approval-card` -> `security-guardrails`
+   - `evidence-report` -> `verification-before-completion`
+   - `project-specification` -> `spec-and-critique`
+   - `project-handoff` -> `structured-memory`
+   - `root-cause-report` -> `systematic-debugging`
+   - `source-brief` -> `deep-research`
+   - `software-change` -> `software-delivery`
+   - `release-readiness` -> `devsecops`
+   - `defensive-impact-review` -> `defensive-review`
+   - `bounded-run-plan` -> `bounded-workflows`
+   - `event-workflow` -> `workflow-automation`
+   - `browser-journey-evidence` -> `browser-testing`
+   - `interface-design` -> `frontend-design`
+   - `video-master` -> `video-production`
+   - `rendered-shot` -> `blender-production`
+   - `web-scene` -> `web-3d`
+   - `rigged-character` -> `character-pipeline`
+   - `audio-master` -> `audio-post`
+   - `playable-loop` -> `game-development`
+   - `product-bet-prd` -> `product-strategy`
+   - `campaign-content-pack` -> `marketing-content`
+   - `organic-visibility-audit` -> `seo`
+   - `training-curriculum` -> `course-design`
+   - `financial-operations-model` -> `finance-operations`
+   - `commercial-proposal` -> `sales-proposals`
+   - `contract-risk-memo` -> `contract-review`
+   - `market-evidence-report` -> `market-research`
+   - `systematic-review-protocol` -> `scientific-research`
+   - `data-pipeline-contract` -> `data-engineering`
+   - `model-evaluation-report` -> `ml-evaluation`
+   - `bilingual-localization-pack` -> `localization`
+   - `project-operations-plan` -> `project-operations`
+   - `external-skill-proposal` -> `skill-radar`
+   - `internal-skill-proposal` -> `skill-retro`
+   - `social-platform-growth-plan` -> `social-media`
+   - `api-migration-contract` -> `backend-and-database`
+   - `mobile-release-plan` -> `mobile-development`
+   - `office-document` -> `document-suite`
+   - `agent-system-spec` -> `ai-agent-engineering`
+   - `observability-perf-report` -> `performance-and-observability`
+   - `brand-visual-system` -> `brand-and-visual-design`
+   - `executive-comms-draft` -> `human-writing-and-comms`
+   - `cro-experiment-plan` -> `growth-cro-and-analytics`
+   - `onboarding-retention-plan` -> `customer-ops-and-onboarding`
+   - `session-handoff-bundle` -> `context-and-session-ops`
+   - `local-infra-runbook` -> `linux-sysadmin-and-local-infra`
+
+3. منصات مهارة `social-media` (`skills/social-media/references/platforms/`):
+   - الأولوية السبع (8 ملفات وصفة): `facebook.md`, `instagram.md`, `whatsapp/channels.md`, `whatsapp/business.md`, `youtube.md`, `tiktok.md`, `x.md`, `linkedin.md`.
+   - الدفعة الثانية (6 ملفات وصفة): `threads.md`, `snapchat.md`, `pinterest.md`, `reddit.md`, `bluesky.md`, `mastodon.md`.
+
+4. خطوط السير (`playbooks/`, 9 ملفات):
+   `academy-launch.md`, `extend-domain.md`, `launch-saas.md`, `market-research.md`,
+   `programmatic-production.md`, `proposal-pricing.md`, `reliable-automation.md`,
+   `safe-change.md`, `social-reactivation.md`.
+
+5. الأدوار والقوالب (`agents/` و`templates/`):
+   - الأدوار (6): `orchestrator.md`, `scout.md`, `builder.md`, `verifier.md`, `growth.md`, `optimizer.md`.
+   - القوالب (4): `SKILL.md`, `SubagentContextPacket.md`, `HANDOFF.md`, `skill-proposal.md`.
+
+6. السكربتات ومكونات الـ RAG (`scripts/`, `rag/`, `expert_graph/`):
+   - `scripts/`: `check.py`, `route.py`, `disclosure.py`, `handoff.py`, `rag_ingest.py`, `rag_query.py`, `with_ollama.sh`, و5 ملفات اختبار (`test_disclosure.py`, `test_handoff.py`, `test_index_budget.py`, `test_invariants.py`, `test_rag_pipeline.py`).
+   - `rag/`: `lightrag_adapter/__init__.py`, `lightrag_adapter/mcp_server.py`, `corpus/plan.json`, `corpus/seed-pilot.jsonl`, `corpus/staging-pilot.jsonl`.
+   - `expert_graph/`: المحرك المرجعي التاريخي على SQLite (مُحتفظ به كضابط مقارنة، ولم يُحذف).
+   - `.expert-graph/`: يحتوي `knowledge.sqlite`, `model/` (`multilingual-e5-small`), و`venv/` (مثبت فيها `lightrag-hku==1.5.8` و`jsonschema`).
+
+7. ذاكرة المشروع وتدقيقاته (`.ai/` و`benchmarks/`):
+   - `.ai/`: `STATE.md`, `SPEC.md`, `DECISIONS.md`, `memory/README.md`, `memory/notes.jsonl`, تقارير `skill-audit/` (ومنها `PRODUCTION-UPGRADE-PLAN.md`, `SOCIAL-MEDIA-SOURCES.md`, `PRODUCTION-SKILL-SOURCES-01..04.md`), وتقارير `rag-audit/`.
+   - `benchmarks/`: `golden/` (الحزمة التاريخية 12 حالة + حزمة V2 `pass^3` لـ 10 مهام)، `lightrag/` (`smoke.py`, `contract_probe.py`, `compare.py`, `run_live_eval.py`, `test_compare_and_parity.py`)، `routing/`، ومجموعات قياس المحرك التاريخي (`rag_holdout`, `rag_pilot`, `rag_latency`, وغيرها).
+
+
+ثالثاً: أحدث نتائج التحقق المثبتة بالأوامر
+--------------------------------------------------------------------
+- `python3 -B scripts/check.py` (على الأصل وعلى نسخة منقولة):
+  نجح التحقق — 46 ملاك مخرجات فريدون، 88 حالة توجيه، 375 إحالة، وملفا Codex وعقدا تسليم محليان.
+- `python3 -B -m unittest discover -s scripts`: 19/19 OK.
+- `python3 -B -m unittest discover -s skills/social-media/references`: 9/9 OK.
+- `.expert-graph/venv/bin/python -B -m unittest discover -s benchmarks/lightrag -p "test_*.py"`: 3/3 OK.
+- `python3 -B benchmarks/golden/verify.py --self-test`: نجح (12 حالة مرشحة + 12 اختبار عبث سلبي).
+- `python3 -B -m unittest discover -s benchmarks/golden -p "test_*.py"`: 4/4 OK.
+- `python3 -B -m unittest discover -s skills/structured-memory/references`: 3/3 OK.
+- `bash scripts/doctor.sh` (في الجذر): OK.
+- `bash scripts/meta-audit-hook.sh 'Agent OS V2'`: exit 0.
+- `pgrep -x ollama`: لا توجد أي عملية Ollama تعمل في الرام (`ZERO_OLLAMA_IN_RAM`).
+
+
+رابعاً: المتبقي للمرحلة التشغيلية الواسعة (اختياري عند التشغيل الفعلي)
+--------------------------------------------------------------------
+1. سحب نموذج `bge-m3` عبر `bash scripts/with_ollama.sh ollama pull bge-m3` ومقارنته مع `qwen3-embedding:0.6b`، واختبار محلل PDF (`Docling` أو `DeepDoc`) على ملفات PDF حقيقية بجداول ومعادلات.
+2. تغذية وتوسيع فهرس `LightRAG` والقياس على >=150 سؤالاً محجوباً ثنائي اللغة مقابل بوابة المرحلة B (`benchmarks/lightrag/compare.py`) قبل تبديل الفهرس الافتراضي من SQLite القديم إلى `LightRAG` في المرحلة D.
+3. التشغيل الفعلي لقياس `Golden V2 pass^3` (3 محاولات لكل مهمة من المهام العشر في `benchmarks/golden/v2_suite.json`) على النموذج المستهدف أمام النموذج الخام بتحكيم معمّى.
+4. ربط المهارات عالمياً أو مزامنة المضيفين عند الرغبة عبر `scripts/link-global-skills.sh` أو `scripts/sync-*.sh` في الجذر.

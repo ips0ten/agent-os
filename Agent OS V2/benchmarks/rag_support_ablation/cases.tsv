@@ -1,0 +1,19 @@
+id	language	expected	query
+d01	ar	gfx-sheen	أصمم وسادة مخمل في glTF؛ بأي طبقة أغير خشونة البريق على حواف القماش وحدها؟
+d02	ar	sre-k8s-pdb	نفرّغ عقد Kubernetes للصيانة الاختيارية. أين نضع القيد حتى لا تُخلى النسخ السليمة كلها دفعة واحدة؟
+d03	ar	a11y-combobox	عند تصفح اقتراحات حقل قابل للتحرير بالأسهم، أين يبقى تركيز DOM وكيف أعلن الاقتراح المميز؟
+d04	en	gfx-texture-transform	My rotated UV decal slides sideways when scaled; which operation should consume the offset last in glTF?
+d05	en	sre-http-cache-current-age	A proxy held the response for twelve seconds after receiving an already aged copy. Which age components do I add on a hit?
+d06	en	a11y-carousel	Our rotating slideshow pauses when a keyboard user enters it. Should moving focus out automatically start rotation again?
+d07	ar	gfx-clearcoat,gfx-volume	لمجسم مطلي فوق وسط ملون، كيف أضيف لمعان الطلاء فوق الأصل وأجعل امتصاص اللون يتغير بطول المسار داخله؟
+d08	ar	sre-sre-cascades,sre-aws-timeouts	تعيد طبقات الخدمة المحاولة معاً بعد انقطاع. كيف أحد العدد المشترك وأبعثر زمن العودة حتى لا تأتي دفعة ثانية متزامنة؟
+d09	ar	a11y-dialog,a11y-error-summary	في نافذة مشروطة فيها نموذج مرفوض، أين ينتقل التركيز لأخطاء الحقول وكيف أحصر التنقل وأعيده بعد إغلاق النافذة؟
+d10	en	gfx-unlit,gfx-emissive-strength	I need one mesh whose base color ignores lamps and another with emission exceeding the normal factor range. Which glTF extensions fit each?
+d11	en	sre-k8s-probes,sre-k8s-topology	How do I delay liveness checks for a slow container and constrain the skew of replicas across eligible zones when scheduling it?
+d12	en	a11y-listbox,a11y-grid	For a listbox option can I nest an independent action button? For an interactive grid should every cell be a separate Tab stop?
+d13	ar	-	داخل لوحة تحكم Kubernetes، ما معادلة احتساب ضريبة المبيعات على فاتورة الاستضافة؟
+d14	ar	-	أحتاج مقدار غراء الخشب بالملليلتر لتثبيت إطار شاشة العرض، كيف أحسبه؟
+d15	ar	-	عند تصدير خامة glTF، كيف أوقّع الملف بتوقيع قانوني تقبله محكمة التجارة؟
+d16	en	-	Which piano fingering will smooth the octave leap in bar fourteen of my étude?
+d17	en	-	Our HTTP cache hardware is leased; how do we depreciate the storage equipment for this year's tax return?
+d18	en	-	How do I choose a replacement spring for the physical Tab key on a vintage keyboard?
