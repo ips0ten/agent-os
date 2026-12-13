@@ -25,15 +25,18 @@ def read(key):
     return path.read_text(encoding='utf8')
 
 
-def inventory():
+def inventory(key=None):
     routes = json.loads(read('config/routes.json'))
     docs = {'rules':'AGENTS.md','routing':'ROUTING.md','index':'INDEX.md','triggers':'config/tool-triggers.json'}
     for name in routes.values():
         if not re.fullmatch('[a-z0-9-]+', name):
             raise ValueError('اسم مهارة غير صالح')
         docs[name] = f'skills/{name}/SKILL.md'
-        for p in (ROOT/'skills'/name/'references').rglob('*.md'):
-            docs[str(p.relative_to(ROOT))] = str(p.relative_to(ROOT))
+        if key == name or routes.get(key)==name or (key and key.startswith(f'skills/{name}/references/')):
+            for p in (ROOT/'skills'/name/'references').rglob('*'):
+                if p.suffix in {'.md','.txt','.py','.js','.mjs','.ts','.tsx','.css','.html','.json','.jsx','.glsl','.sh','.yaml','.yml'} and p.is_file() and p.resolve()==p:
+                    rel=p.relative_to(ROOT).as_posix()
+                    docs[rel]=rel
     for folder in ('playbooks','agents','templates'):
         for p in (ROOT/folder).glob('*.md'):
             docs[str(p.relative_to(ROOT))] = str(p.relative_to(ROOT))
@@ -47,23 +50,37 @@ def fingerprint(text):
 def agent_os_context() -> dict:
     """ابدأ هنا في كل مهمة. يعيد قواعد Agent OS الحالية وملاك المخرجات وبصمة جميع التعليمات."""
     routes,docs = inventory()
-    texts = {key: read(path) for key,path in sorted(docs.items())}
+    # بصمة اكتشاف فقط؛ محتوى المرجع يُبصم عند طلبه ولا يُفتح هنا.
+    stamps={}
+    for key,path in sorted(docs.items()):
+        stat=(ROOT/path).stat()
+        stamps[key]=(stat.st_size,stat.st_mtime_ns,stat.st_ctime_ns)
     return {'creative_workflow':'agent_os_brief → agent_os_read → معاينة وفحص بموافقة المضيف. المراجع الخارجية عبر agent_os_reference.',
-            'revision':fingerprint(json.dumps([routes,texts],sort_keys=True,ensure_ascii=False)),
-            'rules':texts['rules'],'routes':routes,'documents':['routing','index','triggers']+
-            [k for k in texts if k.startswith(('playbooks/','agents/','templates/'))]}
+            'revision':fingerprint(json.dumps([routes,stamps],sort_keys=True,ensure_ascii=False)),
+            'revision_scope':'catalog-metadata','rules':read(docs['rules']),'routes':routes,'documents':['routing','index','triggers']+
+            [k for k in stamps if k.startswith(('playbooks/','agents/','templates/'))]}
 
 
 def agent_os_read(key: str, offset: int = 0) -> dict:
     """اقرأ مهارة باسمها أو وثيقة بمفتاح من السياق. ترجع المهارة مفاتيح مراجعها، ولا يقبل مسارات عامة."""
-    routes,docs = inventory()
+    routes,docs = inventory(key)
     key = routes.get(key,key)
     if key not in docs or offset < 0:
         raise ValueError('مفتاح غير مسموح')
-    text = read(docs[key])
-    end = offset + 6000
-    return {'key':key,'sha256':fingerprint(text),'text':text[offset:end],
-            'next_offset':end if end < len(text) else None,
+    path=ROOT/docs[key]
+    if path.resolve()!=path or not path.is_file():raise ValueError('ملف غير متاح')
+    digest=hashlib.sha256()
+    page=''
+    length=0
+    end=offset+6000
+    with path.open(encoding='utf8',newline='') as f:
+        while block:=f.read(65536):
+            digest.update(block.encode())
+            page+=block[max(0,offset-length):max(0,end-length)]
+            length+=len(block)
+    return {'key':key,'sha256':digest.hexdigest(),'text':page,
+            'external_data':'/references/upstream/' in key,
+            'next_offset':end if end < length else None,
             'references':[k for k in docs if k.startswith(f'skills/{key}/references/')]}
 
 
