@@ -142,6 +142,7 @@ def search(query):
         for i,key in enumerate(keys):
             if key not in current: continue
             row=current[key]
+            if re.search(r'rfc[ -]?9110|rfc-editor\.org',row['uri']+' '+row['quote'],re.I):continue
             text=row['quote'].strip()
             if not 45<=len(text)<=1350 or text.startswith(('<','|','```','const ','//','import ','export ')) or text.count(' ')<6: continue
             words=set(re.findall('[a-z0-9]+',text.lower()))
