@@ -6,11 +6,11 @@ from creative_brief import brief, identify
 from production_rag import ROOT, normalize
 
 RULES = {
-    'interface-design': ('واجهة|واجهات|صفحة هبوط|landing page|dashboard|web design', 'ما الإجراء الأهم الذي يجب أن ينجزه الزائر؟', 'اختبر مسارًا واحدًا على الهاتف وسطح المكتب وسجّل القص أو التعثر.', 'وضوح الإجراء قبل الزخرفة يتيح اختبار سهولة الاستخدام.'),
-    'root-cause-report': ('عطل|يتكرر|تشخيص|root cause|debug', 'ما السلوك المتوقع وما الذي حدث بدلًا منه؟', 'أعد إنتاج العطل بمدخل آمن وافصل الملاحظة عن الفرضية.', 'إعادة الإنتاج تميّز السبب من العرض وتمنع علاجًا عشوائيًا.'),
-    'market-evidence-report': ('دراسة سوق|بحث السوق|market research', 'ما السوق الجغرافي والبديل الذي تقارن به؟', 'قارن بديلين بوحدة واحدة واذكر دليلًا مخالفًا.', 'اختلاف وحدة التسعير قد يعكس ترتيب البدائل.'),
-    'training-curriculum': ('منهج|دورة|كورس|curriculum|course', 'ما المهمة التي يجب أن يؤديها المتعلّم وحده؟', 'اختبر درسًا بعينة وتمرين أداء له معيار تصحيح.', 'الأداء المستقل يكشف فجوة لا يكشفها إكمال الفيديو.'),
-    'software-change': ('برمج|تعديل الكود|اصلاح|implement|software change', 'ما الحالة التي يجب أن تتغير دون كسر السلوك الحالي؟', 'اختبر حالة النجاح والفشل وقارن السلوك قبل التغيير وبعده.', 'حالة فشل مضبوطة تكشف ما تخفيه تجربة النجاح.'),
+    'interface-design': ('واجهة|واجهات|صفحة هبوط|landing page|dashboard|web design', 'اختبر مسارًا واحدًا على الهاتف وسطح المكتب وسجّل القص أو التعثر.', 'وضوح الإجراء قبل الزخرفة يتيح اختبار سهولة الاستخدام.'),
+    'root-cause-report': ('عطل|يتكرر|تشخيص|root cause|debug', 'أعد إنتاج العطل بمدخل آمن وافصل الملاحظة عن الفرضية.', 'إعادة الإنتاج تميّز السبب من العرض وتمنع علاجًا عشوائيًا.'),
+    'market-evidence-report': ('دراسة سوق|بحث السوق|market research', 'قارن بديلين بوحدة واحدة واذكر دليلًا مخالفًا.', 'اختلاف وحدة التسعير قد يعكس ترتيب البدائل.'),
+    'training-curriculum': ('منهج|دورة|كورس|curriculum|course', 'اختبر درسًا بعينة وتمرين أداء له معيار تصحيح.', 'الأداء المستقل يكشف فجوة لا يكشفها إكمال الفيديو.'),
+    'software-change': ('برمج|تعديل الكود|اصلاح|implement|software change', 'اختبر حالة النجاح والفشل وقارن السلوك قبل التغيير وبعده.', 'حالة فشل مضبوطة تكشف ما تخفيه تجربة النجاح.'),
 }
 CREATIVE={'video-master','rendered-shot','web-scene','audio-master'}
 WHY={'video-master':'التوقيت والوضوح في الملف النهائي قد يختلفان عن المعاينة؛ افحصهما بعد الترميز.',
@@ -19,12 +19,43 @@ WHY={'video-master':'التوقيت والوضوح في الملف النهائ�
      'audio-master':'الذروة وحدها لا تصف الجهارة المسموعة؛ اجمع القياس والاستماع.'}
 
 
+def decisions(owner, request, **known):
+    """مصدر الأسئلة سجل محلي؛ لا ننسخ تعليمات المقاطع المسترجعة."""
+    registry=json.loads((ROOT/'config/decision-forks.json').read_text())
+    profile=registry[owner].copy()
+    q=normalize(request)
+    overrides={}
+    for variant in profile.pop('variants',[]):
+        if any(normalize(term) in q for term in variant['terms']):
+            for field,text in variant.items():
+                if field!='terms':overrides.setdefault(field,text)
+    duration=re.search(r'\d+(?:[.,]\d+)?\s*(?:ثانية|ثواني?|دقيقة|seconds?|secs?|s\b|min)',q)
+    if owner=='audio-post' and re.search(r'\b(lufs|dbtp)\b',q) and 'lufs' in q and 'dbtp' in q:
+        known['format_hint']=True
+    if owner=='video-production':
+        fmt=normalize(known.get('format_hint',''))
+        framed=re.search(r'\d+\s*[:×x]\s*\d+|ريلز|تيك توك|يوتيوب|انستغرام|vertical|عمودي|افقي|youtube|reels|tiktok',fmt)
+        timed=duration or re.search(r'\d+\s*(ث|دق|sec|s\b|min|فريم)',fmt)
+        known['format_hint']=framed and timed
+        if framed and not timed:overrides['format_hint']='كم ثانية متاحة للكشف وقراءة الدعوة الأخيرة؟'
+        elif timed and not framed:overrides.setdefault('format_hint','هل نركّب النسخة عموديًا للهاتف أم أفقيًا، وأين ستغطي أدوات المنصة النص؟')
+        if re.search('بيانات (وهمية|تجريبية|مصطنعة)|synthetic data',q):known['assets']=True
+        if re.search('للمرضى|لمديري العيادات|للمريض|لمدير العيادة',q):known['audience']=True
+    if owner=='document-suite' and re.search(r'\b(pdf|docx|xlsx|pptx)\b',q):known['format_hint']=True
+    return [overrides.get(field,text).replace('{duration}', ' خلال '+duration[0] if duration else '')
+            for field,text in profile.items() if not known.get(field)][:4]
+
+
 def compile_prompt(request,search,*,deliverable='',goal='',audience='',format_hint='',assets='',constraints='',acceptance=''):
     if not request.strip() or len(request)>1800 or any(len(x)>350 for x in (goal,audience,format_hint,assets,constraints,acceptance)):
         raise ValueError('تحقق من حجم الطلب والحقول')
     q=normalize(request)
     owners=json.loads((ROOT/'config/routes.json').read_text())
-    route=deliverable or identify(q) or next((k for k,v in RULES.items() if re.search(v[0],q)),None)
+    matches=[key for key,name in owners.items() if name in q or key in q]
+    route=deliverable or (matches[0] if len(matches)==1 else None)
+    if not route and re.search(r'\b(pdf|docx|pptx|xlsx|excel|powerpoint)\b|اكسل|شرائح|مستند',q):route='office-document'
+    if not route and re.search(r'مكساج|ماستر صوت|هندسة صوت|mix audio|audio mix',q):route='audio-master'
+    route=route or identify(q) or next((k for k,v in RULES.items() if re.search(v[0],q)),None)
     if not route:
         return {'status':'clarify','questions':['ما المخرج الذي تريد استلامه؟']+([] if goal else ['ما الذي يتغير عند نجاحه؟']),'prompt':None}
     owner=owners[route]
@@ -38,16 +69,12 @@ def compile_prompt(request,search,*,deliverable='',goal='',audience='',format_hi
         result['state']='candidates' if result['evidence'] else ('unavailable' if result.get('unavailable') else 'no_evidence')
         return result
     if route in CREATIVE:
-        out=brief(request,retrieve,route,audience,format_hint,assets,goal)
+        out=brief(request,retrieve,route,audience,format_hint,assets,goal,decide=decisions)
         why=WHY[route]
         action='حضّر بروفة قصيرة وفق مواصفات المهارة، ثم افحص الملف الناتج نفسه.'
     else:
-        _,question,action,why=RULES.get(route,('', 'ما النتيجة التي ستغيّر قرارك؟','اعرض أصغر عينة قابلة للفحص قبل توسيع العمل.','اختبار عينة مبكرة يقلّل تكلفة الرجوع عند خطأ الافتراض.'))
-        questions=[]
-        if not goal:questions.append(question)
-        if not audience:questions.append('من سيستخدم النتيجة وما مستوى خبرته؟')
-        if not format_hint:questions.append('بأي شكل تريد استلام العمل؟')
-        if not acceptance:questions.append('ما العلامة التي ستقبل على أساسها النتيجة؟')
+        action,why=RULES.get(route,('اعرض أصغر عينة قابلة للفحص قبل توسيع العمل.','اختبار عينة مبكرة يقلّل تكلفة الرجوع عند خطأ الافتراض.'))[-2:]
+        questions=decisions(owner,request,goal=goal,audience=audience,format_hint=format_hint,acceptance=acceptance,assets=assets)
         evidence=retrieve(request[:500])
         body=[f'المخرج: {route} · {owner}',request,f'الهدف: {goal or "غير محسوم"} | الجمهور: {audience or "غير محدد"}',f'الأصول: {assets or "لا تفترض إذنًا"} | التسليم: {format_hint or "غير محدد"}',*questions]
         out=dict(owner=owner,deliverable=route,questions=questions,status='clarify' if questions else 'draft',retrieval=evidence,prompt='\n'.join(body))
@@ -57,6 +84,6 @@ def compile_prompt(request,search,*,deliverable='',goal='',audience='',format_hi
     card=f'ليش الخبير بيعمل هيك؟\n{why}'
     evidence=out['retrieval']
     support=[f"{r['uri']} · {r['locator']}" for r in evidence['evidence']]
-    out.update(plan=plan,negative_constraints=limits,expert_card=card,question_basis='شواهد مرشحة للمراجعة' if support else 'خبرة المجال بلا إسناد مسترجع')
+    out.update(plan=plan,negative_constraints=limits,expert_card=card,question_basis=f'قرارات المهارة: config/decision-forks.json · {owner}؛ الشواهد المسترجعة للمراجعة فقط.')
     out['prompt']+='\n'+'\n'.join(['الخطة:',*plan,'القيود:',*limits,'معيار القبول: '+(acceptance or 'يُحدّد قبل التنفيذ بأثر قابل للملاحظة.'),card,out['question_basis'],*support])
     return out

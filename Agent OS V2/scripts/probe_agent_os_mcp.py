@@ -36,7 +36,7 @@ async def main():
             if semantic: assert r.get('mode')=='lightrag-field',r.get('unavailable')
         tools={t.name for t in (await c.list_tools()).tools}
         assert {'agent_os_reference','agent_os_brief','query_expert_graph'} <= tools
-        brief=await call(c,'brief',request='إعلان فيديو موشن لواجهة تطبيق ١٥ ثانية 9:16',audience='مصممون',assets='واجهة اصطناعية')
+        brief=await call(c,'brief',request='إعلان فيديو موشن لواجهة تطبيق ١٥ ثانية 9:16',audience='مصممون',assets='واجهة اصطناعية',goal='إظهار نتيجة البحث')
         assert brief['status']=='draft' and brief['owner']=='video-production'
         assert brief['retrieval']['evidence']
         assert brief['retrieval']['mode']=='qwen3-embedding:0.6b+terms'
