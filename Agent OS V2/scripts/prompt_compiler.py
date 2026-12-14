@@ -2,7 +2,7 @@
 import json
 import re
 import subprocess
-from creative_brief import brief, identify
+from creative_brief import brief, identify, retrieve as skill_evidence
 from production_rag import ROOT, normalize
 
 RULES = {
@@ -46,7 +46,7 @@ def decisions(owner, request, **known):
             for field,text in profile.items() if not known.get(field)][:4]
 
 
-def compile_prompt(request,search,*,deliverable='',goal='',audience='',format_hint='',assets='',constraints='',acceptance=''):
+def compile_prompt(request,search=None,*,deliverable='',goal='',audience='',format_hint='',assets='',constraints='',acceptance=''):
     if not request.strip() or len(request)>1800 or any(len(x)>350 for x in (goal,audience,format_hint,assets,constraints,acceptance)):
         raise ValueError('تحقق من حجم الطلب والحقول')
     q=normalize(request)
@@ -61,7 +61,7 @@ def compile_prompt(request,search,*,deliverable='',goal='',audience='',format_hi
     owner=owners[route]
     def retrieve(text):
         try:
-            result=search(text)
+            result=search(text) if search else skill_evidence(text,owner)
         except (OSError,RuntimeError,ValueError,subprocess.SubprocessError):
             result={'unavailable':'تعذر الاسترجاع','evidence':[]}
         result=dict(result)

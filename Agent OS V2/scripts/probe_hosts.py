@@ -25,7 +25,13 @@ def rpc(host,cmd):
                 if not line:break
                 obj=json.loads(line)
                 if obj.get('type')=='response' and obj.get('id')=='discovery' and obj.get('success'):
-                    return obj['data']
+                    data=obj['data']
+                    # قد يصل get_state قبل اكتمال اكتشاف MCP داخل OMP.
+                    if host=='omp' and not all(t in json.dumps(data['dumpTools']) for t in TOOLS):
+                        time.sleep(0.25)
+                        p.stdin.write(json.dumps({'type':cmd,'id':'discovery'})+'\n');p.stdin.flush()
+                        continue
+                    return data
             raise RuntimeError(host+' RPC')
         finally:
             p.terminate()

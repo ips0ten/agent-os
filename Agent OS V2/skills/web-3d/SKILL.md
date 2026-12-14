@@ -27,6 +27,7 @@ composition: upstream-first
 ## تدقيق الأصل
 
 - استخدم `references/upstream/gltf/specification/2.0/Specification.adoc` مرجعًا لعقد glTF 2.0.
+- راجع [نموذج كائن أصل glTF](references/upstream/gltf/specification/2.0/ObjectModel.adoc) عند التحقق من بنية الكائنات والعلاقات ومؤشرات الخصائص في JSON.
 - ابدأ من [مخطط الجذر](references/upstream/gltf/specification/2.0/schema/glTF.schema.json) ثم اتبع الفهارس إلى المشهد الفعلي.
 - افحص الامتدادات المطلوبة قبل التحميل؛ لا تعرض مادة مختلفة بصمت عند غياب دعم إلزامي.
 - اربط [GLTFLoader](references/upstream/three/docs/pages/GLTFLoader.html.md) بمدير تحميل يقيّد الموارد التابعة كما يقيّد الملف الرئيسي.

@@ -7,7 +7,6 @@ import re
 import sys
 import tempfile
 import tomllib
-import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT/'.expert-graph'
@@ -29,6 +28,7 @@ def prepare_tokenizer():
     path=cache/hashlib.sha1(url.encode()).hexdigest()
     if path.exists(): data=path.read_bytes()
     else:
+        import urllib.request
         with urllib.request.urlopen(url,timeout=60) as response: data=response.read(4000001)
     if digest(data)!='446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d':
         raise ValueError('بصمة قاموس LightRAG مختلفة')
@@ -46,6 +46,7 @@ def sources(fetch=False):
         if not p.exists():
             if not fetch: continue
             CACHE.mkdir(parents=True,exist_ok=True)
+            import urllib.request
             with urllib.request.urlopen(spec['url'],timeout=25) as res:
                 data=res.read(min(spec['size'],250000)+1)
             if digest(data)!=spec['sha256']: raise ValueError(name)
@@ -81,6 +82,7 @@ def records():
 
 
 def embed(texts):
+    import urllib.request
     import numpy as np
     req=urllib.request.Request('http://127.0.0.1:11434/api/embed',data=json.dumps({'model':MODEL,'input':texts}).encode(),headers={'Content-Type':'application/json'})
     with urllib.request.urlopen(req,timeout=90) as res:

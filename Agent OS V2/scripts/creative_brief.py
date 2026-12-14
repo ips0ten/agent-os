@@ -4,8 +4,7 @@ import os
 from pathlib import Path
 import re
 import shutil
-import subprocess
-from production_rag import ROOT, DATA, INDEX, concepts, normalize, records, sources
+from production_rag import ROOT, INDEX, normalize, sources
 
 
 def capabilities():
@@ -30,27 +29,9 @@ def resource(name,offset=0):
     raise ValueError('مرجع غير مثبت')
 
 
-def retrieve(query):
-    python=DATA/'venv/bin/python'
-    fallback='not_installed'
-    if INDEX.is_file() and python.is_file():
-        try:
-            cmd=['/usr/bin/flock','-w','15',str(DATA/'agent-os.lock'),'/bin/bash',str(ROOT/'scripts/with_ollama.sh'),'/usr/bin/timeout','40',str(python),'-I','-B',str(ROOT/'scripts/production_rag.py')]
-            p=subprocess.run(cmd,input=' '.join(query.split())+'\n',text=True,capture_output=True,check=True,env={'HOME':str(Path.home()),'PATH':'/usr/bin:/bin','OPENBLAS_NUM_THREADS':'1','LANG':'C.UTF-8'})
-            rows=json.loads(p.stdout)
-            return {'mode':'qwen3-embedding:0.6b+terms','evidence':rows,'abstained':not rows}
-        except (OSError,subprocess.SubprocessError,ValueError):fallback='index_error'
-    groups=concepts(query)
-    hits=[]
-    if groups:
-        for row in records():
-            quote=row['quote']
-            if len(quote)>850 or quote.startswith(('<','|')):continue
-            words=set(re.findall('[a-z0-9]+',quote.lower()))
-            score=sum(len(words.intersection(g)) for g in groups)
-            if score and (row.get('source') or score>=2):hits.append((score,row))
-    rows=[r for _,r in sorted(hits,key=lambda x:-x[0])[:3]]
-    return {'mode':'concept-fallback','reason':fallback,'evidence':rows,'abstained':not rows}
+def retrieve(query,skill=''):
+    from agent_os_mcp import agent_os_search
+    return agent_os_search(query,skill=skill,top_k=3)
 
 
 def identify(q):

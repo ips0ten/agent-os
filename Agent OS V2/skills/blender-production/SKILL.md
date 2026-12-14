@@ -32,6 +32,7 @@ composition: upstream-first
 
 - ابدأ من [بناء إضاءة العرض](references/upstream/el4cteo/skills/blender-lighting-lookdev/SKILL.md) لا من تشغيل turntable.
 - للمشهد الموجّه راجع [توزيع المصادر](references/upstream/arjun988/.claude/skills/lighting/references/cinematic-light-rigs.md).
+- لمشاهد التوتر والإضاءة عالية التباين (الفلورية المتقطعة أو المصباح المفرد أو توهج الشاشة) راجع [إعدادات إضاءة الرعب](references/upstream/arjun988/.claude/skills/lighting/references/horror-lighting-setups.md).
 - ثبّت التعريض وقارن الرئيسي منفردًا ثم الملء ثم الفصل ثم البيئة.
 - إن كان السطح معدنيًا فاختبر ما ينعكس فيه قبل اتهام خامته بالسواد.
 - قارن [وصفات السطح](references/upstream/arjun988/.claude/skills/materials/references/surface-recipes.md) بمادة مرجعية تحت الضوء نفسه.
