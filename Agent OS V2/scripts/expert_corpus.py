@@ -5,6 +5,8 @@ from pathlib import Path
 from rag_ingest import SECRET_OR_PII_PATTERNS,INJECTION_PATTERNS,GENERIC_WIKI_PATTERNS
 ROOT=Path(__file__).resolve().parents[1]
 CORPUS=ROOT/'rag/corpus'
+ACTIVE='expert-v3-hybrid'
+CAP=280
 DOM=json.loads((ROOT/'config/domains.json').read_text())['skills']
 OWNERS='frontend-design browser-testing video-production blender-production character-pipeline web-3d audio-post document-suite'.split()
 REV='5ae309d7b303388c8a62c9d64ae7a5108f3264bb'
@@ -36,10 +38,22 @@ def blocks(text):
             if heading and not fence:section=heading[1][:95]
         elif start is None:start=i
 
+def quality_issue(quote,section):
+    # لا تكفي كلمة تشغيلية في ترخيص، ترويسة man، فهرس أو قالب تحريري.
+    if re.search(r'(?i)\b(?:copyright|all rights reserved|license|licence|changelog|contributors|table of contents|permission is hereby granted)\b',section+' '+quote):
+        return 'boilerplate'
+    if re.search(r'''(?im)^---$|^//|~~~|system prompt|\brfc\s*[-:]?\s*\d{3,}|^\.(?:ie|ds|de|TH|if|SH|so)\b|^'\\"|^@(?:item|end|example|table|node)\b|\b(?:lorem ipsum|edit this page)\b|<[/!]?(?:html|div|table|img|svg|style|script|!--)''',quote):
+        return 'source_markup'
+    prose=re.sub(r'https?://\S+|\[[^\]]*\]\([^)]+\)|[|={}<>;]', ' ', quote)
+    words=re.findall(r'[A-Za-zء-ي]{3,}',prose.casefold())
+    if len(set(words))<12 or len(set(words))<len(words)*.36 or not SIGNAL.search(prose):
+        return 'low_information'
+    return None
+
 def generate(cache):
     reject_counts=Counter();pool=defaultdict(list);seen=set();sources={}
     def add(owner,uri,rev,section,locator,quote,kind):
-        key=digest(quote);reason=reject(quote,uri)
+        key=digest(quote);reason=reject(quote,uri) or quality_issue(quote,section)
         if reason:reject_counts[reason]+=1;return
         if key in seen:reject_counts['duplicate']+=1;return
         seen.add(key);domain=DOM.get(owner,owner)
@@ -88,14 +102,15 @@ def generate(cache):
         groups=defaultdict(list)
         for row in items:groups[row['uri']].append(row)
         ordered=sorted(items,key=lambda x:(x['source_type']!='local',groups[x['uri']].index(x),-len(SIGNAL.findall(x['quote'])),x['span_hash']))
-        rows.extend(ordered[:48]);reject_counts['over_cap']+=max(0,len(items)-48)
+        rows.extend(ordered[:CAP]);reject_counts['over_cap']+=max(0,len(items)-CAP)
     if len(pool)!=14 or any(BLOCK.search(r['context_prefix']+r['quote']) for r in rows):raise ValueError('مجال مفقود أو مصدر مستبعد')
     previous=CORPUS/'expert-v3.json'
-    if previous.is_file() and json.loads(previous.read_text())['sources']!=sources:raise ValueError('مصدر مختلف عن القفل')
-    report=dict(domains=dict(Counter(r['domain'] for r in rows)),excluded=dict(reject_counts),sources=sources,accepted=len(rows))
+    baseline=json.loads(previous.read_text())
+    if baseline['sources']!=sources or set(pool)!=set(baseline['domains']):raise ValueError('مصدر أو مجال مختلف عن القفل')
+    report=dict(cap=CAP,domains=dict(Counter(r['domain'] for r in rows)),excluded=dict(reject_counts),sources=sources,accepted=len(rows))
     print(json.dumps(report['domains']),reject_counts,len(rows))
     content=''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in rows)
-    (CORPUS/'expert-v3.jsonl').write_text(content);report['sha256']=digest(content)
-    (CORPUS/'expert-v3.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+    (CORPUS/f'{ACTIVE}.jsonl').write_text(content);report['sha256']=digest(content)
+    (CORPUS/f'{ACTIVE}.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 
 if __name__=='__main__':generate(Path(sys.argv[1]))

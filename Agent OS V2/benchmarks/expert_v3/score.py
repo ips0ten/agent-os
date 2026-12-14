@@ -5,12 +5,13 @@ from statistics import median
 from math import ceil
 import json
 
-def summarize():
+def summarize(folder=HERE):
     domains=json.loads((HERE.parents[1]/'config/domains.json').read_text())['skills']
-    source={x['span_hash']:x for x in read(HERE.parents[1]/'rag/corpus/expert-v3.jsonl')}
-    judged=json.loads((HERE/'judgments.json').read_text())
+    corpus='expert-v3-hybrid.jsonl' if folder==HERE/'pr13' else 'expert-v3.jsonl'
+    source={x['span_hash']:x for x in read(HERE.parents[1]/'rag/corpus'/corpus)}
+    judged=json.loads((folder/'judgments.json').read_text())
     tally=[]
-    for q,row in cases():
+    for q,row in cases(folder):
         expected=domains.get(q['domain'],q['domain']);hits=[h for h,s in row['hits']]
         if len(hits)>10 or len(set(hits))!=len(hits) or not all(h in source for h in hits):raise ValueError(q['id'])
         choices=judged[q['id']] if expected else []
@@ -24,4 +25,8 @@ def summarize():
         return dict(n=n,**{key:sum(x[key] for x in rows) for key in ('positive','hit','route','leak','returned','supported','first')},median=median(ms),p95=ms[ceil(.95*n)-1])
     return {'all':group(tally),**{s:group([x for x in tally if s in (x['domain'],x['lang'])]) for s in sorted({x['domain'] for x in tally if x['domain']}|{'ar','en'})},'misses':[r['id'] for r in tally if r['positive'] and not r['hit']]}
 
-if __name__=='__main__':print(json.dumps(summarize(),indent=2))
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--hybrid',action='store_true')
+    print(json.dumps(summarize(HERE/'pr13' if parser.parse_args().hybrid else HERE),indent=2))

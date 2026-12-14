@@ -8,8 +8,8 @@ def read(path):return [json.loads(line) for line in path.read_text().splitlines(
 def blind(q,row):
     return sorted([h for h,_ in row['hits']],key=lambda h:hashlib.sha256((q['id']+h).encode()).digest())
 
-def cases():
-    questions=read(HERE/'questions.jsonl');rank=read(HERE/'ranking.jsonl')
+def cases(folder=HERE):
+    questions=read(HERE/'questions.jsonl');rank=read(folder/'ranking.jsonl')
     if len(questions)!=len(rank) or len(rank)!=150:raise ValueError('الناتج ناقص')
     for q,row in zip(questions,rank):
         if row['id']!=q['id']:raise ValueError('المعرف')

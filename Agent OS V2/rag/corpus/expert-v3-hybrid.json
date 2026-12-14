@@ -1,0 +1,82 @@
+{
+  "cap": 280,
+  "domains": {
+    "business.product_strategy": 109,
+    "content.documents": 157,
+    "creative.audio_engineering": 64,
+    "creative.motion_design": 280,
+    "design.frontend": 186,
+    "engineering.architecture": 103,
+    "engineering.software": 67,
+    "engineering.testing": 208,
+    "graphics.characters": 56,
+    "graphics.rendering": 27,
+    "graphics.web3d": 280,
+    "growth.marketing": 48,
+    "infra.reliability": 174,
+    "security.defensive": 215
+  },
+  "excluded": {
+    "length": 2317,
+    "no_operational_signal": 1717,
+    "low_information": 127,
+    "source_markup": 145,
+    "markup": 253,
+    "excluded_source_or_command": 444,
+    "boilerplate": 25,
+    "duplicate": 124,
+    "unsafe_or_generic": 5,
+    "superseded": 47,
+    "archive_not_selected": 1017,
+    "unverified_origin": 39,
+    "over_cap": 427
+  },
+  "sources": {
+    "Cryptographic_Storage.md": [
+      "https://github.com/OWASP/CheatSheetSeries/blob/4d7a5dbd3868a5b3155194461b2a421e5ce69d1f/cheatsheets/Cryptographic_Storage_Cheat_Sheet.md",
+      "9bdcb00e6ea9318f6a0cb33b388dab4e5d08ae92b82d16083ddb971546866594"
+    ],
+    "Logging.md": [
+      "https://github.com/OWASP/CheatSheetSeries/blob/4d7a5dbd3868a5b3155194461b2a421e5ce69d1f/cheatsheets/Logging_Cheat_Sheet.md",
+      "7d7624e56d5d53e92360916e0791291e7c74c7da19d03942c7b177fd164d72f7"
+    ],
+    "Session_Management.md": [
+      "https://github.com/OWASP/CheatSheetSeries/blob/4d7a5dbd3868a5b3155194461b2a421e5ce69d1f/cheatsheets/Session_Management_Cheat_Sheet.md",
+      "1018bc5674515576c302f9576da3e9e65e0cc8c22ead94853bb05b2b642a1831"
+    ],
+    "cache-aside.md": [
+      "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "89725a62d19a2c7daa869f8c80bbf9c54667b7902568061f03b743a51edc32aa"
+    ],
+    "circuit-breaker.md": [
+      "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
+      "66da61c4f672cee3c8866f10e42a6199a6183f46afcf1c26b7340ce5d24e796d"
+    ],
+    "customer-case-studies.md": [
+      "https://github.com/PostHog/posthog.com/blob/26bbba04a4fabd0f644d0f68ddf76561d0f709a8/contents/handbook/marketing/customer-case-studies.md",
+      "40fb041519fa80ea16db17362fde64806c0d85b5ce56e442d57843067d7d8419"
+    ],
+    "development-process.md": [
+      "https://github.com/PostHog/posthog.com/blob/26bbba04a4fabd0f644d0f68ddf76561d0f709a8/contents/handbook/engineering/development-process.md",
+      "2719ff630221c3ca8f16f20426e5cc89e9665ccdca4df77de87f7704c2ac9d63"
+    ],
+    "feature-pricing.md": [
+      "https://github.com/PostHog/posthog.com/blob/26bbba04a4fabd0f644d0f68ddf76561d0f709a8/contents/handbook/engineering/feature-pricing.md",
+      "dd3fce4a1d168dc5fd2a045494942be0d92374ab3a36fd92620756996bb1ba2b"
+    ],
+    "onboarding-and-lifecycle-emails.md": [
+      "https://github.com/PostHog/posthog.com/blob/26bbba04a4fabd0f644d0f68ddf76561d0f709a8/contents/handbook/marketing/onboarding-and-lifecycle-emails.md",
+      "06f1c68ae19a943212a6b27cf9ed3a5cdcb44118a1ff51b76ad5a3d0859dbcd8"
+    ],
+    "product-announcements.md": [
+      "https://github.com/PostHog/posthog.com/blob/26bbba04a4fabd0f644d0f68ddf76561d0f709a8/contents/handbook/marketing/product-announcements.md",
+      "2c3ed5e8d50f1756629e13ff9bc60f308550989fa7796801178b824f870991be"
+    ],
+    "queue-based-load-leveling.md": [
+      "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+      "ff4695618e51c65d7ce0cb36554a5ea6923149bdb5dc44428032a5d3a513c557"
+    ]
+  },
+  "accepted": 1974,
+  "sha256": "e80dc5f06c68240a6c5d94c463abd4b45e863c50357e4ad4abf905657868b3d4"
+}

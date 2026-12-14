@@ -4,17 +4,23 @@ from pathlib import Path
 from importlib.metadata import version
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from expert_corpus import CORPUS,digest,reject
+from expert_corpus import ACTIVE,CAP,CORPUS,digest,reject,quality_issue
 from production_rag import MODEL,embed
 DATA=ROOT/'.expert-graph'
 
-def load():
-    text=(CORPUS/'expert-v3.jsonl').read_text();meta=json.loads((CORPUS/'expert-v3.json').read_text())
+def load(stem='expert-v3'):
+    if stem not in ('expert-v3', ACTIVE):raise ValueError('دفعة غير مسجلة')
+    text=(CORPUS/f'{stem}.jsonl').read_text();meta=json.loads((CORPUS/f'{stem}.json').read_text())
     if digest(text)!=meta['sha256']:raise ValueError('بصمة الدفعة')
     rows=list(map(json.loads,text.splitlines()))
     if len(rows)!=meta['accepted'] or len({r['span_hash'] for r in rows})!=len(rows):raise ValueError('تكرار أو نقص')
     for row in rows:
         if reject(row['quote'],row['uri']) or digest(row['quote'])!=row['span_hash']:raise ValueError(row['locator'])
+        if stem==ACTIVE and quality_issue(row['quote'],row['context_prefix'].split(' | ',3)[-1]):raise ValueError(row['span_hash'])
+    if stem==ACTIVE:
+        from collections import Counter
+        counts=Counter(r['domain'] for r in rows)
+        if counts!=meta['domains'] or len(counts)!=14 or max(counts.values())>CAP:raise ValueError('نطاق غير مطابق')
     return meta['sha256'],rows
 
 def content(r):return r['context_prefix']+'\n'+r['quote']
@@ -22,7 +28,7 @@ def content(r):return r['context_prefix']+'\n'+r['quote']
 def location(key):return DATA/'expert-v3'/key/'deep-v3'
 
 async def build():
-    key,rows=load();target=location(key)
+    key,rows=load(ACTIVE);target=location(key)
     if target.exists():raise FileExistsError('مساحة هذه البصمة موجودة')
     if version('lightrag-hku')!='1.5.8' or MODEL!='qwen3-embedding:0.6b':raise ValueError('إصدار غير مطابق')
     cache=DATA/'tiktoken';bpe=cache/'fb374d419588a4632f3f557e76b4b70aebbca790'

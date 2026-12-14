@@ -91,7 +91,7 @@ def agent_os_search(query: str, semantic: bool = False) -> dict:
     if semantic:
         python=ROOT/'.expert-graph/venv/bin/python'
         if not python.is_file() or not (ROOT/'.expert-graph/expert-v3').is_dir():
-            return {'mode':'lightrag-v3','evidence':[],'unavailable':'لم يُبن فهرس V3 على هذا الجهاز.'}
+            return {'mode':'lightrag-v3','status':'unavailable','evidence':[],'unavailable':'لم يُبن فهرس V3 على هذا الجهاز.'}
         cmd = ['/usr/bin/flock','-w','8',str(ROOT/'.expert-graph/agent-os.lock'),
                '/bin/bash',str(ROOT/'scripts/with_ollama.sh'),'/usr/bin/timeout','42',str(python),
                '-I','-B',str(ROOT/'scripts/expert_search.py')]
@@ -99,7 +99,7 @@ def agent_os_search(query: str, semantic: bool = False) -> dict:
                'OLLAMA_BIN':str(Path.home()/'.local/bin/ollama'),'LANG':'C.UTF-8'}
         env['OPENBLAS_NUM_THREADS']='1'
         result = subprocess.run(cmd,env=env,cwd=ROOT,capture_output=True,text=True,input=query)
-        if result.returncode:return {'mode':'lightrag-v3','evidence':[],'unavailable':'تعذر تشغيل الفهرس أو التحقق من سلامته.'}
+        if result.returncode:return {'mode':'lightrag-v3','status':'unavailable','evidence':[],'unavailable':'تعذّر تشغيل الفهرس أو المصنف المحلي أو التحقق من سلامتهما.'}
         return json.loads(result.stdout)
     from production_rag import INDEX, concepts
     if INDEX.is_file() or concepts(query) or re.search('[ء-ي]',query):
