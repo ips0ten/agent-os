@@ -1,0 +1,68 @@
+{
+  "caddy": {
+    "commit": "fef9d0c271efaaac54f69be5e75a360701150ac0",
+    "exceptions": {},
+    "files": {
+      "src/docs/markdown/caddyfile/directives/header.md": "babd1d918087073ec6a47516d38bbfdf22291e1810b30694c9422145a19b52e1",
+      "src/docs/markdown/caddyfile/directives/reverse_proxy.md": "e9cd1984621ac42c1f076c6531dc1ce2dc031c264291a7a0117d99e5edb56d05",
+      "src/docs/markdown/caddyfile/directives/tls.md": "a92964d54028a5ac237ed6924174174e12b022a99315ef1144224881a897791e"
+    },
+    "license": "Apache-2.0",
+    "original": {
+      "src/docs/markdown/caddyfile/directives/header.md": "babd1d918087073ec6a47516d38bbfdf22291e1810b30694c9422145a19b52e1",
+      "src/docs/markdown/caddyfile/directives/reverse_proxy.md": "e9cd1984621ac42c1f076c6531dc1ce2dc031c264291a7a0117d99e5edb56d05",
+      "src/docs/markdown/caddyfile/directives/tls.md": "a92964d54028a5ac237ed6924174174e12b022a99315ef1144224881a897791e"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/caddyserver/website"
+  },
+  "compose-spec": {
+    "commit": "6b3a2a93e77c30ded1aa8264307e74d1208a6eae",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "df2620afda09a96364f47f951a8574f9031d51ddebc80b44f1df93c7f54f8224",
+      "spec.md": "c5a117c34d5614905127aaed881619571f399000a0aeac575ab5b82b7b0d206b"
+    },
+    "license": "Apache-2.0",
+    "original": {
+      "LICENSE": "df2620afda09a96364f47f951a8574f9031d51ddebc80b44f1df93c7f54f8224",
+      "spec.md": "c5a117c34d5614905127aaed881619571f399000a0aeac575ab5b82b7b0d206b"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/compose-spec/compose-spec"
+  },
+  "ollama": {
+    "commit": "6c4c2f5299689ae20fda5a140368c459159185e8",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "5934ed2ce0d15154bcdb9c85203210abac0da4314af34081e36df4599f90b226",
+      "docs/api.md": "ff5b0825397597bc07dc6c8e3ba3b23a0b658afa61e4f415d246694b6825eff2"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "5934ed2ce0d15154bcdb9c85203210abac0da4314af34081e36df4599f90b226",
+      "docs/api.md": "ff5b0825397597bc07dc6c8e3ba3b23a0b658afa61e4f415d246694b6825eff2"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/ollama/ollama"
+  },
+  "podman": {
+    "commit": "63cd428696b6456dc29c5d46e0f31acb33ebd301",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3",
+      "docs/source/markdown/podman-systemd.unit.5.md": "37ed1ee8b5bf51ce4537a3e285527c80fb908122184a797213d95962d2732cc8"
+    },
+    "license": "Apache-2.0",
+    "original": {
+      "LICENSE": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3",
+      "docs/source/markdown/podman-systemd.unit.5.md": "37ed1ee8b5bf51ce4537a3e285527c80fb908122184a797213d95962d2732cc8"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/containers/podman"
+  }
+}

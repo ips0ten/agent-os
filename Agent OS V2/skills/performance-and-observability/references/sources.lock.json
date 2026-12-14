@@ -1,0 +1,46 @@
+{
+  "lighthouse-ci": {
+    "commit": "3f79c4033764531f68480d4744897ef150ad8fde",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "f9946796a8a5bd5981565142fa42e3b0cc36aef6f80e86beaf5905b3c0fef1b5",
+      "docs/architecture.md": "78c89ade7f84989d338be532428bc3751755d239b2068b2a71d54a67d4ab43e5",
+      "docs/configuration.md": "219ea92a0643bc0d0606e0aa43d695efad9217f578554540cb4ae04d3c11f9aa",
+      "docs/troubleshooting.md": "97da9dd870453d2905007f6f996aba9bf19fecc637b05490100105003b866463"
+    },
+    "license": "Apache-2.0",
+    "original": {
+      "LICENSE": "f9946796a8a5bd5981565142fa42e3b0cc36aef6f80e86beaf5905b3c0fef1b5",
+      "docs/architecture.md": "78c89ade7f84989d338be532428bc3751755d239b2068b2a71d54a67d4ab43e5",
+      "docs/configuration.md": "219ea92a0643bc0d0606e0aa43d695efad9217f578554540cb4ae04d3c11f9aa",
+      "docs/troubleshooting.md": "97da9dd870453d2905007f6f996aba9bf19fecc637b05490100105003b866463"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/GoogleChrome/lighthouse-ci"
+  },
+  "opentelemetry": {
+    "commit": "f4e8561cda3d325bf588c9fc19ea13ed3e113a2b",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "specification/context/api-propagators.md": "7447db9e546f8f59b045294c38ddd47ee643d02fc5e70cb5b253e6b1f78c36bd",
+      "specification/logs/data-model.md": "3ee2c391a5d3262130582df89a3dc5a5640d837d010734ea79458fe3ece31173",
+      "specification/metrics/api.md": "fb4af3b321af7d62736378a1fca4b007b29a7ac721f7ea7fdcdd8203f0c5b3ae",
+      "specification/overview.md": "6b0b9825b6c06dc42b2bd26665bc695536e700beed337dde930b940e31b1e79e",
+      "specification/trace/api.md": "d51fd6bf023175c97655e20ca4b0c0d81980cf9df5aa973dd14a5263bc53ed1c"
+    },
+    "license": "Apache-2.0",
+    "original": {
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "specification/context/api-propagators.md": "7447db9e546f8f59b045294c38ddd47ee643d02fc5e70cb5b253e6b1f78c36bd",
+      "specification/logs/data-model.md": "3ee2c391a5d3262130582df89a3dc5a5640d837d010734ea79458fe3ece31173",
+      "specification/metrics/api.md": "fb4af3b321af7d62736378a1fca4b007b29a7ac721f7ea7fdcdd8203f0c5b3ae",
+      "specification/overview.md": "6b0b9825b6c06dc42b2bd26665bc695536e700beed337dde930b940e31b1e79e",
+      "specification/trace/api.md": "d51fd6bf023175c97655e20ca4b0c0d81980cf9df5aa973dd14a5263bc53ed1c"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/open-telemetry/opentelemetry-specification"
+  }
+}

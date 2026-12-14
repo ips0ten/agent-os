@@ -1,0 +1,40 @@
+{
+  "addyosmani": {
+    "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "skills/ci-cd-and-automation/SKILL.md": "db0d56d0c442442cc63bf7bc746ec71229535537e1c836309dfe5ece7c273b36"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "skills/ci-cd-and-automation/SKILL.md": "db0d56d0c442442cc63bf7bc746ec71229535537e1c836309dfe5ece7c273b36"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/addyosmani/agent-skills"
+  },
+  "owasp": {
+    "commit": "e7d0205f4da47495bd66fe9987ffc1535d138e43",
+    "exceptions": {},
+    "files": {
+      "cheatsheets/CI_CD_Security_Cheat_Sheet.md": "8656b97cd27f4f9a6a14b044d06dbcbdb15c61fc0b90a07a949e02b87be52f89",
+      "cheatsheets/Cloud_Secrets_Management_Cheat_Sheet.md": "1b0bb2ff27d7155ad956999b711e9de4de680a711b441a21d9a9e2b1eb52e382",
+      "cheatsheets/Docker_Security_Cheat_Sheet.md": "594d29425d182e459d4037d8427d3fa6bc355e860bb1453649972591f67eb492",
+      "cheatsheets/Kubernetes_Security_Cheat_Sheet.md": "b942caed98c78e3b3f3bd073ad1a0408c9f2af7b5516472783102eca2781ef80",
+      "cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.md": "55d81a2d3a3f5396af33f8c71c6812951aeec9ae1b4a04b9223bfa41c2e0e2a5"
+    },
+    "license": "CC-BY-SA-4.0",
+    "original": {
+      "cheatsheets/CI_CD_Security_Cheat_Sheet.md": "8656b97cd27f4f9a6a14b044d06dbcbdb15c61fc0b90a07a949e02b87be52f89",
+      "cheatsheets/Cloud_Secrets_Management_Cheat_Sheet.md": "1b0bb2ff27d7155ad956999b711e9de4de680a711b441a21d9a9e2b1eb52e382",
+      "cheatsheets/Docker_Security_Cheat_Sheet.md": "594d29425d182e459d4037d8427d3fa6bc355e860bb1453649972591f67eb492",
+      "cheatsheets/Kubernetes_Security_Cheat_Sheet.md": "b942caed98c78e3b3f3bd073ad1a0408c9f2af7b5516472783102eca2781ef80",
+      "cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.md": "55d81a2d3a3f5396af33f8c71c6812951aeec9ae1b4a04b9223bfa41c2e0e2a5"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/OWASP/CheatSheetSeries"
+  }
+}

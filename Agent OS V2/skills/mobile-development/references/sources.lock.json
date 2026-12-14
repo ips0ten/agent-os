@@ -1,0 +1,46 @@
+{
+  "flutter": {
+    "commit": "8fd3864ea6c84261c01bce44cac5deb8a2ebb70b",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "b716042bba14710cc37566761b4892f1412e90f8be233d82e72800fd355f1de1",
+      "sites/docs/src/content/app-architecture/design-patterns/offline-first.md": "88637b14901a82193f06d3044d28de01a09384eab195a18263e77fa28537672f",
+      "sites/docs/src/content/app-architecture/design-patterns/optimistic-state.md": "14dbf5fa8813fdfd66a553500c995ff1ba21d706e78edfe15ecf5a321fe39db3",
+      "sites/docs/src/content/deployment/android.md": "e2a58f55fd3d1142500901aa68be96fcee3d6876323178cac76fdf9c97526266",
+      "sites/docs/src/content/deployment/ios.md": "94728ce48dec13ba24b08d0128de17a25ebaa140d41af4761a611b671b95a91c"
+    },
+    "license": "BSD-3-Clause",
+    "original": {
+      "LICENSE": "b716042bba14710cc37566761b4892f1412e90f8be233d82e72800fd355f1de1",
+      "sites/docs/src/content/app-architecture/design-patterns/offline-first.md": "88637b14901a82193f06d3044d28de01a09384eab195a18263e77fa28537672f",
+      "sites/docs/src/content/app-architecture/design-patterns/optimistic-state.md": "14dbf5fa8813fdfd66a553500c995ff1ba21d706e78edfe15ecf5a321fe39db3",
+      "sites/docs/src/content/deployment/android.md": "e2a58f55fd3d1142500901aa68be96fcee3d6876323178cac76fdf9c97526266",
+      "sites/docs/src/content/deployment/ios.md": "94728ce48dec13ba24b08d0128de17a25ebaa140d41af4761a611b671b95a91c"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/flutter/website"
+  },
+  "react-native": {
+    "commit": "5ae32641775d48d9752e3c44ae25ecb3d004a4cd",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "docs/i18nmanager.md": "2e6f1570480b34f63bfe16e5c0bbd805bce7a1058e10590fc586d532b4b16a64",
+      "docs/performance.md": "f1457447d4f5d324e01a8ff8f5910f288e57e34e9901c30ac483c311feebe577",
+      "docs/publishing-to-app-store.md": "62939a109eab1c9502a1b96a6a0bd23d4d5ed7769a6702fe54f5a7dcdd971de5",
+      "docs/signed-apk-android.md": "41e89074a612b7dd578a67c71317bea7d5bcfe2842d731f4f034e6857678c15a"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "docs/i18nmanager.md": "2e6f1570480b34f63bfe16e5c0bbd805bce7a1058e10590fc586d532b4b16a64",
+      "docs/performance.md": "f1457447d4f5d324e01a8ff8f5910f288e57e34e9901c30ac483c311feebe577",
+      "docs/publishing-to-app-store.md": "62939a109eab1c9502a1b96a6a0bd23d4d5ed7769a6702fe54f5a7dcdd971de5",
+      "docs/signed-apk-android.md": "41e89074a612b7dd578a67c71317bea7d5bcfe2842d731f4f034e6857678c15a"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/facebook/react-native-website"
+  }
+}
