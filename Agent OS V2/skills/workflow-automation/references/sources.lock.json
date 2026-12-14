@@ -1,0 +1,36 @@
+{
+  "cloudevents": {
+    "commit": "dc588a254d1dc27345091a655153312e0cbd1bb7",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "c07c2bf22d1b6eadecdbc008b0693c9a876f85c1485c375ff57301085ffc8db9",
+      "cloudevents/http-webhook.md": "bd4960f5f00f06b745ff80cf9067d72e9ead81712ffc3f6ac311a75643297255",
+      "cloudevents/spec.md": "5396c9a70826b30a741e99cb7fb08b1012d0e69bdfe2f67af2ee8cf088049398"
+    },
+    "license": "Apache-2.0",
+    "original": {
+      "LICENSE": "c07c2bf22d1b6eadecdbc008b0693c9a876f85c1485c375ff57301085ffc8db9",
+      "cloudevents/http-webhook.md": "bd4960f5f00f06b745ff80cf9067d72e9ead81712ffc3f6ac311a75643297255",
+      "cloudevents/spec.md": "5396c9a70826b30a741e99cb7fb08b1012d0e69bdfe2f67af2ee8cf088049398"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/cloudevents/spec"
+  },
+  "standard-webhooks": {
+    "commit": "d897a9ffdcbb694d8b7fcfbbe18aba43fe0dbddf",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "spec/standard-webhooks.md": "4b48a873bf19e2cc3235321afb88bde51647f6e0c08d367c4f134182cf18fef7"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "spec/standard-webhooks.md": "4b48a873bf19e2cc3235321afb88bde51647f6e0c08d367c4f134182cf18fef7"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/standard-webhooks/standard-webhooks"
+  }
+}

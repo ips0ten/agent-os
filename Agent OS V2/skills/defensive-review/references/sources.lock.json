@@ -1,0 +1,28 @@
+{
+  "owasp": {
+    "commit": "e7d0205f4da47495bd66fe9987ffc1535d138e43",
+    "exceptions": {},
+    "files": {
+      "cheatsheets/Access_Control_Cheat_Sheet.md": "4c3f631b959cb88c4aa5b040ec7a6da259fa5a0d01c03c9ce12f5df6face0de7",
+      "cheatsheets/Authorization_Cheat_Sheet.md": "fb8b6e5c60ed783025beefb5049142fd9da02d01f5c95de18a19d26479737975",
+      "cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md": "dfa755756257d3b9f2a0b81679b7c493136cab13254b08dd0f98267807e36bfe",
+      "cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.md": "674f064ba5d56c28f7cad85c92db56c0fc6902a395c2aa2a790ecf18b9efa6fa",
+      "cheatsheets/Input_Validation_Cheat_Sheet.md": "44d7f1ee743afe4403cde74af4d8ca0c3440eeae624425423e96c1ebe57cd146",
+      "cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.md": "3b0cef632300124beb38ba4169cc163cfce44dd768885e58fb56b4285c42da7f",
+      "cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md": "6c377eef95804d03ed29c27b8002a1d714ced833dfc651e1ee69ccf4abdadd6b"
+    },
+    "license": "CC-BY-SA-4.0",
+    "original": {
+      "cheatsheets/Access_Control_Cheat_Sheet.md": "4c3f631b959cb88c4aa5b040ec7a6da259fa5a0d01c03c9ce12f5df6face0de7",
+      "cheatsheets/Authorization_Cheat_Sheet.md": "fb8b6e5c60ed783025beefb5049142fd9da02d01f5c95de18a19d26479737975",
+      "cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md": "dfa755756257d3b9f2a0b81679b7c493136cab13254b08dd0f98267807e36bfe",
+      "cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.md": "674f064ba5d56c28f7cad85c92db56c0fc6902a395c2aa2a790ecf18b9efa6fa",
+      "cheatsheets/Input_Validation_Cheat_Sheet.md": "44d7f1ee743afe4403cde74af4d8ca0c3440eeae624425423e96c1ebe57cd146",
+      "cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.md": "3b0cef632300124beb38ba4169cc163cfce44dd768885e58fb56b4285c42da7f",
+      "cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md": "6c377eef95804d03ed29c27b8002a1d714ced833dfc651e1ee69ccf4abdadd6b"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/OWASP/CheatSheetSeries"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "godot": {
+    "commit": "f2547cfeeaad81e43a4537c58ee5b27f2eaa19d7",
+    "exceptions": {},
+    "files": {
+      "LICENSE.txt": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80",
+      "doc/classes/CharacterBody2D.xml": "93e47dbe340116ced1173e2122047ac8d4764af2739d2cb46d8ce9b5205d19c6",
+      "doc/classes/Engine.xml": "8a4205ff0f3d4a6d3ba10c94c10472418d1e1abe3c0a6aa44b7106cb1f0f1936",
+      "doc/classes/InputEvent.xml": "3ec395665e0edf743d9bda3e73659182a44ab6403df67855aaba39a855047417",
+      "doc/classes/Node.xml": "a01a3f510be5ff6fc3389c28b7347f01823edc359ac2e4b1f60bf343177b1f5d",
+      "doc/classes/SceneTree.xml": "10da1db419243fc1ce859b33ab69ec2b075d77fafbbeb0869a77a4e95cbcb424"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE.txt": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80",
+      "doc/classes/CharacterBody2D.xml": "93e47dbe340116ced1173e2122047ac8d4764af2739d2cb46d8ce9b5205d19c6",
+      "doc/classes/Engine.xml": "8a4205ff0f3d4a6d3ba10c94c10472418d1e1abe3c0a6aa44b7106cb1f0f1936",
+      "doc/classes/InputEvent.xml": "3ec395665e0edf743d9bda3e73659182a44ab6403df67855aaba39a855047417",
+      "doc/classes/Node.xml": "a01a3f510be5ff6fc3389c28b7347f01823edc359ac2e4b1f60bf343177b1f5d",
+      "doc/classes/SceneTree.xml": "10da1db419243fc1ce859b33ab69ec2b075d77fafbbeb0869a77a4e95cbcb424"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/godotengine/godot"
+  }
+}

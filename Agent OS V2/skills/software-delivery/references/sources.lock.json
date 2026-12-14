@@ -1,0 +1,50 @@
+{
+  "addyosmani": {
+    "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "skills/code-review-and-quality/SKILL.md": "56a436f56ccc9863081f57ea779f7a8c5b043eab13c3031240d23582d849313d",
+      "skills/constraint-driven-development/SKILL.md": "4b8934e4026745ae663dbe80150230f2bbcdbb3dec49a6fbcaef23e07f34b22a",
+      "skills/deprecation-and-migration/SKILL.md": "1896d7db836fc067e2856739664db9ff5bb642526fdff2126d08ec0d588da4b7",
+      "skills/doubt-driven-development/SKILL.md": "f2f381941259630dde8163c7a1640b04b8a4675f0b25d3db3cf7e73abc4c64f8",
+      "skills/git-workflow-and-versioning/SKILL.md": "eda099c54b9fd33ae280b315dba346d6ef56f3cba93f5f1940b71888ef794dd1"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "skills/code-review-and-quality/SKILL.md": "56a436f56ccc9863081f57ea779f7a8c5b043eab13c3031240d23582d849313d",
+      "skills/constraint-driven-development/SKILL.md": "4b8934e4026745ae663dbe80150230f2bbcdbb3dec49a6fbcaef23e07f34b22a",
+      "skills/deprecation-and-migration/SKILL.md": "1896d7db836fc067e2856739664db9ff5bb642526fdff2126d08ec0d588da4b7",
+      "skills/doubt-driven-development/SKILL.md": "f2f381941259630dde8163c7a1640b04b8a4675f0b25d3db3cf7e73abc4c64f8",
+      "skills/git-workflow-and-versioning/SKILL.md": "eda099c54b9fd33ae280b315dba346d6ef56f3cba93f5f1940b71888ef794dd1"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/addyosmani/agent-skills"
+  },
+  "eng-practices": {
+    "commit": "3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "11dbf7126ae9794e4a7dc54334f3c82a67efcf22df888d396dc2ed707b2a3f9b",
+      "review/reviewer/comments.md": "35118ebf2eec64df1f3b26897dcd3b0a575959479d7b7198adf53585efa131eb",
+      "review/reviewer/looking-for.md": "0a6643fc4ce2bc73e4d7a4ac01df694085adf9bd70cb499c5e8645dfd8c1f839",
+      "review/reviewer/pushback.md": "a6eeefeee0f786c57f74b69125605f08eb2d948daed7cce001b4fa56d0f82963",
+      "review/reviewer/speed.md": "06d02508ad748ed983d292d0494d5ed108f85c9482494cdc9ca73738e3767dca",
+      "review/reviewer/standard.md": "c37144f9f8880092c3d48cd22a4e4ce30dbdefa4f4b2612a3c37b2a4bd838ae2"
+    },
+    "license": "CC-BY-3.0",
+    "original": {
+      "LICENSE": "11dbf7126ae9794e4a7dc54334f3c82a67efcf22df888d396dc2ed707b2a3f9b",
+      "review/reviewer/comments.md": "35118ebf2eec64df1f3b26897dcd3b0a575959479d7b7198adf53585efa131eb",
+      "review/reviewer/looking-for.md": "0a6643fc4ce2bc73e4d7a4ac01df694085adf9bd70cb499c5e8645dfd8c1f839",
+      "review/reviewer/pushback.md": "a6eeefeee0f786c57f74b69125605f08eb2d948daed7cce001b4fa56d0f82963",
+      "review/reviewer/speed.md": "06d02508ad748ed983d292d0494d5ed108f85c9482494cdc9ca73738e3767dca",
+      "review/reviewer/standard.md": "c37144f9f8880092c3d48cd22a4e4ce30dbdefa4f4b2612a3c37b2a4bd838ae2"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/google/eng-practices"
+  }
+}

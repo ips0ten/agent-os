@@ -1,0 +1,26 @@
+{
+  "owasp": {
+    "commit": "e7d0205f4da47495bd66fe9987ffc1535d138e43",
+    "exceptions": {},
+    "files": {
+      "cheatsheets/AI_Agent_Security_Cheat_Sheet.md": "e641e0a147e9926bc6491cafa98175a22a1af739d44d805856b6691aa591f015",
+      "cheatsheets/Cryptographic_Storage_Cheat_Sheet.md": "9bdcb00e6ea9318f6a0cb33b388dab4e5d08ae92b82d16083ddb971546866594",
+      "cheatsheets/Database_Security_Cheat_Sheet.md": "973ca090a9f4d4547b56e41dae2b1fc9cf62c2088f34bbd8a9e42928205f1cc2",
+      "cheatsheets/Error_Handling_Cheat_Sheet.md": "14314923abd95f117192bd7fcae2d9c313b476229fd55f4db6caa5c82d2d9dd1",
+      "cheatsheets/Logging_Cheat_Sheet.md": "7d7624e56d5d53e92360916e0791291e7c74c7da19d03942c7b177fd164d72f7",
+      "cheatsheets/Secrets_Management_Cheat_Sheet.md": "201bf1c6e751123d3f256d5bc83e040394e48ba38f85c13a64f5b0c34e07bc1a"
+    },
+    "license": "CC-BY-SA-4.0",
+    "original": {
+      "cheatsheets/AI_Agent_Security_Cheat_Sheet.md": "e641e0a147e9926bc6491cafa98175a22a1af739d44d805856b6691aa591f015",
+      "cheatsheets/Cryptographic_Storage_Cheat_Sheet.md": "9bdcb00e6ea9318f6a0cb33b388dab4e5d08ae92b82d16083ddb971546866594",
+      "cheatsheets/Database_Security_Cheat_Sheet.md": "973ca090a9f4d4547b56e41dae2b1fc9cf62c2088f34bbd8a9e42928205f1cc2",
+      "cheatsheets/Error_Handling_Cheat_Sheet.md": "14314923abd95f117192bd7fcae2d9c313b476229fd55f4db6caa5c82d2d9dd1",
+      "cheatsheets/Logging_Cheat_Sheet.md": "7d7624e56d5d53e92360916e0791291e7c74c7da19d03942c7b177fd164d72f7",
+      "cheatsheets/Secrets_Management_Cheat_Sheet.md": "201bf1c6e751123d3f256d5bc83e040394e48ba38f85c13a64f5b0c34e07bc1a"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/OWASP/CheatSheetSeries"
+  }
+}

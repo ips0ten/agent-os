@@ -1,0 +1,60 @@
+{
+  "addyosmani": {
+    "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "skills/api-and-interface-design/SKILL.md": "cc5e2166c484b2c297e8253f56e7525e5031f81d66101ca4e760ef378ea6bad0"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "skills/api-and-interface-design/SKILL.md": "cc5e2166c484b2c297e8253f56e7525e5031f81d66101ca4e760ef378ea6bad0"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/addyosmani/agent-skills"
+  },
+  "fastapi": {
+    "commit": "a11076c7e22a1d756f3641e7e4a8d8b4b886b229",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+      "docs/en/docs/tutorial/handling-errors.md": "02631dd41c0067e7e09090693d99211bb76f089e267db897e87df37be6717b2f",
+      "docs/en/docs/tutorial/response-model.md": "20b443e3c8a83615c7ffd4b493a36e60c7fdd7d4455b5bc2a8bb272a7db4c2f3",
+      "docs/en/docs/tutorial/sql-databases.md": "78b00857469c3d2dfb4a42d0f085b133d5055d40969cff2e5abf87d12b2ff13e"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+      "docs/en/docs/tutorial/handling-errors.md": "02631dd41c0067e7e09090693d99211bb76f089e267db897e87df37be6717b2f",
+      "docs/en/docs/tutorial/response-model.md": "20b443e3c8a83615c7ffd4b493a36e60c7fdd7d4455b5bc2a8bb272a7db4c2f3",
+      "docs/en/docs/tutorial/sql-databases.md": "78b00857469c3d2dfb4a42d0f085b133d5055d40969cff2e5abf87d12b2ff13e"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/fastapi/fastapi"
+  },
+  "supabase-cli": {
+    "commit": "24b49f242c9fbf3a268f0b47cc15de8278f225b5",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "81f7d60afa4316010b1c0df8eb8f0c80b27586a86b72f1bde85e129bfd10d52a",
+      "apps/cli/docs/supabase/db/diff.md": "79eb132e71c357e2626d0151e829a1f951698f32a67884a1895d70989e9d1762",
+      "apps/cli/docs/supabase/db/lint.md": "236b38b9c70a8e2303d7af9733ae7a4626e32b5ae8559e48fb3b310d5db75bcf",
+      "apps/cli/docs/supabase/db/push.md": "09cc77d6df8c1e4f1af7a74e15fabf6a3068850c0f60fe755b470136747747c5",
+      "apps/cli/docs/supabase/db/reset.md": "f8214cc2f542def9842cad4fa42a0bfb74056d06b33dbb46c77b81ae80724d9d"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "81f7d60afa4316010b1c0df8eb8f0c80b27586a86b72f1bde85e129bfd10d52a",
+      "apps/cli/docs/supabase/db/diff.md": "79eb132e71c357e2626d0151e829a1f951698f32a67884a1895d70989e9d1762",
+      "apps/cli/docs/supabase/db/lint.md": "236b38b9c70a8e2303d7af9733ae7a4626e32b5ae8559e48fb3b310d5db75bcf",
+      "apps/cli/docs/supabase/db/push.md": "09cc77d6df8c1e4f1af7a74e15fabf6a3068850c0f60fe755b470136747747c5",
+      "apps/cli/docs/supabase/db/reset.md": "f8214cc2f542def9842cad4fa42a0bfb74056d06b33dbb46c77b81ae80724d9d"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/supabase/cli"
+  }
+}
