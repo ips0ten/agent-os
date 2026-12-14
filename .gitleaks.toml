@@ -1,0 +1,22 @@
+title = "Agent OS Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Allow 64-hex SHA-256 digests in sources.lock.json"
+regexTarget = "secret"
+regexes = ['''^[a-f0-9]{64}$''']
+paths = ['''sources\.lock\.json$''']
+
+[[allowlists]]
+description = "Allow immutable upstream documentation example placeholder in CloudEvents spec"
+regexTarget = "secret"
+regexes = ['''^mF_9\.B5f-4\.1JqM$''']
+paths = ['''Agent OS V2/skills/workflow-automation/references/upstream/cloudevents/cloudevents/http-webhook\.md$''']
+
+[[allowlists]]
+description = "Allow immutable upstream documentation example placeholder in OpenAI Agents SDK tracing docs"
+regexTarget = "secret"
+regexes = ['''^sk-tracing-123$''']
+paths = ['''Agent OS V2/skills/ai-agent-engineering/references/upstream/openai-agents/docs/tracing\.md$''']

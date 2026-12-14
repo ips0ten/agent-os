@@ -1,0 +1,56 @@
+{
+  "claude-plugins": {
+    "commit": "c976f697a0dd0ea98e9836908c6954f490674239",
+    "exceptions": {},
+    "files": {
+      "plugins/ralph-loop/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "plugins/ralph-loop/commands/cancel-ralph.md": "7f3fd4218c50f66dbff586f1df1ae00255925b8d60809f99ccfae4a3ca9c923b",
+      "plugins/ralph-loop/commands/ralph-loop.md": "e15d5d0afe3097f6fcb54b6e4dbc686e2702efebbd7e6b38bee0c0d398ffba8f"
+    },
+    "license": "Apache-2.0",
+    "original": {
+      "plugins/ralph-loop/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "plugins/ralph-loop/commands/cancel-ralph.md": "7f3fd4218c50f66dbff586f1df1ae00255925b8d60809f99ccfae4a3ca9c923b",
+      "plugins/ralph-loop/commands/ralph-loop.md": "e15d5d0afe3097f6fcb54b6e4dbc686e2702efebbd7e6b38bee0c0d398ffba8f"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/anthropics/claude-plugins-official"
+  },
+  "loop-engineering": {
+    "commit": "e974ac3c1ef362fca2a0f880c5b833ded6aa2d07",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "2f90b6abd833d5441f81436f8c6f387efba3813d1d16bf35debf73956fa13b72",
+      "SKILL.md": "3b86a8edd06d6b6b5a315ed0cdc5077294c4c37fc0f2a7e426917d01589fc4b0"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "2f90b6abd833d5441f81436f8c6f387efba3813d1d16bf35debf73956fa13b72",
+      "SKILL.md": "3b86a8edd06d6b6b5a315ed0cdc5077294c4c37fc0f2a7e426917d01589fc4b0"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/selmakcby/loop-engineering"
+  },
+  "pydantic-ai": {
+    "commit": "9fa31fe32c6ea2aa209e21b3f9768ca3a2b5a053",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "bc0e89738f36944c8106e1947c3d69631f9c33b8f1bcb60ec4f89d677d2dfcf4",
+      "docs/durable_execution/backends.md": "47d573dc7155694986fde2cf4f61768ab1c13798bc80eaca18b2c326b12dbb40",
+      "docs/durable_execution/overview.md": "2ba50a3cd10658c8b824a40eca2d2a00c3e3e25887d536686c8b068a5282ecd6",
+      "docs/durable_execution/temporal.md": "c702f050f7442478121c0ef612f48b7beb4f986577e174fdf5dcf42d3b75d1aa"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "bc0e89738f36944c8106e1947c3d69631f9c33b8f1bcb60ec4f89d677d2dfcf4",
+      "docs/durable_execution/backends.md": "47d573dc7155694986fde2cf4f61768ab1c13798bc80eaca18b2c326b12dbb40",
+      "docs/durable_execution/overview.md": "2ba50a3cd10658c8b824a40eca2d2a00c3e3e25887d536686c8b068a5282ecd6",
+      "docs/durable_execution/temporal.md": "c702f050f7442478121c0ef612f48b7beb4f986577e174fdf5dcf42d3b75d1aa"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/pydantic/pydantic-ai"
+  }
+}

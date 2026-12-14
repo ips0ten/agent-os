@@ -1,0 +1,54 @@
+{
+  "addyosmani": {
+    "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "skills/source-driven-development/SKILL.md": "36d95022095067b424c533041132e03577be99d4eb8165d30d76f1bb719e04c8"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "skills/source-driven-development/SKILL.md": "36d95022095067b424c533041132e03577be99d4eb8165d30d76f1bb719e04c8"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/addyosmani/agent-skills"
+  },
+  "pydantic-ai": {
+    "commit": "9fa31fe32c6ea2aa209e21b3f9768ca3a2b5a053",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "bc0e89738f36944c8106e1947c3d69631f9c33b8f1bcb60ec4f89d677d2dfcf4",
+      "docs/citations.md": "90814d89b3777aebda79d3479043bd93062cbaf98b75959b72c4373ec7996dfd"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "bc0e89738f36944c8106e1947c3d69631f9c33b8f1bcb60ec4f89d677d2dfcf4",
+      "docs/citations.md": "90814d89b3777aebda79d3479043bd93062cbaf98b75959b72c4373ec7996dfd"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/pydantic/pydantic-ai"
+  },
+  "turing-way": {
+    "commit": "c87d68e7b345958453d5752fa01740d7222a1fd4",
+    "exceptions": {},
+    "files": {
+      "LICENSE.md": "652c90a648afc5c6a9be4c4ce2d1fb81cd12c5046b38c18f603dc12b76b73643",
+      "book/website/communication/peer-review/peer-review-guidance.md": "139b93421dcaa18650d78fe02d4326bd2cddc376cb8986eb1c9f971614c79b10",
+      "book/website/reproducible-research/rdm/rdm-metadata.md": "696644393f519cfc5ec95d10a464ffac1a559dee0cb91f95e1d91cde4b93446d",
+      "book/website/reproducible-research/reviewing/reviewing-checklist.md": "9e47f84be05353f5e8c0d7d4712afffe36172e6ab09b85768a8865b4477de37f"
+    },
+    "license": "CC-BY-4.0",
+    "original": {
+      "LICENSE.md": "652c90a648afc5c6a9be4c4ce2d1fb81cd12c5046b38c18f603dc12b76b73643",
+      "book/website/communication/peer-review/peer-review-guidance.md": "139b93421dcaa18650d78fe02d4326bd2cddc376cb8986eb1c9f971614c79b10",
+      "book/website/reproducible-research/rdm/rdm-metadata.md": "696644393f519cfc5ec95d10a464ffac1a559dee0cb91f95e1d91cde4b93446d",
+      "book/website/reproducible-research/reviewing/reviewing-checklist.md": "9e47f84be05353f5e8c0d7d4712afffe36172e6ab09b85768a8865b4477de37f"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/the-turing-way/the-turing-way"
+  }
+}

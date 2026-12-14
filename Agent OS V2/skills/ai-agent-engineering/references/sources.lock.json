@@ -1,0 +1,70 @@
+{
+  "mcp-python-sdk": {
+    "commit": "51a5962b1e246802a2cca54e8fdf81799c2a30fb",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d",
+      "docs/servers/handling-errors.md": "4ddc59ffdeddad86496cf1dfd9210b0bfcf30ced44b74b149b82f6d87b736895",
+      "docs/servers/resources.md": "493a06de8296c4eed4510af80248585f7ff8daa62ea784061ec8278a02140028",
+      "docs/servers/structured-output.md": "363a48641497c0eb563f9c3e3c273072f195c2d060a0d4342a343d55f6f58d4a",
+      "docs/servers/tools.md": "0a0f9ce583e42d1e7e922ec28befddbd6db767307c4a79fd662b0083b27974b3"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d",
+      "docs/servers/handling-errors.md": "4ddc59ffdeddad86496cf1dfd9210b0bfcf30ced44b74b149b82f6d87b736895",
+      "docs/servers/resources.md": "493a06de8296c4eed4510af80248585f7ff8daa62ea784061ec8278a02140028",
+      "docs/servers/structured-output.md": "363a48641497c0eb563f9c3e3c273072f195c2d060a0d4342a343d55f6f58d4a",
+      "docs/servers/tools.md": "0a0f9ce583e42d1e7e922ec28befddbd6db767307c4a79fd662b0083b27974b3"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/modelcontextprotocol/python-sdk"
+  },
+  "openai-agents": {
+    "commit": "bad1b666776cb63989639ea02151fdad612818fb",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "13df7812ca53ecaae1cb4a868844bb598373047ae1d580e4debfbef1dd5b6915",
+      "docs/agents.md": "0c0d1f1056615eacc72c59996d5443fa391ee86520a3762c48c5729a07a52d26",
+      "docs/guardrails.md": "05f7215235bb703785f34130e5eb229a536327fe6e844ecdf9d877ba6577edea",
+      "docs/handoffs.md": "10b3257a99399cf221cf6102592c65a57dfa6f14119dc55c892a5be18d8979ba",
+      "docs/human_in_the_loop.md": "043703aea96103d2f4c14f6f9e8805c1bf92aa34b3038fac1c5087d3c25ba156",
+      "docs/mcp.md": "39127c0fc1d916048556f5b974c8f73a9a6f2e18bf6ca8ddc7b20063eb35411e",
+      "docs/tracing.md": "ec1cc756352fec766bcfc07e28131fdbca9ea391e0a85c11aa2056d62c2b9b57"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "13df7812ca53ecaae1cb4a868844bb598373047ae1d580e4debfbef1dd5b6915",
+      "docs/agents.md": "0c0d1f1056615eacc72c59996d5443fa391ee86520a3762c48c5729a07a52d26",
+      "docs/guardrails.md": "05f7215235bb703785f34130e5eb229a536327fe6e844ecdf9d877ba6577edea",
+      "docs/handoffs.md": "10b3257a99399cf221cf6102592c65a57dfa6f14119dc55c892a5be18d8979ba",
+      "docs/human_in_the_loop.md": "043703aea96103d2f4c14f6f9e8805c1bf92aa34b3038fac1c5087d3c25ba156",
+      "docs/mcp.md": "39127c0fc1d916048556f5b974c8f73a9a6f2e18bf6ca8ddc7b20063eb35411e",
+      "docs/tracing.md": "ec1cc756352fec766bcfc07e28131fdbca9ea391e0a85c11aa2056d62c2b9b57"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/openai/openai-agents-python"
+  },
+  "pydantic-ai": {
+    "commit": "9fa31fe32c6ea2aa209e21b3f9768ca3a2b5a053",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "bc0e89738f36944c8106e1947c3d69631f9c33b8f1bcb60ec4f89d677d2dfcf4",
+      "docs/dependencies.md": "edd029be1f9bd4493ad9d86785a76eb1f178d9369f715b8c770c2683347649ee",
+      "docs/output.md": "4b5a4e1475d666270dd0574e8fb6db7d8cf1f8bacb4fdfd6c9b229f23a5eb7c2",
+      "docs/testing.md": "2506c16e01a164123627ffff8ef1cb53075892491f85b03c7d5ce56014890fc6"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "bc0e89738f36944c8106e1947c3d69631f9c33b8f1bcb60ec4f89d677d2dfcf4",
+      "docs/dependencies.md": "edd029be1f9bd4493ad9d86785a76eb1f178d9369f715b8c770c2683347649ee",
+      "docs/output.md": "4b5a4e1475d666270dd0574e8fb6db7d8cf1f8bacb4fdfd6c9b229f23a5eb7c2",
+      "docs/testing.md": "2506c16e01a164123627ffff8ef1cb53075892491f85b03c7d5ce56014890fc6"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/pydantic/pydantic-ai"
+  }
+}
