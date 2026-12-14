@@ -33,5 +33,7 @@
 
 - Wave 5B: توحيد توليد الموقع في `docs/` عبر `scripts/sync_docs.py`، وتحديد ESM داخل `adapters/inline/`. اختُبر التنقل والبحث والتصفية في Chrome من الملفات وعلى `/agent-os/`، مع فصل محاكاة الإيصال عن القياسات الحقيقية. التراجع بعكس التزام الدمج.
 
+- Wave 5C: هوية تين ومشهد Canvas ومحاكاة أربعة مسارات وكتالوج بإحصاءات من الملفات المفهرسة. تُقرأ القيم المرجعية الموردة من `docs/telemetry.json` لا من قياس الجهاز. اختُبرت اللغتان والمظهران والمقاسان في Chrome. اختبارات العرض `scripts/test-docs-site.mjs` والحركة `scripts/test-docs-motion.mjs`؛ حدّ المتصفح الافتراضي 30 إطارًا/ث حتى في صفحة فارغة. بقي فشل بصمة المقارنة التاريخية الموثّق في `Agent OS V2/tests/legacy-rag/README.md` خارج مسار القبول. التراجع بعكس التزام الدمج.
+
 ## Next Concrete Step
 1. Keep `AGENTS.md` under 150 lines and re-run `scripts/doctor.sh .` after any edit to agents or skills.

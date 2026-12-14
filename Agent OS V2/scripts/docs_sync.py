@@ -42,6 +42,12 @@ def inventory():
         row=re.search(r'^\| `'+re.escape(output)+r'` \| \['+re.escape(name)+r'\]\(skills/'+re.escape(name)+r'/SKILL.md\) (.+?) \|$',index,re.M)
         if not row:raise ValueError('INDEX: '+name)
         skills.append(dict(name=name,output=output,domain=domains[name].split('.')[0],description=row[1],url=url+'SKILL.md',lock=url+'references/sources.lock.json'))
+    by_owner = {skill['name']: skill for skill in skills}
+    for owner, _, relative, _ in knowledge.sources(ROOT, by_owner, include_playbooks=False):
+        skill = by_owner[owner]
+        skill['files'] = skill.get('files', 0) + 1
+        with (ROOT / relative).open(encoding='utf-8') as stream:
+            skill['lines'] = skill.get('lines', 0) + sum(1 for _ in stream)
     for key,values in [('tools',tools),('playbooks',books)]:
         if values!=linked[key]:raise ValueError('decision-forks: '+str(values^linked[key]))
     for name in tools:
@@ -115,12 +121,17 @@ def sync(check=True,standalone=False):
     if len(pages)!=7:raise ValueError('الفصول السبعة')
     site=BASE/'docs'
     if not (site/'.nojekyll').is_file():raise ValueError('docs/.nojekyll')
-    for asset in ('site.css','app.js','assets/agent-os.svg'):
+    for asset in ('site.css','app.js','orbit.js','assets/ten.jpg','assets/ten-mark.svg','assets/share.png'):
         if not (site/asset).is_file():raise ValueError(asset)
     if 'https://ips0ten.github.io/agent-os/' not in outputs[BASE/'README.md'] or 'docs/index.html' not in outputs[BASE/'README.md']:
         raise ValueError('README.md: روابط الموقع المحلي والمنشور')
     if sorted(p['slug'][:2] for p in pages)!=[f'{i:02}' for i in range(1,8)]:
         raise ValueError('ترقيم فصول docs')
+    stats.update(load('../docs/telemetry.json'))
+    historical = load('benchmarks/lightrag/batch1-compare-results.json')
+    stats['old'] = historical['lightrag_qwen3_0_6b']['fast_hybrid']['metrics']['fast_p95_ms']
+    stats['baseline'] = historical['sqlite_fts5_baseline']['metrics']['fast_p95_ms']
+    stats['sample'] = historical['holdout_questions']
     render=runpy.run_path(str(site/'build.py'))['render']
     outputs.update({site/name:body for name,body in render(skills,stats,pages).items()})
     stale=[]
