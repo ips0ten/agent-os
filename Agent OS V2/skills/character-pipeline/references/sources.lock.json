@@ -1,0 +1,64 @@
+{
+  "arjun988": {
+    "commit": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+    "exceptions": {},
+    "files": {
+      ".claude/skills/character-artist/references/body-proportions.md": "1e4b4259377a3e3d75047609ad54455978a5ac0fb44ef1e83765ebf18bc5be54",
+      ".claude/skills/character-artist/references/facial-topology.md": "4374fbe740605e9b736d92c15a51371e3bb8a068f32d4a3eb21d73a47a400d8e",
+      ".claude/skills/retopology/references/facial-retopo.md": "84803d2408683f77ecdf56048c73232e85a5ae5fceeb8bc361809d8875149c2b",
+      ".claude/skills/retopology/references/game-cinematic-topo.md": "86a6325f1f6417fb2d944e6c7cc11cf05ec5c6ab254294a1028b9df667f95390",
+      ".claude/skills/rigging/references/humanoid-rig.md": "975f962367b681d879273671fbc26c111bbfd370eb2751bee3f6ea6a045659b8",
+      ".claude/skills/rigging/references/mechanical-rig.md": "d6f9cbb73e44f0e54ec1d31ededf58b48c9a016ffc7051b6a543f083ef42410c",
+      "LICENSE": "693a17a74eacc8ad849d248356fba7fab357b0bef5c94f783029033ab2d950d7"
+    },
+    "license": "MIT",
+    "original": {
+      ".claude/skills/character-artist/references/body-proportions.md": "1e4b4259377a3e3d75047609ad54455978a5ac0fb44ef1e83765ebf18bc5be54",
+      ".claude/skills/character-artist/references/facial-topology.md": "4374fbe740605e9b736d92c15a51371e3bb8a068f32d4a3eb21d73a47a400d8e",
+      ".claude/skills/retopology/references/facial-retopo.md": "84803d2408683f77ecdf56048c73232e85a5ae5fceeb8bc361809d8875149c2b",
+      ".claude/skills/retopology/references/game-cinematic-topo.md": "86a6325f1f6417fb2d944e6c7cc11cf05ec5c6ab254294a1028b9df667f95390",
+      ".claude/skills/rigging/references/humanoid-rig.md": "975f962367b681d879273671fbc26c111bbfd370eb2751bee3f6ea6a045659b8",
+      ".claude/skills/rigging/references/mechanical-rig.md": "d6f9cbb73e44f0e54ec1d31ededf58b48c9a016ffc7051b6a543f083ef42410c",
+      "LICENSE": "693a17a74eacc8ad849d248356fba7fab357b0bef5c94f783029033ab2d950d7"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/arjun988/blender-skills"
+  },
+  "el4cteo": {
+    "commit": "ab56338e2c785a959d99fbaf31424e3dbae301fd",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "skills/blender-character-rigging/SKILL.md": "de93920db6d0286cf56a03203386a0cd5eb81667f7ce960459f59bdb4063503f",
+      "skills/blender-character-rigging/scripts/_bpyx.py": "6506905729446c28747e6dc395c7f34b8cb2156c114e660c1ca438e1f1e0123c",
+      "skills/blender-character-rigging/scripts/bind_mesh.py": "9f231c3b31641112ab03cf3183191c9662dc579c7693ca42217f5481d3305dc7",
+      "skills/blender-character-rigging/scripts/rig_check.py": "be71a2d4e6e4f031f963de8175750e333ac7048eda91197e97b86186b68da881",
+      "skills/blender-character-rigging/scripts/rigify_build.py": "ecf880a38b96821c54f6a26b7c2b3380adc06464063022030e08494f76e5dea5",
+      "skills/blender-character-rigging/scripts/stress_poses.py": "8c880d2b77ad615ba2b9b358611bc20b62c5b073b6e142d7bb45e6b99203a1d2",
+      "skills/blender-retopology-uv/SKILL.md": "01ab4223ed3b1d906a5b05a30b655bcd13d71e7c1220838282271ce41f2a7627",
+      "skills/blender-retopology-uv/scripts/_bpyx.py": "6506905729446c28747e6dc395c7f34b8cb2156c114e660c1ca438e1f1e0123c",
+      "skills/blender-retopology-uv/scripts/auto_retopo.py": "1690a3d9478111e45fe6b1d5f4453b893f82264ded8c95b46650cfc5a8f7d549",
+      "skills/blender-retopology-uv/scripts/texel_density.py": "c979e80fad596ed946423a52ffaf0cd0fb12d89a274341743a6b1ffd68c967b7",
+      "skills/blender-retopology-uv/scripts/uv_pack.py": "68850598fcae075696401e9ab78c469338d54e7b1f8ffc9fb81b2c634af7b909"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "skills/blender-character-rigging/SKILL.md": "de93920db6d0286cf56a03203386a0cd5eb81667f7ce960459f59bdb4063503f",
+      "skills/blender-character-rigging/scripts/_bpyx.py": "6506905729446c28747e6dc395c7f34b8cb2156c114e660c1ca438e1f1e0123c",
+      "skills/blender-character-rigging/scripts/bind_mesh.py": "9f231c3b31641112ab03cf3183191c9662dc579c7693ca42217f5481d3305dc7",
+      "skills/blender-character-rigging/scripts/rig_check.py": "be71a2d4e6e4f031f963de8175750e333ac7048eda91197e97b86186b68da881",
+      "skills/blender-character-rigging/scripts/rigify_build.py": "ecf880a38b96821c54f6a26b7c2b3380adc06464063022030e08494f76e5dea5",
+      "skills/blender-character-rigging/scripts/stress_poses.py": "8c880d2b77ad615ba2b9b358611bc20b62c5b073b6e142d7bb45e6b99203a1d2",
+      "skills/blender-retopology-uv/SKILL.md": "01ab4223ed3b1d906a5b05a30b655bcd13d71e7c1220838282271ce41f2a7627",
+      "skills/blender-retopology-uv/scripts/_bpyx.py": "6506905729446c28747e6dc395c7f34b8cb2156c114e660c1ca438e1f1e0123c",
+      "skills/blender-retopology-uv/scripts/auto_retopo.py": "1690a3d9478111e45fe6b1d5f4453b893f82264ded8c95b46650cfc5a8f7d549",
+      "skills/blender-retopology-uv/scripts/texel_density.py": "c979e80fad596ed946423a52ffaf0cd0fb12d89a274341743a6b1ffd68c967b7",
+      "skills/blender-retopology-uv/scripts/uv_pack.py": "68850598fcae075696401e9ab78c469338d54e7b1f8ffc9fb81b2c634af7b909"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/el4cteo/blender-skills"
+  }
+}
