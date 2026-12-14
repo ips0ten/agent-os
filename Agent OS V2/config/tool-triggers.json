@@ -3,7 +3,7 @@
   "tooling_layers": {
     "cli_scripts": "المهام المتكررة والفحوصات الحتمية بصفر عبء Schema عبر scripts/*.py",
     "code_mode": "تصفية البيانات الكبيرة برمجياً بأدوات مقيدة قبل إرجاعها إلى السياق دون فتح shell عام",
-    "mcp_contracts": "حصر MCP في الواجهات الموحّدة مثل query_expert_graph v1.0"
+    "mcp_contracts": "مصدر المعرفة الافتراضي هو المهارات ومراجعها المحلية عبر FTS5/BM25"
   },
   "kv_cache_discipline": {
     "stable_prefix": [
@@ -14,21 +14,24 @@
     "append_only_events": true,
     "tool_result_clearing": "تنظيف مخرجات الأدوات القديمة بعد تثبيت مراجعها أو روابطها حيث يدعم المضيف ذلك"
   },
+  "knowledge": {
+    "default": "skills-as-knowledge",
+    "sequence": ["agent_os_context", "agent_os_read(index)", "agent_os_read(owner)", "agent_os_read(composition-map إن وجدت)", "agent_os_search(query, skill=owner)", "agent_os_read(key, offset)"],
+    "semantic": false,
+    "optional": ["agent_os_search(semantic=true)", "query_expert_graph"],
+    "activation": "بطلب صريح فقط، بما فيه طلب البحث الدلالي في مكتبة خارجية ضخمة. لا تشغيل تلقائي عند غياب نتيجة."
+  },
   "mandatory_triggers": [
     {
-      "tool": "query_expert_graph",
+      "tool": "agent_os_search",
       "required_when": [
-        "يتوقف قرار تخصصي أو معماري أو أمني أو معياري على دليل موثق مشمول بنطاق الفهرس",
-        "وجود صياغة سؤال تخصصي في spec-and-critique يتطلب إسناداً من RAG"
+        "يحتاج المالك إلى تحديد موضع شاهد متخصص في المهارة أو مراجعها بعد قراءة الغلاف وخريطة التركيب المتاحة"
       ],
       "forbidden_when": [
         "تحية صرفة (fast)",
         "سؤال مكتفٍ بمدخلاته أو فحص حتمي محلي لا يتطلب استرجاعاً معرفياً"
       ],
-      "modes": {
-        "fast": "hybrid",
-        "deep": "mix"
-      }
+      "fallback": "بحث نصي في بقية الملاك فقط، ثم التصريح بغياب السند إن لم يوجد"
     },
     {
       "tool": "structural_code_analysis",

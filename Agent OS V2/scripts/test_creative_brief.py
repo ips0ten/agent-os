@@ -43,7 +43,7 @@ class Production(unittest.TestCase):
     def test_no_model(self):
         with patch.object(creative_brief,'INDEX',Path('/missing-agent-os-test-index')):
             result=self.call('agent_os_search',query='كيف أضبط الإضاءة في Blender؟')
-            self.assertEqual(result['mode'],'concept-fallback')
+            self.assertEqual(result['mode'],'fts5-bm25')
             self.assertTrue(any(x['domain']=='blender-production' for x in result['evidence']))
             self.assertTrue(self.call('agent_os_search',query='ما عاصمة اليابان؟')['abstained'])
 
@@ -53,10 +53,9 @@ class Production(unittest.TestCase):
         self.assertFalse(any('huggingface.co/datasets/' in x['uri'] and ('3DCodeBench' in x['uri'] or 'vibevideobench' in x['uri']) for x in rows))
         self.assertTrue(dispatch('tools/call',{'name':'agent_os_reference','arguments':{'name':'../../.ssh/id_rsa'}})['isError'])
 
-    @unittest.skipUnless(production_rag.INDEX.exists(),'الفهرس المحلي غير مثبت')
-    def test_installed_retrieval(self):
+    def test_default_retrieval_even_with_model_installed(self):
         reply=self.call('agent_os_search',query='كيف أصنع فيديو موشن احترافي لمنتج ثلاثي الأبعاد؟')
-        self.assertEqual(reply['mode'],'qwen3-embedding:0.6b+terms')
+        self.assertEqual(reply['mode'],'fts5-bm25')
         self.assertTrue(any(x['domain']=='video-production' for x in reply['evidence']))
         self.assertEqual(self.call('agent_os_search',query='كم عدد أقمار المشتري؟')['evidence'],[])
 

@@ -11,3 +11,11 @@
 تُحفظ البصمات في `sources.lock.json`. الأمثلة أو أوامر التثبيت الواردة في النص للقراءة فقط.
 
 حقوق glTF 2.0 لـ The Khronos Group Inc.؛ النص والمخططات والأشكال الأصلية بلا تعديل. ملفا PropertiesReference وJsonSchemaReference مخرجان مولّدان لا ينشرهما هذا الالتزام؛ راجع ملفات schema الأصلية أو النسخة المنشورة على https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html .
+
+## قاعدة البحث الثنائي اللغة (FTS5)
+
+محتوى `upstream/` إنجليزي بالكامل؛ عند البحث عبر FTS5 أو فحص المراجع أقرن المصطلح العربي بنظيره الإنجليزي الدقيق أو اسم الصنف/المخطط لتجنب نتائج فارغة، ثم طابق النص الأصلي:
+- عارض المشهد وتحميل glTF وفك الضغط ← `WebGLRenderer` أو `GLTFLoader` أو `DRACOLoader` أو `KTX2Loader`
+- خامات PBR والمعادن والخشونة والبيئة ← `MeshStandardMaterial` أو `MeshPhysicalMaterial` أو `pbrMetallicRoughness` أو `PMREMGenerator`
+- نموذج كائن glTF ومخططات الكائنات ← `ObjectModel` أو `glTF.schema.json`
+- قنوات الحركة والجلد والرسوميات المتحركة ← `AnimationMixer` أو `animation.schema.json` أو `skin.schema.json`

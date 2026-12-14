@@ -1,7 +1,6 @@
 ---
 name: spec-and-critique
 description: تحويل الطلب الطبيعي إلى مواصفة مهنية بقرارات واضحة ومعيار قبول ودليل أو افتراض معلن.
-composition: upstream-first
 ---
 
 # من رغبة المستخدم إلى مواصفة عمل
