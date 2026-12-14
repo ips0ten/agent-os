@@ -5,7 +5,7 @@ description: إعداد لقطة Blender وتسليم رندر محدد الكا
 
 # لقطة Blender
 
-للتصوير الدرامي راجع [دافع الضوء ومكان الكاميرا](../../playbooks/creative-direction.md)، ولتبادل الأصول [فحص اللون والخامات](../../playbooks/creative-tools.md).
+لمطابقة صورة أو ضوء مرجعي اعزل [المنظور والخامة والتركيز](references/look-match.md). للتصوير الدرامي راجع [دافع الضوء ومكان الكاميرا](../../playbooks/creative-direction.md)، ولتبادل الأصول [فحص اللون والخامات](../../playbooks/creative-tools.md).
 
 المخرج `rendered-shot`. مثل «أخرج لقطة منتج بإضاءة جانبية» و«Render a calibrated product shot in Blender». إذا كان التسليم مشهدًا تفاعليًا داخل المتصفح فالمالك [web-3d](../web-3d/SKILL.md).
 
