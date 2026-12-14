@@ -1,0 +1,28 @@
+{
+  "carpentries-instructor-training": {
+    "commit": "1ac50bfcd90abfad3dc98ff699b52eb5924d8abf",
+    "exceptions": {},
+    "files": {
+      "LICENSE.md": "0c8fa42d7d7166e5b1127d93f847543dac03cabba94d5ab9f49b546e304098ff",
+      "episodes/02-practice-learning.md": "219304840e81c99e4b4076a384618296eaa55bac8945af56bd4fe5f32c8e3c25",
+      "episodes/05-memory.md": "b95ff9bd6f3f8c5e47250b315b6c086606188a0ae9b20a5ef1d5915274728f86",
+      "episodes/06-feedback.md": "fed0d86bd29d29608f7fb50e90bccaf659db2944dcfe2838bd39cc0edc4a5cdf",
+      "episodes/08-motivation.md": "814af27a3f4cf8f428a6d1b35a6989b95f54d980451fae825c213b44a92e4f9d",
+      "episodes/09-eia.md": "1495e43f9451c1ef5d51439ae1c187397a84335db01efb5f5d8e07f2c9c0cea2",
+      "episodes/18-preparation.md": "99bace2a78f062fb9b04d4b6f6fe7b01dd7cd67d55aa5537d667441d34be46ba"
+    },
+    "license": "CC-BY-4.0",
+    "original": {
+      "LICENSE.md": "0c8fa42d7d7166e5b1127d93f847543dac03cabba94d5ab9f49b546e304098ff",
+      "episodes/02-practice-learning.md": "219304840e81c99e4b4076a384618296eaa55bac8945af56bd4fe5f32c8e3c25",
+      "episodes/05-memory.md": "b95ff9bd6f3f8c5e47250b315b6c086606188a0ae9b20a5ef1d5915274728f86",
+      "episodes/06-feedback.md": "fed0d86bd29d29608f7fb50e90bccaf659db2944dcfe2838bd39cc0edc4a5cdf",
+      "episodes/08-motivation.md": "814af27a3f4cf8f428a6d1b35a6989b95f54d980451fae825c213b44a92e4f9d",
+      "episodes/09-eia.md": "1495e43f9451c1ef5d51439ae1c187397a84335db01efb5f5d8e07f2c9c0cea2",
+      "episodes/18-preparation.md": "99bace2a78f062fb9b04d4b6f6fe7b01dd7cd67d55aa5537d667441d34be46ba"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/carpentries/instructor-training"
+  }
+}

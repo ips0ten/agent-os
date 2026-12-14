@@ -1,0 +1,23 @@
+{
+  "pm-skills": {
+    "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+    "exceptions": {},
+    "files": {
+      "pm-product-strategy/skills/business-model/SKILL.md": "515621fd8a41ecba5b7234d0d9e1e50185ba33805c4dd170b66364281f84acc8",
+      "pm-product-strategy/skills/pricing-strategy/SKILL.md": "09321c5984f3654077bd58921ec4b7235f47e00caf44445bd2e5a5ed13bcb895",
+      "pm-product-strategy/skills/product-strategy/SKILL.md": "50d4bfe62ae71a321271a491148e8dca4715a6a7550f82ffba2ded06f036d5b8",
+      "pm-product-strategy/skills/product-vision/SKILL.md": "1414332e0f7893963a3308b8bea0d3ac05f5d704ad344f1c0013f7d7804a12fe",
+      "pm-product-strategy/skills/value-proposition/SKILL.md": "b07cc0399582fc178be31b513b313d2420c7941dd568b52a0bf6cfb0ab6c4ec7"
+    },
+    "original": {
+      "pm-product-strategy/skills/business-model/SKILL.md": "515621fd8a41ecba5b7234d0d9e1e50185ba33805c4dd170b66364281f84acc8",
+      "pm-product-strategy/skills/pricing-strategy/SKILL.md": "09321c5984f3654077bd58921ec4b7235f47e00caf44445bd2e5a5ed13bcb895",
+      "pm-product-strategy/skills/product-strategy/SKILL.md": "50d4bfe62ae71a321271a491148e8dca4715a6a7550f82ffba2ded06f036d5b8",
+      "pm-product-strategy/skills/product-vision/SKILL.md": "1414332e0f7893963a3308b8bea0d3ac05f5d704ad344f1c0013f7d7804a12fe",
+      "pm-product-strategy/skills/value-proposition/SKILL.md": "b07cc0399582fc178be31b513b313d2420c7941dd568b52a0bf6cfb0ab6c4ec7"
+    },
+    "redistributable": false,
+    "unit": "selected-files",
+    "url": "https://github.com/phuryn/pm-skills"
+  }
+}

@@ -268,3 +268,9 @@
 ## الدفعة الرابعة ب — تعميق 11 مهارة للنواة والوكلاء والبيانات والبحث
 
 عُمّقت 11 مهارة وفق سياسة `Upstream-First` (`deep-research`، `verification-before-completion`، `bounded-workflows`، `structured-memory`، `context-and-session-ops`، `ai-agent-engineering`، `data-engineering`، `ml-evaluation`، `scientific-research`، `skill-radar`، `skill-retro`): 95 ملف مصدر إضافياً (21,518 سطراً) مثبّتة بـSHA في `sources.lock.json` بصلاحية `0o644`، وأغلفة بين 65 و66 سطراً بوسم `composition: upstream-first` مع خرائط ثنائية اللغة `composition-map.md` وملفات عمق تنفيذي `local-additions.md` (24–26 سطراً) و`conflict-resolution.md`. أُضيف استثناء محصور في `.gitleaks.toml` لبصمات `sha256` في `sources.lock.json` وعينتي التوثيق المثبتتين ليبقى فحص `gitleaks dir "Agent OS V2/skills"` صفراً نظيفاً (`no leaks found`). ارتفع مجموع ملفات `upstream/` من 527 إلى 622 ملفاً وأُعيد بناء `browser-pack/` (46/13/627) ونجحت فحوصات `check.py` (892 إحالة) و`scripts/` و`probe_hosts.py` و`probe_skill_knowledge.py` واختبارات المهارات الفرعية دون Ollama (`ZERO_OLLAMA_IN_RAM`). تتوقف الدفعة فور الدمج للمراجعة قبل Wave 4C.
+
+## الدفعة الرابعة ج — المنتج والتسويق والكتابة والتصميم والتعليم
+
+تصحيح أمني للسجل السابق: لم يكن استثناء المسار ضيقًا؛ كشف اختبار مضاد أنه يحجب أسرارًا داخل ملف القفل. أزال `e50eb62` كل استثناءات المسارات وأبقى القيم الحرفية المراجعة فقط. يتحقق `python3 -B scripts/test-gitleaks.py` من اكتشاف ثلاث قيم اصطناعية تشمل مفتاحًا سداسيًا من 64 خانة.
+
+أضيفت 73 وثيقة وملف ترخيص (17,311 سطرًا) لعشرة ملاك، مع 260 سطرًا محليًا وخرائط AR/EN وقرارات تعارض. بلغ إجمالي المصادر 695 ملفًا؛ يتحقق اختبار MCP من تطابق عدد كل مالك مع قفله، ومن قفزات SEO وBiDi. الفهرس المشتق: 897 ملفًا و9,627 مقطعًا. بقيت فاحصات المهارات كما هي وأعيد توليد `browser-pack` دون تغيير مجموعة الشواهد. التوقف بعد الدمج للمراجعة قبل Wave 4D.

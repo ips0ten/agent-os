@@ -1,0 +1,23 @@
+{
+  "pm-skills": {
+    "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+    "exceptions": {},
+    "files": {
+      "pm-market-research/skills/competitor-analysis/SKILL.md": "8e627fc7fba96f223ad9f8fd23c6033a429cc28f9e9ce2d672854c6851810c2b",
+      "pm-market-research/skills/market-segments/SKILL.md": "f8425da0486d844a661fe18f809de1e055d7125c74ed423ee750cf2be74a2319",
+      "pm-market-research/skills/market-sizing/SKILL.md": "96d1250ba0ab7e5b64c9be8278f63f9661b510237e423b42ef70ab914184faf8",
+      "pm-market-research/skills/survey-design/SKILL.md": "4ec88470d25b1d07d73ef14f677ea60a3c4082c28393413eeb8021fb483dd07c",
+      "pm-market-research/skills/user-segmentation/SKILL.md": "d91f745c9520e6a31c07e37c14bfa01e7982570e30a398be71cf324ac93be9c8"
+    },
+    "original": {
+      "pm-market-research/skills/competitor-analysis/SKILL.md": "8e627fc7fba96f223ad9f8fd23c6033a429cc28f9e9ce2d672854c6851810c2b",
+      "pm-market-research/skills/market-segments/SKILL.md": "f8425da0486d844a661fe18f809de1e055d7125c74ed423ee750cf2be74a2319",
+      "pm-market-research/skills/market-sizing/SKILL.md": "96d1250ba0ab7e5b64c9be8278f63f9661b510237e423b42ef70ab914184faf8",
+      "pm-market-research/skills/survey-design/SKILL.md": "4ec88470d25b1d07d73ef14f677ea60a3c4082c28393413eeb8021fb483dd07c",
+      "pm-market-research/skills/user-segmentation/SKILL.md": "d91f745c9520e6a31c07e37c14bfa01e7982570e30a398be71cf324ac93be9c8"
+    },
+    "redistributable": false,
+    "unit": "selected-files",
+    "url": "https://github.com/phuryn/pm-skills"
+  }
+}

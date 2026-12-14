@@ -1,0 +1,56 @@
+{
+  "github-docs": {
+    "commit": "b3a858be45737e5719e0425c442b18f502f77297",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "12d3a82a7d1378e6f597ec23d63a081aeb6ec4bc8de2a76ee9dc96c34c6d7a1b",
+      "content/contributing/style-guide-and-content-model/style-guide.md": "55cd47fe9a90179c8fb63195451e41b286c1dda44a1ec60ca7242ad7f94ccc4e"
+    },
+    "license": "CC-BY-4.0",
+    "original": {
+      "LICENSE": "12d3a82a7d1378e6f597ec23d63a081aeb6ec4bc8de2a76ee9dc96c34c6d7a1b",
+      "content/contributing/style-guide-and-content-model/style-guide.md": "55cd47fe9a90179c8fb63195451e41b286c1dda44a1ec60ca7242ad7f94ccc4e"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/github/docs"
+  },
+  "microsoft-style-guide": {
+    "commit": "c6945c32294e845a84b192a094fb1b7c2c452a6a",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "7183ef9749eb9b75e710a81a4c812a9405cc184f087500581a973e5929ac3f5e",
+      "styleguide/brand-voice-above-all-simple-human.md": "40c6975a5dc7185b16334be5b3c348daffe5cd0bc19f2575d7c3f4518b544117",
+      "styleguide/scannable-content/index.md": "9c42ac1fd1125171e6f3be43805d54d2e73abee487115864858d90d5c5ea5c4b",
+      "styleguide/word-choice/use-simple-words-concise-sentences.md": "309284b3bbf4ab3972e3e990be8080fc06795715fcf0a177e3e8550842477a71"
+    },
+    "license": "CC-BY-4.0",
+    "original": {
+      "LICENSE": "7183ef9749eb9b75e710a81a4c812a9405cc184f087500581a973e5929ac3f5e",
+      "styleguide/brand-voice-above-all-simple-human.md": "40c6975a5dc7185b16334be5b3c348daffe5cd0bc19f2575d7c3f4518b544117",
+      "styleguide/scannable-content/index.md": "9c42ac1fd1125171e6f3be43805d54d2e73abee487115864858d90d5c5ea5c4b",
+      "styleguide/word-choice/use-simple-words-concise-sentences.md": "309284b3bbf4ab3972e3e990be8080fc06795715fcf0a177e3e8550842477a71"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/MicrosoftDocs/microsoft-style-guide"
+  },
+  "stop-slop": {
+    "commit": "8da1f030185bdfe8471220585162991eaeb970e9",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "2e2b2beaf41cc0ce28485455a62aed81777cdcdf68702e142427aef1cd720f2c",
+      "references/phrases.md": "4ca1b7e97123b5c67eff3dc97e5e977332e0b24021265c1553888a93ec33fa93",
+      "references/structures.md": "ffbf1316c7fb5aaf552de005609a64a9639b546ecd76bfb0e482864d5bbe6f58"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "2e2b2beaf41cc0ce28485455a62aed81777cdcdf68702e142427aef1cd720f2c",
+      "references/phrases.md": "4ca1b7e97123b5c67eff3dc97e5e977332e0b24021265c1553888a93ec33fa93",
+      "references/structures.md": "ffbf1316c7fb5aaf552de005609a64a9639b546ecd76bfb0e482864d5bbe6f58"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/hardikpandya/stop-slop"
+  }
+}

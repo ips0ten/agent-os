@@ -1,0 +1,28 @@
+{
+  "posthog-experiments": {
+    "commit": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "6d82d67dba42eb94ba10f1e986d2eec338c22fb7c5216c2c0ebdecd83d53a029",
+      "products/experiments/skills/configuring-experiment-analytics/SKILL.md": "f124a10d985b62277b8ae229b739011925e6ec4c138d7cc64fee2a8142f7aeca",
+      "products/experiments/skills/configuring-experiment-rollout/SKILL.md": "9316fbe8b1fca414c99a1587bc623d11d714fab9f697230a46796c4f21917a1d",
+      "products/experiments/skills/diagnosing-experiment-health/SKILL.md": "8b41add14b84104ae8282e4472be1ddc7574ef76720013c19ad0154b8ff96a9a",
+      "products/experiments/skills/diagnosing-experiment-health/references/bias-and-skew.md": "2da0f6770058e3bf3f6a1800a588277d0df6b85c10d8e91ff417b044d668a17b",
+      "products/experiments/skills/diagnosing-experiment-health/references/interpretation.md": "86ef4083e0ed2f0fd102ce6c102b0e7f9b30ff5a7be46e38b90d799e468a10b9",
+      "products/experiments/skills/managing-experiment-lifecycle/SKILL.md": "41428a914026cd2a4313fb260a7a1224f8bbc128187f7ae89df8c00b23381028"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "6d82d67dba42eb94ba10f1e986d2eec338c22fb7c5216c2c0ebdecd83d53a029",
+      "products/experiments/skills/configuring-experiment-analytics/SKILL.md": "f124a10d985b62277b8ae229b739011925e6ec4c138d7cc64fee2a8142f7aeca",
+      "products/experiments/skills/configuring-experiment-rollout/SKILL.md": "9316fbe8b1fca414c99a1587bc623d11d714fab9f697230a46796c4f21917a1d",
+      "products/experiments/skills/diagnosing-experiment-health/SKILL.md": "8b41add14b84104ae8282e4472be1ddc7574ef76720013c19ad0154b8ff96a9a",
+      "products/experiments/skills/diagnosing-experiment-health/references/bias-and-skew.md": "2da0f6770058e3bf3f6a1800a588277d0df6b85c10d8e91ff417b044d668a17b",
+      "products/experiments/skills/diagnosing-experiment-health/references/interpretation.md": "86ef4083e0ed2f0fd102ce6c102b0e7f9b30ff5a7be46e38b90d799e468a10b9",
+      "products/experiments/skills/managing-experiment-lifecycle/SKILL.md": "41428a914026cd2a4313fb260a7a1224f8bbc128187f7ae89df8c00b23381028"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/PostHog/posthog"
+  }
+}

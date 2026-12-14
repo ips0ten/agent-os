@@ -1,0 +1,56 @@
+{
+  "material-web": {
+    "commit": "cb209f390b93fbcdcf00935d061255b6796ad1a7",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "295cdb4364b782931c914f5ca8c47fac87c732fa7e448b788a47aa5b25728212",
+      "docs/theming/color.md": "f24aaeb7a63af5b226cde99779d07f293ab5740db2d64f805547983295e4e6c2",
+      "docs/theming/typography.md": "a04998310ce654ab51daf884f08ec24a25250c2dab316380abeb65eb18577710"
+    },
+    "license": "Apache-2.0",
+    "original": {
+      "LICENSE": "295cdb4364b782931c914f5ca8c47fac87c732fa7e448b788a47aa5b25728212",
+      "docs/theming/color.md": "f24aaeb7a63af5b226cde99779d07f293ab5740db2d64f805547983295e4e6c2",
+      "docs/theming/typography.md": "a04998310ce654ab51daf884f08ec24a25250c2dab316380abeb65eb18577710"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/material-components/material-web"
+  },
+  "style-dictionary": {
+    "commit": "795233d9bee6a7b5787d685d75d626df3399d24d",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "46ae5f0dc2e06a18cde8b06bdb45abea0b6e28d169e6eff2069536780304cf6e",
+      "docs/src/content/docs/info/architecture.md": "aba3b9f11790de25128a3e1cd3cba9610b0cebe1b479f9dae22ffee464c7d603"
+    },
+    "license": "Apache-2.0",
+    "original": {
+      "LICENSE": "46ae5f0dc2e06a18cde8b06bdb45abea0b6e28d169e6eff2069536780304cf6e",
+      "docs/src/content/docs/info/architecture.md": "aba3b9f11790de25128a3e1cd3cba9610b0cebe1b479f9dae22ffee464c7d603"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/style-dictionary/style-dictionary"
+  },
+  "uswds-site": {
+    "commit": "af13d80f071c3d897bee422f51954d9d7d156474",
+    "exceptions": {},
+    "files": {
+      "LICENSE.md": "3b2d52ce75f04547eb3fccf52992c57f98760326b6fb255ca18a6b65c29d6e64",
+      "pages/design-tokens/color/overview.md": "91ebc61877a8e19190fc9ed6bd66dbd9a2cf772bcea2401bf5bb05049b4eb781",
+      "pages/design-tokens/typesetting/font-family.md": "260a27ba2d43422c5b9e673822bf579194e70cfbb9b833a62f96bcabcc1c9379",
+      "pages/design-tokens/typesetting/overview.md": "46b36cf75c18a314c4b390f4dbfab872ecb01d23cedac49a96caebfb2184d9f2"
+    },
+    "license": "CC0-1.0",
+    "original": {
+      "LICENSE.md": "3b2d52ce75f04547eb3fccf52992c57f98760326b6fb255ca18a6b65c29d6e64",
+      "pages/design-tokens/color/overview.md": "91ebc61877a8e19190fc9ed6bd66dbd9a2cf772bcea2401bf5bb05049b4eb781",
+      "pages/design-tokens/typesetting/font-family.md": "260a27ba2d43422c5b9e673822bf579194e70cfbb9b833a62f96bcabcc1c9379",
+      "pages/design-tokens/typesetting/overview.md": "46b36cf75c18a314c4b390f4dbfab872ecb01d23cedac49a96caebfb2184d9f2"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/uswds/uswds-site"
+  }
+}
