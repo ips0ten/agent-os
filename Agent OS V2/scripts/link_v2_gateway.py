@@ -17,6 +17,7 @@ DEFAULT_TARGET_SUBPATHS = (
     ".claude/skills",
     ".codex/skills",
     ".config/opencode/skills",
+    ".gemini/config/skills",
 )
 
 

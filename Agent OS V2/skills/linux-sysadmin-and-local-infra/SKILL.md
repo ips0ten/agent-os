@@ -25,7 +25,7 @@ composition: upstream-first
 ## 3. خوادم النماذج المحلية (`Ollama` و`vLLM`) وإدارة الرام
 
 1. احصر ربط Ollama في `127.0.0.1:11434` افتراضياً وارفض `0.0.0.0:11434` بلا وكيل ومصادقة؛ راجع نقاط النهاية في [واجهة Ollama API](references/upstream/ollama/docs/api.md).
-2. التزم بتشغيل النماذج عند الطلب فقط (مثل `scripts/with_ollama.sh`) وإيقافها بعد الانتهاء حتى لا تستهلك الرام في الخلفية.
+استخدم `agent_os_search(query, skill=owner)` ثم `agent_os_read(key, offset)`؛ لا بديل دلالي.
 3. في `vLLM` افحص `/health_generate` للتأكد من القدرة الفعلية على التوليد لا مجرد حياة العملية، وراقب `--gpu-memory-utilization`.
 4. أرفق لكل دليل أوامر تحقق طبقية (DNS، Proxy، صحة الحاوية، النموذج) وخطة تراجع كاملة، وشغّل [فاحص الدليل](references/check_infra_runbook.py) و[اختباراته](references/test_infra_runbook.py):
 

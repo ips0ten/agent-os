@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 import unicodedata
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT))
 
 from expert_graph.db import TABLES, check_model_version, connect, init_db
@@ -39,7 +39,8 @@ def verify_inputs():
     manifest = HERE / "inputs.sha256"
     for line in manifest.read_text(encoding="utf-8").splitlines():
         expected, name = line.split("  ", 1)
-        if digest(ROOT / name) != expected:
+        path=HERE/'PLAN.md' if name=='benchmarks/rag_passage_representation/PLAN.md' else ROOT/name
+        if digest(path) != expected:
             raise ValueError(f"تغيّرت بصمة المدخل المثبّت: {name}")
     return digest(manifest)
 

@@ -17,10 +17,10 @@ async def connect(stack, root):
 async def call(client,tool,**args):
     r = await client.call_tool('agent_os_'+tool,args)
     if r.isError:
-        raise ValueError(r.content[0].text)
-    return json.loads(r.content[0].text)
+        raise ValueError(r.content[-1].text)
+    return json.loads(r.content[-1].text)
 
-async def main(semantic=False):
+async def main():
     async with AsyncExitStack() as stack:
         c = await connect(stack,ROOT)
         ctx = await call(c,'context')
@@ -35,26 +35,19 @@ async def main(semantic=False):
         assert page['text'].startswith('@section loudnorm') and page['external_data']
         print(r['mode'],hit['key'],hit['offset'])
         tools={t.name for t in (await c.list_tools()).tools}
-        assert {'agent_os_reference','agent_os_brief','query_expert_graph'} <= tools
+        assert {'agent_os_reference','agent_os_brief','agent_os_telemetry'} <= tools
         brief=await call(c,'brief',request='إعلان فيديو موشن لواجهة تطبيق ١٥ ثانية 9:16',audience='مصممون',assets='واجهة اصطناعية',goal='إظهار نتيجة البحث')
         assert brief['status']=='draft' and brief['owner']=='video-production'
         assert brief['retrieval']['evidence']
         assert brief['retrieval']['mode']=='fts5-bm25'
-        if semantic:
-            result=await call(c,'search',query='GitHub MySQL backups remote storage',semantic=True)
-            assert result['mode']=='lightrag-v3' and result['evidence']
-            live=await c.call_tool('query_expert_graph',{'query':'course design students','domain_hint':'education.academics','mode':'deep','rerank':True})
-            answer=json.loads(live.content[0].text)
-            assert answer['domains']==['education.academics'] and answer['packets'],answer
-            result=await c.call_tool('query_expert_graph',{'query':'clearcoat','domain_hint':'graphics.rendering','backend':'sqlite'})
-            assert json.loads(result.content[0].text)['packets'][0]['evidence_id']=='gfx-clearcoat'
+        assert (await call(c,'telemetry',view='receipt'))['skills']['audio-post']=='upstream'
         if 'W0010.json' in brief['tools']['source_files']:
             assert 'W0010' in (await call(c,'reference',name='W0010.json'))['text']
-        print('tools',len(tools),'brief',brief['status'],brief['retrieval']['mode'],'semantic:',semantic)
+        print('tools',len(tools),'brief',brief['status'],brief['retrieval']['mode'])
         print('51 skills, deny private paths, revision',ctx['revision'][:12])
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        for f in ['scripts/agent_os_mcp.py','scripts/skill_knowledge.py','config/routes.json','config/tool-triggers.json','config/decision-forks.json','AGENTS.md','ROUTING.md','INDEX.md','skills/demo/SKILL.md']:
+        for f in ['scripts/telemetry.py','scripts/local_tools.py','scripts/agent_os_mcp.py','scripts/skill_knowledge.py','config/routes.json','config/tool-triggers.json','config/decision-forks.json','AGENTS.md','ROUTING.md','INDEX.md','skills/demo/SKILL.md']:
             p = root/f
             p.parent.mkdir(parents=True,exist_ok=True)
             if f=='config/routes.json': p.write_text('{"example":"demo"}')
@@ -75,5 +68,4 @@ async def main(semantic=False):
 if __name__=='__main__':
     import argparse
     parser=argparse.ArgumentParser()
-    parser.add_argument('--semantic',action='store_true')
-    asyncio.run(main(parser.parse_args().semantic))
+    asyncio.run(main())

@@ -7,7 +7,7 @@ from struct import pack
 from tempfile import TemporaryDirectory
 import unittest
 
-from benchmarks.rag_passage_representation.compare import (
+from compare import (
     HERE, SEED, SETS, build_snapshots, load_cases, metrics, passage_first, verify_inputs,
 )
 from expert_graph.db import TABLES, connect

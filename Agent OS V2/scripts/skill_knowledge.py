@@ -55,7 +55,12 @@ def references(root, owner):
     yield from walk(base)
 
 
-def sources(root, owners):
+def sources(root, owners, include_playbooks=True):
+    if include_playbooks and not (root/'playbooks').is_symlink():
+        for path in sorted((root/'playbooks').glob('*.md')):
+            if not path.is_symlink() and path.is_file():
+                rel='playbooks/'+path.name
+                yield 'playbooks',rel,rel,path.stat()
     if os.path.islink(os.path.join(root,'skills')):
         return
     for owner in owners:
@@ -126,7 +131,7 @@ def refresh(db,root,owners,scope):
     entries=db.execute("SELECT key,stamp,first_id,last_id FROM files WHERE ?='' OR owner=?",(scope,scope))
     existing={k:(stamp,a,b) for k,stamp,a,b in entries}
     pending=[]
-    for owner,key,rel,stat in sources(root,[scope] if scope else owners):
+    for owner,key,rel,stat in sources(root,[scope] if scope else owners,not scope):
         if stat.st_size>MAX_BYTES:
             continue
         stamp=f'{stat.st_ino}:{stat.st_mtime_ns}:{stat.st_ctime_ns}:{stat.st_size}'

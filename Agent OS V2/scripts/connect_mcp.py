@@ -14,9 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if (HOME/'agent-os/Agent OS V2').resolve() == ROOT:
     ROOT = HOME/'agent-os/Agent OS V2'
 NAME = 'agent-os-v2'
-CMD = str(ROOT/'.expert-graph/venv/bin/python')
-if not os.access(CMD,os.X_OK):
-    CMD = sys.executable
+OLD_CMD = str(ROOT/'.expert-graph/venv/bin/python')
+CMD = sys.executable
 ARGS = ['-I','-B',str(ROOT/'scripts/agent_os_mcp.py')]
 CLIENTS = {
     'pi':'.pi/agent/mcp.json', 'omp':'.omp/agent/mcp.json',
@@ -49,8 +48,15 @@ def config(client, original):
             if client=='pi': entry['exposure']='direct'
             if client=='antigravity': entry['disabled']=False
     if NAME in existing:
-        if existing[NAME]!=entry: raise ValueError(f'تعارض: {client}')
-        return original
+        if existing[NAME]==entry: return original
+        previous=dict(entry,command=([OLD_CMD,'-u',*ARGS] if client=='opencode' else OLD_CMD))
+        if existing[NAME]!=previous: raise ValueError(f'تعارض: {client}')
+        if client=='codex':
+            old=json.dumps(OLD_CMD).encode()
+            if original.count(old)!=1: raise ValueError(client)
+            upgraded=original.replace(old,json.dumps(CMD).encode())
+            if tomllib.loads(upgraded.decode())['mcp_servers'][NAME]!=entry: raise ValueError(client)
+            return upgraded
     if client=='codex':
         assert tomllib.loads(content.decode())['mcp_servers'][NAME]==entry
         return content
@@ -77,6 +83,7 @@ def main():
     group.add_argument('--stdio',action='store_true',help='عرض إعداد الاتصال اليدوي دون كتابة')
     parser.add_argument('--all',action='store_true',help='تهيئة العملاء حتى قبل تشغيلهم لأول مرة')
     parser.add_argument('--gateway',action='store_true',help='ربط مهارة البوابة')
+    parser.add_argument('--client',action='append',choices=CLIENTS,help='حصر التغيير في هذا العميل')
     args=parser.parse_args()
     os.umask(0o077)
     if args.stdio:
@@ -101,11 +108,12 @@ def main():
     if args.gateway:
         calls=[{'jsonrpc':'2.0','id':i,'method':'tools/call','params':{'name':'agent_os_'+name,'arguments':params}} for i,(name,params) in enumerate([('context',{}),('read',{'key':'software-delivery'}),('search',{'query':'GitHub MySQL backups remote storage'})])]
         probe=subprocess.run([CMD,*ARGS],input=''.join(json.dumps(c)+'\n' for c in calls),capture_output=True,text=True,timeout=30,check=True)
-        ctx,skill,hits=[json.loads(json.loads(line)['result']['content'][0]['text']) for line in probe.stdout.splitlines()]
+        ctx,skill,hits=[json.loads(json.loads(line)['result']['content'][-1]['text']) for line in probe.stdout.splitlines()]
         if not ctx['routes'] or not skill['text'] or not hits['evidence']: raise SystemExit('فشل فحص MCP')
         print('نجح فحص MCP والبحث المحلي، عدد المهارات:',len(ctx['routes']))
     changes={}
     for client,relative in CLIENTS.items():
+        if args.client and client not in args.client: continue
         path=HOME/relative
         if path.is_symlink() or (not args.all and not path.parent.is_dir()):
             print(client,'تخطي')
@@ -120,7 +128,9 @@ def main():
     if not args.apply: return
     gateway=ROOT/'adapters/portable/agent-os-v2'
     if args.gateway:
-        targets=[HOME/p for p in ('.agents/skills','.claude/skills','.codex/skills','.config/opencode/skills')]
+        sys.path.insert(0,str(ROOT/'scripts'))
+        from link_v2_gateway import default_targets
+        targets=default_targets()
         for target in targets:
             link=target/gateway.name
             if os.path.lexists(link) and not (link.is_symlink() and link.resolve()==gateway.resolve()):

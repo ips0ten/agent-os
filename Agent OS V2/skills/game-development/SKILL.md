@@ -62,4 +62,4 @@ python3 -B skills/game-development/references/check.py
 |---|---|---|---|
 | [الدفعة 5](../../.ai/skill-audit/batch-5-production.md) · [Scenario Labs، دليل Godot](https://github.com/scenario-labs/skills/blob/main/skills/game-engines/godot/README.md) | فصلت [الوصفة](references/loop.md) إعادة لعب القواعد دون محرك عن بناء نسخة نظيفة وتشغيلها من مدخل اللاعب. | لا تعتمد الحلقة على toolkit غير مراجع أو درجات جودة منشورة. منصة العينة طرفية Python وليست تصدير Godot. | [الفحص](references/check.py) يجرّب المدخلات على القواعد ثم يبني حزمة محلية ويختبر الفوز والخسارة وإعادة البدء عبر الطرفية. |
 
-للرجوع إلى أدلة المنصة عند توفرها استخدم [عقد GraphRAG](../../contracts/query_expert_graph.schema.json)؛ العينة مستقلة عن الخدمة.
+استخدم `agent_os_search(query, skill=owner)` ثم `agent_os_read(key, offset)`؛ لا بديل دلالي.

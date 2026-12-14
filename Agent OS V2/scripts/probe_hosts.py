@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-TOOLS={'agent_os_context','agent_os_read','agent_os_search','agent_os_reference','agent_os_brief','query_expert_graph'}
+TOOLS={'agent_os_context','agent_os_read','agent_os_search','agent_os_reference','agent_os_brief','agent_os_telemetry'}
 
 def require(ok,where):
     if not ok:raise RuntimeError(where)
@@ -40,12 +40,25 @@ def rpc(host,cmd):
 
 def main():
     gateway=ROOT/'adapters/portable/agent-os-v2'
-    for base in ['.agents','.codex','.claude','.config/opencode']:
+    from local_tools import discover
+    expected=json.loads((ROOT/'config/routes.json').read_text())
+    books={'playbooks/'+p.name for p in (ROOT/'playbooks').glob('*.md')}
+    for base in ['.agents','.codex','.claude','.config/opencode','.gemini/config']:
         require((Path.home()/base/'skills/agent-os-v2').resolve()==gateway,base)
-    for host in ('pi','omp'):
-        file=Path.home()/f'.{host}/agent/mcp.json'
+    for host in ('pi','omp','antigravity'):
+        file=Path.home()/('.gemini/config/mcp_config.json' if host=='antigravity' else f'.{host}/agent/mcp.json')
         cfg=json.loads(file.read_text())['mcpServers']['agent-os-v2']
-        require(cfg['args'][:2]==['-I','-B'] and Path(cfg['args'][-1]).resolve()==ROOT/'scripts/agent_os_mcp.py',host)
+        require(not cfg.get('disabled') and cfg['args'][:2]==['-I','-B'] and len(cfg['args'])==3 and Path(cfg['args'][-1]).resolve()==ROOT/'scripts/agent_os_mcp.py',host)
+        require(Path(cfg['command']).resolve() in {Path(sys.executable).resolve(),Path('/usr/bin/python3').resolve()},host+' python')
+        messages=[{'id':1,'method':'tools/list'},{'id':2,'method':'tools/call','params':{'name':'agent_os_context','arguments':{}}}]
+        raw=subprocess.check_output([cfg['command'],*cfg['args']],input=''.join(json.dumps(m)+'\n' for m in messages),text=True,timeout=10)
+        listing,result=[json.loads(line)['result'] for line in raw.splitlines()]
+        require({t['name'] for t in listing['tools']}==TOOLS,host+' MCP')
+        data=json.loads(result['content'][-1]['text'])
+        require(data['routes']==expected and books<=set(data['documents']) and sorted(discover())==data['local_tools'],host+' coverage')
+        print(host,'configured stdio:',len(expected),len(books),data['local_tools'])
+    agy=subprocess.check_output(['agy','mcp','list'],text=True,timeout=15)
+    require(any('agent-os-v2' in line and 'enabled' in line for line in agy.splitlines()),'Antigravity MCP')
     pi=subprocess.check_output(['pi','mcp','list'],text=True,cwd=ROOT,timeout=30)
     require('agent-os-v2: connected' in pi and all(t in pi for t in TOOLS),'pi tools')
     commands=json.dumps(rpc('pi','get_commands'))
@@ -57,8 +70,8 @@ def main():
     print('OMP: RPC tools 6/6, gateway OK')
     msg={'jsonrpc':'2.0','id':1,'method':'tools/call','params':{'name':'agent_os_context','arguments':{}}}
     raw=subprocess.check_output([sys.executable,'-I','-B',str(ROOT/'scripts/agent_os_mcp.py')],input=json.dumps(msg)+'\n',text=True,timeout=10)
-    ctx=json.loads(json.loads(raw)['result']['content'][0]['text'])
+    ctx=json.loads(json.loads(raw)['result']['content'][-1]['text'])
     require(ctx['routes']==json.loads((ROOT/'config/routes.json').read_text()),'routes')
-    print('stdio: central routes',len(ctx['routes']),'links 4/4; autonomous choice not tested')
+    print('stdio: central routes',len(ctx['routes']),'links 5/5; autonomous choice not tested')
 
 if __name__=='__main__':main()

@@ -1,3 +1,6 @@
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"scripts"))
 import collections,json,re,unittest
 from expert_corpus import CORPUS,DOM,OWNERS,reject
 from expert_index import load,content

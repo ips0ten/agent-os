@@ -14,14 +14,14 @@ class Production(unittest.TestCase):
     def call(self,name,**args):
         r=dispatch('tools/call',{'name':name,'arguments':args})
         self.assertNotIn('isError',r)
-        return json.loads(r['content'][0]['text'])
+        return json.loads(r['content'][-1]['text'])
 
     def test_live_protocol(self):
         messages=[{'id':1,'method':'initialize','params':{}},{'id':2,'method':'tools/list'}]
         p=subprocess.run([sys.executable,'-I','-B',str(Path(__file__).with_name('agent_os_mcp.py'))],input=''.join(json.dumps(m)+'\n' for m in messages),text=True,capture_output=True,timeout=12,check=True)
         init,tools=map(json.loads,p.stdout.splitlines())
         self.assertIn('agent_os_brief',init['result']['instructions'])
-        self.assertTrue({'query_expert_graph','agent_os_brief','agent_os_reference'}<={t['name'] for t in tools['result']['tools']})
+        self.assertTrue({'agent_os_telemetry','agent_os_brief','agent_os_reference'}<={t['name'] for t in tools['result']['tools']})
 
     def test_missing_context_then_answers(self):
         request='بدي فيديو موشن لواجهة تطبيق'

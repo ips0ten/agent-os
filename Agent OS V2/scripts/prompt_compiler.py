@@ -3,7 +3,7 @@ import json
 import re
 import subprocess
 from creative_brief import brief, identify, retrieve as skill_evidence
-from production_rag import ROOT, normalize
+from creative_brief import ROOT, normalize
 
 RULES = {
     'prompt-eval-package': (r'برومبت|برومت|هندسة التلقين|system prompt|prompt engineering|prompt eval|(?:write|design|create|draft|generate) (?:an? )?(?:\w+ ){0,3}prompt\b|eval suite', 'صغ تعليمات وأمثلة قبول ورفض منفصلة عن البيانات، ثم اختبر حالتين أو ثلاثاً وسجّل الدرجات.', 'حالة مضادة تكشف إن كان النجاح مجرد تقليد للمثال.'),
@@ -28,6 +28,7 @@ def decisions(owner, request, **known):
     """مصدر الأسئلة سجل محلي؛ لا ننسخ تعليمات المقاطع المسترجعة."""
     registry=json.loads((ROOT/'config/decision-forks.json').read_text())
     profile=registry[owner].copy()
+    profile.pop('links',None)
     q=normalize(request)
     overrides={}
     for variant in profile.pop('variants',[]):

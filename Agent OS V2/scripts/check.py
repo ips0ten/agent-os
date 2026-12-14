@@ -3,6 +3,8 @@ import json
 import re
 import sys
 import tomllib
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 from urllib.parse import unquote
 
 from handoff import HOSTS, ROLES, packet, profiles as load_profiles
@@ -334,6 +336,12 @@ def check_ai_memory(root=ROOT):
 
 
 def main():
+    import argparse
+    import docs_sync
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--check-docs',action='store_true',help='تحقق من التوثيق (مفعّل دائماً)')
+    parser.add_argument('--check-hosts',action='store_true',help='افحص إعدادات المضيفين المثبتين واتصالهم المحلي')
+    args=parser.parse_args()
     try:
         owners = json.loads(read("config/routes.json"), object_pairs_hook=unique_properties)
         check_inventory(owners)
@@ -341,15 +349,34 @@ def main():
         examples = check_examples(owners)
         links = check_local_links()
         check_kv_cache_and_triggers()
-        check_rag_config()
+        domains=json.loads(read('config/domains.json'))['skills']
+        require(set(domains)==set(owners.values()),'المجالات لا تطابق الملاك')
         check_coverage_catalog(owners)
         check_ai_memory()
+        standalone=not args.check_docs and not (ROOT.parent/'.git').exists() and not (ROOT.parent/'scripts/sync_docs.py').exists()
+        docs_sync.sync(check=True,standalone=standalone)
+        if args.check_hosts:
+            import probe_hosts
+            probe_hosts.main()
     except (ValueError, KeyError, OSError) as error:
         print(f"فشل التحقق — {error}", file=sys.stderr)
         return 1
-    print(f"نجح التحقق — {len(owners)} ملاك مخرجات فريدون، {examples} حالة توجيه، {links} إحالة، وملفا Codex وعقدا تسليم محليان (دون تشغيل مضيف).")
+    print(f"نجح التحقق — {len(owners)} ملاك مخرجات فريدون، {examples} حالة توجيه، {links} إحالة، وملفا Codex وعقدا تسليم محليان.")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import os
+    import time
+    session=os.getenv('AGENT_OS_SESSION')
+    if session:
+        import telemetry
+        start=time.monotonic()
+        telemetry.record(session,'tool:check','start',0)
+    code=1
+    try:
+        code=main()
+    finally:
+        if session:
+            telemetry.record(session,'tool:check','error' if code else 'ok',(time.monotonic()-start)*1000)
+    raise SystemExit(code)
