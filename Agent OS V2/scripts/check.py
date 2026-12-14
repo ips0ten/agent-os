@@ -235,7 +235,8 @@ def check_local_links():
         *ROOT.glob("templates/*.md"),
         *ROOT.glob("playbooks/*.md"),
         *ROOT.glob("agents/*.md"),
-        *ROOT.glob("skills/**/*.md"),
+        # روابط الوثائق الخارجية نسبية إلى موقع الناشر، وتخضع الملفات لقفل verify_upstream.
+        *(p for p in ROOT.glob('skills/**/*.md') if p.relative_to(ROOT).parts[2:4] != ('references','upstream')),
         ROOT / ".ai/rag-audit/BLUEPRINT.md",
         ROOT / ".ai/skill-audit/MASTER-PLAN.md",
     ]

@@ -1,0 +1,38 @@
+{
+  "playwright": {
+    "commit": "dcbcc870499b8c4f05da35d9a52cc9c930cc5b7a",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb",
+      "NOTICE": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d",
+      "docs/src/accessibility-testing-js.md": "3b56f3227dde7679b333de98547421dd077bd3351375e7811d613bcf0f43cf04",
+      "docs/src/actionability.md": "e7c4114d0b580f193e7eb025e8f0412b3b1a22fb3149ed86952627488bbf1611",
+      "docs/src/aria-snapshots.md": "fa0d311ee6d1dfe02ca05b60d3696f2cd07d0b2e70a8841dbed0e8cc574866df",
+      "docs/src/best-practices-js.md": "785e6244815ed457ceb0a9109e0ead34a114fd89b09c0689174a5b421eed8512",
+      "docs/src/browser-contexts.md": "f9e36e74a5173fcd48a2ca22d4ee957f050b2e09c3e9b57887070efc43198b15",
+      "docs/src/locators.md": "7703112035505b4a82c3cd2f59cac352ba3685fbb0e7238eb2f95edce160240e",
+      "docs/src/test-assertions-js.md": "8382d203062b407ffc157abdb5e0fe4e140b1caf8f36fb7d97c619c7e8ebdc2f",
+      "docs/src/test-fixtures-js.md": "03692677b18a4fdf56e0a0d2e608cd6fbb79dcc158b5c8837dedacffa0321ea2",
+      "docs/src/test-snapshots-js.md": "5fb8e631fcffe377ad12dec119a60ba0a66e63d89540dcd98f3fe85863362fb4"
+    },
+    "license": "Apache-2.0",
+    "original": {
+      "LICENSE": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb",
+      "NOTICE": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d",
+      "docs/src/accessibility-testing-js.md": "3b56f3227dde7679b333de98547421dd077bd3351375e7811d613bcf0f43cf04",
+      "docs/src/actionability.md": "e7c4114d0b580f193e7eb025e8f0412b3b1a22fb3149ed86952627488bbf1611",
+      "docs/src/aria-snapshots.md": "fa0d311ee6d1dfe02ca05b60d3696f2cd07d0b2e70a8841dbed0e8cc574866df",
+      "docs/src/best-practices-js.md": "785e6244815ed457ceb0a9109e0ead34a114fd89b09c0689174a5b421eed8512",
+      "docs/src/browser-contexts.md": "f9e36e74a5173fcd48a2ca22d4ee957f050b2e09c3e9b57887070efc43198b15",
+      "docs/src/locators.md": "7703112035505b4a82c3cd2f59cac352ba3685fbb0e7238eb2f95edce160240e",
+      "docs/src/test-assertions-js.md": "8382d203062b407ffc157abdb5e0fe4e140b1caf8f36fb7d97c619c7e8ebdc2f",
+      "docs/src/test-fixtures-js.md": "03692677b18a4fdf56e0a0d2e608cd6fbb79dcc158b5c8837dedacffa0321ea2",
+      "docs/src/test-snapshots-js.md": "5fb8e631fcffe377ad12dec119a60ba0a66e63d89540dcd98f3fe85863362fb4"
+    },
+    "review_only": [
+      "docs/src/best-practices-js.md"
+    ],
+    "unit": "selected-files",
+    "url": "https://github.com/microsoft/playwright"
+  }
+}

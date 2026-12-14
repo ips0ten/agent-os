@@ -1,0 +1,34 @@
+{
+  "impeccable": {
+    "commit": "ddd7655cbc39e6d71925c083991369ffdd417c95",
+    "exceptions": {},
+    "files": {
+      ".agents/skills/impeccable/reference/adapt.md": "fa68e46b9d163923717da6b3826782ded4a4d32434553994b5dd10bdf08d7399",
+      ".agents/skills/impeccable/reference/animate.md": "e9309714d669e197e953ff0e6d62d707d8f4bcfe17772ccad50a2da37d4c1be1",
+      ".agents/skills/impeccable/reference/audit.md": "2a6e4065324cf78ac8ab1ae70f50475bf557253eb8ab571479e8f945578db256",
+      ".agents/skills/impeccable/reference/colorize.md": "bc5f71f1129d0f2c310d913d07c8dc609a1d25644121bd78c308f42d52a0b9e9",
+      ".agents/skills/impeccable/reference/component-review.md": "10489e5265e49a4ef2737cd0e674c149ed41e1f703efe922e53ea3c91e833427",
+      ".agents/skills/impeccable/reference/harden.md": "4167eb7fc456cdfe09ff0ac2dbcb5e59cee57e590137aab6cc8ec08aafb6d775",
+      ".agents/skills/impeccable/reference/layout.md": "0bc7d7971b3edf2acd0580e847458dc6d84129d90715b452799ace3bed815c7c",
+      ".agents/skills/impeccable/reference/polish.md": "447c77b2b623b9a59c40e8df5c6c4e5faaf80cec17295be9099d9c8d9c37f851",
+      ".agents/skills/impeccable/reference/typeset.md": "f943b43e009cedb13e97ab3c44049950b905b36b4325cfefc2155ea810d1b626",
+      "LICENSE": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812"
+    },
+    "license": "Apache-2.0",
+    "original": {
+      ".agents/skills/impeccable/reference/adapt.md": "fa68e46b9d163923717da6b3826782ded4a4d32434553994b5dd10bdf08d7399",
+      ".agents/skills/impeccable/reference/animate.md": "e9309714d669e197e953ff0e6d62d707d8f4bcfe17772ccad50a2da37d4c1be1",
+      ".agents/skills/impeccable/reference/audit.md": "2a6e4065324cf78ac8ab1ae70f50475bf557253eb8ab571479e8f945578db256",
+      ".agents/skills/impeccable/reference/colorize.md": "bc5f71f1129d0f2c310d913d07c8dc609a1d25644121bd78c308f42d52a0b9e9",
+      ".agents/skills/impeccable/reference/component-review.md": "10489e5265e49a4ef2737cd0e674c149ed41e1f703efe922e53ea3c91e833427",
+      ".agents/skills/impeccable/reference/harden.md": "4167eb7fc456cdfe09ff0ac2dbcb5e59cee57e590137aab6cc8ec08aafb6d775",
+      ".agents/skills/impeccable/reference/layout.md": "0bc7d7971b3edf2acd0580e847458dc6d84129d90715b452799ace3bed815c7c",
+      ".agents/skills/impeccable/reference/polish.md": "447c77b2b623b9a59c40e8df5c6c4e5faaf80cec17295be9099d9c8d9c37f851",
+      ".agents/skills/impeccable/reference/typeset.md": "f943b43e009cedb13e97ab3c44049950b905b36b4325cfefc2155ea810d1b626",
+      "LICENSE": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/pbakaus/impeccable"
+  }
+}
