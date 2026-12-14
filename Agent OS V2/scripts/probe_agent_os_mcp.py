@@ -51,7 +51,7 @@ async def main():
         print('46 skills, deny private paths, revision',ctx['revision'][:12])
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        for f in ['scripts/agent_os_mcp.py','config/routes.json','config/tool-triggers.json','AGENTS.md','ROUTING.md','INDEX.md','skills/demo/SKILL.md']:
+        for f in ['scripts/agent_os_mcp.py','config/routes.json','config/tool-triggers.json','config/decision-forks.json','AGENTS.md','ROUTING.md','INDEX.md','skills/demo/SKILL.md']:
             p = root/f
             p.parent.mkdir(parents=True,exist_ok=True)
             if f=='config/routes.json': p.write_text('{"example":"demo"}')

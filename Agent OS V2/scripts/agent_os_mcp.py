@@ -57,7 +57,7 @@ def agent_os_context() -> dict:
         stamps[key]=(stat.st_size,stat.st_mtime_ns,stat.st_ctime_ns)
     return {'creative_workflow':'agent_os_brief → agent_os_read → معاينة وفحص بموافقة المضيف. المراجع الخارجية عبر agent_os_reference.',
             'revision':fingerprint(json.dumps([routes,stamps],sort_keys=True,ensure_ascii=False)),
-            'revision_scope':'catalog-metadata','rules':read(docs['rules']),'routes':routes,'documents':['routing','index','triggers']+
+            'revision_scope':'catalog-metadata','rules':read(docs['rules']),'routes':routes,'documents':['routing','index','triggers','decision-forks']+
             [k for k in stamps if k.startswith(('playbooks/','agents/','templates/'))]}
 
 
