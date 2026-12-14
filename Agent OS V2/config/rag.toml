@@ -5,19 +5,20 @@ name = "lightrag-hku"
 pinned_version = "1.5.8"
 storage_backend = "local"
 workspace_root = ".expert-graph/lightrag-staging"
+extra_workspaces = [".expert-graph/field-01/field-01", ".expert-graph/lightrag-batch1/batch1"]
 upgrade_target = "postgresql+pgvector"
 
 [modes]
 fast = "hybrid"
 deep = "mix"
-max_retrieval_tokens = 2400
+max_retrieval_tokens = 6000
 
 [embeddings]
 # المقارنة المطلوبة في المرحلة B بين Qwen3-Embedding-0.6B و BGE-M3 عبر Ollama
 primary_candidate = "qwen3-embedding:0.6b"
 secondary_candidate = "bge-m3"
 provider = "ollama"
-fallback_local_test = ".expert-graph/model"
+# SQLite القديم متاح للمقارنة الصريحة فقط؛ لا تبديل تلقائي لنموذج التضمين.
 
 [ingest]
 require_anti_wikipedia_gate = true

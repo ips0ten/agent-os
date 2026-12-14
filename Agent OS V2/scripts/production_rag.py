@@ -6,12 +6,14 @@ import os
 import re
 import sys
 import tempfile
+import tomllib
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT/'.expert-graph'
 CACHE = DATA/'creative-sources'
-INDEX = DATA/'production-e5.npz'
+INDEX = DATA/'production-qwen3.npz'
+MODEL = tomllib.loads((ROOT/'config/rag.toml').read_text())['embeddings']['primary_candidate']
 LOCK = ROOT/'production/sources.lock.json'
 
 
@@ -78,21 +80,24 @@ def records():
             yield dict(quote=line,uri=spec['url'],locator=f'{section} L{i}',revision=spec['sha256'],span_hash=key,domain='video-production',source=name)
 
 
-def encoder():
-    sys.path.insert(0,str(ROOT))
-    from expert_graph.model import Encoder
-    return Encoder(DATA/'model')
+def embed(texts):
+    import numpy as np
+    req=urllib.request.Request('http://127.0.0.1:11434/api/embed',data=json.dumps({'model':MODEL,'input':texts}).encode(),headers={'Content-Type':'application/json'})
+    with urllib.request.urlopen(req,timeout=90) as res:
+        vectors=np.asarray(json.load(res)['embeddings'],dtype=np.float32)
+    if vectors.shape!=(len(texts),1024) or not np.isfinite(vectors).all():raise ValueError('متجهات غير متوافقة')
+    return vectors
 
 
 def build():
     import numpy as np
-    enc=encoder()
     rows=sorted(records(),key=lambda r:len(r['quote']))
     vectors=[]
-    for i in range(0,len(rows),12):
-        vectors.extend(enc.encode_passages([r['quote'] for r in rows[i:i+12]]))
+    for i in range(0,len(rows),24):
+        vectors.append(embed([r['quote'] for r in rows[i:i+24]]))
+        if i%240==0:print(i,MODEL,flush=True)
     with tempfile.NamedTemporaryFile(dir=DATA,delete=False) as f:
-        np.savez(f,keys=[r['span_hash'] for r in rows],vectors=np.frombuffer(b''.join(vectors),dtype='<f4').reshape(len(rows),-1))
+        np.savez(f,model=MODEL,keys=[r['span_hash'] for r in rows],vectors=np.vstack(vectors))
     os.replace(f.name,INDEX)
     print('indexed',len(rows))
 
@@ -122,14 +127,14 @@ def concepts(query):
 
 def search(query):
     import numpy as np
-    enc=encoder()
     groups=concepts(query)
-    vec=np.frombuffer(enc.encode_query(query+' '+' '.join(g[0] for g in groups)),dtype='<f4')
+    vec=embed([query+' '+' '.join(g[0] for g in groups)])[0]
     current={r['span_hash']:r for r in records()}
     q=normalize(query)
     visual_ui=bool(re.search(r'واجهة|تطبيق|\bui\b|saas',q) and re.search(r'موشن|كاميرا|فيديو|video|motion|اعلان',q))
     blender=bool(re.search(r'بلندر|blender',q))
     with np.load(INDEX,allow_pickle=False) as data:
+        if str(data['model'])!=MODEL:raise ValueError('أعد بناء الفهرس للنموذج المختار')
         scores=data['vectors'] @ vec
         keys=data['keys']
         ranked=[]
@@ -144,8 +149,8 @@ def search(query):
             overlap=len(words & terms)
             score=float(scores[i])
             if groups and not match: continue
-            if not groups and (score<.82 or not overlap or 2*overlap<len(terms)): continue
-            if score<.73: continue
+            if not groups and score<.50: continue
+            if score<.35: continue
             if blender and row['domain']=='video-production': continue
             if row.get('source')=='3d.md' and not re.search('3d|ثلاثي|three',q): continue
             if row.get('source') in ('SKILL.md','look.md') and not visual_ui and ('ui ' in text.lower() or 'software' in text.lower()): continue

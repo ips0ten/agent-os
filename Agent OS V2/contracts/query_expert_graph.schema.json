@@ -13,9 +13,64 @@
         },
         "domain_hint": {
           "enum": [
+            "business.contracts",
+            "business.customer_ops",
+            "business.growth_pricing",
+            "business.market_research",
+            "business.product_strategy",
+            "business.project_operations",
+            "content.communications",
+            "content.documents",
+            "content.localization",
+            "creative.audio_engineering",
+            "creative.cinematography",
+            "creative.motion_design",
+            "creative.sound_design",
+            "creative.video_editing",
+            "design.accessibility",
+            "design.frontend",
+            "design.typography",
+            "design.visual_identity",
+            "education.academics",
+            "engineering.agents",
+            "engineering.architecture",
+            "engineering.automation",
+            "engineering.backend",
+            "engineering.bounded_workflows",
+            "engineering.data",
+            "engineering.debugging",
+            "engineering.devsecops",
+            "engineering.games",
+            "engineering.memory",
+            "engineering.ml_evaluation",
+            "engineering.mobile",
+            "engineering.session",
+            "engineering.software",
+            "engineering.specification",
+            "engineering.testing",
+            "engineering.verification",
+            "finance.operations",
+            "graphics.animation",
+            "graphics.characters",
+            "graphics.lighting",
+            "graphics.materials",
             "graphics.rendering",
+            "graphics.web3d",
+            "growth.analytics",
+            "growth.marketing",
+            "growth.seo",
+            "growth.social_media",
+            "infra.linux",
             "infra.reliability",
-            "design.accessibility"
+            "mixed.eng_ai_sre",
+            "mixed.finance_contracts",
+            "mixed.product_growth_ops",
+            "research.scientific",
+            "research.sources",
+            "security.defensive",
+            "security.guardrails",
+            "skills.discovery",
+            "skills.review"
           ]
         },
         "mode": {
@@ -48,6 +103,36 @@
               "type": "string",
               "format": "date-time",
               "maxLength": 40
+            },
+            "skill": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "tool": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "language": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "source_type": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "grade": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "review_status": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
             }
           },
           "required": []
@@ -69,10 +154,38 @@
             "ar",
             "en"
           ]
+        },
+        "rerank": {
+          "type": "boolean",
+          "default": false
         }
       },
       "required": [
         "query"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "rerank"
+            ],
+            "properties": {
+              "rerank": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "mode"
+            ],
+            "properties": {
+              "mode": {
+                "const": "deep"
+              }
+            }
+          }
+        }
       ]
     },
     "Output": {
@@ -95,12 +208,67 @@
           "type": "array",
           "items": {
             "enum": [
+              "business.contracts",
+              "business.customer_ops",
+              "business.growth_pricing",
+              "business.market_research",
+              "business.product_strategy",
+              "business.project_operations",
+              "content.communications",
+              "content.documents",
+              "content.localization",
+              "creative.audio_engineering",
+              "creative.cinematography",
+              "creative.motion_design",
+              "creative.sound_design",
+              "creative.video_editing",
+              "design.accessibility",
+              "design.frontend",
+              "design.typography",
+              "design.visual_identity",
+              "education.academics",
+              "engineering.agents",
+              "engineering.architecture",
+              "engineering.automation",
+              "engineering.backend",
+              "engineering.bounded_workflows",
+              "engineering.data",
+              "engineering.debugging",
+              "engineering.devsecops",
+              "engineering.games",
+              "engineering.memory",
+              "engineering.ml_evaluation",
+              "engineering.mobile",
+              "engineering.session",
+              "engineering.software",
+              "engineering.specification",
+              "engineering.testing",
+              "engineering.verification",
+              "finance.operations",
+              "graphics.animation",
+              "graphics.characters",
+              "graphics.lighting",
+              "graphics.materials",
               "graphics.rendering",
+              "graphics.web3d",
+              "growth.analytics",
+              "growth.marketing",
+              "growth.seo",
+              "growth.social_media",
+              "infra.linux",
               "infra.reliability",
-              "design.accessibility"
+              "mixed.eng_ai_sre",
+              "mixed.finance_contracts",
+              "mixed.product_growth_ops",
+              "research.scientific",
+              "research.sources",
+              "security.defensive",
+              "security.guardrails",
+              "skills.discovery",
+              "skills.review"
             ]
           },
-          "maxItems": 2
+          "maxItems": 6
         },
         "generation_by_scope": {
           "type": "object",

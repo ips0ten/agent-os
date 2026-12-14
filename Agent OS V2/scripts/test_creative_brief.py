@@ -56,7 +56,7 @@ class Production(unittest.TestCase):
     @unittest.skipUnless(production_rag.INDEX.exists(),'الفهرس المحلي غير مثبت')
     def test_installed_retrieval(self):
         reply=self.call('agent_os_search',query='كيف أصنع فيديو موشن احترافي لمنتج ثلاثي الأبعاد؟')
-        self.assertEqual(reply['mode'],'local-e5+terms')
+        self.assertEqual(reply['mode'],'qwen3-embedding:0.6b+terms')
         self.assertTrue(any(x['domain']=='video-production' for x in reply['evidence']))
         self.assertEqual(self.call('agent_os_search',query='كم عدد أقمار المشتري؟')['evidence'],[])
 

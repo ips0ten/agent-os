@@ -42,7 +42,7 @@ async def serve() -> None:
     async def call_tool(name: str, arguments: dict):
         if name != "query_expert_graph":
             raise ValueError("الأداة المطلوبة غير متوفرة")
-        output = call_query_tool(arguments)
+        output = await asyncio.to_thread(call_query_tool, arguments)
         visible = json.dumps(output, ensure_ascii=False, separators=(",", ":"))
         return types.CallToolResult(
             structuredContent=output,

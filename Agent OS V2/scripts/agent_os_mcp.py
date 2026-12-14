@@ -107,11 +107,11 @@ def agent_os_search(query: str, semantic: bool = False) -> dict:
             from creative_brief import retrieve
             return {**retrieve(query),'unavailable':'تعذر LightRAG، استُخدم مسار بديل.'}
         return {'mode':'lightrag-field',**json.loads(result.stdout.strip().splitlines()[-1])}
-    from production_rag import concepts
-    if concepts(query) or re.search('[ء-ي]',query) or re.search(r'\b(?:render|animation|video|remotion|blender|product shot|motion)\b',query,re.I):
+    from production_rag import INDEX, concepts
+    if INDEX.is_file() or concepts(query) or re.search('[ء-ي]',query):
         from creative_brief import retrieve
         result=retrieve(query)
-        if result['evidence'] or re.search('[ء-ي]',query): return result
+        if result['evidence'] or re.search('[ء-ي]',query) or result['mode'].startswith('qwen3'): return result
     terms = set(re.findall(r'\w{3,}',query.casefold()))
     if not terms:
         raise ValueError('حدد كلمات بحث أطول')
@@ -129,16 +129,19 @@ def agent_os_search(query: str, semantic: bool = False) -> dict:
     return {'mode':'lexical','evidence':[row for _,row in hits],'abstained':not hits}
 
 
-def query_expert_graph(query,domain_hint='',mode='fast'):
-    """استرجع من فهرس SQLite المحلي للرسوم والخدمات والإتاحة فقط. لا تمرر أسرارًا أو مسارات."""
+def query_expert_graph(query,domain_hint='',mode='fast',backend='qwen',**options):
+    """استرجاع عربي وإنجليزي بـ Qwen3. مرّر filters ككائن وrerank=true في deep. backend=sqlite للمقارنة الصريحة فقط."""
     db=ROOT/'.expert-graph/knowledge.sqlite'
     python=ROOT/'.expert-graph/venv/bin/python'
-    if not db.is_file() or not python.is_file():return {'status':'unavailable','packets':[]}
-    payload={'query':query,'mode':mode}
+    if backend not in ('qwen','sqlite'):raise ValueError('محرك غير معروف')
+    if not python.is_file() or (backend=='sqlite' and not db.is_file()):return {'status':'unavailable','packets':[]}
+    payload={'query':query,'mode':mode,**options}
     if domain_hint:payload['domain_hint']=domain_hint
     cmd=[str(python),'-I','-B','-c','import sys;sys.path.insert(0,sys.argv.pop(1));from expert_graph.query_cli import main;raise SystemExit(main())',str(ROOT),'--db',str(db),'--model-dir',str(db.parent/'model')]
+    if backend=='qwen':
+        cmd=['/usr/bin/flock','-w','15',str(db.parent/'agent-os.lock'),'/bin/bash',str(ROOT/'scripts/with_ollama.sh'),'/usr/bin/timeout','65',str(python),'-I','-B',str(ROOT/'scripts/rag_query.py'),'--stdin']
     try:
-        proc=subprocess.run(cmd,cwd=ROOT,input=json.dumps(payload),text=True,capture_output=True,timeout=20)
+        proc=subprocess.run(cmd,cwd=ROOT,input=json.dumps(payload),text=True,capture_output=True,timeout=20 if backend=='sqlite' else None,env={'HOME':str(Path.home()),'PATH':'/usr/bin:/bin','LANG':'C.UTF-8'})
     except subprocess.TimeoutExpired:
         return {'status':'unavailable','packets':[]}
     if proc.returncode==2:raise ValueError('طلب خارج العقد')
@@ -159,7 +162,7 @@ def agent_os_reference(name,offset=0):
 
 
 TOOLS = {
-    'query_expert_graph': (query_expert_graph,dict.fromkeys(('query','domain_hint','mode'),'string'),['query']),
+    'query_expert_graph': (query_expert_graph,{**dict.fromkeys(('query','domain_hint','mode','backend','language'),'string'),'filters':'object','rerank':'boolean','top_k':'integer','max_context_tokens':'integer'},['query']),
     'agent_os_brief': (agent_os_brief,dict.fromkeys(('request','deliverable','audience','format_hint','assets','goal','constraints','acceptance'),'string'),['request']),
     'agent_os_reference': (agent_os_reference,{'name':'string','offset':'integer'},['name']),
     'agent_os_context': (agent_os_context, {}, []),
@@ -187,7 +190,7 @@ def dispatch(method, params):
         raise NotImplementedError
     fn,fields,required = TOOLS[params['name']]
     args = params.get('arguments',{})
-    types = {'integer':int,'string':str,'boolean':bool}
+    types = {'integer':int,'string':str,'boolean':bool,'object':dict}
     if not isinstance(args,dict) or not set(required)<=set(args) or any(k not in fields or type(v) is not types[fields[k]] for k,v in args.items()):
         raise ValueError
     try:
