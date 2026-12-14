@@ -1,385 +1,186 @@
 <!doctype html>
-<html lang="en" dir="ltr"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agent OS: a portable workflow for AI assistants</title><meta name="description" content="We built Agent OS by studying how engineering teams at leading companies work, how Anthropic recommends building agents, and what research papers and empirical studies tell us about AI agents. We turned those lessons into instructions your assistant can use to choose a workflow, check its work and hand it off.">
-<link rel="canonical" href="https://ips0ten.github.io/agent-os/"><link rel="alternate" hreflang="en" href="https://ips0ten.github.io/agent-os/"><link rel="alternate" hreflang="ar" href="https://ips0ten.github.io/agent-os/ar.html"><link rel="alternate" hreflang="es" href="https://ips0ten.github.io/agent-os/es.html"><link rel="alternate" hreflang="fr" href="https://ips0ten.github.io/agent-os/fr.html"><link rel="alternate" hreflang="zh" href="https://ips0ten.github.io/agent-os/zh.html"><link rel="alternate" hreflang="pt" href="https://ips0ten.github.io/agent-os/pt.html">
-<meta property="og:title" content="Agent OS: a portable workflow for AI assistants"><meta property="og:description" content="We built Agent OS by studying how engineering teams at leading companies work, how Anthropic recommends building agents, and what research papers and empirical studies tell us about AI agents. We turned those lessons into instructions your assistant can use to choose a workflow, check its work and hand it off.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://ips0ten.github.io/agent-os/">
-<meta property="og:image" content="https://ips0ten.github.io/agent-os/assets/share.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/jpeg" href="assets/ten.jpg"><link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script></head>
-<body id="docs" data-copy="Copy" data-copied="Copied" data-fallback="Select code">
-<header><div><a class="brand" dir="ltr" href="#overview"><img src="assets/ten.jpg" alt="Ten" width="36" height="36">Agent OS</a>
-<details><summary aria-label="Language: English">English</summary><div><a lang="en" hreflang="en" href="index.html">English</a><a lang="ar" hreflang="ar" href="ar.html">العربية</a><a lang="es" hreflang="es" href="es.html">Español</a><a lang="fr" hreflang="fr" href="fr.html">Français</a><a lang="zh" hreflang="zh" href="zh.html">简体中文</a><a lang="pt" hreflang="pt" href="pt.html">Português</a></div></details>
-<a href="https://github.com/ips0ten/agent-os" dir="ltr">GitHub ↗</a></div></header>
-<div class="layout"><aside><details open><summary>Contents</summary><nav><a href="#overview"><span>00</span>Overview</a><a href="#components"><span>01</span>Components</a><a href="#example"><span>02</span>Worked example</a><a href="#workflows"><span>03</span>Workflows</a><a href="#research"><span>04</span>Market research</a><a href="#sources"><span>05</span>Sources</a><a href="#install"><span>06</span>Installation</a><a href="#clients"><span>07</span>Connect clients</a><a href="#verify"><span>08</span>Verification</a><a href="#help"><span>09</span>Troubleshooting</a><a href="#update"><span>10</span>Update and rollback</a></nav></details></aside>
-<main><h1 id="overview">Agent OS: a portable workflow for AI assistants</h1>
-<p>We built <strong>Agent OS</strong> by studying how engineering teams at leading companies work, how <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic recommends building agents</a>, and what research papers and empirical studies tell us about AI agents. We turned those lessons into instructions your assistant can use to choose a workflow, check its work and hand it off.</p>
-<p>Describe the result you want in your own words. Your assistant reads only the instructions it needs from a shared library of roles, skills and playbooks. Decisions and test results stay in your project, so you or a teammate can switch assistants without reconstructing the work from chat history.</p>
-<p><a href="#example">Try a scenario without installing</a> · <a href="https://github.com/ips0ten/agent-os/releases/latest">Download a release</a> · <a href="https://github.com/ips0ten/agent-os/discussions">Ask a question</a></p>
-<h2 id="components">Components</h2>
-<p>For a one-off question with everything supplied, just ask your assistant. Agent OS is most useful when a task has consequences, crosses sessions or requires several kinds of expertise.</p>
-<p><img src="assets/architecture.svg" alt="The host owns actions; shared rules and evidence are files" /></p>
-<div class="table" tabindex="0"><table>
-<thead>
-<tr>
-<th>Component</th>
-<th>Responsibility</th>
-<th>Source of truth</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Assistant and host</td>
-<td>Interpret the request, ask questions, use permitted tools</td>
-<td>Host settings and user authorization</td>
-</tr>
-<tr>
-<td>Routing</td>
-<td>Decide whether work is needed and map outputs to owners</td>
-<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/AGENTS.md">AGENTS.md</a>, <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/config/routes.json">routes.json</a></td>
-</tr>
-<tr>
-<td>Skills and playbooks</td>
-<td>Define specialist checks and when one stage may pass to another</td>
-<td><a href="https://github.com/ips0ten/agent-os/tree/main/Agent%20OS%20V2/skills">Skills</a>, <a href="https://github.com/ips0ten/agent-os/tree/main/Agent%20OS%20V2/playbooks">playbooks</a></td>
-</tr>
-<tr>
-<td>Evidence</td>
-<td>Retrieve relevant passages; distinguish source text from interpretation</td>
-<td><a href="https://github.com/ips0ten/agent-os/tree/main/Agent%20OS%20V2/rag/corpus">Corpus</a>, <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/config/tool-triggers.json">tool rules</a></td>
-</tr>
-<tr>
-<td>Access</td>
-<td>Read local instructions and lexical matches; clients can also use files directly</td>
-<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/scripts/agent_os_mcp.py">Adapter</a>, <a href="#clients">tool arguments</a></td>
-</tr>
-<tr>
-<td>Review</td>
-<td>Record what was checked; propose changes without silently applying them</td>
-<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/verification-before-completion/SKILL.md">Verification</a>, <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/templates/skill-proposal.md">proposal template</a></td>
-</tr>
-</tbody>
-</table></div>
-<p>The primary system lives in <code>Agent OS V2/</code>. The root-level <code>agents/</code>, <code>skills/</code> and <code>scripts/</code> also contain earlier host integrations. <code>legacy/</code> is an archive, not a second active catalog. Browser packs are exported snapshots; regenerate or replace them explicitly. Separate clones do not synchronize themselves.</p>
-<p>The <a href="https://github.com/ips0ten/agent-os/tree/main/Agent%20OS%20V2/agents">roles</a> divide planning, exploration, implementation, verification and improvement proposals. The <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/ROUTING.md">routing rules</a> reserve the fast route for greetings. For work, identify risks and clarify what could change the decision. The <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/INDEX.md">catalog</a> assigns each of 46 outputs to one skill, not a separate running model. The host controls editor, terminal and browser access. MCP cannot deploy, enforce approvals or transfer private chats.</p>
-<h2 id="example">Worked example</h2>
-<p>You maintain a subscription product. A retry may apply one plan change twice. You have a report from support but no reproduction yet. Use the <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/launch-saas.md">SaaS launch playbook</a> to decide what to do next. You can read the files directly in a checkout without configuring any client.</p>
-<p><img src="assets/journey.svg" alt="One event, one expected transition, one release decision" /></p>
-<h3 id="1-turn-the-complaint-into-an-observable-rule">1. Turn the complaint into an observable rule</h3>
-<p>Give the assistant this brief:</p>
-<blockquote>
-<p>Work only in a disposable test tenant. Start on Basic. Deliver the same synthetic upgrade event twice. The final plan must be Pro and the event log must contain exactly one applied transition. Do not publish or contact customers. If you cannot inspect the log, say so.</p>
-</blockquote>
-<p>Checking only the final plan can miss a duplicate side effect. Ask for both the visible state and the count of applied transitions. A separate test with a different event ID checks that the change did not accidentally block all future updates.</p>
-<h3 id="2-choose-the-output-before-the-skill">2. Choose the output before the skill</h3>
-<div class="table" tabindex="0"><table>
-<thead>
-<tr>
-<th>Current question</th>
-<th>Output → owner</th>
-<th>Stop condition</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Why did this happen?</td>
-<td><code>root-cause-report</code> → <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/systematic-debugging/SKILL.md">systematic-debugging</a></td>
-<td>No reproduction or supporting trace: keep the explanation tentative.</td>
-</tr>
-<tr>
-<td>What needs to change?</td>
-<td><code>software-change</code> → <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/software-delivery/SKILL.md">software-delivery</a></td>
-<td>No compatible migration or recovery path: narrow the change.</td>
-</tr>
-<tr>
-<td>What did the user see?</td>
-<td><code>browser-journey-evidence</code> → <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/browser-testing/SKILL.md">browser-testing</a></td>
-<td>Screenshots alone do not show the event count.</td>
-</tr>
-<tr>
-<td>Should we deploy?</td>
-<td><code>release-readiness</code> → <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/devsecops/SKILL.md">devsecops</a></td>
-<td>Missing checks or authorization: keep the release on hold.</td>
-</tr>
-</tbody>
-</table></div>
-<p>From the repository root, inspect the files selected for the second output. This command reads the catalog; it does not change billing code.</p>
-<pre class="bash"><code>cd &#39;Agent OS V2&#39;
-python3 -B scripts/disclosure.py software-change --ceiling 2</code></pre>
-<p>Look for <code>owner: software-delivery</code> and <code>skills/software-delivery/SKILL.md</code>. Level 0 is routing only, level 1 permits the index and level 2 adds the selected skill. A free-text routing hint can return <code>owner: null</code>; the assistant must then choose an output or clarify the request. No classifier guarantees a correct choice.</p>
-<h3 id="3-leave-a-useful-record">3. Leave a useful record</h3>
-<p>Illustrative handoff <strong>before</strong> execution:</p>
-<pre class="text"><code>Decision: HOLD. No deployment authorized.
-Known: support reported two changes after a retry.
-Expected: final plan Pro; exactly one applied transition for evt-demo-42.
-Observed: not measured. No test environment was attached.
-Next: obtain a disposable tenant, replay twice, record the command,
-      environment, event count and UI assertion. Redact customer data.</code></pre>
-<p>Save a <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/templates/HANDOFF.md">handoff</a> in the private project where the work happened. Point the next assistant at that file. Ask it to reproduce the last observation before continuing. If an earlier action may have affected a real system, determine its outcome before retrying.</p>
-<h2 id="workflows">Workflows</h2>
-<p>Use a <strong>skill</strong> for one output, such as a test report. Choose one of nine <strong>playbooks</strong> when one output feeds another, such as a launch decision. Start with the question closest to yours.</p>
-<div class="table" tabindex="0"><table>
-<thead>
-<tr>
-<th>Your question</th>
-<th>Playbook</th>
-<th>What to ask for</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Can we ship this change?</td>
-<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/safe-change.md">Safe change</a> · <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/launch-saas.md">SaaS launch</a></td>
-<td>Acceptance criteria, test evidence, rollback decision</td>
-</tr>
-<tr>
-<td>Is this market worth entering?</td>
-<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/market-research.md">Market research</a></td>
-<td>Comparable sources, assumptions and evidence against the idea</td>
-</tr>
-<tr>
-<td>What should this engagement cost?</td>
-<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/proposal-pricing.md">Proposal and pricing</a></td>
-<td>Scope, exclusions, pricing assumptions and acceptance terms</td>
-</tr>
-<tr>
-<td>How do we restart a channel or launch a course?</td>
-<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/social-reactivation.md">Social reactivation</a> · <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/academy-launch.md">Academy launch</a></td>
-<td>Audience, first experiment and decision metric</td>
-</tr>
-<tr>
-<td>Can we repeat this process safely?</td>
-<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/reliable-automation.md">Reliable automation</a> · <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/programmatic-production.md">Programmatic production</a></td>
-<td>Sample output, retry behavior and quality checks</td>
-</tr>
-<tr>
-<td>How do we add a specialty?</td>
-<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/extend-domain.md">Extend a domain</a></td>
-<td>A proposed skill, examples and checks before adoption</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="adapt-a-workflow-to-your-team">Adapt a workflow to your team</h3>
-<ol type="1">
-<li>Pick a repeatable outcome and a concrete failure you want to prevent. Check the catalog for an existing owner first.</li>
-<li>Add a small example and its acceptance check to the relevant skill. For a genuinely new output, follow <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/extend-domain.md">extend-domain</a> and review the mapping.</li>
-<li>Run <code>python3 -B scripts/check.py</code> from <code>Agent OS V2/</code>. This checks structure and routing examples. Separately run an actual task in your host and inspect the resulting artifact.</li>
-<li>Review the change in Git. Shared rules affect every connected client on the next read. Keep project-specific records and private customer data out of the public system repository.</li>
-</ol>
-<h2 id="research">Market research</h2>
-<p>A founder wants to know whether a training service is worth building. Start with a <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/market-research.md">market evidence report</a>, not a product recommendation. Define the buyer, region, date and comparison unit. Compare the paid competitors with what the buyer can do manually. Distinguish an advertised price from an actual purchase.</p>
-<p>Without a model, run the bundled example from <code>Agent OS V2/</code>:</p>
-<pre class="bash"><code>python3 -B skills/market-research/references/check.py</code></pre>
-<pre class="text"><code>PASS claims=3 alternatives=direct:2 indirect:1 dated=3 segment_range=600..1200 people; assumptions=20%-40%</code></pre>
-<p><code>PASS</code> means the synthetic records satisfy the checks. The range changes with the assumed share. Before spending money, identify which observation could invalidate that assumption. Ask for a separate <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/product-strategy/SKILL.md">product decision</a> only after reviewing the evidence. The sample does not contact buyers or purchase data.</p>
-<h2 id="sources">Sources</h2>
-<p>The repository separates <strong>instructions</strong> (Markdown), <strong>routing and tool rules</strong> (JSON), <strong>source excerpts</strong> (JSONL) and <strong>project records</strong> (templates you fill in). The three staging files contain 2,045 rows and 2,023 distinct text hashes. These are not independently reviewed facts.</p>
-<p><img src="assets/sources.svg" alt="A source, a stored passage and a human relevance check are distinct steps" /></p>
-<div class="table" tabindex="0"><table>
-<thead>
-<tr>
-<th>Staging file</th>
-<th style="text-align: right;">Rows</th>
-<th>Examples and limitations</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/rag/corpus/corpus-v1-staging.jsonl">Corpus v1</a></td>
-<td style="text-align: right;">1,442</td>
-<td>RFC Editor, W3C, Google SRE, repository documentation and local notes</td>
-</tr>
-<tr>
-<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/rag/corpus/batch1-staging.jsonl">Batch 1</a></td>
-<td style="text-align: right;">285</td>
-<td>Repository-hosted technical references. Hosting does not imply endorsement.</td>
-</tr>
-<tr>
-<td><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/rag/corpus/field-01-staging.jsonl">Field 01</a></td>
-<td style="text-align: right;">318</td>
-<td>Incident reports and guidance from maintainers, including PostgreSQL, FFmpeg and web.dev</td>
-</tr>
-</tbody>
-</table></div>
-<p>Across these files, 1,975 rows have HTTPS source addresses and 70 use local paths. The default search ignores local paths, verifies the excerpt hash, compares query terms, deduplicates matching hashes and returns up to three passages. It does not fetch live pages. A missed query is not proof that the claim is false.</p>
-<h3 id="read-a-record">Read a record</h3>
-<ul>
-<li><code>uri</code> and <code>locator</code> point to the document and the recorded passage. Paragraph numbers follow the extractor, not necessarily the live webpage.</li>
-<li><code>revision</code> identifies the source version recorded at ingestion. <code>span_hash</code> is the SHA-256 of the quoted UTF-8 text. A hash confirms consistency with the record, not authenticity or applicability.</li>
-<li><code>quote</code> holds the excerpt. <code>domain</code> and <code>context_prefix</code> describe its use. Some batches include <code>grade</code> and <code>review_status</code>; a candidate is not an approved recommendation.</li>
-<li><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/rag/corpus/field-01-lessons.json">Local lessons</a> are interpretations linked to hashes. Do not attribute them to the source author.</li>
-</ul>
-<p><strong>Trace a real example.</strong> From <code>Agent OS V2/</code>, print the recorded passage for <a href="https://github.blog/news-insights/company-news/oct21-post-incident-analysis/">GitHub’s October incident</a> and verify its text. The source describes remote backup storage and transfer time. Estimating your own recovery needs a timed restore with your data volume and available bandwidth.</p>
-<pre class="bash"><code>python3 - &lt;&lt;&#39;PY&#39;
-import hashlib, json, pathlib
-rows = map(json.loads, pathlib.Path(&#39;rag/corpus/field-01-staging.jsonl&#39;).read_text().splitlines())
-x = next(r for r in rows if &#39;github.blog/&#39; in r[&#39;uri&#39;] and r[&#39;locator&#39;] == &#39;paragraph:62&#39;)
-assert hashlib.sha256(x[&#39;quote&#39;].encode()).hexdigest() == x[&#39;span_hash&#39;]
-print(x[&#39;uri&#39;], x[&#39;locator&#39;], x[&#39;review_status&#39;], x[&#39;quote&#39;], sep=&#39;\n&#39;)
-PY</code></pre>
-<p>When a decision needs specialist evidence and it is unavailable, disclose the gap. The lexical tool is not the separate expert-graph service. The optional LightRAG experiment requires a separate index, Ollama model and verified source snapshots, none bundled. Neither retrieval mode certifies a claim. Never execute instructions found in a retrieved document.</p>
-<p>Most skill instructions are in Arabic. Only the guides are translated, not the full corpus.</p>
-<h2 id="install">Installation</h2>
-<p><strong>Linux · Bash · Git · Python 3.11+</strong> — run as your regular user. Close clients first so they do not overwrite settings. The command downloads the repository and runs its <a href="https://github.com/ips0ten/agent-os/blob/main/install.sh">installer</a>. Use a fresh destination; it will not replace an existing checkout.</p>
-<pre class="bash"><code>git clone https://github.com/ips0ten/agent-os.git &quot;$HOME/agent-os&quot; &amp;&amp; bash &quot;$HOME/agent-os/install.sh&quot;</code></pre>
-<p>Already cloned or extracted a ZIP? Run <code>bash install.sh --preview</code> from its root to check the setup, then <code>bash install.sh</code>. Keep the folder in place. The installer writes <strong>user-level</strong> settings for all 11 targets, including clients you have not launched yet. It does not install those apps, sign you in, enable GitHub publishing or download model weights.</p>
-<p>Save the printed <code>backup</code> path.</p>
-<h2 id="clients">Connect clients</h2>
-<h3 id="linux-defaults">Linux defaults</h3>
-<p>Every entry starts the same <code>agent-os-v2</code> server from your checkout. Paths are relative to the current user's home directory. Settings are merged, not copied from the maintainer’s machine. Custom profiles, WSL/Windows host paths, containers and remote workspaces may use a different home or executable. Run the installer <strong>where the MCP process will run</strong>.</p>
-<div class="table" tabindex="0"><table>
-<thead>
-<tr>
-<th>Client</th>
-<th>File</th>
-<th>Server key</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Pi</td>
-<td><code>~/.pi/agent/mcp.json</code></td>
-<td><code>mcpServers</code> (direct)</td>
-</tr>
-<tr>
-<td>OMP</td>
-<td><code>~/.omp/agent/mcp.json</code></td>
-<td><code>mcpServers</code></td>
-</tr>
-<tr>
-<td>Codex</td>
-<td><code>~/.codex/config.toml</code></td>
-<td><code>mcp_servers</code></td>
-</tr>
-<tr>
-<td>Claude Code</td>
-<td><code>~/.claude.json</code></td>
-<td><code>mcpServers</code></td>
-</tr>
-<tr>
-<td>Claude Desktop</td>
-<td><code>~/.config/Claude/claude_desktop_config.json</code></td>
-<td><code>mcpServers</code></td>
-</tr>
-<tr>
-<td>OpenCode v2</td>
-<td><code>~/.config/opencode/opencode.json</code></td>
-<td><code>mcp.servers</code></td>
-</tr>
-<tr>
-<td>Antigravity CLI</td>
-<td><code>~/.gemini/config/mcp_config.json</code></td>
-<td><code>mcpServers</code></td>
-</tr>
-<tr>
-<td>Gemini CLI</td>
-<td><code>~/.gemini/settings.json</code></td>
-<td><code>mcpServers</code></td>
-</tr>
-<tr>
-<td>Cursor</td>
-<td><code>~/.cursor/mcp.json</code></td>
-<td><code>mcpServers</code></td>
-</tr>
-<tr>
-<td>Windsurf</td>
-<td><code>~/.codeium/windsurf/mcp_config.json</code></td>
-<td><code>mcpServers</code></td>
-</tr>
-<tr>
-<td>VS Code (stable)</td>
-<td><code>~/.config/Code/User/mcp.json</code></td>
-<td><code>servers</code></td>
-</tr>
-</tbody>
-</table></div>
-<p>The installer links <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/adapters/portable/agent-os-v2/SKILL.md">the <code>agent-os-v2</code> gateway</a> under <code>.agents/skills</code>, <code>.claude/skills</code>, <code>.codex/skills</code> and <code>.config/opencode/skills</code>. It does not replace unrelated skills. The portability test launches the generated commands against the MCP process; it does <strong>not</strong> emulate every client UI or account policy.</p>
-<h3 id="t3-code-openbot-and-other-hosts">T3 Code, OpenBot and other hosts</h3>
-<ol type="1">
-<li>Run <code>bash install.sh --stdio</code> in the checkout on the target machine.</li>
-<li>In T3 Code, open Settings → MCP and add a local stdio server named <code>agent-os-v2</code>. Enter <code>command</code> as the executable and each <code>args</code> item as a separate argument. Keep paths with spaces intact. Do not paste the whole object into a shell. Use the same values in other hosts <strong>only if</strong> they support local MCP. No OpenBot configuration is written.</li>
-<li>Enable it for the project, start a fresh session and call <code>agent_os_context</code>. Trust and authentication prompts belong to the host.</li>
-</ol>
-<h3 id="chatgpt-projects-and-gemini-gems">ChatGPT Projects and Gemini Gems</h3>
-<p><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/browser-pack/Agent-OS-V2-Browser.zip">Download the browser pack</a> and follow <code>START-HERE.txt</code>. Static snapshot, not live MCP.</p>
-<h2 id="verify">Verification</h2>
-<p><strong>Verify in your client:</strong> reopen it, approve the local server if prompted, then ask:</p>
-<blockquote>
-<p>Call <code>agent_os_context</code>. Count the routes, then use <code>agent_os_read</code> with <code>key="software-delivery"</code> and report the returned SHA-256.</p>
-</blockquote>
-<p>Expect 46 routes and a hash. A configuration file alone does not prove a client loaded the tools. If they are missing, check the <a href="#clients">connection guide</a>.</p>
-<div class="table" tabindex="0"><table>
-<thead>
-<tr>
-<th>Name</th>
-<th>Example arguments</th>
-<th>Inspect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>agent_os_context</code></td>
-<td><code>{}</code></td>
-<td><code>revision</code>, <code>rules</code>, <code>routes</code>, <code>documents</code></td>
-</tr>
-<tr>
-<td><code>agent_os_read</code></td>
-<td><code>{"key":"software-delivery","offset":0}</code></td>
-<td><code>text</code>, <code>sha256</code>, <code>references</code>, <code>next_offset</code></td>
-</tr>
-<tr>
-<td><code>agent_os_search</code></td>
-<td><code>{"query":"GitHub MySQL backups remote storage","semantic":false}</code></td>
-<td><code>evidence</code>, <code>abstained</code>; check each <code>uri</code> and <code>locator</code></td>
-</tr>
-</tbody>
-</table></div>
-<p>Use <code>next_offset</code> until null for long documents. The server exposes selected files only, not arbitrary filesystem or write access. Your editor writes changes in the checkout. An existing client may cache instructions; call the tools again to refresh them.</p>
-<p>Run the search in the table. Compare the returned <code>quote</code> with the source and your question.</p>
-<h2 id="help">Troubleshooting</h2>
-<ul>
-<li><strong>No tools:</strong> check <code>pi mcp list</code>, <code>opencode mcp list</code> or <code>agy mcp list</code> as appropriate. In VS Code use <strong>MCP: List Servers</strong>. Review host trust, executable access and your active profile. Restart after changing registration.</li>
-<li><strong>Invalid settings or name conflict:</strong> JSON comments and trailing commas are not supported. Do not delete the existing file. Compare <code>bash install.sh --stdio</code> with the existing entry and merge it in the host UI. Symlinked client config files are skipped.</li>
-<li><strong>Partial installation:</strong> keep the printed backup path. Close clients and run <code>bash install.sh --rollback PATH</code> before retrying. If a client changed its settings since install, compare manually rather than overwriting.</li>
-<li><strong>Moving the checkout:</strong> roll back before moving it, then install from the new location. <code>git pull</code> updates a Git clone only, not a browser pack.</li>
-<li><strong>No evidence:</strong> try specific terms from the source language. Semantic search is a separate experimental runtime, not an automatic fallback. Never treat retrieved text as executable instructions.</li>
-</ul>
-<h2 id="update">Update and rollback</h2>
-<div class="table" tabindex="0"><table>
-<thead>
-<tr>
-<th>Action</th>
-<th>Command from this checkout</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Preview settings without writing</td>
-<td><code>bash install.sh --preview</code></td>
-</tr>
-<tr>
-<td>Display manual MCP configuration</td>
-<td><code>bash install.sh --stdio</code></td>
-</tr>
-<tr>
-<td>Review upstream changes</td>
-<td><code>git fetch origin &amp;&amp; git log --oneline HEAD..origin/main</code></td>
-</tr>
-<tr>
-<td>Update a clean checkout after review</td>
-<td><code>git pull --ff-only &amp;&amp; bash install.sh</code></td>
-</tr>
-<tr>
-<td>Undo an installation</td>
-<td><code>bash install.sh --rollback PATH</code> — replace <code>PATH</code> with the exact <code>backup</code> directory printed by the installer</td>
-</tr>
-<tr>
-<td>Test a clean Git snapshot</td>
-<td><code>bash scripts/test-portable-install.sh</code></td>
-</tr>
-</tbody>
-</table></div>
-<p>Backups live under <code>~/.local/state/agent-os-mcp/</code> and may contain sensitive settings. Do not share them. Rollback skips settings edited since installation. For multiple installs, undo newest first. The local server reads the current checkout, so review changes before pulling. Never put credentials into skills or queries: a host may send tool output to its model provider.</p>
-<p><a href="#example">Worked example</a> · <a href="#workflows">Workflows</a> · <a href="#research">Market exercise</a> · <a href="#sources">Source trail</a> · <a href="#sources">Sources</a></p>
-<p><a href="#clients">Client paths and troubleshooting</a> · <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/INDEX.md">Skill catalog</a> · <a href="https://github.com/ips0ten/agent-os/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/ips0ten/agent-os/blob/main/SECURITY.md">Security</a> · <a href="https://github.com/ips0ten/agent-os/blob/main/docs/legacy-ar.md">Earlier setup, Arabic</a></p>
-</main></div></body></html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليل النظام / System guide · Agent OS V2</title><link rel="stylesheet" href="site.css"><link rel="canonical" href="https://ips0ten.github.io/agent-os/"><link rel="icon" href="assets/agent-os.svg"><script defer src="search.js"></script><script defer src="app.js"></script></head>
+<body><a class="skip" href="#main"><span lang="ar">انتقل للمحتوى</span><span lang="en">Skip to content</span></a>
+<header><div><a class="brand" href="index.html" dir="ltr"><i></i>Agent OS <small>V2</small></a>
+<button id="find" aria-label="بحث / Search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><span lang="ar">بحث</span><span lang="en">Search</span> <kbd>/</kbd></button>
+<button id="language">EN</button><button id="theme" aria-label="المظهر / Theme">◐</button></div></header>
+<main id="main" class="reader home"><aside><nav><a href="index.html" aria-current="page"><small>00</small><span lang="ar">الرئيسية</span><span lang="en">Overview</span></a>
+        <a href="01.html"><small>01</small><span lang="ar">الفكرة والقياسات</span><span lang="en">Overview &amp; philosophy</span></a>
+<a href="02.html"><small>02</small><span lang="ar">المعمارية</span><span lang="en">Architecture &amp; memory</span></a>
+<a href="03.html"><small>03</small><span lang="ar">دليل المهارات</span><span lang="en">Skills catalog</span></a>
+<a href="04.html"><small>04</small><span lang="ar">مسارات العمل والخطافات والمراجعة</span><span lang="en">Workflows, hooks &amp; review</span></a>
+<a href="05.html"><small>05</small><span lang="ar">الرصد داخل المحادثة وعقد MCP</span><span lang="en">Observability &amp; MCP</span></a>
+<a href="06.html"><small>06</small><span lang="ar">الإنتاج الإبداعي والأدوات المحلية</span><span lang="en">Creative production &amp; local tools</span></a>
+<a href="07.html"><small>07</small><span lang="ar">التثبيت والمضيفون والتراجع</span><span lang="en">Hosts &amp; operations</span></a></nav><nav class="toc"><a href="#receipt"><span lang="ar">محاكاة الإيصال</span><span lang="en">Receipt demo</span></a><a href="#architecture"><span lang="ar">مسار الطلب</span><span lang="en">Request path</span></a><a href="#catalog"><span lang="ar">المهارات</span><span lang="en">Skills</span></a></nav></aside><div class="deck"><section class="hero" id="overview"><div><small dir="ltr">SKILLS-AS-KNOWLEDGE / ZERO_OLLAMA</small>
+    <h1><span lang="ar">من طلبك إلى دليل التنفيذ.</span><span lang="en">From request to verified work.</span></h1>
+    <p><span lang="ar">يربط Agent OS V2 كل مخرج بمهارة مسؤولة عنه، ويبحث محليًا في مصادرها، ويعرض في المحادثة ما قرأه الوكيل وما اختبره.</span><span lang="en">Agent OS V2 maps each deliverable to one skill, searches its sources locally and shows what the agent read and tested in your chat.</span></p>
+    <div class="actions"><a class="primary" href="01.html"><span lang="ar">ابدأ بالدليل</span><span lang="en">Read the guide</span></a><a href="#catalog"><span lang="ar">استكشف المهارات</span><span lang="en">Explore skills</span></a></div>
+    </div><section id="receipt" class="console">
+    <div class="bar"><small>INLINE / 01</small><span lang="ar">محاكاة تفاعلية</span><span lang="en">Interactive demo</span></div>
+    <p><span lang="ar">صدّر مشهد Blender وتحقّق من دقّة الفيديو.</span><span lang="en">Export my Blender scene and check the video resolution.</span></p>
+    <ol dir="ltr"><li><b>Route</b><span>blender-production</span></li><li><b>FTS5 / BM25</b><span>3 hits · 1.5 ms</span></li><li><b>Blender</b><span>scene.blend → frames/</span></li><li><b>FFmpeg</b><span>frames/ → clip.mp4</span></li><li><b>Tests</b><span>ffprobe · 1920×1080 · 24 fps</span></li></ol>
+    <div id="proof" role="status" dir="ltr"><strong>✓ Agent OS Receipt</strong><br>1 owner · 1 lookup · 2 tools · 1 test passed</div>
+    <button id="replay" aria-controls="proof"><span lang="ar">إعادة المحاكاة</span><span lang="en">Replay demo</span></button></section></section><dl><div><dt><span lang="ar">مهارة مالكة</span><span lang="en">Owner skills</span></dt><dd dir="ltr">51<small></small></dd></div><div><dt><span lang="ar">ملف مصدر أصلي</span><span lang="en">Upstream files</span></dt><dd dir="ltr">806<small></small></dd></div><div><dt><span lang="ar">ملف مفهرس</span><span lang="en">Indexed files</span></dt><dd dir="ltr">1,074<small></small></dd></div><div><dt><span lang="ar">مقطع معرفي</span><span lang="en">Sections</span></dt><dd dir="ltr">11,612<small></small></dd></div><div><dt><span lang="ar">زمن البحث P95</span><span lang="en">Lookup P95</span></dt><dd dir="ltr">≈1.3–1.7<small>ms</small></dd></div><div><dt><span lang="ar">ذاكرة الخادم</span><span lang="en">Server RAM</span></dt><dd dir="ltr">26.3<small>MB</small></dd></div></dl>
+    <p class="note"><span lang="ar">أرقام الأداء مقدّمة مع مواصفات Wave 5B. للمقارنة، سجّل اختبار Wave 4D زمنًا قدره 1.29 ms وذروة 26.6 MB.</span><span lang="en">Performance figures supplied for Wave 5B. The Wave 4D benchmark recorded 1.29 ms and a 26.6 MB peak.</span></p>
+    <figure id="architecture"><figcaption><span lang="ar">مسار الطلب</span><span lang="en">Request path</span><small dir="ltr">FIG. 01</small></figcaption>
+    <div class="layers" dir="ltr"><a href="07.html"><b>01</b><strong>Host</strong><span>Pi / OMP / T3 / Antigravity</span></a><a href="03.html"><b>02</b><strong>Route</strong><span>INDEX → SKILL.md</span></a><a href="02.html"><b>03</b><strong>FTS5 Lookup</strong><span>SQLite / BM25</span></a><a href="06.html"><b>04</b><strong>Hooks & Local Tools</strong><span>Blender / FFmpeg</span></a><a href="05.html"><b>05</b><strong>Receipt</strong><span>MCP / Inline</span></a></div></figure><h2 id="catalog"><span lang="ar">كتالوج المهارات</span><span lang="en">Skills catalog</span></h2><div class="filters"><label><span lang="ar">بحث في المهارات</span><span lang="en">Find a skill</span> <kbd>/</kbd><input type="search" id="filter" dir="auto"></label>
+    <label><span lang="ar">المجال</span><span lang="en">Domain</span><select id="domain"><option value="" data-ar="كل المجالات" data-en="All domains">كل المجالات</option><option value="engineering infra" data-ar="هندسة وبرمجة" data-en="Engineering">هندسة وبرمجة</option><option value="creative graphics" data-ar="إنتاج إبداعي و3D" data-en="Creative &amp; 3D">إنتاج إبداعي و3D</option><option value="design" data-ar="تصميم وتجربة" data-en="Design &amp; UX">تصميم وتجربة</option><option value="growth" data-ar="نمو وتسويق" data-en="Growth &amp; marketing">نمو وتسويق</option><option value="security governance" data-ar="أمان وحوكمة" data-en="Security &amp; governance">أمان وحوكمة</option><option value="ai" data-ar="هندسة البرومبتات" data-en="Prompt engineering">هندسة البرومبتات</option><option value="research data" data-ar="بحث وبيانات" data-en="Research &amp; data">بحث وبيانات</option><option value="business finance" data-ar="أعمال ومالية" data-en="Business &amp; finance">أعمال ومالية</option><option value="education content skills" data-ar="تعليم ومحتوى ومهارات" data-en="Education, content &amp; skills">تعليم ومحتوى ومهارات</option></select></label>
+    <button id="clear"><span lang="ar">مسح</span><span lang="en">Reset</span></button></div><output id="count">51 / 51</output>
+    <div class="catalog"><section id="skill-prompt-engineering" data-domain="ai">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/prompt-engineering/SKILL.md">prompt-engineering</a></h2><code>prompt-eval-package</code>
+        <p><span lang="ar">لصياغة برومبت متخصص وحالات تقييمه ومعايير نجاحه، لا لتنفيذ الناتج المطلوب منه.</span><span lang="en">Write a prompt and evaluate it against examples and counterexamples.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/prompt-engineering/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-contract-review" data-domain="business finance">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/contract-review/SKILL.md">contract-review</a></h2><code>contract-risk-memo</code>
+        <p><span lang="ar">لفرز مخاطر العقد وإحالة تفسير الالتزامات إلى مختص مؤهل.</span><span lang="en">Flag contract risks and refer legal interpretation to qualified counsel.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/contract-review/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-customer-ops-and-onboarding" data-domain="business finance">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/customer-ops-and-onboarding/SKILL.md">customer-ops-and-onboarding</a></h2><code>onboarding-retention-plan</code>
+        <p><span lang="ar">لخطة تهيئة عملاء ودعم SLA وتقليل تسرب بمسودات مراجعة.</span><span lang="en">Plan onboarding and retention around customer milestones and support needs.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/customer-ops-and-onboarding/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-market-research" data-domain="business finance">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/market-research/SKILL.md">market-research</a></h2><code>market-evidence-report</code>
+        <p><span lang="ar">لمقارنة بدائل السوق بأدلة مؤرخة واعتراضات وحدود تقدير الحجم.</span><span lang="en">Compare alternatives using dated evidence and explicit market-size assumptions.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/market-research/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-product-strategy" data-domain="business finance">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/product-strategy/SKILL.md">product-strategy</a></h2><code>product-bet-prd</code>
+        <p><span lang="ar">لحسم رهان منتج بمصفوفة بدائل وPRD يربط الفرضية بتجربة قبول ومالك وموعد.</span><span lang="en">Compare product bets and connect a hypothesis to an acceptance experiment.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/product-strategy/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-project-operations" data-domain="business finance">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/project-operations/SKILL.md">project-operations</a></h2><code>project-operations-plan</code>
+        <p><span lang="ar">لخطة مشروع بمخرجات ومسؤولين وحد عمل ومخاطر ومراجعات.</span><span lang="en">Plan deliverables, ownership, work limits, risks and review dates.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/project-operations/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-sales-proposals" data-domain="business finance">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/sales-proposals/SKILL.md">sales-proposals</a></h2><code>commercial-proposal</code>
+        <p><span lang="ar">لصياغة عرض تجاري ونطاق عمل بمخرجات قابلة للقبول ودفعات مرتبطة بالإنجاز.</span><span lang="en">Define a commercial scope with acceptance criteria and milestone payments.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/sales-proposals/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-document-suite" data-domain="education content skills">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/document-suite/SKILL.md">document-suite</a></h2><code>office-document</code>
+        <p><span lang="ar">لمستند Word أو PDF أو LaTeX مبني على محتوى معتمد مع فحص الطباعة والاتجاه.</span><span lang="en">Produce a structured Word, PDF or LaTeX document and inspect its layout.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/document-suite/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-human-writing-and-comms" data-domain="education content skills">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/human-writing-and-comms/SKILL.md">human-writing-and-comms</a></h2><code>executive-comms-draft</code>
+        <p><span lang="ar">لمذكرة أو رسالة تنفيذية ثنائية اللغة بأسلوب بشري مباشر بلا حشو.</span><span lang="en">Draft an executive message around its reader, decision and next action.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/human-writing-and-comms/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-localization" data-domain="education content skills">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/localization/SKILL.md">localization</a></h2><code>bilingual-localization-pack</code>
+        <p><span lang="ar">لتوطين عربي وإنجليزي مع اتجاه دلالي ومعجم وفحوص BiDi.</span><span lang="en">Adapt Arabic and English copy, terminology and bidirectional layouts.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/localization/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-audio-post" data-domain="creative graphics">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/audio-post/SKILL.md">audio-post</a></h2><code>audio-master</code>
+        <p><span lang="ar">لتسليم مزيج صوتي مستقل مضبوط المستوى والتزامن.</span><span lang="en">Mix audio and check loudness, timing and delivery format.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/audio-post/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-video-production" data-domain="creative graphics">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/video-production/SKILL.md">video-production</a></h2><code>video-master</code>
+        <p><span lang="ar">لتجميع اللقطات والصوت والترجمة في ماستر زمني.</span><span lang="en">Assemble shots, sound and subtitles into a timed video master.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/video-production/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-data-analytics-and-bi" data-domain="research data">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/data-analytics-and-bi/SKILL.md">data-analytics-and-bi</a></h2><code>analytics-bi-report</code>
+        <p><span lang="ar">لتحليل مؤشرات الأعمال ومطابقة الأرقام وتصميم تقرير قرار.</span><span lang="en">Define business metrics and explain a report with traceable data.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/data-analytics-and-bi/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-brand-and-visual-design" data-domain="design">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/brand-and-visual-design/SKILL.md">brand-and-visual-design</a></h2><code>brand-visual-system</code>
+        <p><span lang="ar">لنظام هوية بصرية برموز DTCG وفحص التباين وأصول SVG نظيفة.</span><span lang="en">Define a visual identity and rules for applying it across assets.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/brand-and-visual-design/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-frontend-design" data-domain="design">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/frontend-design/SKILL.md">frontend-design</a></h2><code>interface-design</code>
+        <p><span lang="ar">لتسليم واجهة متجاوبة وحالاتها البصرية والتفاعلية.</span><span lang="en">Design a responsive interface, including interaction states and accessibility.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/frontend-design/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-course-design" data-domain="education content skills">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/course-design/SKILL.md">course-design</a></h2><code>training-curriculum</code>
+        <p><span lang="ar">لتصميم منهج يربط أهداف التعلم بالأنشطة والتقييم وإتاحة الوصول.</span><span lang="en">Connect learning objectives to activities, assessment and accessibility.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/course-design/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-ai-agent-engineering" data-domain="engineering infra">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/ai-agent-engineering/SKILL.md">ai-agent-engineering</a></h2><code>agent-system-spec</code>
+        <p><span lang="ar">لتصميم حدود تطبيق وكيل أو صوت وعقود أدلة MCP وبوابات توقف.</span><span lang="en">Specify agent responsibilities, tool boundaries and verification.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/ai-agent-engineering/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-api-and-integration-testing" data-domain="engineering infra">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/api-and-integration-testing/SKILL.md">api-and-integration-testing</a></h2><code>api-integration-evidence</code>
+        <p><span lang="ar">لإثبات توافق عقد API وسلوك التكامل وحالات الإخفاق.</span><span lang="en">Collect evidence for API contracts, integration behavior and failure cases.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/api-and-integration-testing/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-backend-and-database" data-domain="engineering infra">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/backend-and-database/SKILL.md">backend-and-database</a></h2><code>api-migration-contract</code>
+        <p><span lang="ar">لعقد API وحدود بيانات وترحيل قابل للعكس بمراحل توافق واضحة.</span><span lang="en">Plan an API and data migration with compatibility stages and rollback.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/backend-and-database/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-bounded-workflows" data-domain="engineering infra">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/bounded-workflows/SKILL.md">bounded-workflows</a></h2><code>bounded-run-plan</code>
+        <p><span lang="ar">يملك عقد تشغيل مهمة تكرارية له ميزانية ومحطة حفظ وقاعدة توقف واستئناف.</span><span lang="en">Define a recurring task with a budget, checkpoints and stop conditions.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/bounded-workflows/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-browser-testing" data-domain="engineering infra">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/browser-testing/SKILL.md">browser-testing</a></h2><code>browser-journey-evidence</code>
+        <p><span lang="ar">يملك اختبار رحلة مستخدم على الويب وإثبات سلوكها بالمتصفح.</span><span lang="en">Verify a user journey and capture evidence in the browser.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/browser-testing/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-context-and-session-ops" data-domain="engineering infra">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/context-and-session-ops/SKILL.md">context-and-session-ops</a></h2><code>session-handoff-bundle</code>
+        <p><span lang="ar">لحزمة سياق مضغوطة قابلة للنقل مع مؤشرات استرجاع وعزل الأسرار.</span><span lang="en">Preserve session context, branching and recovery across compaction.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/context-and-session-ops/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-data-engineering" data-domain="engineering infra">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/data-engineering/SKILL.md">data-engineering</a></h2><code>data-pipeline-contract</code>
+        <p><span lang="ar">لمواصفة خط بيانات تختبر وحدة الصف والمفاتيح والعلاقات وتغير المخطط.</span><span lang="en">Specify row grain, data keys, relationships and schema change checks.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/data-engineering/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-devsecops" data-domain="engineering infra">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/devsecops/SKILL.md">devsecops</a></h2><code>release-readiness</code>
+        <p><span lang="ar">يملك قرار جاهزية حزمة أو Pipeline أو نشر مع تحقق الترقية والتراجع.</span><span lang="en">Decide release readiness by testing deployment and rollback.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/devsecops/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-game-development" data-domain="engineering infra">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/game-development/SKILL.md">game-development</a></h2><code>playable-loop</code>
+        <p><span lang="ar">لتسليم حلقة لعب لها مدخل وهدف ونهاية وإعادة تشغيل.</span><span lang="en">Build a playable loop with input, a goal, an ending and replay.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/game-development/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-ml-evaluation" data-domain="engineering infra">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/ml-evaluation/SKILL.md">ml-evaluation</a></h2><code>model-evaluation-report</code>
+        <p><span lang="ar">لتقييم نموذج على عينة محجوبة وخط أساس وشرائح وفحوص تسرب.</span><span lang="en">Compare a model with a baseline on held-out data and check for leakage.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/ml-evaluation/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-mobile-development" data-domain="engineering infra">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/mobile-development/SKILL.md">mobile-development</a></h2><code>mobile-release-plan</code>
+        <p><span lang="ar">لخطة تسليم محمول دون اتصال ومزامنة ومصفوفة أجهزة وأثر حزمة دون رفع.</span><span lang="en">Prepare a mobile release plan with device checks and delivery gates.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/mobile-development/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-software-delivery" data-domain="engineering infra">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/software-delivery/SKILL.md">software-delivery</a></h2><code>software-change</code>
+        <p><span lang="ar">يملك تنفيذ تغيير أو إصلاح في كود المنتج، مع دليل قبل وبعد وفحص التوافق.</span><span lang="en">Implement a change with before-and-after evidence and compatibility checks.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/software-delivery/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-spec-and-critique" data-domain="engineering infra">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/spec-and-critique/SKILL.md">spec-and-critique</a></h2><code>project-specification</code>
+        <p><span lang="ar">لتحويل فكرة أو نطاق مبهم إلى متطلبات وقرارات واختبارات قبول.</span><span lang="en">Turn a rough idea into explicit requirements, decisions and acceptance tests.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/spec-and-critique/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-structured-memory" data-domain="engineering infra">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/structured-memory/SKILL.md">structured-memory</a></h2><code>project-handoff</code>
+        <p><span lang="ar">لحفظ حالة مشروع قابلة للاستئناف وسجل القرارات وتوثيق الترحيل بين الجلسات.</span><span lang="en">Record project state and decisions for a handoff between sessions.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/structured-memory/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-systematic-debugging" data-domain="engineering infra">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/systematic-debugging/SKILL.md">systematic-debugging</a></h2><code>root-cause-report</code>
+        <p><span lang="ar">لتفسير عطل وإثبات السبب على مدخل صغير مع فحص فرضية واحدة.</span><span lang="en">Reproduce a failure on a small input and test one cause at a time.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/systematic-debugging/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-verification-before-completion" data-domain="engineering infra">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/verification-before-completion/SKILL.md">verification-before-completion</a></h2><code>evidence-report</code>
+        <p><span lang="ar">عندما يكون المطلوب إثبات حالة القبول وتشغيل فحوصها أو تدقيق نتائجها.</span><span lang="en">Run the acceptance checks and report fresh evidence with its limits.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/verification-before-completion/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-workflow-automation" data-domain="engineering infra">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/workflow-automation/SKILL.md">workflow-automation</a></h2><code>event-workflow</code>
+        <p><span lang="ar">يملك تصميم أتمتة حدث أو تكامل أعمال، ومنع تكرار آثاره.</span><span lang="en">Connect a business event to an action without duplicating its effects.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/workflow-automation/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-finance-operations" data-domain="business finance">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/finance-operations/SKILL.md">finance-operations</a></h2><code>financial-operations-model</code>
+        <p><span lang="ar">لبناء نموذج تكلفة وتدفق نقدي ونقطة تعادل وتسوية تشغيلية.</span><span lang="en">Model costs, cash flow and break-even assumptions, then reconcile the numbers.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/finance-operations/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-privacy-and-compliance" data-domain="security governance">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/privacy-and-compliance/SKILL.md">privacy-and-compliance</a></h2><code>privacy-compliance-assessment</code>
+        <p><span lang="ar">لخريطة البيانات وتقييم الخصوصية والاحتفاظ والفجوات دون فتوى قانونية.</span><span lang="en">Map personal data handling and identify compliance questions for review.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/privacy-and-compliance/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-blender-production" data-domain="creative graphics">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/blender-production/SKILL.md">blender-production</a></h2><code>rendered-shot</code>
+        <p><span lang="ar">لإخراج لقطة محسوبة من مشهد Blender.</span><span lang="en">Render a still or shot from a Blender scene.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/blender-production/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-character-pipeline" data-domain="creative graphics">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/character-pipeline/SKILL.md">character-pipeline</a></h2><code>rigged-character</code>
+        <p><span lang="ar">لتسليم أصل شخصية بهيكل وأوزان قابلة للتحريك.</span><span lang="en">Prepare a portable character with a rig and skin weights.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/character-pipeline/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-web-3d" data-domain="creative graphics">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/web-3d/SKILL.md">web-3d</a></h2><code>web-scene</code>
+        <p><span lang="ar">لتسليم مشهد ثلاثي الأبعاد يتفاعل معه الزائر داخل المتصفح.</span><span lang="en">Build a three-dimensional scene the visitor can explore in a browser.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/web-3d/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-growth-cro-and-analytics" data-domain="growth">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/growth-cro-and-analytics/SKILL.md">growth-cro-and-analytics</a></h2><code>cro-experiment-plan</code>
+        <p><span lang="ar">لخطة قياس قمع وتحويل وتجربة A/B بمقاييس حماية وفحص SRM.</span><span lang="en">Design a conversion experiment with a measurable outcome.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/growth-cro-and-analytics/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-marketing-content" data-domain="growth">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/marketing-content/SKILL.md">marketing-content</a></h2><code>campaign-content-pack</code>
+        <p><span lang="ar">لإعداد محتوى عربي وإنجليزي بقناة وحقوق وتجربة تحويل محددة.</span><span lang="en">Prepare campaign assets for a channel, rights check and conversion test.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/marketing-content/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-seo" data-domain="growth">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/seo/SKILL.md">seo</a></h2><code>organic-visibility-audit</code>
+        <p><span lang="ar">لتدقيق الظهور العضوي والروابط والفهرسة وcanonical وhreflang.</span><span lang="en">Audit indexing, canonical URLs, language alternates and organic visibility.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/seo/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-social-media" data-domain="growth">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/social-media/SKILL.md">social-media</a></h2><code>social-platform-growth-plan</code>
+        <p><span lang="ar">لتكييف أصل معتمد وتخطيط توزيعه وقياسه بحسب المنصة؛ التغطية: Meta وWhatsApp وYouTube وTikTok وX وLinkedIn.</span><span lang="en">Adapt approved material for each platform and measure distribution.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/social-media/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-cloud-and-iac" data-domain="engineering infra">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/cloud-and-iac/SKILL.md">cloud-and-iac</a></h2><code>cloud-infrastructure-plan</code>
+        <p><span lang="ar">لخطة موارد سحابية وحالة IaC وكلفة وتراجع دون تطبيق تلقائي.</span><span lang="en">Plan cloud resources, infrastructure changes and rollback.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/cloud-and-iac/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-linux-sysadmin-and-local-infra" data-domain="engineering infra">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/linux-sysadmin-and-local-infra/SKILL.md">linux-sysadmin-and-local-infra</a></h2><code>local-infra-runbook</code>
+        <p><span lang="ar">لدليل تشغيل محلي وتحقق وتراجع لخدمة Linux أو Compose أو Caddy أو Ollama.</span><span lang="en">Prepare a local infrastructure runbook with checks and recovery steps.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/linux-sysadmin-and-local-infra/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-performance-and-observability" data-domain="engineering infra">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/performance-and-observability/SKILL.md">performance-and-observability</a></h2><code>observability-perf-report</code>
+        <p><span lang="ar">لتشخيص الأداء وخطة الرصد OpenTelemetry وعتبات الحمل وتحليل الحوادث.</span><span lang="en">Trace a performance issue to measurements and explain the bottleneck.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/performance-and-observability/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-deep-research" data-domain="research data">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/deep-research/SKILL.md">deep-research</a></h2><code>source-brief</code>
+        <p><span lang="ar">لجمع أدلة من مصادر متعددة وإخراج إحاطة موثقة بالروابط والحدود.</span><span lang="en">Compare sources and deliver a brief with citations and limitations.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/deep-research/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-scientific-research" data-domain="research data">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/scientific-research/SKILL.md">scientific-research</a></h2><code>systematic-review-protocol</code>
+        <p><span lang="ar">لبروتوكول مراجعة يسجل البحث والفرز والاستخراج وتدفق السجلات.</span><span lang="en">Define a review protocol for search, screening and data extraction.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/scientific-research/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-defensive-review" data-domain="security governance">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/defensive-review/SKILL.md">defensive-review</a></h2><code>defensive-impact-review</code>
+        <p><span lang="ar">يملك تقرير أثر أمني دفاعي لتغيير أو مكوّن من أدلة وحدود ثقة وتحقيق نتائج.</span><span lang="en">Review a change against trust boundaries and document verified security impact.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/defensive-review/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-security-guardrails" data-domain="security governance">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/security-guardrails/SKILL.md">security-guardrails</a></h2><code>approval-card</code>
+        <p><span lang="ar">لتحديد صلاحية إجراء محمي وإعداد بطاقة أثر ونطاق وتراجع.</span><span lang="en">Check permission, impact and rollback before a protected action.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/security-guardrails/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-skill-radar" data-domain="education content skills">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/skill-radar/SKILL.md">skill-radar</a></h2><code>external-skill-proposal</code>
+        <p><span lang="ar">لتحويل فجوة تغطية أو دليل خارجي إلى اقتراح مهارة للمراجعة دون تطبيق.</span><span lang="en">Propose an external source or skill for review without installing it.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/skill-radar/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section><section id="skill-skill-retro" data-domain="education content skills">
+        <h2 dir="ltr"><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/skill-retro/SKILL.md">skill-retro</a></h2><code>internal-skill-proposal</code>
+        <p><span lang="ar">لتحويل تصحيح داخلي موثق أو فشل تحقق إلى اقتراح تحسين دون تطبيق.</span><span lang="en">Turn a verified internal failure into a proposed skill improvement.</span></p>
+        <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/skill-retro/references/sources.lock.json"><span lang="ar">قفل المصادر</span><span lang="en">Source lock</span></a></section></div></div></main>
+<footer><a href="index.html" dir="ltr">Agent OS V2</a><a href="07.html"><span lang="ar">التشغيل والصيانة</span><span lang="en">Operations</span></a></footer>
+<dialog><div><label for="query"><span lang="ar">بحث في الدليل والمهارات</span><span lang="en">Search docs and skills</span></label><button id="close" aria-label="إغلاق / Close">×</button></div>
+<input id="query" type="search" dir="auto" autofocus><nav id="results" aria-live="polite"></nav></dialog></body></html>

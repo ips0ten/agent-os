@@ -50,7 +50,7 @@ python3 -B 'Agent OS V2/scripts/check.py' --check-docs
 python3 -B 'Agent OS V2/scripts/check.py' --check-hosts
 python3 -B 'Agent OS V2/adapters/inline/install.py' preview
 python3 -B 'Agent OS V2/adapters/inline/install.py' apply
-xdg-open docs-site/index.html
+xdg-open docs/index.html
 ```
 
 يولّد الأمر الأول المرفقات والجداول والموقع. يفشل `--check-docs` عند التقادم دون الكتابة. للتحديث المستمر أثناء التحرير شغّل `python3 -B scripts/sync_docs.py --watch` وأوقفه بـ Ctrl+C. لا تفعّل GitHub Pages لمستودع خاص دون تدقيق حقوق المصادر.

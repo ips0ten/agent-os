@@ -1,19 +1,20 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مسارات العمل والخطافات والمراجعة / Workflows, hooks &amp; review · Agent OS V2</title><link rel="stylesheet" href="site.css"><script defer src="site.js"></script></head>
+<title>مسارات العمل والخطافات والمراجعة / Workflows, hooks &amp; review · Agent OS V2</title><link rel="stylesheet" href="site.css"><link rel="canonical" href="https://ips0ten.github.io/agent-os/04.html"><link rel="icon" href="assets/agent-os.svg"><script defer src="search.js"></script><script defer src="app.js"></script></head>
 <body><a class="skip" href="#main"><span lang="ar">انتقل للمحتوى</span><span lang="en">Skip to content</span></a>
 <header><div><a class="brand" href="index.html" dir="ltr"><i></i>Agent OS <small>V2</small></a>
 <button id="find" aria-label="بحث / Search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><span lang="ar">بحث</span><span lang="en">Search</span> <kbd>/</kbd></button>
 <button id="language">EN</button><button id="theme" aria-label="المظهر / Theme">◐</button></div></header>
-<main id="main" class="reader"><aside><strong><span lang="ar">الفصول</span><span lang="en">Chapters</span></strong><nav><a href="01.html"><small>01</small><span lang="ar">الفكرة والقياسات</span><span lang="en">Overview &amp; philosophy</span></a>
+<main id="main" class="reader"><aside><nav><a href="index.html"><small>00</small><span lang="ar">الرئيسية</span><span lang="en">Overview</span></a>
+        <a href="01.html"><small>01</small><span lang="ar">الفكرة والقياسات</span><span lang="en">Overview &amp; philosophy</span></a>
 <a href="02.html"><small>02</small><span lang="ar">المعمارية</span><span lang="en">Architecture &amp; memory</span></a>
 <a href="03.html"><small>03</small><span lang="ar">دليل المهارات</span><span lang="en">Skills catalog</span></a>
 <a href="04.html" aria-current="page"><small>04</small><span lang="ar">مسارات العمل والخطافات والمراجعة</span><span lang="en">Workflows, hooks &amp; review</span></a>
 <a href="05.html"><small>05</small><span lang="ar">الرصد داخل المحادثة وعقد MCP</span><span lang="en">Observability &amp; MCP</span></a>
 <a href="06.html"><small>06</small><span lang="ar">الإنتاج الإبداعي والأدوات المحلية</span><span lang="en">Creative production &amp; local tools</span></a>
-<a href="07.html"><small>07</small><span lang="ar">التثبيت والمضيفون والتراجع</span><span lang="en">Hosts &amp; operations</span></a></nav></aside><article><small dir="ltr">AGENT OS / 04</small><h1><span lang="ar">مسارات العمل والخطافات والمراجعة</span><span lang="en">Workflows, hooks &amp; review</span></h1><div lang="ar"><p>ابدأ بمعيار قبول يمكن اختباره، وحدد من يكتب وأين يتوقف. يجمع <code>orchestrator</code> النتائج، ويستكشف <code>scout</code> الأدلة، وينفّذ <code>builder</code> التغيير، ويراجعه <code>verifier</code>. يقترح <code>growth</code> و<code>optimizer</code> تحسينات للمراجعة فقط. لا تفترض وجود وكلاء مستقلين في كل مضيف.</p>
-<h2 id="اختيار-نمط-التنفيذ">اختيار نمط التنفيذ</h2>
-<p>استخدم <strong>Potato Mode</strong> لتغيير صغير معلوم الأثر وقابل للتراجع: مالك واحد، أداة واحدة عند الحاجة، فحص مباشر ورد قصير. لا تختصر الإذن أو التحقق. إذا اتسع الخطر، اختر من <a href="../Agent%20OS%20V2/skills/bounded-workflows/references/production-gates.md">الأنماط الستة</a>:</p>
+<a href="07.html"><small>07</small><span lang="ar">التثبيت والمضيفون والتراجع</span><span lang="en">Hosts &amp; operations</span></a></nav><nav class="toc"><a lang="ar" href="#ar-اختيار-نمط-التنفيذ">اختيار نمط التنفيذ</a><a lang="ar" href="#ar-الخطافات-المحلية">الخطافات المحلية</a><a lang="ar" href="#ar-debate-review--مراجعة-قابلة-للإعادة">Debate Review · مراجعة قابلة للإعادة</a><a lang="ar" href="#ar-zero-loss--استعادة-الجلسة-بعد-الضغط">Zero-Loss · استعادة الجلسة بعد الضغط</a><a lang="en" href="#en-compile-the-request">Compile the request</a><a lang="en" href="#en-keep-edits-separate">Keep edits separate</a><a lang="en" href="#en-debate-review">Debate Review</a></nav></aside><article><small dir="ltr">AGENT OS / 04</small><h1><span lang="ar">مسارات العمل والخطافات والمراجعة</span><span lang="en">Workflows, hooks &amp; review</span></h1><div lang="ar"><p>ابدأ بمعيار قبول يمكن اختباره، وحدد من يكتب وأين يتوقف. يجمع <code>orchestrator</code> النتائج، ويستكشف <code>scout</code> الأدلة، وينفّذ <code>builder</code> التغيير، ويراجعه <code>verifier</code>. يقترح <code>growth</code> و<code>optimizer</code> تحسينات للمراجعة فقط. لا تفترض وجود وكلاء مستقلين في كل مضيف.</p>
+<h2 id="ar-اختيار-نمط-التنفيذ">اختيار نمط التنفيذ</h2>
+<p>استخدم <strong>Potato Mode</strong> لتغيير صغير معلوم الأثر وقابل للتراجع: مالك واحد، أداة واحدة عند الحاجة، فحص مباشر ورد قصير. لا تختصر الإذن أو التحقق. إذا اتسع الخطر، اختر من <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/bounded-workflows/references/production-gates.md">الأنماط الستة</a>:</p>
 <div class="scroll"><table>
 <tr><th>النمط</th><th>متى تستخدمه؟</th><th>كيف تحسمه؟</th></tr>
 <tr><td>Classify &amp; Act</td><td>مخرج واحد واضح</td><td>اختر مالكًا واحدًا واستوضح عند التعادل.</td></tr>
@@ -23,29 +24,29 @@
 <tr><td>Tournament</td><td>بدائل مستوفية للشروط</td><td>أخفِ الأسماء وبدّل الترتيب واحسم التعادل بحالة محفوظة مسبقًا.</td></tr>
 <tr><td>Loop Until Done</td><td>تقدم قابل للقياس آليًا</td><td>توقف عند النجاح أو 4 محاولات أو 30 دقيقة أو تعثّرين متتاليين، أيها أسبق.</td></tr>
 </table></div>
-<p>اشترك في ميزانية واحدة عبر الفروع. إذا انقطع الاتصال بعد إرسال طلب، افحص أثره قبل تكراره. راجع <a href="../Agent%20OS%20V2/playbooks/safe-change.md">التغيير الآمن</a> و<a href="../Agent%20OS%20V2/playbooks/reliable-automation.md">الأتمتة الموثوقة</a>.</p>
-<h2 id="الخطافات-المحلية">الخطافات المحلية</h2>
-<p><a href="../Agent%20OS%20V2/scripts/review_hooks.py">review_hooks.py</a> قالب يقرأ حدث JSON من <code>stdin</code>، ولا يثبّت نفسه. جرّب حدثًا قرائيًا من جذر V2:</p>
+<p>اشترك في ميزانية واحدة عبر الفروع. إذا انقطع الاتصال بعد إرسال طلب، افحص أثره قبل تكراره. راجع <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/safe-change.md">التغيير الآمن</a> و<a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/reliable-automation.md">الأتمتة الموثوقة</a>.</p>
+<h2 id="ar-الخطافات-المحلية">الخطافات المحلية</h2>
+<p><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/scripts/review_hooks.py">review_hooks.py</a> قالب يقرأ حدث JSON من <code>stdin</code>، ولا يثبّت نفسه. جرّب حدثًا قرائيًا من جذر V2:</p>
 <pre dir="ltr"><code>printf &#x27;%s\n&#x27; &#x27;{&quot;hook_event_name&quot;:&quot;PreToolUse&quot;,&quot;tool_name&quot;:&quot;Bash&quot;,&quot;tool_input&quot;:{&quot;command&quot;:&quot;pwd&quot;}}&#x27; | python3 -B scripts/review_hooks.py</code></pre>
 <ul>
 <li><code>PreToolUse</code> يطابق قائمة محدودة من الأوامر الحرفية أو مسودة رسالة، ولا ينفّذ الأمر المرسل. الخروج <code>0</code> قبول و<code>2</code> إيقاف. اختبر أن المضيف يحترم المنع قبل الاعتماد عليه.</li>
 <li><code>PostToolUse</code> بعد <code>Edit</code> أو <code>Write</code> أو <code>MultiEdit</code> أو <code>apply_patch</code> يتحقق من نطاق <code>cwd</code> ويشغّل فحص Python و<code>check.py</code> والاختبارات. استخدم نسخة موثوقة معزولة؛ الفشل لا يتراجع تلقائيًا عن كتابة سابقة.</li>
 </ul>
-<h2 id="debate-review--مراجعة-قابلة-للإعادة">Debate Review · مراجعة قابلة للإعادة</h2>
-<p>ثبّت <code>SHA</code> والبيئة ومعيار القبول. يقرأ مراجع مستقل التغيير دون حكم المنفذ، ويقدم مدخلًا يفشل وحالة سليمة للمقارنة. يرد المنفذ بنتيجة تجربة على النسخة نفسها. صنّف كل اعتراض: مؤكد، إنذار كاذب بشاهد، متعذّر، أو خارج النطاق. بعد الإصلاح أعد الحالتين وفحص المشروع. إذا تعذر الاستقلال، سمِّها مراجعة ذاتية. <a href="../Agent%20OS%20V2/skills/verification-before-completion/references/production-gates.md">عقد المراجعة</a>.</p>
-<h2 id="zero-loss--استعادة-الجلسة-بعد-الضغط">Zero-Loss · استعادة الجلسة بعد الضغط</h2>
-<p>يحفظ <a href="../Agent%20OS%20V2/skills/context-and-session-ops/references/compaction-bootstrap-and-tree.md">أرشيف الجلسة</a> السجلات التي أُدخلت إليه بإذن، لا كل ما رآه المضيف. من جذر V2 استخدم <code>python3 -B scripts/session_archive.py --help</code> لمراجعة الأوامر.</p>
+<h2 id="ar-debate-review--مراجعة-قابلة-للإعادة">Debate Review · مراجعة قابلة للإعادة</h2>
+<p>ثبّت <code>SHA</code> والبيئة ومعيار القبول. يقرأ مراجع مستقل التغيير دون حكم المنفذ، ويقدم مدخلًا يفشل وحالة سليمة للمقارنة. يرد المنفذ بنتيجة تجربة على النسخة نفسها. صنّف كل اعتراض: مؤكد، إنذار كاذب بشاهد، متعذّر، أو خارج النطاق. بعد الإصلاح أعد الحالتين وفحص المشروع. إذا تعذر الاستقلال، سمِّها مراجعة ذاتية. <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/verification-before-completion/references/production-gates.md">عقد المراجعة</a>.</p>
+<h2 id="ar-zero-loss--استعادة-الجلسة-بعد-الضغط">Zero-Loss · استعادة الجلسة بعد الضغط</h2>
+<p>يحفظ <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/skills/context-and-session-ops/references/compaction-bootstrap-and-tree.md">أرشيف الجلسة</a> السجلات التي أُدخلت إليه بإذن، لا كل ما رآه المضيف. من جذر V2 استخدم <code>python3 -B scripts/session_archive.py --help</code> لمراجعة الأوامر.</p>
 <ol>
 <li>طابق <code>project_id</code> و<code>session_id</code> و<code>branch_id</code>. اعرض الشجرة بـ<code>tree</code> واستخدم <code>fork</code> لتجربة مستقلة عند الحاجة.</li>
 <li>قبل الضغط، وبعد الموافقة، نفّذ <code>snapshot --consent</code> ثم <code>verify</code>. لا تتابع إذا تعذّر التحقق من اللقطة.</li>
 <li>بعد الضغط أعد قراءة التوجيه، ثم شغّل <code>bootstrap</code> على الفرع نفسه. راجع المؤكد وغير المتحقق والخطوة التالية.</li>
 <li>لاستعادة النص الحرفي استخدم <code>restore-snapshot --raw</code> مع معرّف اللقطة. يتحقق من <code>SHA-256</code> لكتلها. يخص ضمان المطابقة البايتات المحفوظة، لا اكتمال الملخص أو ذاكرة النموذج.</li>
 </ol>
-<p><a href="05.html">التالي: الرصد وMCP</a></p></div><div lang="en"><h2 id="compile-the-request">Compile the request</h2>
+<p><a href="05.html">التالي: الرصد وMCP</a></p></div><div lang="en"><h2 id="en-compile-the-request">Compile the request</h2>
 <p>Give <code>agent_os_brief</code> the audience, intended outcome, available inputs, constraints and acceptance test. Recompile when an answer changes the brief. Pick the response style independently: Potato Mode shortens the answer, not the verification.</p>
-<h2 id="keep-edits-separate">Keep edits separate</h2>
+<h2 id="en-keep-edits-separate">Keep edits separate</h2>
 <p>Use a dedicated worktree for an independent change. Keep a single writer per file. For a bug with a cheap reproduction, run the failing test first, make the smallest fix and rerun the test along with nearby checks.</p>
-<h2 id="debate-review">Debate Review</h2>
+<h2 id="en-debate-review">Debate Review</h2>
 <p>Ask one reviewer for the strongest counterexample and another for evidence that the change meets its contract. Resolve disagreements against a reproducible input, not a vote. A hook can record a test run; it cannot establish that the test covered the intended behavior.</p></div></article></main>
 <footer><a href="index.html" dir="ltr">Agent OS V2</a><a href="07.html"><span lang="ar">التشغيل والصيانة</span><span lang="en">Operations</span></a></footer>
 <dialog><div><label for="query"><span lang="ar">بحث في الدليل والمهارات</span><span lang="en">Search docs and skills</span></label><button id="close" aria-label="إغلاق / Close">×</button></div>

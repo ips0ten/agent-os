@@ -339,7 +339,7 @@ def main():
     import argparse
     import docs_sync
     parser=argparse.ArgumentParser()
-    parser.add_argument('--check-docs',action='store_true',help='تحقق من التوثيق (مفعّل دائماً)')
+    parser.add_argument('--check-docs',action='store_true',help='تحقق من docs/index.html وفصول https://ips0ten.github.io/agent-os/ حتى خارج Git')
     parser.add_argument('--check-hosts',action='store_true',help='افحص إعدادات المضيفين المثبتين واتصالهم المحلي')
     args=parser.parse_args()
     try:

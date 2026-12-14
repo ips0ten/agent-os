@@ -4,7 +4,7 @@
 
 **Agent OS** s’appuie sur l’analyse des méthodes de grandes entreprises, des pratiques d’ingénieurs, des recommandations publiées par Anthropic dans [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) et de travaux de recherche sur l’IA et les agents. Ces références éclairent la conception des compétences sans impliquer l’approbation du projet par leurs auteurs.
 
-[Lire sur le site](https://ips0ten.github.io/agent-os/fr.html) · [العربية](ar.md) · [English](../README.md) · [Español](es.md) · [Français](fr.md) · [简体中文](zh.md) · [Português](pt.md)
+[Lire sur le site](https://ips0ten.github.io/agent-os/) · [العربية](ar.md) · [English](../README.md) · [Español](es.md) · [Français](fr.md) · [简体中文](zh.md) · [Português](pt.md)
 
 Vous pouvez changer d’assistant sans redéfinir vos critères de réussite. Agent OS rassemble des règles, [46 compétences](../Agent%20OS%20V2/INDEX.md), [9 parcours](../Agent%20OS%20V2/playbooks), des sources et des modèles de transmission. Le prochain assistant peut reprendre le travail à partir des résultats consignés, sans accéder à vos conversations privées.
 

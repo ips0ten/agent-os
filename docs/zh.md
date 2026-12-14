@@ -4,7 +4,7 @@
 
 **Agent OS** 的设计基于对大型企业工作方法、工程师实践、Anthropic 公开指南 [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) 以及人工智能和智能体领域论文与研究报告的分析。引用这些资料并不代表相关机构或作者认可或推荐本项目。
 
-[在网站上阅读](https://ips0ten.github.io/agent-os/zh.html) · [العربية](ar.md) · [English](../README.md) · [Español](es.md) · [Français](fr.md) · [简体中文](zh.md) · [Português](pt.md)
+[在网站上阅读](https://ips0ten.github.io/agent-os/) · [العربية](ar.md) · [English](../README.md) · [Español](es.md) · [Français](fr.md) · [简体中文](zh.md) · [Português](pt.md)
 
 更换 AI 助手时，你可以沿用同一套工作方法和验收标准。Agent OS 把规则、[46 项技能](../Agent%20OS%20V2/INDEX.md)、[9 套工作流程](../Agent%20OS%20V2/playbooks)、参考资料和交接模板放在一起。下一位助手根据记录就能核对结果、继续工作，无须读取你的私人聊天记录。
 

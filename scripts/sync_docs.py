@@ -1,4 +1,4 @@
-"""مزامنة التوثيق وحزمة المتصفح من جذر المستودع."""
+"""توليد docs/index.html وفصول https://ips0ten.github.io/agent-os/ وحزمة المتصفح."""
 from pathlib import Path
 import runpy
 import sys

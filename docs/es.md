@@ -6,7 +6,7 @@
 
 El objetivo es que puedas cambiar de asistente sin perder los criterios de aceptación, las pruebas ni el siguiente paso. Comparte las reglas entre clientes y guarda los resultados en el proyecto privado. No necesitas transferir el historial de conversación.
 
-[Leer en el sitio web](https://ips0ten.github.io/agent-os/es.html) · [العربية](ar.md) · [English](../README.md) · [Español](es.md) · [Français](fr.md) · [简体中文](zh.md) · [Português](pt.md)
+[Leer en el sitio web](https://ips0ten.github.io/agent-os/) · [العربية](ar.md) · [English](../README.md) · [Español](es.md) · [Français](fr.md) · [简体中文](zh.md) · [Português](pt.md)
 
 ## Componentes
 

@@ -6,7 +6,7 @@ O **Agent OS** se baseia na análise de metodologias de grandes empresas, práti
 
 O objetivo é permitir que você troque de assistente sem perder os critérios de aceitação, as evidências e o próximo passo. Compartilhe as regras entre clientes e guarde os resultados no projeto privado. Não é preciso transferir o histórico da conversa.
 
-[Ler no site](https://ips0ten.github.io/agent-os/pt.html) · [العربية](ar.md) · [English](../README.md) · [Español](es.md) · [Français](fr.md) · [简体中文](zh.md) · [Português](pt.md)
+[Ler no site](https://ips0ten.github.io/agent-os/) · [العربية](ar.md) · [English](../README.md) · [Español](es.md) · [Français](fr.md) · [简体中文](zh.md) · [Português](pt.md)
 
 ## Componentes
 
