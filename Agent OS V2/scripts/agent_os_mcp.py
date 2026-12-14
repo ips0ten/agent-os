@@ -34,7 +34,7 @@ def inventory(key=None):
         docs[name] = f'skills/{name}/SKILL.md'
         if key == name or routes.get(key)==name or (key and key.startswith(f'skills/{name}/references/')):
             for p in (ROOT/'skills'/name/'references').rglob('*'):
-                if p.suffix in {'.md','.txt','.py','.js','.mjs','.ts','.tsx','.css','.html','.json','.jsx','.glsl','.sh','.yaml','.yml'} and p.is_file() and p.resolve()==p:
+                if p.suffix in {'.md','.adoc','.txt','.py','.js','.mjs','.ts','.tsx','.css','.html','.json','.jsx','.glsl','.sh','.yaml','.yml'} and p.is_file() and p.resolve()==p:
                     rel=p.relative_to(ROOT).as_posix()
                     docs[rel]=rel
     for folder in ('playbooks','agents','templates'):
