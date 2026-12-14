@@ -44,5 +44,10 @@
   "cro-experiment-plan": "growth-cro-and-analytics",
   "onboarding-retention-plan": "customer-ops-and-onboarding",
   "session-handoff-bundle": "context-and-session-ops",
-  "local-infra-runbook": "linux-sysadmin-and-local-infra"
+  "local-infra-runbook": "linux-sysadmin-and-local-infra",
+  "cloud-infrastructure-plan": "cloud-and-iac",
+  "analytics-bi-report": "data-analytics-and-bi",
+  "api-integration-evidence": "api-and-integration-testing",
+  "privacy-compliance-assessment": "privacy-and-compliance",
+  "prompt-eval-package": "prompt-engineering"
 }

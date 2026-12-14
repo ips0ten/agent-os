@@ -69,6 +69,10 @@ composition: upstream-first
 - اربط القرار بمسار الملف وإصداره من [قفل المصادر](references/sources.lock.json)، لا باسم المستودع وحده.
 - ميّز بين القياس المأخوذ من المخرج وهدف الاختبار الذي لم يُنفذ بعد.
 
+## مسار Blender 5.3 — bpy / Cycles / EEVEE / Gaussian Splatting
+- اختبر جهاز الرندر والمواد واللون على عينة قبل دفعة الإطارات. لا تفترض توفر إضافات 3DGS.
+- طبّق [ مسار Blender 5.3 — bpy / Cycles / EEVEE / Gaussian Splatting ](references/production-gates.md) وسجّل الدليل والقيود قبل القبول.
+
 ## Merged Sources & Blind-Spots Added
 
 | تقرير وأثر مصدر | الوصفة المدمجة وموقعها | الفجوة والقرار | شاهد التحقق |

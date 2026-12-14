@@ -19,3 +19,5 @@
 - خامات PBR والمعادن والخشونة والبيئة ← `MeshStandardMaterial` أو `MeshPhysicalMaterial` أو `pbrMetallicRoughness` أو `PMREMGenerator`
 - نموذج كائن glTF ومخططات الكائنات ← `ObjectModel` أو `glTF.schema.json`
 - قنوات الحركة والجلد والرسوميات المتحركة ← `AnimationMixer` أو `animation.schema.json` أو `skin.schema.json`
+
+- [رندر الويب — Three.js WebGPU + TSL + HDRI](production-gates.md) — - افحص WebGPU فعلًا وثبّت الزمن واللون قبل دمج المشهد في Remotion.

@@ -18,6 +18,15 @@
 
 املأ [بطاقة السياق](templates/SubagentContextPacket.md) بالهدف والملفات وميزانية التكلفة وحدود العمل ودليل القبول. عند غياب المضيف أو النموذج أو عدم إمكان فرض حدود الأدوات، أعلن القيد ولا تبدّل المزود: انسخ [قالب التسليم](templates/HANDOFF.md) باسم `HANDOFF_<id>.md`، ومرّره مع البطاقة والملفات ضمن النسخة المنقولة. يبدأ المستلم من الخطوة التالية ويعيد أمر التحقق. يتطلب تفويض حي منفصل إذنًا وتحققًا على المضيف؛ الفحص هنا للملفات فقط.
 
+## تكاملات اختيارية وحدودها
+
+يشمل السجل 51 مخرجًا. حزمة المتصفح ساكنة؛ الفهرس المحلي وملفات الجلسة لا تنتقل مع ZIP. استخدم [هندسة البرومبتات](skills/prompt-engineering/SKILL.md) عندما يكون النص واختباره هما المخرج نفسه. صيغ MDX ودفاتر Jupyter مفهرسة كنصوص أصلية، لا كخلايا تشغيل.
+
+- [الأرشفة والاستعادة](skills/structured-memory/references/pinned-core-and-archive.md) اختيارية بموافقة. لا يمكن ضمان حفظ حدث لم يسلمه المضيف. لا تنسخ محادثات أو بيانات خاصة إلى Git.
+- [قالب الخطافات](skills/software-delivery/references/production-gates.md) غير مفعّل افتراضيًا. لا تعتمد عليه كصندوق أمان. [المراجعة المستقلة](skills/verification-before-completion/references/production-gates.md) تتطلب مراجعًا فعليًا.
+- اكتشاف الأدوات المحلية: `python3 -B scripts/local_tools.py` يقرأ `~/.config/agent-os/local-tools.json` بصيغة `{"version":1,"tools":{"blender":"/absolute/path/to/blender"}}` ثم يبحث في PATH. لا يثبت برامج أو يشغّلها. راجع [مسار الرندر](skills/video-production/references/production-gates.md).
+- في النسخة النظيفة لا يتبع Git مجلد `.expert-graph/venv`، لذلك يتخطى `test_rag_query_cli_validates_contract_with_venv` تشغيل CLI التاريخي المرتبط بهذا المسار. اختبره منفصلًا في النسخة المجهزة. قد يتخطى اختبار محول LightRAG عند غياب SDK. استخدم `unittest discover -s scripts -v` وسجّل أي تخطٍّ آخر باسمه وسببه؛ لا تعتبره نجاحًا.
+
 ## الفحص
 
 تعمل أدوات الفحص دون شبكة بمكتبة Python 3.11 القياسية أو أحدث.

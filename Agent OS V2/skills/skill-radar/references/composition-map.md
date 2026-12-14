@@ -24,3 +24,5 @@
 - مخاطر سلسلة التوريد والتراخيص والاعتماد ← `LLM03_SupplyChain` أو `supply chain` أو `excessive agency`
 - تضارب الاكتشاف مع المهارات الحالية ← `discovery` أو `triggers` أو `looking-for`
 - حجز الموافقة ومنع التنفيذ التلقائي ← `pending-approval` أو `rollback` أو `sandbox`
+
+- [فحص الأمان والتصحيح — Skill Security Vetting / Test-Case Grading](production-gates.md) — - قبل القبول راجع المصدر والسلطات ودرّج حالتين أو ثلاثًا، ثم ثبّت التصحيح في Gotchas واختبار حتمي.

@@ -45,7 +45,12 @@
     "growth-cro-and-analytics": "growth.analytics",
     "customer-ops-and-onboarding": "business.customer_ops",
     "context-and-session-ops": "engineering.session",
-    "linux-sysadmin-and-local-infra": "infra.linux"
+    "linux-sysadmin-and-local-infra": "infra.linux",
+    "cloud-and-iac": "infra.cloud_iac",
+    "data-analytics-and-bi": "data.analytics_bi",
+    "api-and-integration-testing": "engineering.api_testing",
+    "privacy-and-compliance": "governance.privacy",
+    "prompt-engineering": "ai.prompt_engineering"
   },
   "additional": ["design.accessibility", "design.typography", "graphics.materials", "graphics.lighting", "graphics.animation", "creative.cinematography", "creative.video_editing", "creative.sound_design", "engineering.architecture", "mixed.eng_ai_sre", "mixed.finance_contracts", "mixed.product_growth_ops"],
   "aliases": {

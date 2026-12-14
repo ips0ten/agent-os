@@ -21,3 +21,12 @@
 - الترحيل التدريجي وحماية العملاء القدامى ← `deprecation` أو `migration` أو `backward compatibility`
 - حجم التغيير وتركيز طلب الدمج ← `small CLs` أو `constraint` أو `git workflow`
 - معالجة تعليقات المراجعة والاعتراضات ← `comments` أو `pushback`
+
+## عزل شجرة العمل ومراجعة التغييرات — Worktrees / Code Review
+- [skills/using-git-worktrees/SKILL.md](upstream/superpowers/skills/using-git-worktrees/SKILL.md)
+- [skills/requesting-code-review/SKILL.md](upstream/superpowers/skills/requesting-code-review/SKILL.md)
+- [skills/requesting-code-review/code-reviewer.md](upstream/superpowers/skills/requesting-code-review/code-reviewer.md)
+- [skills/receiving-code-review/SKILL.md](upstream/superpowers/skills/receiving-code-review/SKILL.md)
+- [LICENSE](upstream/superpowers/LICENSE)
+
+- [TDD وعزل التغيير — Red-Green-Refactor](production-gates.md) — - اعزل الشجرة والآثار الجانبية وطبّق Hooks حتمية؛ افصل صلاحية `draft` عن `send`.

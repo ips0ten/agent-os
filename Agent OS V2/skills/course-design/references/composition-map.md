@@ -26,3 +26,5 @@
 - الذاكرة العاملة والعبء المعرفي ← `cognitive load` أو `working memory` أو `chunking`
 - النماذج الذهنية وفجوة الخبير ← `mental model` أو `expert awareness` أو `concept map`
 - إتاحة الوصول والشمولية ← `accessibility` أو `EIA` أو `closed captions`
+
+- [المعلّم السقراطي — Socratic Tutor](production-gates.md) — - شخّص أولًا، حدّث خريطة 0–5 بشاهد، ثم سؤال واحد ومراجعة متباعدة.

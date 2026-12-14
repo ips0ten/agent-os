@@ -52,6 +52,10 @@ composition: upstream-first
 - اربط كل إسناد بمسار الملف والتزامه في [قفل المصادر](references/sources.lock.json).
 - افصل ما تم قياسه فعلياً في الخرج عمّا بقي هدفاً أو نطاقاً غير مختبر.
 
+## TDD وعزل التغيير — Red-Green-Refactor
+- اعزل الشجرة والآثار الجانبية وطبّق Hooks حتمية؛ افصل صلاحية `draft` عن `send`.
+- طبّق [ TDD وعزل التغيير — Red-Green-Refactor ](references/production-gates.md) وسجّل الدليل والقيود قبل القبول.
+
 ## Merged Sources & Blind-Spots Added
 
 | تقرير وأثر مصدر | الوصفة المدمجة وموقعها | الفجوة والقرار | شاهد التحقق |

@@ -1,0 +1,69 @@
+{
+  "bonterms-cloud-terms": {
+    "commit": "df13f512c3bd923cc09cc2dae918812f876ea6e9",
+    "exceptions": {},
+    "files": {
+      "Cloud-Terms.md": "c6eca31d1267bc48206fd1455ab2f13af5539b8b9d4fc967c195dbe6acaefbfa"
+    },
+    "original": {
+      "Cloud-Terms.md": "c6eca31d1267bc48206fd1455ab2f13af5539b8b9d4fc967c195dbe6acaefbfa"
+    },
+    "redistributable": false,
+    "unit": "selected-files",
+    "url": "https://github.com/bonterms/cloud-terms"
+  },
+  "bonterms-dpa": {
+    "commit": "68edf622cc850488492d74df62764ee943ef444a",
+    "exceptions": {},
+    "files": {
+      "Data-Protection-Addendum.md": "cba49443f8ba8a67d180eef55c66df1f2116a768cfafde327da2347e30242ec3"
+    },
+    "original": {
+      "Data-Protection-Addendum.md": "cba49443f8ba8a67d180eef55c66df1f2116a768cfafde327da2347e30242ec3"
+    },
+    "redistributable": false,
+    "unit": "selected-files",
+    "url": "https://github.com/bonterms/data-protection-addendum"
+  },
+  "bonterms-mutual-nda": {
+    "commit": "1b6e3a67176d47bbb89633bd4ec2be2c32d6cacf",
+    "exceptions": {},
+    "files": {
+      "Mutual-NDA.md": "f8657f44186a3c19e2999c060df375758c73ed0b0d318fe1ef924a4a9db0e1d7"
+    },
+    "original": {
+      "Mutual-NDA.md": "f8657f44186a3c19e2999c060df375758c73ed0b0d318fe1ef924a4a9db0e1d7"
+    },
+    "redistributable": false,
+    "unit": "selected-files",
+    "url": "https://github.com/bonterms/mutual-nda"
+  },
+  "bonterms-psa": {
+    "commit": "a31fc2a697900e32a0105a6eb469cb4def067e31",
+    "exceptions": {},
+    "files": {
+      "Professional-Services-Agreement V1.2.md": "7b1569a1e5e627620f8f947b0dcb1cd12a779163ab0a3d45f23fd0f01057928b"
+    },
+    "original": {
+      "Professional-Services-Agreement V1.2.md": "7b1569a1e5e627620f8f947b0dcb1cd12a779163ab0a3d45f23fd0f01057928b"
+    },
+    "redistributable": false,
+    "unit": "selected-files",
+    "url": "https://github.com/bonterms/professional-services-agreement"
+  },
+  "github-site-policy": {
+    "commit": "b9578b546d2506febda1da2cd7431644d58e512c",
+    "exceptions": {},
+    "files": {
+      "LICENSE.md": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "Policies/github-terms/github-corporate-terms-of-service.md": "e595707cb631a339f4266501c5aab168d17db0c6411ce78e1d7c75addc23bc92"
+    },
+    "original": {
+      "LICENSE.md": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "Policies/github-terms/github-corporate-terms-of-service.md": "e595707cb631a339f4266501c5aab168d17db0c6411ce78e1d7c75addc23bc92"
+    },
+    "redistributable": true,
+    "unit": "selected-files",
+    "url": "https://github.com/github/site-policy"
+  }
+}

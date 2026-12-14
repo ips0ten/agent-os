@@ -22,3 +22,11 @@
 - المعرفة الزمنية وتضارب التحديثات ← `concurrent` أو `temporal` أو `ingestion`
 - خطة حفظ البيانات وصلاحيتها ← `DMP` أو `rdm-dmp` أو `retention`
 - استبدال القرار وحفظ التاريخ ← `supersedes` أو `valid_from` أو `append`
+- النواة المثبتة وأرشيف الجلسات ← `Pinned Core` أو `FTS5` أو `byte-exact` أو `SHA-256` أو `consent`
+
+## المكونات المحلية المدمجة — `Pinned Core` والأرشيف الدائم
+
+- [دليل Pinned Core والأرشيف المفهرس FTS5](pinned-core-and-archive.md): قواعد عدم الضغط وعدم الحذف التلقائي، عزل المشاريع والتفرعات، الاسترجاع `byte-exact` لـ `CRLF`/`UTF-8`، والمخزن الخاص خارج Git.
+- [temporal_memory.py](temporal_memory.py) و[test_temporal_memory.py](test_temporal_memory.py): الذاكرة الزمنية الإلحاقية `A-MEM`.
+- [session_archive.py](../../../scripts/session_archive.py) و[test_session_archive.py](../../../scripts/test_session_archive.py): محرك CLI قياسي (`Python stdlib`) للأرشيف والتحقق من `SHA-256`.
+- [context-and-session-ops](../../context-and-session-ops/SKILL.md): يملك لقطة ما قبل الضغط، والتمهيد بعد الضغط (`superpowers`)، والتشعب الشجري `/tree`.

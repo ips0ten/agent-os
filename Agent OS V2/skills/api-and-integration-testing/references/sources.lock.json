@@ -1,0 +1,42 @@
+{
+  "openapi-specification": {
+    "commit": "4f86429f134f7e48b6351563549b4502fc69de52",
+    "exceptions": {},
+    "files": {
+      "versions/3.1.0.md": "ee99bcc50c7610f4876ce77b2f746036d4095e0909968bb6839259f955bac022"
+    },
+    "license": "Apache-2.0",
+    "original": {
+      "versions/3.1.0.md": "ee99bcc50c7610f4876ce77b2f746036d4095e0909968bb6839259f955bac022"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/OAI/OpenAPI-Specification"
+  },
+  "pact-docs": {
+    "commit": "0345678ea3fd90cffefe0c31d115847e295c4c50",
+    "exceptions": {},
+    "files": {
+      "website/docs/consumer/contract_tests_not_functional_tests.md": "481a38f177788704af06538eecefebf6b99bcfd959ce257d71b80e2a81845107",
+      "website/docs/getting_started/how_pact_works.md": "13d0e47a2b445090ba5f157b7faa65e20f0084476ae35f3a0ef427e2d69914fc",
+      "website/docs/getting_started/matching.md": "140c0f530c1f07c196b6cbeaf2361a09edc4bdec47ac3e7437ae339ca0460cbc",
+      "website/docs/getting_started/terminology.md": "f979ef9a00cf36fa8e4fe23104ea78ae01504081909823a6e5a23af68cc6787a",
+      "website/docs/pact_broker/can_i_deploy.md": "5332e217f0176826a30db44609cba1b7ea868ac7db89c5f82ca3cfcbaffffb9e",
+      "website/docs/pact_broker/webhooks.md": "dcea3cc8df291068679b48320ca9ae2ed19d599a388d3f898ec8029f89c70c4a",
+      "website/docs/provider.md": "cda401571b134d3ca2ff48fca7f4a789477b3af26bc6dff545fb8be74aa71064"
+    },
+    "license": "MIT",
+    "original": {
+      "website/docs/consumer/contract_tests_not_functional_tests.md": "481a38f177788704af06538eecefebf6b99bcfd959ce257d71b80e2a81845107",
+      "website/docs/getting_started/how_pact_works.md": "13d0e47a2b445090ba5f157b7faa65e20f0084476ae35f3a0ef427e2d69914fc",
+      "website/docs/getting_started/matching.md": "140c0f530c1f07c196b6cbeaf2361a09edc4bdec47ac3e7437ae339ca0460cbc",
+      "website/docs/getting_started/terminology.md": "f979ef9a00cf36fa8e4fe23104ea78ae01504081909823a6e5a23af68cc6787a",
+      "website/docs/pact_broker/can_i_deploy.md": "5332e217f0176826a30db44609cba1b7ea868ac7db89c5f82ca3cfcbaffffb9e",
+      "website/docs/pact_broker/webhooks.md": "dcea3cc8df291068679b48320ca9ae2ed19d599a388d3f898ec8029f89c70c4a",
+      "website/docs/provider.md": "cda401571b134d3ca2ff48fca7f4a789477b3af26bc6dff545fb8be74aa71064"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/pact-foundation/docs.pact.io"
+  }
+}

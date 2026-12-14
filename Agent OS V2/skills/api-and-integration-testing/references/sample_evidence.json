@@ -1,0 +1,82 @@
+{
+  "evidence_id": "synthetic-payment-contract-001",
+  "environment": "isolated-mock",
+  "live_production_target": false,
+  "secrets_sanitized": true,
+  "contract_spec": {
+    "openapi_version": "3.1.0",
+    "pact_spec_version": "4.0",
+    "consumer": "checkout-web-bff",
+    "provider": "billing-payment-service"
+  },
+  "interactions": [
+    {
+      "id": "create-payment-happy-path",
+      "provider_state": "order ORD-SYNTH-100 is payable",
+      "request": {
+        "method": "POST",
+        "path": "/v1/payments",
+        "headers": {
+          "Idempotency-Key": "synth-key-001"
+        }
+      },
+      "response": {
+        "status": 201
+      },
+      "matching_mode": "type-or-regex",
+      "dynamic_fields_exact_match": false,
+      "retry_on_timeout": true,
+      "idempotency_key_required": true,
+      "duplicate_replay_safe": true
+    },
+    {
+      "id": "create-payment-conflict-409",
+      "provider_state": "order ORD-SYNTH-100 already paid",
+      "request": {
+        "method": "POST",
+        "path": "/v1/payments",
+        "headers": {
+          "Idempotency-Key": "synth-key-002"
+        }
+      },
+      "response": {
+        "status": 409
+      },
+      "matching_mode": "type-or-regex",
+      "dynamic_fields_exact_match": false,
+      "retry_on_timeout": false,
+      "idempotency_key_required": true,
+      "duplicate_replay_safe": true
+    },
+    {
+      "id": "create-payment-gateway-timeout-504",
+      "provider_state": "upstream gateway times out in sandbox",
+      "request": {
+        "method": "POST",
+        "path": "/v1/payments",
+        "headers": {
+          "Idempotency-Key": "synth-key-003"
+        }
+      },
+      "response": {
+        "status": 504
+      },
+      "matching_mode": "schema-driven",
+      "dynamic_fields_exact_match": false,
+      "retry_on_timeout": true,
+      "idempotency_key_required": true,
+      "duplicate_replay_safe": true,
+      "timeout_ms": 2500
+    }
+  ],
+  "provider_verification": {
+    "verified_locally_or_ci": true,
+    "stubbed_below_validation": true,
+    "all_interactions_passed": true
+  },
+  "can_i_deploy": {
+    "checked": true,
+    "target_environment": "staging",
+    "compatible": true
+  }
+}

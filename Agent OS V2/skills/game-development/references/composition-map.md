@@ -17,3 +17,5 @@
 - إعادة تشغيل المشهد والإيقاف المؤقت ← `SceneTree` أو `reload_current_scene` أو `paused`
 - التقاط مدخلات اللاعب دون تسرب ← `InputEvent` أو `_unhandled_input` أو `is_action_pressed`
 - حركة الشخصية والتصادم ثنائي الأبعاد ← `CharacterBody2D` أو `move_and_slide` أو `is_on_floor`
+
+- [مشاهد اللعبة — Unreal Engine 5 / Sequencer](production-gates.md) — - راجع انتقال الكاميرا واستعادة التحكم وميزانية زمن الإطار على جهاز الهدف.

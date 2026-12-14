@@ -48,6 +48,10 @@ composition: upstream-first
 - عند ضغط لتعديل فوري للملفات طبّق [قرار التعارض](references/conflict-resolution.md)، وراجع [الإضافات المحلية](references/local-additions.md) و[قفل المصادر](references/sources.lock.json).
 - ثبّت في البطاقة الحالة `pending-approval` مع صفر تعديل فعلي على المهارات أو الفهرس حتى يصدر اعتماد صريح.
 
+## فحص الأمان والتصحيح — Skill Security Vetting / Test-Case Grading
+- قبل القبول راجع المصدر والسلطات ودرّج حالتين أو ثلاثًا، ثم ثبّت التصحيح في Gotchas واختبار حتمي.
+- طبّق [ فحص الأمان والتصحيح — Skill Security Vetting / Test-Case Grading ](references/production-gates.md) وسجّل الدليل والقيود قبل القبول.
+
 ## Merged Sources & Blind-Spots Added
 
 - أساس التصميم: `Agent OS V2/.ai/skill-audit/MASTER-PLAN.md`، القسم 6 (تصحيح منقح، سياق/مخرج/توقع/دليل/مالك، تعديل محدود قبل/بعد).

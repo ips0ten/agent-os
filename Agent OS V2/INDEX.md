@@ -59,6 +59,11 @@
 | `onboarding-retention-plan` | [customer-ops-and-onboarding](skills/customer-ops-and-onboarding/SKILL.md) لخطة تهيئة عملاء ودعم SLA وتقليل تسرب بمسودات مراجعة. |
 | `session-handoff-bundle` | [context-and-session-ops](skills/context-and-session-ops/SKILL.md) لحزمة سياق مضغوطة قابلة للنقل مع مؤشرات استرجاع وعزل الأسرار. |
 | `local-infra-runbook` | [linux-sysadmin-and-local-infra](skills/linux-sysadmin-and-local-infra/SKILL.md) لدليل تشغيل محلي وتحقق وتراجع لخدمة Linux أو Compose أو Caddy أو Ollama. |
+| `cloud-infrastructure-plan` | [cloud-and-iac](skills/cloud-and-iac/SKILL.md) لخطة موارد سحابية وحالة IaC وكلفة وتراجع دون تطبيق تلقائي. |
+| `analytics-bi-report` | [data-analytics-and-bi](skills/data-analytics-and-bi/SKILL.md) لتحليل مؤشرات الأعمال ومطابقة الأرقام وتصميم تقرير قرار. |
+| `api-integration-evidence` | [api-and-integration-testing](skills/api-and-integration-testing/SKILL.md) لإثبات توافق عقد API وسلوك التكامل وحالات الإخفاق. |
+| `privacy-compliance-assessment` | [privacy-and-compliance](skills/privacy-and-compliance/SKILL.md) لخريطة البيانات وتقييم الخصوصية والاحتفاظ والفجوات دون فتوى قانونية. |
+| `prompt-eval-package` | [prompt-engineering](skills/prompt-engineering/SKILL.md) لصياغة برومبت متخصص وحالات تقييمه ومعايير نجاحه، لا لتنفيذ الناتج المطلوب منه. |
 
 ## خطوط سير Wave 2A
 

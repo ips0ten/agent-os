@@ -18,3 +18,5 @@
 - بنية الخط الزمني والتأثيرات ← `timeline-structure` أو `inline-effects`
 - تخطيط الفيديو وأنماط العرض ← `video-layout` أو `remotion-create` أو `tailwind`
 
+
+- [الرندر المباشر والترقيع — Visual Anchors / Contact Sheets](production-gates.md) — - افتراضيًا رندر أصلي إطارًا بإطار، ولا تستخدم التوليد أو ترفع أصولًا دون طلب وإذن.

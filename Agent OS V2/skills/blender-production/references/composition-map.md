@@ -18,3 +18,5 @@
 - وصفات السطح والخشونة والمعدنية ← `surface recipes` أو `roughness` أو `metallic`
 - الأنماط الإجرائية وتدرج المقياس ← `procedural patterns` أو `noise texture`
 
+
+- [مسار Blender 5.3 — bpy / Cycles / EEVEE / Gaussian Splatting](production-gates.md) — - اختبر جهاز الرندر والمواد واللون على عينة قبل دفعة الإطارات. لا تفترض توفر إضافات 3DGS.

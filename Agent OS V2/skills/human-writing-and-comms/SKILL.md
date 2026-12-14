@@ -59,6 +59,10 @@ python3 -B -m unittest discover -s skills/human-writing-and-comms/references -v
 - **طلب يتضمن تسعيراً أو منشورات إطلاق أو توطين واجهة:** سلّم المذكرة التنفيذية وحدها وأحِل التسعير إلى `sales-proposals` والحملة إلى `marketing-content` وتوطين الشاشات إلى `localization`.
 - **نبرة ودودة مفرطة في مذكرة مجلس إدارة عربية:** أبقِ التقديم المباشر والجمل القصيرة مع سجل عربي تنفيذي رصين خالٍ من العامية والبيروقراطية.
 
+## أمثلة الرفض — What Bad Looks Like / AI Phrase Kill List
+- اختبر الحشو على أمثلة قبل/بعد، ولا تستبدل احتمالًا بوعد أثناء الاختصار.
+- طبّق [ أمثلة الرفض — What Bad Looks Like / AI Phrase Kill List ](references/production-gates.md) وسجّل الدليل والقيود قبل القبول.
+
 ## Merged Sources & Blind-Spots Added
 
 | مصدر التدقيق | الوصفة المدمجة | الفجوة المغطاة | شاهد التحقق |

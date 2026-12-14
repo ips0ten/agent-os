@@ -1,0 +1,25 @@
+{
+  "posthog.com": {
+    "commit": "4d0e5b876862be5c39539d37520541792135249b",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "5391d207b47157cc27002385e33373240d5a9824bfc194832f41b0a7c24b7715",
+      "contents/handbook/customer-success/feature-requests.md": "2a895bea0a9e3ecd1877b74331819ccb6c7c6794c4625bd5018e749fd7b64a4e",
+      "contents/handbook/customer-success/foundation-check.md": "99124969da7e02455f0968db4a4edbd1f7ee97888820b4cc8ea6a7080d72a634",
+      "contents/handbook/customer-success/health-checks.md": "55e90e316d5e90954c5c4f37c0c9bfd2be9d31788c8c2b133eff828f7253a4de",
+      "contents/handbook/customer-success/how-we-work.md": "b007aa64f56e04b2e8fd7d66864f00b7ac8988930df3317ae386a42001224ea7",
+      "contents/handbook/customer-success/renewals.md": "cb02ec8df6b463fbd8bc904517b9d741366b69759b3886875cc9561c43a23a04"
+    },
+    "original": {
+      "LICENSE": "5391d207b47157cc27002385e33373240d5a9824bfc194832f41b0a7c24b7715",
+      "contents/handbook/customer-success/feature-requests.md": "2a895bea0a9e3ecd1877b74331819ccb6c7c6794c4625bd5018e749fd7b64a4e",
+      "contents/handbook/customer-success/foundation-check.md": "99124969da7e02455f0968db4a4edbd1f7ee97888820b4cc8ea6a7080d72a634",
+      "contents/handbook/customer-success/health-checks.md": "55e90e316d5e90954c5c4f37c0c9bfd2be9d31788c8c2b133eff828f7253a4de",
+      "contents/handbook/customer-success/how-we-work.md": "b007aa64f56e04b2e8fd7d66864f00b7ac8988930df3317ae386a42001224ea7",
+      "contents/handbook/customer-success/renewals.md": "cb02ec8df6b463fbd8bc904517b9d741366b69759b3886875cc9561c43a23a04"
+    },
+    "redistributable": false,
+    "unit": "selected-files",
+    "url": "https://github.com/PostHog/posthog.com"
+  }
+}

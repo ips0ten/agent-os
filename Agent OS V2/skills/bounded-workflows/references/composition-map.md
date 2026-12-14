@@ -24,3 +24,5 @@
 - سقف المحاولات وشرط التوقف الصريح ← `max-iterations` أو `completion-promise` أو `cancel`
 - عزل الآثار الجانبية والخطوات الحتمية ← `activity` أو `idempotent` أو `deterministic`
 - تصادم الملكية أو فشل الاعتماد بين الموجات ← `retry` أو `backends` أو `loop`
+
+- [اختيار نمط التنفيذ — Potato Mode](production-gates.md) — - اختر النمط الأقل كلفة الذي يعزل المخاطر؛ لا تفوّض طلبًا بسيطًا لمجرد توافر الوكلاء.

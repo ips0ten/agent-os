@@ -1,0 +1,69 @@
+{
+  "dbt-docs": {
+    "commit": "514ad2016f4405e82b2b8822783d66806a501a70",
+    "exceptions": {},
+    "files": {
+      "website/docs/docs/build/metrics-overview.md": "b0afa5ec6778ae0d6ee6a4ddd454afdc6265b9f7e335b849bf750b17f8640da1",
+      "website/docs/docs/build/saved-queries.md": "5f147df70908da783327fac68a13f0c721c1b5f3becabc045264b8588dddb1d8",
+      "website/docs/docs/build/semantic-models.md": "9849716875b074953417a190f77c0359666423f5d569a9957f746b8b6dda2457"
+    },
+    "license": "Apache-2.0",
+    "original": {
+      "website/docs/docs/build/metrics-overview.md": "b0afa5ec6778ae0d6ee6a4ddd454afdc6265b9f7e335b849bf750b17f8640da1",
+      "website/docs/docs/build/saved-queries.md": "5f147df70908da783327fac68a13f0c721c1b5f3becabc045264b8588dddb1d8",
+      "website/docs/docs/build/semantic-models.md": "9849716875b074953417a190f77c0359666423f5d569a9957f746b8b6dda2457"
+    },
+    "redistributable": true,
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/dbt-labs/docs.getdbt.com"
+  },
+  "fabric-docs": {
+    "commit": "492ae7055a2627a27fb2e315c755362d8cdc092b",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "7183ef9749eb9b75e710a81a4c812a9405cc184f087500581a973e5929ac3f5e",
+      "docs/data-warehouse/create-semantic-model.md": "5f9df8ab52b37a66acfe057698df66f05f98b8d5a5757a682270ac2f8b5267fc",
+      "docs/data-warehouse/semantic-models.md": "6bc8e33a8b84e10b9685af96d7cab516b9faf715865be66ac4dd3237d5048098",
+      "docs/enterprise/powerbi/semantic-model-operations.md": "98708cc235f884aa4a1cf8ed9b155aa88f94666cd8b881bcce7bb58eef9bc8f2",
+      "docs/fundamentals/semantic-views-yaml-reference.md": "9f176c0feee77a7d387dc35b331a2af64ea7b52e11999a2fa810cfeb9494aa0c"
+    },
+    "license": "CC-BY-4.0",
+    "original": {
+      "LICENSE": "7183ef9749eb9b75e710a81a4c812a9405cc184f087500581a973e5929ac3f5e",
+      "docs/data-warehouse/create-semantic-model.md": "5f9df8ab52b37a66acfe057698df66f05f98b8d5a5757a682270ac2f8b5267fc",
+      "docs/data-warehouse/semantic-models.md": "6bc8e33a8b84e10b9685af96d7cab516b9faf715865be66ac4dd3237d5048098",
+      "docs/enterprise/powerbi/semantic-model-operations.md": "98708cc235f884aa4a1cf8ed9b155aa88f94666cd8b881bcce7bb58eef9bc8f2",
+      "docs/fundamentals/semantic-views-yaml-reference.md": "9f176c0feee77a7d387dc35b331a2af64ea7b52e11999a2fa810cfeb9494aa0c"
+    },
+    "redistributable": true,
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/MicrosoftDocs/fabric-docs"
+  },
+  "metabase-docs": {
+    "commit": "6a5cf238e11f26d793b758e67dd9cf7d45bb48d4",
+    "exceptions": {},
+    "files": {
+      "LICENSE.txt": "da3c9b0046ee968890e5f973e69a09c6e8fe7911a9bae3cb17d5109b5c7d8d75",
+      "docs/dashboards/filters.md": "65706acee08c5414902fef5d4acbdb14937f8706d66df778ab7c3147075c49ab",
+      "docs/dashboards/introduction.md": "c4516262ba77b26abc1b19bb8f5dad85d5c8ddd51aba56a2cb53e77cb52c01fa",
+      "docs/data-modeling/guide.md": "5b9a56cbd81ffdfb62b02a7e8c5fff6ed104b67ea42ab91b241665627683b7df",
+      "docs/data-modeling/semantic-layer/metrics.md": "096d5521c4cfb3025fcf5886a8386f3eca1fb8b9aa86519668de51175dfed6ce",
+      "docs/permissions/introduction.md": "24dc128ff891793e2ae15cd8f9180eb9e7ab42edc1996f563a19b49cfcc42f53"
+    },
+    "license": "AGPL-3.0 / Metabase Commercial",
+    "original": {
+      "LICENSE.txt": "da3c9b0046ee968890e5f973e69a09c6e8fe7911a9bae3cb17d5109b5c7d8d75",
+      "docs/dashboards/filters.md": "65706acee08c5414902fef5d4acbdb14937f8706d66df778ab7c3147075c49ab",
+      "docs/dashboards/introduction.md": "c4516262ba77b26abc1b19bb8f5dad85d5c8ddd51aba56a2cb53e77cb52c01fa",
+      "docs/data-modeling/guide.md": "5b9a56cbd81ffdfb62b02a7e8c5fff6ed104b67ea42ab91b241665627683b7df",
+      "docs/data-modeling/semantic-layer/metrics.md": "096d5521c4cfb3025fcf5886a8386f3eca1fb8b9aa86519668de51175dfed6ce",
+      "docs/permissions/introduction.md": "24dc128ff891793e2ae15cd8f9180eb9e7ab42edc1996f563a19b49cfcc42f53"
+    },
+    "redistributable": true,
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/metabase/metabase"
+  }
+}

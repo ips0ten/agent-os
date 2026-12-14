@@ -1,0 +1,55 @@
+{
+  "18f-guides": {
+    "commit": "debc24b34f23686194d9fe42e391859d569bd39a",
+    "exceptions": {},
+    "files": {
+      "LICENSE.md": "832ba2061e56721ec56f349dac4fa2bc27683c1e937a768088050f302cd73ca4",
+      "content/derisking-government-tech/home/buying-development-services.md": "bf32476940554cddb5a863bd39e3d2864e66718a02f78e651d14ff4f76ae86fb",
+      "content/derisking-government-tech/home/vendor-management.md": "df0acf88ed294f4d9e4a9ce485e68b60778b7a9de39d2dfa775700ab6484a0fb",
+      "content/derisking-government-tech/resources/evaluate-bids.md": "e730a6f1c26036ec666b328775b57beeff231fe5775ea169923b0674f87768a5",
+      "content/derisking-government-tech/resources/quality-indicators.md": "9f8a061fb18003f47a62b4e69eeeb0397c22c1dbaaa98e5fa8d8b572acf7f70c",
+      "content/derisking/qasp.md": "1debb7d5d6e01f257379ef569585e2d9f8be5bcc7a6c176b8fc477e46d3c36b3"
+    },
+    "original": {
+      "LICENSE.md": "832ba2061e56721ec56f349dac4fa2bc27683c1e937a768088050f302cd73ca4",
+      "content/derisking-government-tech/home/buying-development-services.md": "bf32476940554cddb5a863bd39e3d2864e66718a02f78e651d14ff4f76ae86fb",
+      "content/derisking-government-tech/home/vendor-management.md": "df0acf88ed294f4d9e4a9ce485e68b60778b7a9de39d2dfa775700ab6484a0fb",
+      "content/derisking-government-tech/resources/evaluate-bids.md": "e730a6f1c26036ec666b328775b57beeff231fe5775ea169923b0674f87768a5",
+      "content/derisking-government-tech/resources/quality-indicators.md": "9f8a061fb18003f47a62b4e69eeeb0397c22c1dbaaa98e5fa8d8b572acf7f70c",
+      "content/derisking/qasp.md": "1debb7d5d6e01f257379ef569585e2d9f8be5bcc7a6c176b8fc477e46d3c36b3"
+    },
+    "redistributable": true,
+    "unit": "selected-files",
+    "url": "https://github.com/18F/guides"
+  },
+  "bonterms-psa": {
+    "commit": "a31fc2a697900e32a0105a6eb469cb4def067e31",
+    "exceptions": {},
+    "files": {
+      "Professional-Services-Agreement V1.2.md": "7b1569a1e5e627620f8f947b0dcb1cd12a779163ab0a3d45f23fd0f01057928b"
+    },
+    "original": {
+      "Professional-Services-Agreement V1.2.md": "7b1569a1e5e627620f8f947b0dcb1cd12a779163ab0a3d45f23fd0f01057928b"
+    },
+    "redistributable": false,
+    "unit": "selected-files",
+    "url": "https://github.com/bonterms/professional-services-agreement"
+  },
+  "financeskills": {
+    "commit": "65409fb186ef530ae84e27411f5be67d47d66100",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "8da3dda0d31382cd5f5a74983faa8d85fa8fcce99334d54cd987efcf5ee90084",
+      "skills/cvp-breakeven/SKILL.md": "264d2b1a7597f5de052511065421e71a332f67db4ea1c756536b5e6f136335e0",
+      "skills/product-profitability/references/unit-economics.md": "7b101be2ffea76694d40437e7a1f2cfe867109ccf444a44bc7274a7deb621292"
+    },
+    "original": {
+      "LICENSE": "8da3dda0d31382cd5f5a74983faa8d85fa8fcce99334d54cd987efcf5ee90084",
+      "skills/cvp-breakeven/SKILL.md": "264d2b1a7597f5de052511065421e71a332f67db4ea1c756536b5e6f136335e0",
+      "skills/product-profitability/references/unit-economics.md": "7b101be2ffea76694d40437e7a1f2cfe867109ccf444a44bc7274a7deb621292"
+    },
+    "redistributable": true,
+    "unit": "selected-files",
+    "url": "https://github.com/GAJETOso/financeskills"
+  }
+}

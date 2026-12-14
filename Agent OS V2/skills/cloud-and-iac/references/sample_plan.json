@@ -1,0 +1,69 @@
+{
+  "plan_id": "synthetic-vpc-db-plan-001",
+  "environment": "staging",
+  "execution_mode": "plan-only",
+  "approval_required": true,
+  "state_backend": {
+    "type": "s3",
+    "key": "envs/staging/core-network/terraform.tfstate",
+    "other_env_keys": {
+      "dev": "envs/dev/core-network/terraform.tfstate",
+      "prod": "envs/prod/core-network/terraform.tfstate"
+    },
+    "locking_enabled": true
+  },
+  "state_encryption": {
+    "enabled": true,
+    "key_provider": "aws_kms",
+    "method": "aes_gcm",
+    "fallback_policy": "retain-previous-key-until-reencrypt"
+  },
+  "providers": [
+    {
+      "name": "aws",
+      "alias": "primary",
+      "version_constraint": "~> 5.70"
+    }
+  ],
+  "resources": [
+    {
+      "address": "module.vpc.aws_vpc.main",
+      "action": "create",
+      "stateful": true,
+      "prevent_destroy": true,
+      "create_before_destroy": false,
+      "static_name": false
+    },
+    {
+      "address": "module.app_db.aws_db_instance.primary",
+      "action": "update",
+      "stateful": true,
+      "prevent_destroy": true,
+      "create_before_destroy": false,
+      "static_name": false
+    },
+    {
+      "address": "module.app_compute.aws_launch_template.worker",
+      "action": "replace",
+      "stateful": false,
+      "prevent_destroy": false,
+      "create_before_destroy": true,
+      "static_name": false
+    }
+  ],
+  "iam_policies": [
+    {
+      "role": "app_worker_role",
+      "actions": ["s3:GetObject", "s3:PutObject"],
+      "resources": ["arn:aws:s3:::synthetic-staging-artifacts/*"]
+    }
+  ],
+  "rollback_plan": {
+    "state_snapshot_before_apply": true,
+    "restore_steps": [
+      "Revert module tag to previous release commit",
+      "Run tofu plan -out=revert.tfplan and verify zero stateful destroy",
+      "Restore state snapshot only if state schema mismatch occurs"
+    ]
+  }
+}

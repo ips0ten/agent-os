@@ -67,6 +67,10 @@ composition: upstream-first
 - اربط القرار بمسار الملف وإصداره من [قفل المصادر](references/sources.lock.json)، لا باسم المستودع وحده.
 - ميّز بين القياس المأخوذ من المخرج وهدف الاختبار الذي لم يُنفذ بعد.
 
+## رندر الويب — Three.js WebGPU + TSL + HDRI
+- افحص WebGPU فعلًا وثبّت الزمن واللون قبل دمج المشهد في Remotion.
+- طبّق [ رندر الويب — Three.js WebGPU + TSL + HDRI ](references/production-gates.md) وسجّل الدليل والقيود قبل القبول.
+
 ## Merged Sources & Blind-Spots Added
 
 | تقرير وأثر مصدر | الوصفة المدمجة وموقعها | الفجوة والقرار | شاهد التحقق |

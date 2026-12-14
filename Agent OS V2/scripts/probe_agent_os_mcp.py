@@ -1,5 +1,5 @@
 """اختبار اتصال عميلين عبر stdio وتحديث حيّ في نسخة مؤقتة معزولة."""
-import asyncio, json, shutil, tempfile
+import asyncio, json, shutil, sys, tempfile
 from pathlib import Path
 from contextlib import AsyncExitStack
 from mcp import ClientSession, StdioServerParameters
@@ -8,7 +8,7 @@ from mcp.client.stdio import stdio_client
 ROOT = Path(__file__).resolve().parents[1]
 
 async def connect(stack, root):
-    params = StdioServerParameters(command=str(ROOT/'.expert-graph/venv/bin/python'),args=['-I','-B',str(root/'scripts/agent_os_mcp.py')],cwd='/')
+    params = StdioServerParameters(command=sys.executable,args=['-I','-B',str(root/'scripts/agent_os_mcp.py')],cwd='/')
     streams = await stack.enter_async_context(stdio_client(params))
     client = await stack.enter_async_context(ClientSession(*streams))
     await client.initialize()
@@ -24,7 +24,7 @@ async def main(semantic=False):
     async with AsyncExitStack() as stack:
         c = await connect(stack,ROOT)
         ctx = await call(c,'context')
-        assert len(ctx['routes'])==46
+        assert len(ctx['routes'])==51
         for key in ctx['routes'].values():
             assert (await call(c,'read',key=key))['text']
         for key in ['../../.ssh/id_rsa','.ai/STATE.md','config/routes.json']:
@@ -51,7 +51,7 @@ async def main(semantic=False):
         if 'W0010.json' in brief['tools']['source_files']:
             assert 'W0010' in (await call(c,'reference',name='W0010.json'))['text']
         print('tools',len(tools),'brief',brief['status'],brief['retrieval']['mode'],'semantic:',semantic)
-        print('46 skills, deny private paths, revision',ctx['revision'][:12])
+        print('51 skills, deny private paths, revision',ctx['revision'][:12])
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         for f in ['scripts/agent_os_mcp.py','scripts/skill_knowledge.py','config/routes.json','config/tool-triggers.json','config/decision-forks.json','AGENTS.md','ROUTING.md','INDEX.md','skills/demo/SKILL.md']:
