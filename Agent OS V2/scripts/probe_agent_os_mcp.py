@@ -14,8 +14,8 @@ async def connect(stack, root):
     await client.initialize()
     return client
 
-async def call(client,name,**args):
-    r = await client.call_tool('agent_os_'+name,args)
+async def call(client,tool,**args):
+    r = await client.call_tool('agent_os_'+tool,args)
     if r.isError:
         raise ValueError(r.content[0].text)
     return json.loads(r.content[0].text)
@@ -33,6 +33,17 @@ async def main():
             r = await call(c,'search',query='GitHub MySQL backups remote storage',semantic=semantic)
             print('semantic',semantic,'results',len(r['evidence']))
             assert r['evidence']
+            if semantic: assert r.get('mode')=='lightrag-field',r.get('unavailable')
+        tools={t.name for t in (await c.list_tools()).tools}
+        assert {'agent_os_reference','agent_os_brief','query_expert_graph'} <= tools
+        brief=await call(c,'brief',request='إعلان فيديو موشن لواجهة تطبيق ١٥ ثانية 9:16',audience='مصممون',assets='واجهة اصطناعية')
+        assert brief['status']=='draft' and brief['owner']=='video-production'
+        assert brief['retrieval']['evidence']
+        result=await c.call_tool('query_expert_graph',{'query':'clearcoat','domain_hint':'graphics.rendering'})
+        assert json.loads(result.content[0].text)['packets'][0]['evidence_id']=='gfx-clearcoat'
+        if 'W0010.json' in brief['tools']['source_files']:
+            assert 'W0010' in (await call(c,'reference',name='W0010.json'))['text']
+        print('tools',len(tools),'brief',brief['status'],brief['retrieval']['mode'],'SQLite gfx-clearcoat')
         print('46 skills, deny private paths, revision',ctx['revision'][:12])
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
