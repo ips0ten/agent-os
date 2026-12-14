@@ -1,22 +1,22 @@
-title = "Agent OS Gitleaks Configuration"
+title = "Agent OS — القواعد الافتراضية دون استثناءات للمسارات"
 
 [extend]
 useDefault = true
 
+# لا تستثنِ ملفًا أو كل قيمة من 64 خانة. هذه البصمات الست فقط تخص مصادر وأوزانًا مثبتة.
 [[allowlists]]
-description = "Allow 64-hex SHA-256 digests in sources.lock.json"
+description = "بصمات SHA-256 المراجعة حرفيًا"
 regexTarget = "secret"
-regexes = ['''^[a-f0-9]{64}$''']
-paths = ['''sources\.lock\.json$''']
+regexes = [
+  '^0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39$',
+  '^62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626$',
+  '^7447db9e546f8f59b045294c38ddd47ee643d02fc5e70cb5b253e6b1f78c36bd$',
+  '^d51fd6bf023175c97655e20ca4b0c0d81980cf9df5aa973dd14a5263bc53ed1c$',
+  '^fb4af3b321af7d62736378a1fca4b007b29a7ac721f7ea7fdcdd8203f0c5b3ae$',
+  '^ff5b0825397597bc07dc6c8e3ba3b23a0b658afa61e4f415d246694b6825eff2$',
+]
 
 [[allowlists]]
-description = "Allow immutable upstream documentation example placeholder in CloudEvents spec"
+description = "أمثلة حرفية في توثيق CloudEvents وOpenAI والأرشيف، لا مفاتيح تشغيل"
 regexTarget = "secret"
-regexes = ['''^mF_9\.B5f-4\.1JqM$''']
-paths = ['''Agent OS V2/skills/workflow-automation/references/upstream/cloudevents/cloudevents/http-webhook\.md$''']
-
-[[allowlists]]
-description = "Allow immutable upstream documentation example placeholder in OpenAI Agents SDK tracing docs"
-regexTarget = "secret"
-regexes = ['''^sk-tracing-123$''']
-paths = ['''Agent OS V2/skills/ai-agent-engineering/references/upstream/openai-agents/docs/tracing\.md$''']
+regexes = ['^mF_9\.B5f-4\.1JqM$', '^sk-tracing-123$', '^your-secret-(api-)?key$', '^test-verification-abc123$', '^llama-3\.[13]-70b-versatile$']
