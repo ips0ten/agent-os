@@ -7,6 +7,7 @@ from urllib.parse import unquote
 
 from handoff import HOSTS, ROLES, packet, profiles as load_profiles
 from route import ROOT, choose_route
+from upstream import verify as verify_upstream
 
 MERGE_EVIDENCE_SKILLS = {
     "software-delivery",
@@ -82,6 +83,10 @@ def check_inventory(owners):
         row = rf"^\| `{re.escape(output)}` \| \[{re.escape(owner)}\]\({re.escape(path)}\)"
         require(len(re.findall(row, index, re.M)) == 1, f"صف فهرس غير فريد {output}")
         data = read(path)
+        refs = by_name[owner].parent/'references'
+        verify_upstream(refs)
+        if (refs/'upstream').exists() or '\ncomposition: upstream-first\n' in data.partition('\n---\n')[0]+'\n':
+            require(60 <= len(data.splitlines()) <= 120, f'غلاف {owner} خارج نطاق 60–120 سطرًا')
         require(
             data.startswith(f"---\nname: {owner}\ndescription: ") and "\n---\n" in data,
             f"ترويسة مهارة غير صالحة {owner}",
