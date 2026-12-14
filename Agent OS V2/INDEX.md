@@ -68,7 +68,7 @@
 
 ## خط سير Wave 2B
 
-[الإنتاج البرمجي](playbooks/programmatic-production.md) يربط لوحة اللقطات والتحريك والمزج بفحص الماستر. اختر المهارة مباشرة إن كان المطلوب أصلًا منفردًا.
+[الإنتاج الإبداعي](playbooks/programmatic-production.md): [السيناريو والأداء والتصوير والإضاءة](playbooks/creative-direction.md)، [التصميم والتحريك والتوليد](playbooks/creative-tools.md)، [المونتاج والصوت واللون](playbooks/creative-post.md). افتح دليل المرحلة المطلوبة فقط. هذه مراجع تجريبية لا مهارات معتمدة مستقلة.
 
 ## التخصص غير المغطّى
 

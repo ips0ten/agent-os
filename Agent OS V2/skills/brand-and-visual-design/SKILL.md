@@ -5,6 +5,8 @@ description: نظام هوية وأصول بصرية متسقة برموز DTCG 
 
 # brand-and-visual-design
 
+لنقل الهوية إلى مشهد مولّد أو متحرك راجع [ضبط ثبات المنتج والشعار](../../playbooks/creative-tools.md).
+
 معرّف المخرج الرئيسي `brand-visual-system`. لا يملك بناء الواجهة التفاعلية (`interface-design`) ولا نص الحملة (`campaign-content-pack`) ولا تكييف السوشيال ميديا (`social-platform-growth-plan`).
 
 1. **هرمية الرموز (`W3C DTCG`):** افصل `Primitive Tokens` عن `Semantic Tokens` في مصدر واحد بصيغة `$value`/`$type`، وصدّر متغيرات CSS المطابقة.
