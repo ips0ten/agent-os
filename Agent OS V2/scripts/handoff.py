@@ -41,7 +41,8 @@ def packet(root, host, role, tiers):
     if host not in HOSTS or role not in ROLES:
         raise ValueError('مضيف أو دور غير مدعوم')
     manifest = read_map(root / 'adapters' / host / 'adapter.json')
-    if (manifest != {'host': host, 'delivery': 'manual-files', 'live_verified': False}
+    if (manifest != {'host': host, 'knowledge':'agent-os-v2', 'entry':'agent_os_context',
+                     'fallback':'ROUTING.md', 'delivery':'manual-files', 'live_verified':False}
             or manifest['live_verified'] is not False):
         raise ValueError(f'عقد التسليم المحلي غير مطابق: {host}')
     budget, scope = ROLES[role]

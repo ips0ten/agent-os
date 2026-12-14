@@ -1,1 +1,1 @@
-{"host":"t3-omp","delivery":"manual-files","live_verified":false}
+{"host":"t3-omp","knowledge":"agent-os-v2","entry":"agent_os_context","fallback":"ROUTING.md","delivery":"manual-files","live_verified":false}

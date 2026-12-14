@@ -1,0 +1,33 @@
+{
+  "skills": 46,
+  "playbooks": 13,
+  "passages": 627,
+  "omitted": 25,
+  "corpus": "c5ff6a9e1c5cbb387a1a1d896eeb794311a8a26d04ffd9df0373c2b25be7a160",
+  "files": {
+    "Instructions.txt": {
+      "bytes": 4016,
+      "sha256": "858ee0c519e5f3c7f4177cd5863691b465e8142097043e6d3c20f78f394cb3d8"
+    },
+    "Agent-OS-V2.txt": {
+      "bytes": 166859,
+      "sha256": "9d463b93117b4dac5be7ff4fb9798e3473fe2aa906c51c115765114b58706b90"
+    },
+    "Playbooks.txt": {
+      "bytes": 294635,
+      "sha256": "1be662bcd29f8d342e3d2b562f0522f89fb81ff6d805c6714f4e455ac251a917"
+    },
+    "Knowledge-01.txt": {
+      "bytes": 181580,
+      "sha256": "c64ea32eac24f0541cff319b10e0a19159ffaa776e57798bb4e2e336dc7cb565"
+    },
+    "Knowledge-02.txt": {
+      "bytes": 180945,
+      "sha256": "53324540818f60c24a73c24b611540d1b8ed9677731bd121e9265d7b0eee6470"
+    },
+    "START-HERE.txt": {
+      "bytes": 1875,
+      "sha256": "55fe6fd485ffe8fe08bf45ed9fb308da8b9bf5a40bc2a273bcb4942556b9b517"
+    }
+  }
+}
