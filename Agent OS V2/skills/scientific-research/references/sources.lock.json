@@ -1,0 +1,28 @@
+{
+  "turing-way": {
+    "commit": "c87d68e7b345958453d5752fa01740d7222a1fd4",
+    "exceptions": {},
+    "files": {
+      "LICENSE.md": "652c90a648afc5c6a9be4c4ce2d1fb81cd12c5046b38c18f603dc12b76b73643",
+      "book/website/communication/peer-review/peer-review-open.md": "978c53a065463cebb31ee834872a1b3b03dce12ed5ee6449af13c68cffc6ba5f",
+      "book/website/project-design/data-security/sdpm/data-privacy-strategies.md": "9d182e67baeafed87b0455b7a0fee1650145b6f130d3199a5fe1a9fec0d66690",
+      "book/website/reproducible-research/rdm/rdm-cleaning.md": "5af483456e8d5b91e048d7595cfcb8a9c523e6d466564867f16f9ea0dc1e0068",
+      "book/website/reproducible-research/rdm/rdm-fair.md": "af1d313611884d919c0713b6acbf27557b31f4884f1b1c78307d06b137010b81",
+      "book/website/reproducible-research/reviewing/reviewing-workflow.md": "3bb6c1ddebf65011b32cc441656db89a4753580cf030b979af45e91a5118119c",
+      "book/website/reproducible-research/testing.md": "d7dddc468a7df1c3d6995393d59d6cf2c4e8267c24cf7c7ccce183638b1ac066"
+    },
+    "license": "CC-BY-4.0",
+    "original": {
+      "LICENSE.md": "652c90a648afc5c6a9be4c4ce2d1fb81cd12c5046b38c18f603dc12b76b73643",
+      "book/website/communication/peer-review/peer-review-open.md": "978c53a065463cebb31ee834872a1b3b03dce12ed5ee6449af13c68cffc6ba5f",
+      "book/website/project-design/data-security/sdpm/data-privacy-strategies.md": "9d182e67baeafed87b0455b7a0fee1650145b6f130d3199a5fe1a9fec0d66690",
+      "book/website/reproducible-research/rdm/rdm-cleaning.md": "5af483456e8d5b91e048d7595cfcb8a9c523e6d466564867f16f9ea0dc1e0068",
+      "book/website/reproducible-research/rdm/rdm-fair.md": "af1d313611884d919c0713b6acbf27557b31f4884f1b1c78307d06b137010b81",
+      "book/website/reproducible-research/reviewing/reviewing-workflow.md": "3bb6c1ddebf65011b32cc441656db89a4753580cf030b979af45e91a5118119c",
+      "book/website/reproducible-research/testing.md": "d7dddc468a7df1c3d6995393d59d6cf2c4e8267c24cf7c7ccce183638b1ac066"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/the-turing-way/the-turing-way"
+  }
+}

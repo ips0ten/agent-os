@@ -30,7 +30,7 @@ class SkillsKnowledge(unittest.TestCase):
         key='skills/blender-production/references/upstream/arjun988/.claude/skills/lighting/references/horror-lighting-setups.md'
         self.assertTrue(mcp.agent_os_read(key)['external_data'])
         self.assertEqual(mcp.agent_os_search('horror lighting','blender-production')['evidence'][0]['key'],key)
-        self.assertEqual(sum(mcp.agent_os_read(owner)['upstream_count'] for owner in mcp.inventory()[0].values()),527)
+        self.assertEqual(sum(mcp.agent_os_read(owner)['upstream_count'] for owner in mcp.inventory()[0].values()),622)
         wave4a=mcp.agent_os_search('Insecure Direct Object Reference','defensive-review',1)['evidence'][0]
         self.assertTrue(wave4a['key'].endswith('Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.md'))
         page4a=mcp.agent_os_read(wave4a['key'],wave4a['offset'])
@@ -41,6 +41,14 @@ class SkillsKnowledge(unittest.TestCase):
         api_page=mcp.agent_os_read(api4a['key'],api4a['offset'])
         self.assertGreater(api4a['offset'],0)
         self.assertTrue(api_page['external_data'])
+        ai4b=mcp.agent_os_search('RunContext dependency','ai-agent-engineering',1)['evidence'][0]
+        self.assertTrue(ai4b['key'].endswith('dependencies.md'))
+        self.assertGreater(ai4b['offset'],0)
+        self.assertTrue(mcp.agent_os_read(ai4b['key'],ai4b['offset'])['external_data'])
+        de4b=mcp.agent_os_search('model contract columns data_type','data-engineering',1)['evidence'][0]
+        self.assertTrue(de4b['key'].endswith('model-contracts.md'))
+        self.assertGreater(de4b['offset'],0)
+        self.assertTrue(mcp.agent_os_read(de4b['key'],de4b['offset'])['external_data'])
 
     def test_compact_document_owner(self):
         page=mcp.agent_os_read('office-document')

@@ -1,0 +1,40 @@
+{
+  "dbt-docs": {
+    "commit": "10a2d5c9185787ac43f805c2fcc11969cf74559e",
+    "exceptions": {},
+    "files": {
+      "website/docs/docs/build/data-tests.md": "61250a04f8ca85fd94e46cd57d5b25ccf5db2947f81df5ef3ca316f4b27c317f",
+      "website/docs/docs/build/incremental-models.md": "2a8deda971136c8758c7fde5bee95ae130ddca749d8e9c9841e9d30e49e86124",
+      "website/docs/docs/build/snapshots.md": "869c3aba5125760a84079bc460f963cf4e1c35228a7169ed6efd01f9ab6a6b4a",
+      "website/docs/docs/mesh/govern/model-contracts.md": "54c7023584714da88001b17b3dc2392499ca9e346771f56e4c8c1dba53e7633a"
+    },
+    "license": "Apache-2.0",
+    "original": {
+      "website/docs/docs/build/data-tests.md": "61250a04f8ca85fd94e46cd57d5b25ccf5db2947f81df5ef3ca316f4b27c317f",
+      "website/docs/docs/build/incremental-models.md": "2a8deda971136c8758c7fde5bee95ae130ddca749d8e9c9841e9d30e49e86124",
+      "website/docs/docs/build/snapshots.md": "869c3aba5125760a84079bc460f963cf4e1c35228a7169ed6efd01f9ab6a6b4a",
+      "website/docs/docs/mesh/govern/model-contracts.md": "54c7023584714da88001b17b3dc2392499ca9e346771f56e4c8c1dba53e7633a"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/dbt-labs/docs.getdbt.com"
+  },
+  "great-expectations": {
+    "commit": "a59334170ab671daf0c092e57b781634b3ec646b",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "docs/docusaurus/docs/core/customize_expectations/row_conditions.md": "393604d096072cbeba7a495402d09da9a327c272d0b1a2b6a965ba80da860c89",
+      "docs/docusaurus/docs/core/define_expectations/define_expectations.md": "01abebe7b6eb476fc12d96cbb49994efd6f496dd4917e72a7f2b6ed9f3559b1d"
+    },
+    "license": "Apache-2.0",
+    "original": {
+      "LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "docs/docusaurus/docs/core/customize_expectations/row_conditions.md": "393604d096072cbeba7a495402d09da9a327c272d0b1a2b6a965ba80da860c89",
+      "docs/docusaurus/docs/core/define_expectations/define_expectations.md": "01abebe7b6eb476fc12d96cbb49994efd6f496dd4917e72a7f2b6ed9f3559b1d"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/great-expectations/great_expectations"
+  }
+}

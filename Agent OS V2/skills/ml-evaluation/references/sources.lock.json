@@ -1,0 +1,60 @@
+{
+  "lm-eval-harness": {
+    "commit": "f79162addf1673cb441ce4212be87f89551a1370",
+    "exceptions": {},
+    "files": {
+      "LICENSE.md": "a806e42547620dffbc2ec0333322c8b3523b4af11e059be14ef81aa5b1ae021f",
+      "docs/decontamination.md": "b30a50c2acc87826cdc46ad2b7de678e91dcab24a39cb94e1a3cee094ccbccec",
+      "docs/footguns.md": "52cc4e37c274e66a1c4847750df4bfdf0a1875f7a5d0b47be26a8e2ef0498e76",
+      "docs/interface.md": "354a8e1beb1f00de04e152b0e38d6d010e8031d20eb504580672d8f3369d9487",
+      "docs/task_guide.md": "96dd2a95a4ffb7f48295d879b532e26abe5b56750111642c4a8c542fbfe62f82"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE.md": "a806e42547620dffbc2ec0333322c8b3523b4af11e059be14ef81aa5b1ae021f",
+      "docs/decontamination.md": "b30a50c2acc87826cdc46ad2b7de678e91dcab24a39cb94e1a3cee094ccbccec",
+      "docs/footguns.md": "52cc4e37c274e66a1c4847750df4bfdf0a1875f7a5d0b47be26a8e2ef0498e76",
+      "docs/interface.md": "354a8e1beb1f00de04e152b0e38d6d010e8031d20eb504580672d8f3369d9487",
+      "docs/task_guide.md": "96dd2a95a4ffb7f48295d879b532e26abe5b56750111642c4a8c542fbfe62f82"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/EleutherAI/lm-evaluation-harness"
+  },
+  "openai-evals": {
+    "commit": "8eac7a7de5215c907fbddc30efdaf316913eccdd",
+    "exceptions": {},
+    "files": {
+      "LICENSE.md": "055f213a5784ecbe4d24df5f539bd134490e327d5e83c51c2ba4e9d5cf308757",
+      "docs/build-eval.md": "adc76880a36495839ff5911d41092f3f0a28623d5ecc0e7baee864f2f9a51cc6",
+      "docs/custom-eval.md": "0880798ec34623cecce09041547813b23a4ab7339eee196dd3d68c61d8f65704",
+      "docs/run-evals.md": "f6523a44365a25124dc4aeca17e0a9a8270635e49543f6769401e986805135e4"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE.md": "055f213a5784ecbe4d24df5f539bd134490e327d5e83c51c2ba4e9d5cf308757",
+      "docs/build-eval.md": "adc76880a36495839ff5911d41092f3f0a28623d5ecc0e7baee864f2f9a51cc6",
+      "docs/custom-eval.md": "0880798ec34623cecce09041547813b23a4ab7339eee196dd3d68c61d8f65704",
+      "docs/run-evals.md": "f6523a44365a25124dc4aeca17e0a9a8270635e49543f6769401e986805135e4"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/openai/evals"
+  },
+  "pydantic-ai": {
+    "commit": "9fa31fe32c6ea2aa209e21b3f9768ca3a2b5a053",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "bc0e89738f36944c8106e1947c3d69631f9c33b8f1bcb60ec4f89d677d2dfcf4",
+      "docs/evals.md": "e37ac8c177462d435eccba4f2860cb7265cbb6f5000bf7204b76c47247a1c11c"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "bc0e89738f36944c8106e1947c3d69631f9c33b8f1bcb60ec4f89d677d2dfcf4",
+      "docs/evals.md": "e37ac8c177462d435eccba4f2860cb7265cbb6f5000bf7204b76c47247a1c11c"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/pydantic/pydantic-ai"
+  }
+}

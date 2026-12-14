@@ -1,0 +1,52 @@
+{
+  "addyosmani": {
+    "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "skills/context-engineering/SKILL.md": "aaa46e0956c9c46a303772134fde44aab75db05a36b851b0b72526fb545650a7"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "skills/context-engineering/SKILL.md": "aaa46e0956c9c46a303772134fde44aab75db05a36b851b0b72526fb545650a7"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/addyosmani/agent-skills"
+  },
+  "caveman": {
+    "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "skills/caveman-compress/SKILL.md": "86c5f0331fc686400ff5d5b49298c8440fb1e7e3c5479e0483f5ec91314bfeb9",
+      "skills/caveman/SKILL.md": "415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b"
+    },
+    "license": "Apache-2.0",
+    "original": {
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "skills/caveman-compress/SKILL.md": "86c5f0331fc686400ff5d5b49298c8440fb1e7e3c5479e0483f5ec91314bfeb9",
+      "skills/caveman/SKILL.md": "415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/JuliusBrussee/caveman"
+  },
+  "openai-agents": {
+    "commit": "bad1b666776cb63989639ea02151fdad612818fb",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "13df7812ca53ecaae1cb4a868844bb598373047ae1d580e4debfbef1dd5b6915",
+      "docs/context.md": "fff7dab722cb80c7afc7cf3b44858b7560e0bc54b389e84fb812c8d3aa37a240"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "13df7812ca53ecaae1cb4a868844bb598373047ae1d580e4debfbef1dd5b6915",
+      "docs/context.md": "fff7dab722cb80c7afc7cf3b44858b7560e0bc54b389e84fb812c8d3aa37a240"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/openai/openai-agents-python"
+  }
+}
