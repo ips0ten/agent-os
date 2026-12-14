@@ -27,14 +27,14 @@ def read(key):
 
 def inventory(key=None):
     routes = json.loads(read('config/routes.json'))
-    docs = {'rules':'AGENTS.md','routing':'ROUTING.md','index':'INDEX.md','triggers':'config/tool-triggers.json'}
+    docs = {'decision-forks':'config/decision-forks.json','rules':'AGENTS.md','routing':'ROUTING.md','index':'INDEX.md','triggers':'config/tool-triggers.json'}
     for name in routes.values():
         if not re.fullmatch('[a-z0-9-]+', name):
             raise ValueError('اسم مهارة غير صالح')
         docs[name] = f'skills/{name}/SKILL.md'
         if key == name or routes.get(key)==name or (key and key.startswith(f'skills/{name}/references/')):
             for p in (ROOT/'skills'/name/'references').rglob('*'):
-                if p.suffix in {'.md','.adoc','.txt','.py','.js','.mjs','.ts','.tsx','.css','.html','.json','.jsx','.glsl','.sh','.yaml','.yml'} and p.is_file() and p.resolve()==p:
+                if p.suffix in {'.md','.adoc','.texi','.1','.7','.txt','.py','.js','.mjs','.ts','.tsx','.css','.html','.json','.jsx','.glsl','.sh','.yaml','.yml'} and p.is_file() and p.resolve()==p:
                     rel=p.relative_to(ROOT).as_posix()
                     docs[rel]=rel
     for folder in ('playbooks','agents','templates'):

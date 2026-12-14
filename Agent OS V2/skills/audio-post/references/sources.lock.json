@@ -1,0 +1,56 @@
+{
+  "ffmpeg": {
+    "commit": "f77f966ed096fac80006be3000222e09369536be",
+    "exceptions": {},
+    "files": {
+      "COPYING.LGPLv2.1": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+      "LICENSE.md": "e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8",
+      "doc/authors.texi": "fb5fac6dd8f7474033e933814491a8297d8723c52be4dcbcc82eef9c4f008dd2",
+      "doc/ffmpeg-filters.texi": "faea65ae2f9670f5aad620fff18bbddf9c7e96ba88fb335f973907d1cab71ba8",
+      "doc/ffmpeg-utils.texi": "39e9be347e6dfa9aa8aa88e409b3c7e393b668e25e748fb1043a4c0cff9274cc",
+      "doc/filters.texi": "e7c4c603171691b790608f9c08489e6937d4b070e00e900347f1ab6b31d3b2fe",
+      "doc/resampler.texi": "493e3ae03901dc63ca4282c19f081817ab631b887fd0017b77fc0ba1f6e7aaf9",
+      "doc/utils.texi": "2eca333c720c88b04934d72d10a60b3b1e4650666ab657fa9a029697b39df3a2"
+    },
+    "license": "LGPL-2.1+ وفق LICENSE.md",
+    "original": {
+      "COPYING.LGPLv2.1": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+      "LICENSE.md": "e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8",
+      "doc/authors.texi": "fb5fac6dd8f7474033e933814491a8297d8723c52be4dcbcc82eef9c4f008dd2",
+      "doc/ffmpeg-filters.texi": "faea65ae2f9670f5aad620fff18bbddf9c7e96ba88fb335f973907d1cab71ba8",
+      "doc/ffmpeg-utils.texi": "39e9be347e6dfa9aa8aa88e409b3c7e393b668e25e748fb1043a4c0cff9274cc",
+      "doc/filters.texi": "e7c4c603171691b790608f9c08489e6937d4b070e00e900347f1ab6b31d3b2fe",
+      "doc/resampler.texi": "493e3ae03901dc63ca4282c19f081817ab631b887fd0017b77fc0ba1f6e7aaf9",
+      "doc/utils.texi": "2eca333c720c88b04934d72d10a60b3b1e4650666ab657fa9a029697b39df3a2"
+    },
+    "review_only": [
+      "doc/filters.texi"
+    ],
+    "unit": "^(LICENSE.md|COPYING.LGPLv2.1|doc/(filters|resampler|ffmpeg-utils|utils|authors|ffmpeg-filters).texi)$",
+    "url": "https://github.com/FFmpeg/FFmpeg"
+  },
+  "sox": {
+    "commit": "42b3557e13e0fe01a83465b672d89faddbe65f49",
+    "exceptions": {},
+    "files": {
+      "COPYING": "7d03a542ce0b414c27b248b553bc49d45a7a4dcbcc8c08aeb5ebdca204bf1226",
+      "LICENSE.GPL": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6",
+      "LICENSE.LGPL": "5df07007198989c622f5d41de8d703e7bef3d0e79d62e24332ee739a452af62a",
+      "sox.1": "fd521a642cfa7e6caf1f566ef26e3e6a586efdbb61f44bf0dcf0d2ecb5baa9fc",
+      "soxformat.7": "cb14b60352d6039f675284762913539414a93a38bb45b695a54cc5b376664917",
+      "soxi.1": "7dc24386545df9fdf60f8e2f668901e8553b3607afe57c9512de32a3d4f37867"
+    },
+    "license": "GPL وفق نص أدلة SoX",
+    "original": {
+      "COPYING": "7d03a542ce0b414c27b248b553bc49d45a7a4dcbcc8c08aeb5ebdca204bf1226",
+      "LICENSE.GPL": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6",
+      "LICENSE.LGPL": "5df07007198989c622f5d41de8d703e7bef3d0e79d62e24332ee739a452af62a",
+      "sox.1": "fd521a642cfa7e6caf1f566ef26e3e6a586efdbb61f44bf0dcf0d2ecb5baa9fc",
+      "soxformat.7": "cb14b60352d6039f675284762913539414a93a38bb45b695a54cc5b376664917",
+      "soxi.1": "7dc24386545df9fdf60f8e2f668901e8553b3607afe57c9512de32a3d4f37867"
+    },
+    "review_only": [],
+    "unit": "^(COPYING|LICENSE.GPL|LICENSE.LGPL|sox.1|soxi.1|soxformat.7)$",
+    "url": "https://github.com/chirlu/sox"
+  }
+}

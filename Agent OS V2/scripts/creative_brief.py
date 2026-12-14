@@ -62,7 +62,7 @@ def identify(q):
     return None
 
 
-def brief(request,search,deliverable='',audience='',format_hint='',assets='',goal=''):
+def brief(request,search,deliverable='',audience='',format_hint='',assets='',goal='',*,decide=None):
     if not request.strip() or len(request)>1800 or any(len(v)>350 for v in (audience,format_hint,assets,goal)):raise ValueError
     q=normalize(request)
     routes=json.loads((ROOT/'config/routes.json').read_text())
@@ -79,15 +79,10 @@ def brief(request,search,deliverable='',audience='',format_hint='',assets='',goa
         if m:audience=m.group(1).strip()
     known=re.findall(r'\d+(?:[.,]\d+)?\s*(?:ثواني?|ثوان|ثانية|ثانيه|دقائق|دقيقة|seconds?|secs?|s\b|fps|فريم)|\d+\s*[:×x]\s*\d+|ريلز|تيك توك|انستغرام|يوتيوب|tiktok|reels|youtube|vertical|عمودي|افقي',q)
     fmt=' · '.join(filter(None,[format_hint,*known]))
-    questions=[]
     if re.search(r'من الصفر|بدون اصول|from scratch',q) and not assets:assets='أصول أصلية من الصفر'
-    if not goal and not re.search('اعلان|ترويج|شرح|تعليم|عرض|launch|explain|promo|advert',q):questions.append('ما الذي يجب أن يراه المتلقي أو يفعله في النهاية؟')
-    if not audience:questions.append('من المشاهد، وما الذي يعرفه مسبقًا؟')
-    missing=[]
-    if not fmt or (video and not re.search(r'[:×x]|ريلز|تيك توك|يوتيوب|انستغرام|vertical|عمودي|افقي|youtube|reels|tiktok',fmt,re.I)):missing.append('المنصة أو أبعاد التسليم')
-    if video and not re.search(r'\d+\s*(ث|دق|sec|s\b|min)',fmt,re.I):missing.append('المدة')
-    if missing:questions.append('ما '+' و'.join(missing)+'؟')
-    if not assets:questions.append('ما الأصول والمراجع المسموح بها، وما الذي يجب الحفاظ عليه؟')
+    if decide is None:
+        from prompt_compiler import decisions as decide
+    questions=decide(owner,request,audience=audience,assets=assets,format_hint=fmt,goal=goal)
     tools=capabilities()
     evidence=search(request[:500])
     plan={
