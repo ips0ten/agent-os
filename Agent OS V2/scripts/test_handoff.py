@@ -35,6 +35,8 @@ class HandoffTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             packet = json.loads(result.stdout)
             self.assertIs(packet['live_verified'], False)
+            self.assertEqual((packet['knowledge'],packet['entry'],packet['fallback']),
+                             ('agent-os-v2','agent_os_context','ROUTING.md'))
             self.assertEqual((packet['host'], packet['delivery'], packet['role_file'], packet['model_budget'],
                               packet['tool_ceiling']), (host, 'manual-files', f'agents/{role}.md', model, scope))
 
