@@ -57,6 +57,10 @@ node skills/course-design/references/check.mjs
 - **حالة قريبة:** «اضبط مصطلحات الواجهة العربية والإنجليزية وBiDi» ← [localization](../localization/SKILL.md).
 - **حالة قريبة:** «صمّم لوحة تحكم ويب تفاعلية لتجربة منتج» ← [frontend-design](../frontend-design/SKILL.md).
 
+## المعلّم السقراطي — Socratic Tutor
+- شخّص أولًا، حدّث خريطة 0–5 بشاهد، ثم سؤال واحد ومراجعة متباعدة.
+- طبّق [ المعلّم السقراطي — Socratic Tutor ](references/production-gates.md) وسجّل الدليل والقيود قبل القبول.
+
 ## Merged Sources & Blind-Spots Added
 
 استخلصت الوصفة من Cornell لتصميم المقرر ومواءمة التقييم، ومن W3C WCAG 2.2 لضبط الوصول، ومن The Carpentries لتأهيل المدربين، كما وُثّق في [الدفعة 8](../../.ai/skill-audit/batch-8-universal-discovery.md). يطبّق [درس التحقق من الادعاء](references/unit.html) التصميم العكسي ويضيف بديل قراءة دون اتصال. شاهد الوصول: `node skills/course-design/references/check.mjs` من جذر الحزمة؛ يشغّل العينة على Chrome ويختبر فتح المحتوى بلوحة المفاتيح واللمس، لا يقيس اكتساب المتعلم.

@@ -23,3 +23,5 @@
 - قائمة مراجعة الأدلة وتعارضها ← `reviewing-checklist` أو `peer-review` أو `contradiction`
 - البيانات الوصفية وتاريخ النسخة ← `metadata` أو `provenance` أو `timestamp`
 - حدود التعميم وعدم اليقين ← `uncertainty` أو `limitations` أو `evidence`
+
+- [الاستخراج المصرح به — Firecrawl MCP](production-gates.md) — - افحص حقوق الاستخراج وجهة البيانات قبل أي طلب خدمة خارجية.

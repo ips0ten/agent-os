@@ -23,3 +23,11 @@
 | عزل التفريغ الضخم | وجود `retrieval_pointers` تشير لمسار الملف ورقم السطر |
 | حماية الأسرار | خلو `included_files` والنص من `.env` وأي مفتاح أو توكن |
 | فصل الحقائق | وجود حقلي `confirmed` و`unverified` منفصلين صراحة |
+| اللقطة والتمهيد والتشعب | نجاح `session_archive.py verify` و`test_session_archive.py`، بقاء `Pinned Core` حرفياً، وعزل `/tree` لكل مشروع وفرع |
+
+## 4. اللقطة غير الفاقدة، تمهيد `superpowers`، تشعب `/tree`، وحدود المضيف ([الدليل](compaction-bootstrap-and-tree.md))
+
+- **لقطة ما قبل الضغط غير الفاقدة (`Lossless Pre-Compaction Snapshot`):** تحفظ كل مسار الفرع بـ `SHA-256` والطول الدقيق بالبايت مع `Pinned Core` الحرفي و100% من `required_anchors` دون حذف أي سجل أصلي، وتسترجع `byte-exact` حتى لـ `CRLF` و`UTF-8`.
+- **تمهيد ما بعد الضغط (`superpowers-post-compaction`):** يعيد `bootstrap` توجيه Agent OS V2 (`agent_os_context` و`AGENTS.md` و`ROUTING.md` والمالك النشط) مع `Pinned Core` وموضع `/tree` وأوامر استعادة اللقطة.
+- **التشعب الشجري `/tree`:** كل فرع جديد يُشتق عبر `fork` من عقدة أو رأس فرع داخل المشروع والجلسة نفسيهما دون تسرب بين المشاريع أو الفروع.
+- **صدق تكامل المضيف:** بوابة MCP الحالية للقراءة فقط (`readOnlyHint: True`) ولا يوجد ربط تلقائي بأحداث الضغط في T3 Code/Pi/OMP/Codex (`live_verified: false` للأتمتة التلقائية)؛ التنفيذ يتم عبر CLI صريح بموافقة `--consent` ودون تعديل إعدادات المضيف.

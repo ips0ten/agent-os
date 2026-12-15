@@ -1,0 +1,42 @@
+{
+  "opentofu": {
+    "commit": "7c24973048c7442378aa9b4853b3410cff977460",
+    "exceptions": {},
+    "files": {
+      "docs/architecture.md": "480dcb9d476470b4f1408f1135dfbf5fa0fe1acb6ec8e6416349094b7925d57f",
+      "docs/destroying.md": "7d5360cdd9d4ed5094aa8f69fefdf032dfae302cc02349b60d9d97f836c431fc",
+      "docs/planning-behaviors.md": "0535cbb8bac2e50c06736e1d3aab95622b08109f6f12ce31ae7aba1b81c7890c",
+      "docs/provider-references.md": "538c84e181d42247cd4905741945ab577ff2290edd5a973e1bf8c51fcda00f44",
+      "docs/resource-instance-change-lifecycle.md": "0b8d7ff93d83c28d49081b5e46a63f810ecbb2883597b3dbc812107c5b128ff8",
+      "docs/state_encryption.md": "729028431f97434176f101e0a474bab7107e1eed9bc20ad97ce85c611a936ca1"
+    },
+    "license": "MPL-2.0",
+    "original": {
+      "docs/architecture.md": "480dcb9d476470b4f1408f1135dfbf5fa0fe1acb6ec8e6416349094b7925d57f",
+      "docs/destroying.md": "7d5360cdd9d4ed5094aa8f69fefdf032dfae302cc02349b60d9d97f836c431fc",
+      "docs/planning-behaviors.md": "0535cbb8bac2e50c06736e1d3aab95622b08109f6f12ce31ae7aba1b81c7890c",
+      "docs/provider-references.md": "538c84e181d42247cd4905741945ab577ff2290edd5a973e1bf8c51fcda00f44",
+      "docs/resource-instance-change-lifecycle.md": "0b8d7ff93d83c28d49081b5e46a63f810ecbb2883597b3dbc812107c5b128ff8",
+      "docs/state_encryption.md": "729028431f97434176f101e0a474bab7107e1eed9bc20ad97ce85c611a936ca1"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/opentofu/opentofu"
+  },
+  "terraform-best-practices": {
+    "commit": "ad36b0f3e40ebcee3a8cb706d1b5387540ce7f16",
+    "exceptions": {},
+    "files": {
+      "code-structure.md": "12a977880d853d39b212156d092d2e61c44af8076d0aeb0bad44b42f38818f59",
+      "key-concepts.md": "5927d1fa29246d20224929af2f6af60549a5792207cb893e51733356f07adb51"
+    },
+    "license": "CC-BY-4.0",
+    "original": {
+      "code-structure.md": "12a977880d853d39b212156d092d2e61c44af8076d0aeb0bad44b42f38818f59",
+      "key-concepts.md": "5927d1fa29246d20224929af2f6af60549a5792207cb893e51733356f07adb51"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/antonbabenko/terraform-best-practices"
+  }
+}

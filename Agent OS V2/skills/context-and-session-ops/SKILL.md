@@ -34,20 +34,28 @@ composition: upstream-first
 
 ```sh
 python3 -B -m unittest discover -s skills/context-and-session-ops/references -v
+python3 -B -m unittest scripts/test_session_archive.py -v
 ```
 
 2. أرفق في التسليم: حجم النص الأصلي والمضغوط، قائمة `required_anchors` المتحققة، ومسارات `retrieval_pointers`.
 3. يُحجب تسليم الحزمة إذا فُقد معرّف إصدار أو مسار ملف أو قيمة رقمية، أو إذا تسرب ملف أسرار أو حُقنت نصوص خام > 5 KB.
 4. تأكد من إدراج قسم «ما لا يجب إعادة قراءته» لمنع الوكيل التالي من تكرار مسارات فاشلة أو مغلقة.
 
-## 5. حدود الاستيراد والتسليم
+## 5. اللقطة غير الفاقدة، تمهيد `superpowers`، تشعب `/tree`، وتكامل المضيف
+
+1. قبل أي ضغط نافذة، التقط `Lossless Pre-Compaction Snapshot` عبر `snapshot --consent` في [session_archive.py](../../scripts/session_archive.py) لحفظ مسار الفرع و`SHA-256` و`Pinned Core` دون حذف الأصل.
+2. بعد الضغط، ولّد `post-compaction bootstrap` عبر `bootstrap` على نمط `superpowers` لإعادة التوجيه الأساسي (`agent_os_context` و`AGENTS.md` و`ROUTING.md`) وحقن `Pinned Core` حرفياً مع أوامر الاستعادة.
+3. أدر التفرعات داخل الجلسة عبر `/tree` (`fork` و`tree` و`path`) مع الفصل الصارم بين المشاريع والفروع، وارجع لتفاصيل التشغيل في [دليل اللقطات والتمهيد والتشعب](references/compaction-bootstrap-and-tree.md).
+4. **تكامل المضيف بصدق:** خادم [agent_os_mcp.py](../../scripts/agent_os_mcp.py) للقراءة فقط ولا يفعّل hooks ضغط تلقائية في المضيف (`live_verified: false` وفق [تفعيل المضيف](../../adapters/ACTIVATION.md))؛ لا تغيّر إعدادات المضيف ولا تجمع سياقاً دون `--consent`، وتحقق بـ [اختبارات الأرشيف](../../scripts/test_session_archive.py).
+
+## 6. حدود الاستيراد والتسليم
 
 - ابدأ من [خريطة المصادر](references/composition-map.md) ثم استخرج المقطع المطلوب عبر `agent_os_search` و`offset`.
 - عند تعارض أسلوب الاختصار مع دقة اللغة أو ملكية `.ai/` طبّق [قرار التعارض](references/conflict-resolution.md).
 - راجع [الإضافات المحلية](references/local-additions.md) لعتبات الحجم (`5 KB`) ونسبة الضغط (`<= 0.40`).
 - اربط المراجع بإصداراتها في [قفل المصادر](references/sources.lock.json).
 
-## 6. أمثلة عربية / English
+## 7. أمثلة عربية / English
 
 - **AR:** «اضغط سياق هذه الجلسة الطويلة بنسبة 60% وأعدّ حزمة تسليم للوكيل التالي مع مؤشرات استرجاع للسجلات».
 - **AR (تصفية JSON):** «استخلص الإخفاقات ومعرّفات الطلبات من سجل اختبار ضخم باستخدام `jq -c` مع عزل الملف الكامل».

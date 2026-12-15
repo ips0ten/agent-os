@@ -1,0 +1,82 @@
+{
+  "openai-cookbook": {
+    "commit": "70ddb44b10ae224e8ae03e4c8a046c41957a7462",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "13df7812ca53ecaae1cb4a868844bb598373047ae1d580e4debfbef1dd5b6915",
+      "examples/gpt4-1_prompting_guide.ipynb": "1a0803197a1b1afbf2fab06e2ea1182f9cf0b9c964c174d7315c97c8d4ad06d6"
+    },
+    "original": {
+      "LICENSE": "13df7812ca53ecaae1cb4a868844bb598373047ae1d580e4debfbef1dd5b6915",
+      "examples/gpt4-1_prompting_guide.ipynb": "1a0803197a1b1afbf2fab06e2ea1182f9cf0b9c964c174d7315c97c8d4ad06d6"
+    },
+    "redistributable": false,
+    "unit": "selected-files",
+    "url": "https://github.com/openai/openai-cookbook"
+  },
+  "prompt-eng-interactive-tutorial": {
+    "commit": "0d277542e927652da25b0014c9b346723af55881",
+    "exceptions": {},
+    "files": {
+      "AmazonBedrock/LICENSE": "7cb750713252efd1d578837ba8785b61319109906f0c10b87adab7cf4badfc42",
+      "AmazonBedrock/anthropic/04_Separating_Data_and_Instructions.ipynb": "9fc9fbe462cfae14bd88045402ca5147093ff5d9bdac3362c78a941209bfafdd",
+      "AmazonBedrock/anthropic/08_Avoiding_Hallucinations.ipynb": "49c22750848767efa65dd5118928b6a7a29a95f58974d3c6fa616e0516b397e9",
+      "AmazonBedrock/anthropic/10_3_Appendix_Empirical_Performance_Evaluations.ipynb": "09da8ed8bf019de1ddaeba22012ca62762cfb83c156f281f461bc5412bf5c2a5"
+    },
+    "original": {
+      "AmazonBedrock/LICENSE": "7cb750713252efd1d578837ba8785b61319109906f0c10b87adab7cf4badfc42",
+      "AmazonBedrock/anthropic/04_Separating_Data_and_Instructions.ipynb": "9fc9fbe462cfae14bd88045402ca5147093ff5d9bdac3362c78a941209bfafdd",
+      "AmazonBedrock/anthropic/08_Avoiding_Hallucinations.ipynb": "49c22750848767efa65dd5118928b6a7a29a95f58974d3c6fa616e0516b397e9",
+      "AmazonBedrock/anthropic/10_3_Appendix_Empirical_Performance_Evaluations.ipynb": "09da8ed8bf019de1ddaeba22012ca62762cfb83c156f281f461bc5412bf5c2a5"
+    },
+    "redistributable": false,
+    "unit": "selected-files",
+    "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial"
+  },
+  "prompt-engineering-guide": {
+    "commit": "57673726396dd94acb23bdb1e67f27c78ee85a8e",
+    "exceptions": {},
+    "files": {
+      "LICENSE.md": "7656d36deffd4d86abfc9f08795084c61a4f3e753387efebe5cbd43ba67ad554",
+      "pages/techniques/ape.en.mdx": "62f39c872eadce6ac18a98b8c0892bbf222323964900335e9b645e4c220eebec",
+      "pages/techniques/consistency.en.mdx": "d4d9d411f8c8c0a3076b4e3d48f58013d13053b27c86d0dfd58d76189664db67",
+      "pages/techniques/cot.en.mdx": "637d800c57e85d31d44cf24e3333211b5ff29188543bbc76e5c9442048edbe8a",
+      "pages/techniques/fewshot.en.mdx": "276aa1684459753afbe4ac838bb256c84b2a452bcd74f2476969d1341a6e87c6",
+      "pages/techniques/pal.en.mdx": "4a97f11c863e29c8e6a839f2c1542ae0fa53a80ede3b11d949c1bc430baec519",
+      "pages/techniques/react.en.mdx": "e0f6bc67d6b43b87a170d4b48cf632548605d288007b5a12ce997b86f2761c78",
+      "pages/techniques/tot.en.mdx": "1f80fe00f0893570d882262e7e888dd95902deef7e4ff2a46221bea14bdf7e4c"
+    },
+    "original": {
+      "LICENSE.md": "7656d36deffd4d86abfc9f08795084c61a4f3e753387efebe5cbd43ba67ad554",
+      "pages/techniques/ape.en.mdx": "62f39c872eadce6ac18a98b8c0892bbf222323964900335e9b645e4c220eebec",
+      "pages/techniques/consistency.en.mdx": "d4d9d411f8c8c0a3076b4e3d48f58013d13053b27c86d0dfd58d76189664db67",
+      "pages/techniques/cot.en.mdx": "637d800c57e85d31d44cf24e3333211b5ff29188543bbc76e5c9442048edbe8a",
+      "pages/techniques/fewshot.en.mdx": "276aa1684459753afbe4ac838bb256c84b2a452bcd74f2476969d1341a6e87c6",
+      "pages/techniques/pal.en.mdx": "4a97f11c863e29c8e6a839f2c1542ae0fa53a80ede3b11d949c1bc430baec519",
+      "pages/techniques/react.en.mdx": "e0f6bc67d6b43b87a170d4b48cf632548605d288007b5a12ce997b86f2761c78",
+      "pages/techniques/tot.en.mdx": "1f80fe00f0893570d882262e7e888dd95902deef7e4ff2a46221bea14bdf7e4c"
+    },
+    "redistributable": false,
+    "unit": "selected-files",
+    "url": "https://github.com/dair-ai/Prompt-Engineering-Guide"
+  },
+  "promptfoo": {
+    "commit": "aa42098f8a669edf8075ca7746f027ad171b7c4a",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "bf813686553f451e1b833fbd827488aee49b60b189626915bf3108d10b754e44",
+      "site/docs/configuration/expected-outputs/deterministic.md": "d5f2c6a6fc2a210528d957761857a9284032671ec1323ddc20495066a1eda6c2",
+      "site/docs/configuration/expected-outputs/index.md": "abdae2e4cb78874205348a9982c0aba27a7ce5125c325baeac25450326d3c1c2",
+      "site/docs/configuration/test-cases.md": "4800ccf59be2e5c80009c5b90e304eefa2977cf6fcd0284bec8b81aa4dcdfdd7"
+    },
+    "original": {
+      "LICENSE": "bf813686553f451e1b833fbd827488aee49b60b189626915bf3108d10b754e44",
+      "site/docs/configuration/expected-outputs/deterministic.md": "d5f2c6a6fc2a210528d957761857a9284032671ec1323ddc20495066a1eda6c2",
+      "site/docs/configuration/expected-outputs/index.md": "abdae2e4cb78874205348a9982c0aba27a7ce5125c325baeac25450326d3c1c2",
+      "site/docs/configuration/test-cases.md": "4800ccf59be2e5c80009c5b90e304eefa2977cf6fcd0284bec8b81aa4dcdfdd7"
+    },
+    "redistributable": false,
+    "unit": "selected-files",
+    "url": "https://github.com/promptfoo/promptfoo"
+  }
+}

@@ -2,6 +2,7 @@
 name: security-guardrails
 description: بطاقة الموافقة لإجراء محمي، تشمل الأثر والنطاق والضوابط الدفاعية وخطة التراجع القابلة للاختبار.
 composition: upstream-first
+disable-model-invocation: true
 ---
 
 # بوابة الإجراءات المحمية والحماية الأمنية

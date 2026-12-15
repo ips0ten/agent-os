@@ -57,6 +57,10 @@ python3 -B scripts/loop_guard.py example-01 status
 - راجع [الإضافات المحلية](references/local-additions.md) لعتبات عدم التقدم وتصادم الملكية وفحص الانقطاع.
 - اربط المراجع بإصداراتها في [قفل المصادر](references/sources.lock.json).
 
+## اختيار نمط التنفيذ — Potato Mode
+- اختر النمط الأقل كلفة الذي يعزل المخاطر؛ لا تفوّض طلبًا بسيطًا لمجرد توافر الوكلاء.
+- طبّق [ اختيار نمط التنفيذ — Potato Mode ](references/production-gates.md) وسجّل الدليل والقيود قبل القبول.
+
 ## Merged Sources & Blind-Spots Added
 
 | تقرير وأثر مصدر | الوصفة المدمجة وموقعها | الفجوة والقرار | شاهد التحقق |

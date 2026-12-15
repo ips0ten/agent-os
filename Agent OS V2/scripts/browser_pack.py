@@ -28,7 +28,7 @@ def clean(path):
 
 def build():
     routes=json.loads((ROOT/'config/routes.json').read_text());forks=json.loads((ROOT/'config/decision-forks.json').read_text())
-    if set(routes.values())!=set(forks) or len(routes)!=46:raise ValueError('الفهرس')
+    if set(routes.values())!=set(forks) or len(routes)!=51:raise ValueError('الفهرس')
     core=[BOOT,'فهرس المخرجات ← المهارات']
     for output,owner in routes.items():
         path=ROOT/'skills'/owner/'SKILL.md';desc=re.search(r'^description: (.*)',path.read_text(),re.M)[1]

@@ -1,5 +1,5 @@
 {
-  "skills": 46,
+  "skills": 51,
   "playbooks": 13,
   "passages": 627,
   "omitted": 25,
@@ -10,12 +10,12 @@
       "sha256": "858ee0c519e5f3c7f4177cd5863691b465e8142097043e6d3c20f78f394cb3d8"
     },
     "Agent-OS-V2.txt": {
-      "bytes": 302166,
-      "sha256": "7fe9abe8b38ae86da3b83c9116276e9f0632e9bf59fe985f29d097b91420d831"
+      "bytes": 366352,
+      "sha256": "4ae50679eabf01f29ef218ee3f9be572b3794c340beddc45fb99f34ffa1524ab"
     },
     "Playbooks.txt": {
-      "bytes": 388025,
-      "sha256": "540ebb66dce097b3906e487ea8c156b8ddd09d2e7a6f20c6152a350ef122a21b"
+      "bytes": 467446,
+      "sha256": "dbf63829e9957ed78b078cc40b7ee867680bbabd7678faa67f6c1cf49556d892"
     },
     "Knowledge-01.txt": {
       "bytes": 181580,

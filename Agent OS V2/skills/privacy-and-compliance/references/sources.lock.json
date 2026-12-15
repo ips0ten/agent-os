@@ -1,0 +1,63 @@
+{
+  "owasp-cheatsheets": {
+    "commit": "28f30c5c8134247c19ae4a0e7c7826365ceb92d7",
+    "exceptions": {},
+    "files": {
+      "LICENSE.md": "2b47ecdd5078e948395bc5980226933854228ff688f10d1dd059208be4956084",
+      "cheatsheets/Logging_Cheat_Sheet.md": "7d7624e56d5d53e92360916e0791291e7c74c7da19d03942c7b177fd164d72f7",
+      "cheatsheets/Session_Management_Cheat_Sheet.md": "1018bc5674515576c302f9576da3e9e65e0cc8c22ead94853bb05b2b642a1831",
+      "cheatsheets/User_Privacy_Protection_Cheat_Sheet.md": "868dd3d8eb4b76826db1173eb3072b911e0903fc60ffc96a48a4794f1960805e"
+    },
+    "license": "CC-BY-SA-4.0",
+    "original": {
+      "LICENSE.md": "2b47ecdd5078e948395bc5980226933854228ff688f10d1dd059208be4956084",
+      "cheatsheets/Logging_Cheat_Sheet.md": "7d7624e56d5d53e92360916e0791291e7c74c7da19d03942c7b177fd164d72f7",
+      "cheatsheets/Session_Management_Cheat_Sheet.md": "1018bc5674515576c302f9576da3e9e65e0cc8c22ead94853bb05b2b642a1831",
+      "cheatsheets/User_Privacy_Protection_Cheat_Sheet.md": "868dd3d8eb4b76826db1173eb3072b911e0903fc60ffc96a48a4794f1960805e"
+    },
+    "redistributable": true,
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/OWASP/CheatSheetSeries"
+  },
+  "owasp-privacy-risks": {
+    "commit": "3b6bde410b2393441a532b3f33eb86bc015f4d92",
+    "exceptions": {},
+    "files": {
+      "migrated_content.md": "7752a7e0883e729484cff2883beaea54abfd15f2ceb2f6eafbc18746f82561e9",
+      "tab_topprivacy.md": "ebf20d40f77210593c1e6d438cd364c413110f2d62fc58eff2b08fb2746516d7"
+    },
+    "license": "CC-BY-SA-3.0",
+    "original": {
+      "migrated_content.md": "7752a7e0883e729484cff2883beaea54abfd15f2ceb2f6eafbc18746f82561e9",
+      "tab_topprivacy.md": "ebf20d40f77210593c1e6d438cd364c413110f2d62fc58eff2b08fb2746516d7"
+    },
+    "redistributable": true,
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/OWASP/www-project-top-10-privacy-risks"
+  },
+  "w3c-dpv": {
+    "commit": "8c34220da84b9798c698661a13b30d64e4d519c9",
+    "exceptions": {},
+    "files": {
+      "LICENSE.md": "3abfc5b196468403bf06760d3cf5962df1e1a623256b3c3f6883029e670a2172",
+      "guides/gdpr-data-breach.html": "0b9bd24939dd0137bb6bb0f1d2f888931d2690bcbbadb00bd98ff10bbd71d96c",
+      "guides/gdpr-dpia.html": "5b6d8b55ece8e571f2cca7b72870931d302ba29b650c93255c6aef208c6d925a",
+      "guides/gdpr-ropa.html": "8a87f7c8af089afe3e79a749716ad07eb89e5abf4f9f4574e7cda094eee438b4",
+      "guides/rights.html": "b99544c67669188670defd9de6bc0a11151e115027fb887bd964a7619b47da62"
+    },
+    "license": "W3C-2023-06-22",
+    "original": {
+      "LICENSE.md": "3abfc5b196468403bf06760d3cf5962df1e1a623256b3c3f6883029e670a2172",
+      "guides/gdpr-data-breach.html": "0b9bd24939dd0137bb6bb0f1d2f888931d2690bcbbadb00bd98ff10bbd71d96c",
+      "guides/gdpr-dpia.html": "5b6d8b55ece8e571f2cca7b72870931d302ba29b650c93255c6aef208c6d925a",
+      "guides/gdpr-ropa.html": "8a87f7c8af089afe3e79a749716ad07eb89e5abf4f9f4574e7cda094eee438b4",
+      "guides/rights.html": "b99544c67669188670defd9de6bc0a11151e115027fb887bd964a7619b47da62"
+    },
+    "redistributable": true,
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/w3c/dpv"
+  }
+}

@@ -24,7 +24,7 @@ async def main(semantic=False):
     async with AsyncExitStack() as stack:
         c = await connect(stack,ROOT)
         ctx = await call(c,'context')
-        assert len(ctx['routes'])==46
+        assert len(ctx['routes'])==51
         for key in ctx['routes'].values():
             assert (await call(c,'read',key=key))['text']
         for key in ['../../.ssh/id_rsa','.ai/STATE.md','config/routes.json']:
@@ -51,7 +51,7 @@ async def main(semantic=False):
         if 'W0010.json' in brief['tools']['source_files']:
             assert 'W0010' in (await call(c,'reference',name='W0010.json'))['text']
         print('tools',len(tools),'brief',brief['status'],brief['retrieval']['mode'],'semantic:',semantic)
-        print('46 skills, deny private paths, revision',ctx['revision'][:12])
+        print('51 skills, deny private paths, revision',ctx['revision'][:12])
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         for f in ['scripts/agent_os_mcp.py','scripts/skill_knowledge.py','config/routes.json','config/tool-triggers.json','config/decision-forks.json','AGENTS.md','ROUTING.md','INDEX.md','skills/demo/SKILL.md']:

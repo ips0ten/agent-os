@@ -48,6 +48,10 @@ composition: upstream-first
 - عند محاولات تعديل فعلي طبّق [قرار التعارض](references/conflict-resolution.md)، وراجع [الإضافات المحلية](references/local-additions.md) و[قفل المصادر](references/sources.lock.json).
 - تحقّق قبل التسليم من عدم تعديل أي ملف فعلي في المستودع ومن وضوح الحالة `pending-approval` أو `blocked` على البطاقة.
 
+## فحص الأمان والتصحيح — Skill Security Vetting / Test-Case Grading
+- قبل القبول راجع المصدر والسلطات ودرّج حالتين أو ثلاثًا، ثم ثبّت التصحيح في Gotchas واختبار حتمي.
+- طبّق [ فحص الأمان والتصحيح — Skill Security Vetting / Test-Case Grading ](references/production-gates.md) وسجّل الدليل والقيود قبل القبول.
+
 ## Merged Sources & Blind-Spots Added
 
 - أساس التصميم: `Agent OS V2/.ai/skill-audit/MASTER-PLAN.md`، القسمان 2 و6 (مقارنة المالك/الموجود، المصدر والإصدار، الاقتراح قبل الموافقة).

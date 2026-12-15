@@ -1,0 +1,54 @@
+{
+  "18f-guides": {
+    "commit": "debc24b34f23686194d9fe42e391859d569bd39a",
+    "exceptions": {},
+    "files": {
+      "LICENSE.md": "832ba2061e56721ec56f349dac4fa2bc27683c1e937a768088050f302cd73ca4",
+      "content/derisking/state-field-guide/3-budgeting-tech.md": "4635a992b917835f33332111e6e1ab51c270e666df13efd6e435bf6b283ecd03"
+    },
+    "original": {
+      "LICENSE.md": "832ba2061e56721ec56f349dac4fa2bc27683c1e937a768088050f302cd73ca4",
+      "content/derisking/state-field-guide/3-budgeting-tech.md": "4635a992b917835f33332111e6e1ab51c270e666df13efd6e435bf6b283ecd03"
+    },
+    "redistributable": true,
+    "unit": "selected-files",
+    "url": "https://github.com/18F/guides"
+  },
+  "financeskills": {
+    "commit": "65409fb186ef530ae84e27411f5be67d47d66100",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "8da3dda0d31382cd5f5a74983faa8d85fa8fcce99334d54cd987efcf5ee90084",
+      "skills/automated-reconciliation/SKILL.md": "a481bb3619c23ca0149e03164068a98819e1266eaebebcee40510cb0f0b404c9",
+      "skills/automated-reconciliation/references/rec-controls.md": "7968bdc61f12bf5abda8fdcef6d2dcf91dd46133dea6f01d1c58836ed3c83a52",
+      "skills/budget-forecast/SKILL.md": "2702ce53cffde8b4cb2d2de7a9ec8011387456e61ae8c2922ed4e4d592a02862",
+      "skills/budget-forecast/references/forecasting-best-practices.md": "885136d0f1ee24ad465d5c97d7d2b2f9053f4c6a603c8ffc18bf9b0801c84862",
+      "skills/budget-forecast/references/scenario-analysis.md": "e08efe2c89f8e221b06a580e44720f54b8db2c68a4bf7871fb71fa64b1319d32",
+      "skills/cvp-breakeven/SKILL.md": "264d2b1a7597f5de052511065421e71a332f67db4ea1c756536b5e6f136335e0",
+      "skills/cvp-breakeven/references/cvp-patterns.md": "7b60c83646993c36ec012cc15be2020b8afff28845bb69ed2a9176840ed1db5a",
+      "skills/product-profitability/references/unit-economics.md": "7b101be2ffea76694d40437e7a1f2cfe867109ccf444a44bc7274a7deb621292",
+      "skills/statement-preparation/references/accruals-deferrals.md": "cf31e35450d5a538a39ad6b9857cd79abfab385da576612d5bb60f57d34e97c9",
+      "skills/statement-preparation/references/cash-flow-method.md": "4d155d11e4e12d41f849ebe2c5f01dac792a5c046360d0144ab7f5260ba8a68d",
+      "skills/variance-analysis/references/variance-math.md": "70162cb4597c6497e20ce8e9197c897130d76ae35da613df16aaf5b8eb051d9c",
+      "skills/working-capital-analysis/references/wc-metrics.md": "fbf9ee058cd87e6e64493287c1bb4d4ec0bf529e51ccc0388bf4e18720057ded"
+    },
+    "original": {
+      "LICENSE": "8da3dda0d31382cd5f5a74983faa8d85fa8fcce99334d54cd987efcf5ee90084",
+      "skills/automated-reconciliation/SKILL.md": "a481bb3619c23ca0149e03164068a98819e1266eaebebcee40510cb0f0b404c9",
+      "skills/automated-reconciliation/references/rec-controls.md": "7968bdc61f12bf5abda8fdcef6d2dcf91dd46133dea6f01d1c58836ed3c83a52",
+      "skills/budget-forecast/SKILL.md": "2702ce53cffde8b4cb2d2de7a9ec8011387456e61ae8c2922ed4e4d592a02862",
+      "skills/budget-forecast/references/forecasting-best-practices.md": "885136d0f1ee24ad465d5c97d7d2b2f9053f4c6a603c8ffc18bf9b0801c84862",
+      "skills/budget-forecast/references/scenario-analysis.md": "e08efe2c89f8e221b06a580e44720f54b8db2c68a4bf7871fb71fa64b1319d32",
+      "skills/cvp-breakeven/SKILL.md": "264d2b1a7597f5de052511065421e71a332f67db4ea1c756536b5e6f136335e0",
+      "skills/cvp-breakeven/references/cvp-patterns.md": "7b60c83646993c36ec012cc15be2020b8afff28845bb69ed2a9176840ed1db5a",
+      "skills/product-profitability/references/unit-economics.md": "7b101be2ffea76694d40437e7a1f2cfe867109ccf444a44bc7274a7deb621292",
+      "skills/statement-preparation/references/accruals-deferrals.md": "cf31e35450d5a538a39ad6b9857cd79abfab385da576612d5bb60f57d34e97c9",
+      "skills/statement-preparation/references/cash-flow-method.md": "4d155d11e4e12d41f849ebe2c5f01dac792a5c046360d0144ab7f5260ba8a68d",
+      "skills/variance-analysis/references/variance-math.md": "70162cb4597c6497e20ce8e9197c897130d76ae35da613df16aaf5b8eb051d9c",
+      "skills/working-capital-analysis/references/wc-metrics.md": "fbf9ee058cd87e6e64493287c1bb4d4ec0bf529e51ccc0388bf4e18720057ded"
+    },
+    "redistributable": true,
+    "unit": "selected-files",
+    "url": "https://github.com/GAJETOso/financeskills"
+  }
+}

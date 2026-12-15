@@ -8,7 +8,7 @@ import sqlite3
 import stat
 
 MAX_BYTES = 8_000_000
-EXTENSIONS = set('md adoc texi 1 7 xsd xml txt py js mjs ts tsx css html json jsx glsl sh yaml yml svg geojson GPL LGPL'.split())
+EXTENSIONS = set('md mdx ipynb adoc texi 1 7 xsd xml txt py js mjs ts tsx css html json jsx glsl sh yaml yml svg geojson GPL LGPL'.split())
 HEADINGS = {
     'md': re.compile(r'^#{1,6}[ \t]+(.+?)\s*$'),
     'adoc': re.compile(r'^={1,6}[ \t]+(.+?)\s*$'),
@@ -16,6 +16,7 @@ HEADINGS = {
     '1': re.compile(r'^\.S[HS][ \t]+(.+?)\s*$'),
 }
 HEADINGS['7'] = HEADINGS['1']
+HEADINGS['mdx'] = HEADINGS['md']
 STOP = set('في ما من على عن مع عند كيف هل كم الى التي هذا هذه او ان و the what is of on how do to with a an for and in or'.split())
 MARKS = re.compile('[ً-ْـ]')
 

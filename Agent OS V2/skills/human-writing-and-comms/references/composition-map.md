@@ -23,3 +23,5 @@
 - الأفعال المباشرة والجمل الموجزة ← `concise sentences` أو `simple words` أو `active voice`
 - كشف القوالب الآلية والتناقض الثنائي ← `binary contrasts` أو `false agency` أو `throat-clearing`
 - لغة عالمية وتنبيهات واضحة ← `voice and tone` أو `inclusive language` أو `alerts`
+
+- [أمثلة الرفض — What Bad Looks Like / AI Phrase Kill List](production-gates.md) — - اختبر الحشو على أمثلة قبل/بعد، ولا تستبدل احتمالًا بوعد أثناء الاختصار.

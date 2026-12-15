@@ -46,5 +46,26 @@
     "review_only": [],
     "unit": "selected-files",
     "url": "https://github.com/google/eng-practices"
+  },
+  "superpowers": {
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+      "skills/receiving-code-review/SKILL.md": "091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438",
+      "skills/requesting-code-review/SKILL.md": "945314838339f49893344b64a86a3efc6cefba961a369595d46d7c16ca82d331",
+      "skills/requesting-code-review/code-reviewer.md": "82e370be6b3447523816286195571e4216ba56ba1ad6ad0e87862294c4c78dcb",
+      "skills/using-git-worktrees/SKILL.md": "6bbbcfc3efe0babb016239d0a9faa487a5dc4714e4a20f45994c19950a3ecdd0"
+    },
+    "original": {
+      "LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+      "skills/receiving-code-review/SKILL.md": "091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438",
+      "skills/requesting-code-review/SKILL.md": "945314838339f49893344b64a86a3efc6cefba961a369595d46d7c16ca82d331",
+      "skills/requesting-code-review/code-reviewer.md": "82e370be6b3447523816286195571e4216ba56ba1ad6ad0e87862294c4c78dcb",
+      "skills/using-git-worktrees/SKILL.md": "6bbbcfc3efe0babb016239d0a9faa487a5dc4714e4a20f45994c19950a3ecdd0"
+    },
+    "redistributable": false,
+    "unit": "selected-files",
+    "url": "https://github.com/obra/superpowers"
   }
 }

@@ -31,8 +31,8 @@ for path in ['.pi/agent/mcp.json','.omp/agent/mcp.json','.codex/config.toml','.c
     assert str(pathlib.Path.cwd()) in cmd[-1]
     msg={'id':1,'jsonrpc':'2.0','method':'tools/call','params':{'name':'agent_os_context','arguments':{}}}
     out=subprocess.check_output(cmd,input=json.dumps(msg)+'\n',text=True,cwd=h,timeout=15)
-    assert len(json.loads(json.loads(out)['result']['content'][0]['text'])['routes'])==46
-print('11 configurations, 4 links, 46 skills, repeat OK')
+    assert len(json.loads(json.loads(out)['result']['content'][0]['text'])['routes'])==51
+print('11 configurations, 4 links, 51 skills, repeat OK')
 PY
 bash install.sh --rollback "$HOME"/.local/state/agent-os-mcp/tmp* >/dev/null
 cmp "$HOME/original" "$HOME/.pi/agent/mcp.json"

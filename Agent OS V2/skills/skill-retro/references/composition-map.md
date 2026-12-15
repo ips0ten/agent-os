@@ -20,3 +20,5 @@
 - تعديل تراكمي دون ضغط التفاصيل ← `incremental` أو `atomic` أو `anthropic-best-practices`
 - اختبار قبل وبعد مع وكيل فرعي ← `testing-skills-with-subagents` أو `baseline` أو `pressure`
 - مواصفة الفرق القابلة للقياس ← `spec-driven` أو `acceptance` أو `rollback`
+
+- [فحص الأمان والتصحيح — Skill Security Vetting / Test-Case Grading](production-gates.md) — - قبل القبول راجع المصدر والسلطات ودرّج حالتين أو ثلاثًا، ثم ثبّت التصحيح في Gotchas واختبار حتمي.

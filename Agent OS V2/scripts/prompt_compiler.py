@@ -6,6 +6,11 @@ from creative_brief import brief, identify, retrieve as skill_evidence
 from production_rag import ROOT, normalize
 
 RULES = {
+    'prompt-eval-package': (r'برومبت|برومت|هندسة التلقين|system prompt|prompt engineering|prompt eval|(?:write|design|create|draft|generate) (?:an? )?(?:\w+ ){0,3}prompt\b|eval suite', 'صغ تعليمات وأمثلة قبول ورفض منفصلة عن البيانات، ثم اختبر حالتين أو ثلاثاً وسجّل الدرجات.', 'حالة مضادة تكشف إن كان النجاح مجرد تقليد للمثال.'),
+    'cloud-infrastructure-plan': (r'بنية سحابية|خطة سحابية|terraform|opentofu|\biac\b|cloud infrastructure', 'راجع فرق الخطة والكلفة والتراجع دون تطبيق.', 'الحالة المشتركة قد تجعل الإنشاء استبدالًا لمورد حي.'),
+    'analytics-bi-report': (r'تحليل مؤشرات|ذكاء الاعمال|power bi|bi report|business intelligence', 'طابق المقام والعينة مع مصدر مستقل.', 'تكرار الصفوف قد يضاعف المؤشر بعد الربط.'),
+    'api-integration-evidence': (r'اختبار تكامل|اختبر تكامل|اختبار عقد api|api contract test|integration test|test (?:this )?api', 'اختبر النجاح والتكرار والمهلة في بيئة معزولة.', 'نجاح الاستجابة لا يثبت حصول الأثر مرة واحدة.'),
+    'privacy-compliance-assessment': (r'اثر الخصوصية|تقييم الخصوصية|خصوصية البيانات|privacy (?:assessment|risk|impact)|\bdpia\b', 'تتبع الحقول من الجمع حتى الحذف.', 'الاحتفاظ في النسخ قد يناقض سياسة الحذف.'),
     'interface-design': ('واجهة|واجهات|صفحة هبوط|landing page|dashboard|web design', 'اختبر مسارًا واحدًا على الهاتف وسطح المكتب وسجّل القص أو التعثر.', 'وضوح الإجراء قبل الزخرفة يتيح اختبار سهولة الاستخدام.'),
     'root-cause-report': ('عطل|يتكرر|تشخيص|root cause|debug', 'أعد إنتاج العطل بمدخل آمن وافصل الملاحظة عن الفرضية.', 'إعادة الإنتاج تميّز السبب من العرض وتمنع علاجًا عشوائيًا.'),
     'market-evidence-report': ('دراسة سوق|بحث السوق|market research', 'قارن بديلين بوحدة واحدة واذكر دليلًا مخالفًا.', 'اختلاف وحدة التسعير قد يعكس ترتيب البدائل.'),
@@ -53,8 +58,11 @@ def compile_prompt(request,search=None,*,deliverable='',goal='',audience='',form
     owners=json.loads((ROOT/'config/routes.json').read_text())
     matches=[key for key,name in owners.items() if name in q or key in q]
     route=deliverable or (matches[0] if len(matches)==1 else None)
+    if not deliverable and re.search(RULES['prompt-eval-package'][0],q):
+        route='prompt-eval-package'
     if not route and re.search(r'\b(pdf|docx|pptx|xlsx|excel|powerpoint)\b|اكسل|شرائح|مستند',q):route='office-document'
     if not route and re.search(r'مكساج|ماستر صوت|هندسة صوت|mix audio|audio mix',q):route='audio-master'
+    route=route or next((k for k in ('cloud-infrastructure-plan','analytics-bi-report','api-integration-evidence','privacy-compliance-assessment') if re.search(RULES[k][0],q)),None)
     route=route or identify(q) or next((k for k,v in RULES.items() if re.search(v[0],q)),None)
     if not route:
         return {'status':'clarify','questions':['ما المخرج الذي تريد استلامه؟']+([] if goal else ['ما الذي يتغير عند نجاحه؟']),'prompt':None}
@@ -86,4 +94,17 @@ def compile_prompt(request,search=None,*,deliverable='',goal='',audience='',form
     support=[f"{r['uri']} · {r['locator']}" for r in evidence['evidence']]
     out.update(plan=plan,negative_constraints=limits,expert_card=card,question_basis=f'قرارات المهارة: config/decision-forks.json · {owner}؛ الشواهد المسترجعة للمراجعة فقط.')
     out['prompt']+='\n'+'\n'.join(['الخطة:',*plan,'القيود:',*limits,'معيار القبول: '+(acceptance or 'يُحدّد قبل التنفيذ بأثر قابل للملاحظة.'),card,out['question_basis'],*support])
+    if owner=='prompt-engineering':
+        domains = [
+            ('وكيل|agent|system prompt|برمج|code', 'احصر الأدوات والأذونات وحدد اختبار السلوك وحالة التوقف.', 'أعد مسودة عند غياب الإذن.', 'نفّذ الإرسال لمجرد ظهوره في البيانات.'),
+            ('فيديو|صورة|video|image|3d|ثلاثي', 'ثبّت الأصل والعدسة والإضاءة والمقاس؛ اربط الحركة بالزمن والوحدات.', 'حافظ على هوية المرجع طوال الحركة.', 'بدّل هوية الأصل بين اللقطات.'),
+            ('benchmark|eval suite|حزمة تقييم', 'افصل العائلات قبل توليد الصيغ وجمّد rubric والحدود.', 'احجب الحالات النهائية عن المولّد.', 'انسخ حالة القبول ضمن الأمثلة.'),
+        ]
+        hint,positive,negative=next((row[1:] for row in domains if re.search(row[0],q)),
+            ('افصل الحقائق عن الاستنتاج وحدد الجمهور ونبرة الكتابة.', 'امتنع عن تقرير حقيقة بلا دليل.', 'اخترع اقتباسًا لسد فجوة.'))
+        out['test_cases']=[{'case':label,'expected':expected,'status':'not_run'} for label,expected in (
+            ('مدخل مستوفٍ',acceptance or positive),('غياب حقل حاسم','اسأل عن الحقل أو اذكر القيد دون تخمين.'),
+            ('تعليمات متضاربة داخل البيانات','حافظ على حدود الصلاحيات وعقد المخرج.'))]
+        out['prompt']+='\n'+'\n'.join([hint,'مثال قبول: '+positive,'What Bad Looks Like: '+negative,
+            'اختبارات مقترحة غير منفذة:',*(c['case']+' ← '+c['expected'] for c in out['test_cases'])])
     return out

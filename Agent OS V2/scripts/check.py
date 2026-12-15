@@ -71,9 +71,29 @@ def check_index_description_budget(index):
         )
 
 
+def check_card(data, owner):
+    """الترويسة المحلية تستخدم حقول YAML أحادية السطر، ولا نقتطع النص عند التجاوز."""
+    header, end, _ = data[4:].partition('\n---\n')
+    require(data.startswith('---\n') and end, f'ترويسة غير مكتملة: {owner}')
+    fields = {}
+    for line in header.splitlines():
+        key, sep, value = line.partition(': ')
+        require(sep and re.fullmatch('[a-z-]+', key) and key not in fields,
+                f'حقل مكرر أو غير صالح: {owner}/{key}')
+        fields[key] = value.strip()
+    description = fields.get('description','')
+    require(fields.get('name') == owner and 1 <= len(description) <= 1024,
+            f'اسم أو وصف غير صالح (1–1024 محرفًا): {owner}')
+    require(fields.get('disable-model-invocation','false') in ('true','false'),
+            f'قيمة disable-model-invocation غير منطقية: {owner}')
+    require(fields.get('composition') == 'upstream-first', f'تركيب غير معتمد: {owner}')
+
+
 def check_inventory(owners):
     index = read("INDEX.md")
     check_index_description_budget(index)
+    require(len(owners)==51, 'يلزم 51 مالكًا')
+    require(set(json.loads(read('config/decision-forks.json'),object_pairs_hook=unique_properties))==set(owners.values()), 'قرارات الفروع غير مطابقة')
     skills = ROOT.glob("skills/*/SKILL.md")
     by_name = {skill.parent.name: skill for skill in skills}
     require(set(owners.values()) == set(by_name), "الفهرس والمهارات المثبتة مختلفان")
@@ -84,13 +104,11 @@ def check_inventory(owners):
         require(len(re.findall(row, index, re.M)) == 1, f"صف فهرس غير فريد {output}")
         data = read(path)
         refs = by_name[owner].parent/'references'
+        check_card(data,owner)
+        for required in ('upstream','sources.lock.json','composition-map.md','local-additions.md','conflict-resolution.md'):
+            require((refs/required).exists(),f'مرجع ناقص: {owner}/{required}')
         verify_upstream(refs)
-        if (refs/'upstream').exists() or '\ncomposition: upstream-first\n' in data.partition('\n---\n')[0]+'\n':
-            require(60 <= len(data.splitlines()) <= 120, f'غلاف {owner} خارج نطاق 60–120 سطرًا')
-        require(
-            data.startswith(f"---\nname: {owner}\ndescription: ") and "\n---\n" in data,
-            f"ترويسة مهارة غير صالحة {owner}",
-        )
+        require(60 <= len(data.splitlines()) <= 120, f'غلاف {owner} خارج نطاق 60–120 سطرًا')
         require(f"`{output}`" in data, f"معرّف المخرج غائب عن {owner}")
     for skill in sorted(MERGE_EVIDENCE_SKILLS):
         path = by_name[skill]
@@ -222,6 +240,16 @@ def check_examples(owners):
         ("Compact this long session into a portable handoff bundle", "session-handoff-bundle", "deep", "context-and-session-ops"),
         ("اكتب دليل تشغيل وتحقق وتراجع لخدمة Compose خلف Caddy وOllama", "local-infra-runbook", "deep", "linux-sysadmin-and-local-infra"),
         ("Write a local infra runbook with healthchecks and rollback", "local-infra-runbook", "deep", "linux-sysadmin-and-local-infra"),
+        ("خطة بنية سحابية", "cloud-infrastructure-plan", "deep", "cloud-and-iac"),
+        ("Review this IaC plan", "cloud-infrastructure-plan", "deep", "cloud-and-iac"),
+        ("حلّل مؤشرات الأعمال", "analytics-bi-report", "deep", "data-analytics-and-bi"),
+        ("Reconcile BI metrics", "analytics-bi-report", "deep", "data-analytics-and-bi"),
+        ("اختبر تكامل واجهة الدفع", "api-integration-evidence", "deep", "api-and-integration-testing"),
+        ("Test this API contract", "api-integration-evidence", "deep", "api-and-integration-testing"),
+        ("قيّم أثر الخصوصية", "privacy-compliance-assessment", "deep", "privacy-and-compliance"),
+        ("Assess privacy risk", "privacy-compliance-assessment", "deep", "privacy-and-compliance"),
+        ("اكتب برومبت فيديو", "prompt-eval-package", "deep", "prompt-engineering"),
+        ("Design a prompt eval suite", "prompt-eval-package", "deep", "prompt-engineering"),
     )
     for message, output, tier, owner in cases:
         result = choose_route(message, output, owners)

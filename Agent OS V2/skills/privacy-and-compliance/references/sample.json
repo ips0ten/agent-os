@@ -1,0 +1,1 @@
+{"purpose":"اختبار حذف حساب وهمي","owner":"فريق الخصوصية","required":["primary","index","backup"],"evidence":[{"store":"primary","status":"confirmed"},{"store":"index","status":"confirmed"},{"store":"backup","status":"restricted","review":"2027-05-30","reapply_before_restore":true}]}

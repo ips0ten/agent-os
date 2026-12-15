@@ -20,3 +20,5 @@
 - الفحص الوهمي والاختبار بالمحاكاة المضللة ← `writing-good-tests` أو `anti-patterns` أو `mocking`
 - الشك في الفرضيات والتحقق من التراجع ← `doubt-driven` أو `red-green` أو `regression`
 - رمز الخروج والناتج الفعلي للملف ← `exit code` أو `fresh output` أو `assertions`
+
+- [المراجعة الجدلية — Debate Review](production-gates.md) — - لا تثبت ملاحظة مراجعة بلا مثال قابل للإعادة وحالة ضابطة؛ راجع الحكم على نفس SHA.
