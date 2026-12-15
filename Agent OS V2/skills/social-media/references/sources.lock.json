@@ -1,0 +1,40 @@
+{
+  "marketingskills": {
+    "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+      "skills/social/SKILL.md": "3186ee1abb1f62016555ee04166d04065730826752418621868a7b2a44d88460",
+      "skills/social/references/platform-limits.md": "6c26997252e973a56c20c72b148172f8bc625198d26416bfe2b2644a3db1105a",
+      "skills/social/references/platforms.md": "bb8c2f466184518a1290edbea99eef6b7dcad8e1f8091453d4dc5a21831b66b9"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+      "skills/social/SKILL.md": "3186ee1abb1f62016555ee04166d04065730826752418621868a7b2a44d88460",
+      "skills/social/references/platform-limits.md": "6c26997252e973a56c20c72b148172f8bc625198d26416bfe2b2644a3db1105a",
+      "skills/social/references/platforms.md": "bb8c2f466184518a1290edbea99eef6b7dcad8e1f8091453d4dc5a21831b66b9"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/coreyhaines31/marketingskills"
+  },
+  "posthog": {
+    "commit": "4d0e5b876862be5c39539d37520541792135249b",
+    "exceptions": {},
+    "files": {
+      "LICENSE": "5391d207b47157cc27002385e33373240d5a9824bfc194832f41b0a7c24b7715",
+      "contents/handbook/content/linkedin.md": "9b36608e8927ceb2b048f9fe27715531798093c5bfb550b57388359d17b310b4",
+      "contents/handbook/content/social-media.md": "8190587f08277ae56ff709f2ce4a7a291b5072f7001fa9b6cfafeeed3eba1ac6"
+    },
+    "license": "MIT",
+    "original": {
+      "LICENSE": "5391d207b47157cc27002385e33373240d5a9824bfc194832f41b0a7c24b7715",
+      "contents/handbook/content/linkedin.md": "9b36608e8927ceb2b048f9fe27715531798093c5bfb550b57388359d17b310b4",
+      "contents/handbook/content/social-media.md": "8190587f08277ae56ff709f2ce4a7a291b5072f7001fa9b6cfafeeed3eba1ac6"
+    },
+    "review_only": [],
+    "unit": "selected-files",
+    "url": "https://github.com/PostHog/posthog.com"
+  }
+}

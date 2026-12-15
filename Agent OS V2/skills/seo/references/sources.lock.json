@@ -1,0 +1,40 @@
+{
+  "content": {
+    "commit": "070aa6564bdcee5e0e121bd1386ada72366ddc8d",
+    "exceptions": {},
+    "files": {
+      "files/en-us/web/html/reference/attributes/rel/index.md": "42f4e17f89658340f7f411227092179c70eadc27aa60ff4d46ed0d3f7e5f8d41",
+      "files/en-us/web/html/reference/elements/meta/name/robots/index.md": "a2fd4c6f97c84fae957bfde9869f348d62aeb35809e3e3b0f5ce3f2e0bcaf350",
+      "files/en-us/web/http/guides/redirections/index.md": "f2f209efd7436ae414f89551132598189abfc8f0b1174734cbf44ac928190d6d",
+      "files/en-us/web/http/reference/headers/link/index.md": "e6624f552784fee8606a1d5f84a12a47e0b9819c6364bab6e69390cf78975b87",
+      "files/en-us/web/http/reference/headers/x-robots-tag/index.md": "af15b832b7e05b29f8cf5c9ae12a518749a356084f93314e265d05ea8aba31b1"
+    },
+    "original": {
+      "files/en-us/web/html/reference/attributes/rel/index.md": "42f4e17f89658340f7f411227092179c70eadc27aa60ff4d46ed0d3f7e5f8d41",
+      "files/en-us/web/html/reference/elements/meta/name/robots/index.md": "a2fd4c6f97c84fae957bfde9869f348d62aeb35809e3e3b0f5ce3f2e0bcaf350",
+      "files/en-us/web/http/guides/redirections/index.md": "f2f209efd7436ae414f89551132598189abfc8f0b1174734cbf44ac928190d6d",
+      "files/en-us/web/http/reference/headers/link/index.md": "e6624f552784fee8606a1d5f84a12a47e0b9819c6364bab6e69390cf78975b87",
+      "files/en-us/web/http/reference/headers/x-robots-tag/index.md": "af15b832b7e05b29f8cf5c9ae12a518749a356084f93314e265d05ea8aba31b1"
+    },
+    "redistributable": false,
+    "unit": "selected-files",
+    "url": "https://github.com/mdn/content"
+  },
+  "developer.chrome.com": {
+    "commit": "51dd7dd5d510ed85d86f5a91cb8fde50b62351c7",
+    "exceptions": {},
+    "files": {
+      "site/en/docs/lighthouse/seo/canonical/index.md": "293b1f3d9259d29d0902948cca84cbdc57326503cec30c857b0c0d80fc8c1f13",
+      "site/en/docs/lighthouse/seo/hreflang/index.md": "579cc88ea4f4f22c9ab8f1f77790157474635dfd4e11c5d5961f0a6fefaefbb1",
+      "site/en/docs/lighthouse/seo/is-crawlable/index.md": "efa19016a20cca125a3b031488bce24c75f80b54bd5de4b42eca7d51aa23641b"
+    },
+    "original": {
+      "site/en/docs/lighthouse/seo/canonical/index.md": "293b1f3d9259d29d0902948cca84cbdc57326503cec30c857b0c0d80fc8c1f13",
+      "site/en/docs/lighthouse/seo/hreflang/index.md": "579cc88ea4f4f22c9ab8f1f77790157474635dfd4e11c5d5961f0a6fefaefbb1",
+      "site/en/docs/lighthouse/seo/is-crawlable/index.md": "efa19016a20cca125a3b031488bce24c75f80b54bd5de4b42eca7d51aa23641b"
+    },
+    "redistributable": false,
+    "unit": "selected-files",
+    "url": "https://github.com/GoogleChrome/developer.chrome.com"
+  }
+}

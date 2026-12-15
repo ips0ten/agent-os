@@ -1,0 +1,42 @@
+{
+  "content": {
+    "commit": "070aa6564bdcee5e0e121bd1386ada72366ddc8d",
+    "exceptions": {},
+    "files": {
+      "files/en-us/web/css/guides/logical_properties_and_values/margins_borders_padding/index.md": "989af8d3ca86bc2f24cfbf9b66077a0d7ec3a4a0102ab720849b1999a17c8f56",
+      "files/en-us/web/html/reference/elements/bdi/index.md": "358da87c17485abbe2c966c45e17cd6bba658dabe64b10cdbd87684d5ce91e56",
+      "files/en-us/web/html/reference/global_attributes/dir/index.md": "0ba3fa04ad87706692389b3bebebd1ccbc26ddd3b6b564d5e2a60e5601c16c6b",
+      "files/en-us/web/html/reference/global_attributes/lang/index.md": "75cc70c93eaa56bc063ff9192a7f7c3a23d34d4df783bc5ad9afdda9070a73e7",
+      "files/en-us/web/javascript/reference/global_objects/intl/datetimeformat/index.md": "ae4fb3996a6de58a0b467e60ef2058b30a46fe00bcd3b354d7ab33aa0a4e6388",
+      "files/en-us/web/javascript/reference/global_objects/intl/pluralrules/index.md": "7f7e5976b3998c5b48e2239519f2805c83acbc2197d267f69e9f13bf4f669a01"
+    },
+    "original": {
+      "files/en-us/web/css/guides/logical_properties_and_values/margins_borders_padding/index.md": "989af8d3ca86bc2f24cfbf9b66077a0d7ec3a4a0102ab720849b1999a17c8f56",
+      "files/en-us/web/html/reference/elements/bdi/index.md": "358da87c17485abbe2c966c45e17cd6bba658dabe64b10cdbd87684d5ce91e56",
+      "files/en-us/web/html/reference/global_attributes/dir/index.md": "0ba3fa04ad87706692389b3bebebd1ccbc26ddd3b6b564d5e2a60e5601c16c6b",
+      "files/en-us/web/html/reference/global_attributes/lang/index.md": "75cc70c93eaa56bc063ff9192a7f7c3a23d34d4df783bc5ad9afdda9070a73e7",
+      "files/en-us/web/javascript/reference/global_objects/intl/datetimeformat/index.md": "ae4fb3996a6de58a0b467e60ef2058b30a46fe00bcd3b354d7ab33aa0a4e6388",
+      "files/en-us/web/javascript/reference/global_objects/intl/pluralrules/index.md": "7f7e5976b3998c5b48e2239519f2805c83acbc2197d267f69e9f13bf4f669a01"
+    },
+    "redistributable": false,
+    "unit": "selected-files",
+    "url": "https://github.com/mdn/content"
+  },
+  "i18n-drafts": {
+    "commit": "aed8b8a315aa366238fe5937400e6373fbb63092",
+    "exceptions": {},
+    "files": {
+      "articles/inline-bidi-markup/index.en.html": "f576e63426d8745d09197d7f48a19d25ee4e14ae23e2ce87b997f8208454a8e2",
+      "articles/strings-and-bidi/index.en.html": "697a1d8eda8e41a23e7e43ca44110de8cae94749533bc258e4ccb4b52a6a461f",
+      "questions/qa-html-dir.en.html": "bfb480c0964510bf03e1b631752257c7401d67b854168bc0e0ec07b4bf718483"
+    },
+    "original": {
+      "articles/inline-bidi-markup/index.en.html": "f576e63426d8745d09197d7f48a19d25ee4e14ae23e2ce87b997f8208454a8e2",
+      "articles/strings-and-bidi/index.en.html": "697a1d8eda8e41a23e7e43ca44110de8cae94749533bc258e4ccb4b52a6a461f",
+      "questions/qa-html-dir.en.html": "bfb480c0964510bf03e1b631752257c7401d67b854168bc0e0ec07b4bf718483"
+    },
+    "redistributable": false,
+    "unit": "selected-files",
+    "url": "https://github.com/w3c/i18n-drafts"
+  }
+}

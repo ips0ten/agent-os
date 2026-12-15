@@ -9,6 +9,25 @@ import agent_os_mcp as mcp
 
 
 class SkillsKnowledge(unittest.TestCase):
+    def test_wave4c_evidence(self):
+        for owner,count,arabic,query,suffix in (
+            ('seo',8,'الرابط الأساسي','Lighthouse canonical links audit fails','/canonical/index.md'),
+            ('localization',9,'العزل ثنائي الاتجاه','bidirectional isolate element','/bdi/index.md'),
+        ):
+            with self.subTest(owner=owner):
+                self.assertEqual(mcp.agent_os_read(owner)['upstream_count'],count)
+                local=mcp.agent_os_search(arabic,owner)
+                self.assertFalse(local['fallback'])
+                self.assertTrue(any(h['key'].endswith('/composition-map.md') for h in local['evidence']))
+                result=mcp.agent_os_search(query,owner)
+                self.assertFalse(result['fallback'])
+                hit=next(h for h in result['evidence'] if h['key'].endswith(suffix))
+                page=mcp.agent_os_read(hit['key'],hit['offset'])
+                self.assertTrue(page['external_data'])
+                text=(mcp.ROOT/hit['key']).read_bytes().decode()
+                self.assertTrue(page['text'])
+                self.assertTrue(text.startswith(page['text'],hit['offset']))
+
     def test_real_heading_jump(self):
         result=mcp.agent_os_search('loudnorm',skill='audio-post',top_k=1)
         self.assertEqual(len(result['evidence']),1)
@@ -30,7 +49,11 @@ class SkillsKnowledge(unittest.TestCase):
         key='skills/blender-production/references/upstream/arjun988/.claude/skills/lighting/references/horror-lighting-setups.md'
         self.assertTrue(mcp.agent_os_read(key)['external_data'])
         self.assertEqual(mcp.agent_os_search('horror lighting','blender-production')['evidence'][0]['key'],key)
-        self.assertEqual(sum(mcp.agent_os_read(owner)['upstream_count'] for owner in mcp.inventory()[0].values()),622)
+        for owner in mcp.inventory()[0].values():
+            lock=mcp.ROOT/'skills'/owner/'references/sources.lock.json'
+            entries=json.loads(lock.read_text()) if lock.exists() else {}
+            expected=sum(len(source['files']) for source in entries.values())
+            self.assertEqual(mcp.agent_os_read(owner)['upstream_count'],expected,owner)
         wave4a=mcp.agent_os_search('Insecure Direct Object Reference','defensive-review',1)['evidence'][0]
         self.assertTrue(wave4a['key'].endswith('Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.md'))
         page4a=mcp.agent_os_read(wave4a['key'],wave4a['offset'])
