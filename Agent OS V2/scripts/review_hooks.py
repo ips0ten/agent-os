@@ -1,4 +1,5 @@
 """قالب JSON محلي؛ لا يثبّت خطافات أوامر المضيف تلقائيًا. الخروج 2 يعني المنع."""
+import argparse
 import ast
 import json
 from pathlib import Path
@@ -23,20 +24,20 @@ def pre(event):
     return False
 
 
-def post():
+def post(root=ROOT):
     # لا تُستمد أسماء الحزم أو الأوامر من الحمولة. لا يُفعّل إلا في نسخة موثوقة معزولة.
     commands = ([sys.executable, '-B', '-m', 'tabnanny', 'scripts'],
                 [sys.executable, '-B', 'scripts/check.py'],
                 [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'scripts', '-q'])
     ok = True
-    for source in sorted((ROOT/'scripts').glob('*.py')):
+    for source in sorted((root/'scripts').glob('*.py')):
         try:
             ast.parse(source.read_text(), filename=source.name)
         except SyntaxError:
             ok = False
     for cmd in commands:
         try:
-            result = subprocess.run(cmd, cwd=ROOT, stdin=subprocess.DEVNULL, capture_output=True, timeout=180)
+            result = subprocess.run(cmd, cwd=root, stdin=subprocess.DEVNULL, capture_output=True, timeout=180)
             passed = result.returncode == 0 and not (cmd[2:4] == ['-m', 'tabnanny'] and result.stdout)
         except (OSError, subprocess.TimeoutExpired):
             passed = False
@@ -46,16 +47,24 @@ def post():
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--project-root', type=Path, default=ROOT)
+    root = parser.parse_args().project_root
     try:
+        if not root.is_absolute() or not (root/'scripts/check.py').is_file():
+            return 2
+        root = root.resolve(strict=True)
         event = json.load(sys.stdin)
         kind = event['hook_event_name']
         if kind == 'PreToolUse':
             ok = pre(event)
         elif kind == 'PostToolUse' and event['tool_name'] in ('Edit', 'Write', 'MultiEdit', 'apply_patch'):
-            ok = post()
+            if 'cwd' not in event or not Path(event['cwd']).resolve(strict=True).is_relative_to(root):
+                return 2
+            ok = post(root)
         else:
             ok = False
-    except (ValueError, KeyError, TypeError):
+    except (ValueError, KeyError, TypeError, OSError):
         ok = False
     if not ok:
         print('إيقاف: يتطلب مراجعة مستقلة أو فشل التحقق.', file=sys.stderr)

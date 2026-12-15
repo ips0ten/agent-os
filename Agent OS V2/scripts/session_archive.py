@@ -39,7 +39,7 @@ SECRET_PATTERNS = (
     re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
     re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}\b"),
     re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b"),
-    re.compile(r"(?i)\b(?:password|passwd|secret|token|api_key|apikey|access_key|private_key)\s*[:=]\s*\S+"),
+    re.compile(r'''(?i)\b(?:password|passwd|secret|token|api_key|apikey|access_key|private_key|access_token|refresh_token|client_secret)["']?\s*[:=]\s*\S+'''),
     re.compile(r"(?i)\bBearer\s+[A-Za-z0-9._~+/-]{12,}=*"),
     re.compile(r"(?i)\b(?:postgres|postgresql|mysql|mongodb|redis)://[^:\s/]+:[^@\s/]+@"),
 )
@@ -936,19 +936,21 @@ class SessionArchive:
 
         lines = [f"/tree {project_id}/{session_id} (branches={len(branches)}, nodes={len(nodes)})"]
 
-        def walk(parent: str | None, prefix: str) -> None:
+        stack = [(None, '', True)]
+        while stack:
+            node, prefix, last = stack.pop()
+            parent = None if node is None else node['entry_id']
+            if node is not None:
+                connector = '└── ' if last else '├── '
+                heads = heads_by_entry.get(parent, [])
+                head_tag = f" [HEAD: {', '.join(heads)}]" if heads else ''
+                lines.append(f"{prefix}{connector}{parent} ({node['branch_id']} | {node['role']}/{node['kind']} | {node['byte_len']}B){head_tag}")
+                prefix += '    ' if last else '│   '
+                if len(prefix) > 160:
+                    prefix = '…   ' + prefix[-152:]
             kids = children_map.get(parent, [])
-            for idx, node in enumerate(kids):
-                last = idx == len(kids) - 1
-                connector = "└── " if last else "├── "
-                heads = heads_by_entry.get(node["entry_id"], [])
-                head_tag = f" [HEAD: {', '.join(heads)}]" if heads else ""
-                lines.append(
-                    f"{prefix}{connector}{node['entry_id']} ({node['branch_id']} | {node['role']}/{node['kind']} | {node['byte_len']}B){head_tag}"
-                )
-                walk(node["entry_id"], prefix + ("    " if last else "│   "))
-
-        walk(None, "")
+            for idx in reversed(range(len(kids))):
+                stack.append((kids[idx], prefix, idx == len(kids)-1))
         return {
             "project_id": project_id,
             "session_id": session_id,
@@ -1052,6 +1054,8 @@ class SessionArchive:
                     raise ArchiveError(f"فُقد المعرف الحرج من ملخص ما قبل الضغط: {anchor}")
 
         with _store_lock(self.store_dir):
+            if not self.verify(project_id=project_id)['ok']:
+                raise IntegrityError('فشل تحقق الأرشيف قبل اللقطة')
             path_entries = self.branch_path(project_id=project_id, session_id=session_id, branch_id=branch_id)
             pins = self.list_pins(project_id=project_id, session_id=session_id, branch_id=branch_id)
             head_entry_id = path_entries[-1]["entry_id"] if path_entries else None
@@ -1364,11 +1368,7 @@ class SessionArchive:
             else:
                 for eid, lrec in ledger_entries.items():
                     drow = db_entries[eid]
-                    if (
-                        drow["payload_sha256"] != lrec["payload_sha256"]
-                        or drow["byte_len"] != lrec["byte_len"]
-                        or drow["seq"] != lrec["seq"]
-                    ):
+                    if any(lrec.get(field) != value for field, value in drow.items()):
                         errors.append(f"اختلاف بيانات entry بين ledger وSQLite: {eid}")
 
             db_pins = {
@@ -1383,6 +1383,7 @@ class SessionArchive:
                     if (
                         drow["payload_sha256"] != lrec["payload_sha256"]
                         or drow["active"] != lrec["active"]
+                        or any(drow[k] != lrec.get(k) for k in ('session_id', 'branch_id', 'title'))
                     ):
                         errors.append(f"اختلاف بيانات pin بين ledger وSQLite: {pkey}")
 
@@ -1399,6 +1400,8 @@ class SessionArchive:
                 for lrec in sorted(ledger_entries.values(), key=lambda x: x["seq"]):
                     expected_heads[(lrec["project_id"], lrec["session_id"], lrec["branch_id"])] = lrec["entry_id"]
                 for bkey, drow in db_branches.items():
+                    if any(drow[k] != ledger_branches[bkey][k] for k in ('parent_branch_id','fork_entry_id')):
+                        errors.append(f'اختلاف نقطة التشعب للفرع {bkey}')
                     if drow["head_entry_id"] != expected_heads.get(bkey):
                         errors.append(f"اختلاف head_entry_id للفرع {bkey}")
 

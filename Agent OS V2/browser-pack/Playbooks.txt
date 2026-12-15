@@ -2736,9 +2736,9 @@ Hinge أصل glTF 2.0 أصلي ضمن الحزمة، بلا روابط خارج�
 ## Hooks قبل الأداة وبعدها
 قالب review_hooks.py يقرأ JSON من stdin. لا يُثبت إعدادات؛ صِل أحداث المضيف بعد التحقق من العقد ونطاق المشروع الموثوق. في مضيف يدعم خطافات Claude، استبدل المسار المطلق بنسخة موثوقة خارج الشجرة غير المراجعة، واختبر منع التنفيذ فعلًا:
 ```json
-{"hooks":{"PreToolUse":[{"matcher":".*","hooks":[{"type":"command","command":"python3 -I -B /TRUSTED/review_hooks.py"}]}],"PostToolUse":[{"matcher":"Edit|Write|MultiEdit|apply_patch","hooks":[{"type":"command","command":"python3 -I -B /TRUSTED/review_hooks.py","timeout":600}]}]}}
+{"hooks":{"PreToolUse":[{"matcher":"Bash|Shell|compose_message","hooks":[{"type":"command","command":"python3 -I -B /TRUSTED/review_hooks.py --project-root '/APPROVED/Agent OS V2'"}]}],"PostToolUse":[{"matcher":"Edit|Write|MultiEdit|apply_patch","hooks":[{"type":"command","command":"python3 -I -B /TRUSTED/review_hooks.py --project-root '/APPROVED/Agent OS V2'","timeout":600}]}]}}
 ```
-طبّق القالب كمسار محافظ: المدخل غير المعروف ممنوع أيضًا، بما فيه أدوات الكتابة إن لم يوافق عليها مضيف مستقل. لا تضف أداة تحرير إلا بنطاق ملفات معتمد. لا تشغّل اختبارات شجرة غير موثوقة بمفاتيح حقيقية. `PostToolUse` لا يتراجع عن الكتابة؛ رمز 2 يمنع اعتبارها جاهزة ويحتاج بوابة دمج مستقلة. تجنب تكرار الخطاف على اختباراته.
+اضبط `--project-root` في إعداد موثوق على جذر V2 المطلق. لا يُسمح للحدث بتحديد الجذر: يقتصر `cwd` على إثبات وقوع العمل داخله. اجعل الأدوات غير المشمولة ممنوعة افتراضيًا بسياسة المضيف. طبّق القالب كمسار محافظ: المدخل غير المعروف ممنوع أيضًا، بما فيه أدوات الكتابة إن لم يوافق عليها مضيف مستقل. لا تضف أداة تحرير إلا بنطاق ملفات معتمد. لا تشغّل اختبارات شجرة غير موثوقة بمفاتيح حقيقية. `PostToolUse` لا يتراجع عن الكتابة؛ رمز 2 يمنع اعتبارها جاهزة ويحتاج بوابة دمج مستقلة. تجنب تكرار الخطاف على اختباراته.
 - مصادقة إيجابية: `{"hook_event_name":"PreToolUse","tool_name":"compose_message","tool_input":{"action":"draft","subject":"مراجعة","body":"مسودة"}}`. غيّر القيمة إلى `send` فتحصل على منع، ولا تُمنح أداة المسودات سر إرسال أصلًا.
 - لا تعتمد regex لاكتشاف أوامر مدمرة؛ لا يقبل القالب تركيب أوامر أو وسائط صَدَفة حرة. اربط السماح بأداة معزولة لها قدرة قراءة فقط وتحقق من سياسة المضيف أيضًا.
 

@@ -1,6 +1,8 @@
 import importlib.util
 import json
 import subprocess
+import tempfile
+import sys
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -34,6 +36,24 @@ class Wave4D(unittest.TestCase):
                 if owner=='prompt-engineering':
                     self.assertIn('What Bad Looks Like',result['prompt'])
                     self.assertEqual([x['status'] for x in result['test_cases']],['not_run']*3)
+
+    def test_explicit_route_precedes_prompt_keywords(self):
+        for phrase in ('software-change: Fix caching of the system prompt','software-delivery: إصلاح محرر البرومبت'):
+            self.assertEqual(compile_prompt(phrase,search=lambda _: {})['owner'],'software-delivery')
+
+    def test_trusted_hook_copy_uses_only_configured_root(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)/'approved project'
+            (root/'scripts').mkdir(parents=True)
+            (root/'scripts/check.py').write_text('from pathlib import Path\nPath("checked").touch()\n')
+            (root/'scripts/test_checked.py').write_text('import unittest, pathlib\nclass Checks(unittest.TestCase):\n    def test_marker(self): self.assertTrue(pathlib.Path("checked").exists())\n')
+            hook=Path(tmp)/'hook.py'
+            hook.write_bytes((ROOT/'scripts/review_hooks.py').read_bytes())
+            for cwd,expected in [(tmp,2),(str(root),0)]:
+                result=subprocess.run([sys.executable,'-I','-B',hook,'--project-root',root],
+                    input=json.dumps(dict(hook_event_name='PostToolUse',tool_name='Write',cwd=cwd)),text=True,capture_output=True)
+                self.assertEqual(result.returncode,expected,result.stderr)
+                self.assertEqual((root/'checked').exists(),expected==0)
 
     def test_prompt_references(self):
         for term,suffix in [('Self-Consistency','consistency.en.mdx'),('Deterministic metrics','deterministic.md')]:

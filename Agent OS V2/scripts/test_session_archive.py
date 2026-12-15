@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from contextlib import closing
 import hashlib
 import json
 import os
@@ -24,6 +25,40 @@ def _make_tmp_dir() -> tempfile.TemporaryDirectory[str]:
 
 
 class SessionArchiveTests(unittest.TestCase):
+    def test_quoted_credentials_leave_no_blobs(self):
+        with _make_tmp_dir() as temp:
+            store = Path(temp)/'store'
+            archive = sa.SessionArchive.open(store)
+            for field in ('password', 'api_key', 'access_token', 'client_secret'):
+                with self.assertRaises(sa.SecretDetectedError):
+                    archive.append_entry(project_id='p',session_id='s',text=json.dumps({field:'private-value'}),consent=True)
+            self.assertEqual(list((store/'blobs').iterdir()), [])
+
+    def test_parent_tamper_prevents_snapshot(self):
+        with _make_tmp_dir() as temp:
+            store = Path(temp)/'store'
+            archive = sa.SessionArchive.open(store)
+            for i in range(3):
+                last=archive.append_entry(project_id='p',session_id='s',text=str(i),consent=True)
+            with closing(sqlite3.connect(store/'index.sqlite')) as db, db:
+                db.execute('UPDATE entries SET parent_id=NULL WHERE entry_id=?',(last['entry_id'],))
+            self.assertFalse(archive.verify()['ok'])
+            with self.assertRaises(sa.IntegrityError):
+                archive.create_pre_compaction_snapshot(project_id='p',session_id='s',consent=True)
+
+    def test_long_tree_bootstrap(self):
+        with _make_tmp_dir() as temp:
+            archive=sa.SessionArchive.open(Path(temp)/'store')
+            for i in range(150):
+                last=archive.append_entry(project_id='p',session_id='s',text=str(i),consent=True)
+            limit=sys.getrecursionlimit()
+            try:
+                sys.setrecursionlimit(120)
+                self.assertIn(last['entry_id'],archive.tree_view(project_id='p',session_id='s')['ascii_tree'])
+                archive.build_post_compaction_bootstrap(project_id='p',session_id='s')
+            finally:
+                sys.setrecursionlimit(limit)
+
     def test_byte_exact_crlf_and_utf8_roundtrip_api_and_cli(self):
         with _make_tmp_dir() as tmp:
             store = Path(tmp) / "store"

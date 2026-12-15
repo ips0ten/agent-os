@@ -58,7 +58,7 @@ def compile_prompt(request,search=None,*,deliverable='',goal='',audience='',form
     owners=json.loads((ROOT/'config/routes.json').read_text())
     matches=[key for key,name in owners.items() if name in q or key in q]
     route=deliverable or (matches[0] if len(matches)==1 else None)
-    if not deliverable and re.search(RULES['prompt-eval-package'][0],q):
+    if not route and re.search(RULES['prompt-eval-package'][0],q):
         route='prompt-eval-package'
     if not route and re.search(r'\b(pdf|docx|pptx|xlsx|excel|powerpoint)\b|اكسل|شرائح|مستند',q):route='office-document'
     if not route and re.search(r'مكساج|ماستر صوت|هندسة صوت|mix audio|audio mix',q):route='audio-master'
