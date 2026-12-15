@@ -1,5 +1,5 @@
 """اختبار اتصال عميلين عبر stdio وتحديث حيّ في نسخة مؤقتة معزولة."""
-import asyncio, json, shutil, tempfile
+import asyncio, json, shutil, sys, tempfile
 from pathlib import Path
 from contextlib import AsyncExitStack
 from mcp import ClientSession, StdioServerParameters
@@ -8,7 +8,7 @@ from mcp.client.stdio import stdio_client
 ROOT = Path(__file__).resolve().parents[1]
 
 async def connect(stack, root):
-    params = StdioServerParameters(command=str(ROOT/'.expert-graph/venv/bin/python'),args=['-I','-B',str(root/'scripts/agent_os_mcp.py')],cwd='/')
+    params = StdioServerParameters(command=sys.executable,args=['-I','-B',str(root/'scripts/agent_os_mcp.py')],cwd='/')
     streams = await stack.enter_async_context(stdio_client(params))
     client = await stack.enter_async_context(ClientSession(*streams))
     await client.initialize()
