@@ -16,10 +16,18 @@
   },
   "knowledge": {
     "default": "skills-as-knowledge",
-    "sequence": ["agent_os_context", "agent_os_read(index)", "agent_os_read(owner)", "agent_os_read(composition-map إن وجدت)", "agent_os_search(query, skill=owner)", "agent_os_read(key, offset)"],
+    "sequence": [
+      "agent_os_context",
+      "agent_os_read(index)",
+      "agent_os_read(owner)",
+      "agent_os_read(composition-map إن وجدت)",
+      "agent_os_search(query, skill=owner)",
+      "agent_os_read(key, offset)"
+    ],
     "semantic": false,
-    "optional": ["agent_os_search(semantic=true)", "query_expert_graph"],
-    "activation": "بطلب صريح فقط، بما فيه طلب البحث الدلالي في مكتبة خارجية ضخمة. لا تشغيل تلقائي عند غياب نتيجة."
+    "optional": [],
+    "activation": "SQLite FTS5/BM25 فقط. ZERO_OLLAMA. ADR 001.",
+    "receipt": "agent_os_telemetry"
   },
   "mandatory_triggers": [
     {

@@ -4,12 +4,29 @@ import os
 from pathlib import Path
 import re
 import shutil
-from production_rag import ROOT, INDEX, normalize, sources
+from hashlib import sha256
+from skill_knowledge import cache_file, normalize
+from local_tools import discover
+
+ROOT=Path(__file__).resolve().parents[1]
+INDEX=cache_file(ROOT)
+
+
+def sources():
+    directory=ROOT/'.expert-graph/creative-sources'
+    for name,spec in json.loads((ROOT/'production/sources.lock.json').read_text()).items():
+        if not re.fullmatch(r'[\w-]+\.(md|txt|json)',name):raise ValueError(name)
+        path=directory/name
+        if path.resolve()!=path or not path.is_file():continue
+        data=path.read_bytes()
+        if sha256(data).hexdigest()!=spec['sha256']:raise ValueError(name)
+        yield name,spec,data.decode()
 
 
 def capabilities():
     local=Path.home()/'.local/share/agent-os/production/blender-4.5.9-linux-x64/blender'
     tools={k:shutil.which(k) for k in ('node','ffmpeg','ffprobe','google-chrome','blender')}
+    tools.update(discover())
     if not tools['blender'] and os.access(local,os.X_OK):tools['blender']=str(local)
     modules={m:(ROOT/'production/node_modules'/m/'package.json').is_file() for m in ('three','gsap','playwright-core')}
     return {'paths':tools,'modules':modules,'render_entry':str(ROOT/'production/render.mjs'),

@@ -4,7 +4,7 @@
 ## مسار العمل الافتراضي — Agent OS V2
 
 - للتحية الصرفة أجب مباشرة. في طلبات العمل على T3 Code وPi وOMP استدعِ `agent_os_context` ثم `agent_os_read` بمفتاح `routing` واختر مالكًا واحدًا من `INDEX.md` بمفتاح `index`.
-- **Skills-as-Knowledge**: اقرأ `agent_os_read(owner)` وخريطة `composition-map.md` إن وُجدت. للشاهد استخدم `agent_os_search(query, skill=owner)` ثم `agent_os_read(key, offset)`. الموجز `agent_os_brief` والبحث اليومي يستخدمان FTS5/BM25 دون Ollama. لا تُفعّل `semantic=true` أو `query_expert_graph` إلا بطلب صريح، ولا عند فقدان شاهد.
+- **Skills-as-Knowledge**: اقرأ `agent_os_read(owner)` وخريطة `composition-map.md` إن وُجدت. للشاهد استخدم `agent_os_search(query, skill=owner)` ثم `agent_os_read(key, offset)`. الموجز `agent_os_brief` والبحث اليومي يستخدمان FTS5/BM25 دون Ollama.
 - عند غياب MCP افتح [قواعد V2](Agent%20OS%20V2/AGENTS.md) و[التوجيه](Agent%20OS%20V2/ROUTING.md) ثم غلاف المالك فقط. لا تفترض مسار منزل ثابتًا أو وجود بيئة Python خاصة. لا تستدعِ ملفات `legacy/` أو مهارات `references/upstream/` كمالكين.
 - البوابة المحمولة `agent-os-v2` مدخل واحد. تبقى قواعد حماية المستودع والأدوار أدناه سارية؛ مهارات الجذر لصيانة النظام ولا تنشئ مسار إنتاج موازياً.
 
@@ -42,3 +42,8 @@
 - مزامنة OpenCode: `~/agent-os/scripts/sync-opencode.sh`
 - مزامنة OpenBot: `~/agent-os/scripts/sync-openbot.sh`
 - مزامنة Codex: `bash ~/agent-os/scripts/sync-codex.sh`
+
+## قرار 001 · الشفافية في Pi وOMP وT3 Code وAntigravity
+ألغي LightRAG والبحث الدلالي نهائياً. المصدر الوحيد Skills-as-Knowledge عبر SQLite FTS5/BM25 مع ZERO_OLLAMA. لا تقترح إعادته. القرار: docs/adr/001-retire-rag-adopt-fts5.md في جذر المستودع.
+لكل مهمة غير تافهة استخدم session فريدة واحدة (معرّف الإضافة إن توفر، وإلا رمز عشوائي من 32 خانة سداسية) في جميع الاستدعاءات. حدّد skill للمالك وpurpose قصيراً بلا أسرار. راجع alerts فوراً قبل تكرار القراءة أو تجاوز النطاق.
+قبل التسليم اطلب agent_os_telemetry(view="receipt", session=نفس_المعرّف). اعرض Agent OS Receipt: عمق قراءة كل مالك، عدد استعلامات FTS5 والمراجع والزمن، البرامج ونتائجها وأزمنتها، التحقق والهدر. غير المثبت unobserved. لا تخمّن الإصدار أو محرّك الرندر أو نتيجة التنفيذ من التثبيت.

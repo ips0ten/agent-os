@@ -26,7 +26,7 @@ def call(server, name, **args):
     server.stdin.flush()
     reply=json.loads(server.stdout.readline())['result']
     check(not reply.get('isError'),name)
-    return json.loads(reply['content'][0]['text'])
+    return json.loads(reply['content'][-1]['text'])
 
 
 def jump(server):

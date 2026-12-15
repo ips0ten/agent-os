@@ -107,6 +107,8 @@ def validate_store_dir(store_dir: Path | str | None = None, *, create: bool = Tr
     if _has_symlink_component(raw_path):
         raise UnsafeStoreError(f"مسار المخزن يحتوي رابطاً رمزياً غير مسموح: {raw_path}")
     resolved = raw_path.resolve()
+    if resolved.is_relative_to(Path(__file__).resolve().parents[1]):
+        raise UnsafeStoreError('المخزن الخاص خارج حزمة Agent OS حتى عند النقل دون Git')
     if _inside_git_repo(resolved):
         raise UnsafeStoreError(f"ممنوع وضع المخزن الخاص داخل مستودع Git: {resolved}")
     if create:

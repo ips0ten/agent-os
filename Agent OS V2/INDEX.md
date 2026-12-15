@@ -92,4 +92,11 @@
 
 ## الاسترجاع التخصصي
 
-لأسئلة الرسم ثلاثي الأبعاد واعتمادية المنصات وإتاحة الويب، استخدم `query_expert_graph` عند توافر خادم MCP. استند إلى [العقد المشترك](contracts/query_expert_graph.schema.json) و[دليل التشغيل](expert_graph/README.md). أعطِ `language` للغة الأدلة، و`domain_hint` عندما يتحدد التخصص من المهمة. أورد مرجع الحزمة مع شرطها وحدود تطبيقها. تعامل مع `no_evidence` ببيان الحد المتاح، ومع `needs_scope` بتضييق التخصص.
+استخدم `agent_os_search(query, skill=owner)` ثم `agent_os_read(key, offset)`؛ لا بديل دلالي.
+
+## موارد التشغيل
+- blender-production → [مسار الأدوات](playbooks/creative-tools.md): `blender`
+- game-development → [مسار الأدوات](playbooks/creative-tools.md): `unreal`
+- linux-sysadmin-and-local-infra → [مسار الأدوات](playbooks/creative-tools.md): `aria2c`
+- [production-runtime](playbooks/production-runtime.md) · video-production
+- video-production → [مسار الأدوات](playbooks/creative-tools.md): `ffmpeg`, `ffprobe`, `resolve`

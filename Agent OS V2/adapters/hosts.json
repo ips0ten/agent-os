@@ -1,0 +1,38 @@
+{
+  "pi": {
+    "server": "agent-os-v2",
+    "entry": "agent_os_context",
+    "receipt": "agent_os_telemetry",
+    "routes": "config/routes.json",
+    "playbooks": "playbooks/*.md",
+    "tools": "local-tools.json",
+    "rules": "AGENTS.md"
+  },
+  "omp": {
+    "server": "agent-os-v2",
+    "entry": "agent_os_context",
+    "receipt": "agent_os_telemetry",
+    "routes": "config/routes.json",
+    "playbooks": "playbooks/*.md",
+    "tools": "local-tools.json",
+    "rules": "AGENTS.md"
+  },
+  "t3-code": {
+    "server": "agent-os-v2",
+    "entry": "agent_os_context",
+    "receipt": "agent_os_telemetry",
+    "routes": "config/routes.json",
+    "playbooks": "playbooks/*.md",
+    "tools": "local-tools.json",
+    "rules": "AGENTS.md"
+  },
+  "antigravity": {
+    "server": "agent-os-v2",
+    "entry": "agent_os_context",
+    "receipt": "agent_os_telemetry",
+    "routes": "config/routes.json",
+    "playbooks": "playbooks/*.md",
+    "tools": "local-tools.json",
+    "rules": "AGENTS.md"
+  }
+}

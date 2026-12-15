@@ -525,6 +525,12 @@ prompt-eval-package | prompt-engineering | صياغة برومبتات قابل�
 - طبّق  TDD وعزل التغيير — Red-Green-Refactor  وسجّل الدليل والقيود قبل القبول.
 قرارات المالك (بدائل سياقية لا تُسأل حرفيًا):
 {
+  "links": {
+    "playbooks": [
+      "playbooks/safe-change.md"
+    ],
+    "tools": []
+  },
   "goal": "ما السلوك الجديد وما العقد الذي يجب صونه؟",
   "acceptance": "أي اختبار يفشل الآن ويثبت الإصلاح دون كسر مستهلك قديم؟"
 }
@@ -739,6 +745,12 @@ prompt-eval-package | prompt-engineering | صياغة برومبتات قابل�
 - **EN (Reconciliation):** “Handle post-side-effect unknown timeouts via deterministic target lookup and fencing barriers.”
 قرارات المالك (بدائل سياقية لا تُسأل حرفيًا):
 {
+  "links": {
+    "playbooks": [
+      "playbooks/reliable-automation.md"
+    ],
+    "tools": []
+  },
   "goal": "ما الحدث الذي يطلق الأثر مرة واحدة؟",
   "acceptance": "كيف نعرف أن الوجهة نفذت الطلب إذا تأخر الرد؟"
 }
@@ -942,6 +954,18 @@ prompt-eval-package | prompt-engineering | صياغة برومبتات قابل�
 - طبّق  الرندر المباشر والترقيع — Visual Anchors / Contact Sheets  وسجّل الدليل والقيود قبل القبول.
 قرارات المالك (بدائل سياقية لا تُسأل حرفيًا):
 {
+  "links": {
+    "playbooks": [
+      "playbooks/creative-tools.md",
+      "playbooks/production-runtime.md",
+      "playbooks/programmatic-production.md"
+    ],
+    "tools": [
+      "ffmpeg",
+      "ffprobe",
+      "resolve"
+    ]
+  },
   "audience": "هل نخاطب من يستخدم المنتج أم من يقرر اقتناءه، وما الذي يحتاج رؤيته؟",
   "goal": "أي تغير واحد يجب أن تثبته اللقطة، وما الفعل الذي نطلبه بعدها؟",
   "assets": "أي عناصر الهوية يجب تثبيتها، وما الذي يجوز توليده أو إعادة بنائه؟",
@@ -1055,6 +1079,12 @@ prompt-eval-package | prompt-engineering | صياغة برومبتات قابل�
 - طبّق  مسار Blender 5.3 — bpy / Cycles / EEVEE / Gaussian Splatting  وسجّل الدليل والقيود قبل القبول.
 قرارات المالك (بدائل سياقية لا تُسأل حرفيًا):
 {
+  "links": {
+    "playbooks": [],
+    "tools": [
+      "blender"
+    ]
+  },
   "goal": "هل نطابق منظور مرجع موجود أم نبرز الخامة بإضاءة جديدة؟",
   "assets": "هل لدينا نموذج مضبوط الأبعاد وخامات مرخصة أم صور فقط؟",
   "format_hint": "هل التسليم EXR خطي للتركيب أم صورة عرض بتحويل لوني محدد؟",
@@ -1267,6 +1297,12 @@ prompt-eval-package | prompt-engineering | صياغة برومبتات قابل�
 - ميّز بين القياس المأخوذ من المخرج وهدف الاختبار الذي لم يُنفذ بعد.
 قرارات المالك (بدائل سياقية لا تُسأل حرفيًا):
 {
+  "links": {
+    "playbooks": [
+      "playbooks/creative-post.md"
+    ],
+    "tools": []
+  },
   "goal": "هل الأولوية لوضوح الحوار أم للأثر الدرامي، وأين يتزاحمان؟",
   "assets": "هل تتوفر مسارات الحوار والموسيقى والمؤثرات منفصلة وصورة مقفلة أم مزيج واحد؟",
   "format_hint": "ما مواصفة الجهارة والذروة وتخطيط القنوات للنسخة المطلوبة؟",
@@ -1334,6 +1370,12 @@ prompt-eval-package | prompt-engineering | صياغة برومبتات قابل�
 - طبّق  مشاهد اللعبة — Unreal Engine 5 / Sequencer  وسجّل الدليل والقيود قبل القبول.
 قرارات المالك (بدائل سياقية لا تُسأل حرفيًا):
 {
+  "links": {
+    "playbooks": [],
+    "tools": [
+      "unreal"
+    ]
+  },
   "goal": "ما القرار المتكرر الذي يجعل الجولة ممتعة؟",
   "acceptance": "كيف نميّز خسارة مفهومة عن عطل تحكم؟"
 }
@@ -1397,6 +1439,12 @@ prompt-eval-package | prompt-engineering | صياغة برومبتات قابل�
 طبّق الحالات العملية وفق قرارات التعارض.
 قرارات المالك (بدائل سياقية لا تُسأل حرفيًا):
 {
+  "links": {
+    "playbooks": [
+      "playbooks/launch-saas.md"
+    ],
+    "tools": []
+  },
   "goal": "أي مشكلة تدفع المستخدم لتغيير بديله الحالي؟",
   "acceptance": "ما نتيجة التجربة التي تلغي الاستثمار؟"
 }
@@ -1591,6 +1639,12 @@ prompt-eval-package | prompt-engineering | صياغة برومبتات قابل�
 - طبّق  المعلّم السقراطي — Socratic Tutor  وسجّل الدليل والقيود قبل القبول.
 قرارات المالك (بدائل سياقية لا تُسأل حرفيًا):
 {
+  "links": {
+    "playbooks": [
+      "playbooks/academy-launch.md"
+    ],
+    "tools": []
+  },
   "goal": "ما المهمة التي سينجزها المتعلم بلا مساعدة؟",
   "acceptance": "ما الخطأ الذي يرسب بسببه حتى لو أكمل كل الدروس؟",
   "audience": "أي مهارة سابقة يجوز افتراضها عند أول تمرين؟"
@@ -1701,6 +1755,12 @@ prompt-eval-package | prompt-engineering | صياغة برومبتات قابل�
 - **EN (Out of scope):** “Isolate unverified client dependencies and stop the delivery clock when required inputs are delayed.”
 قرارات المالك (بدائل سياقية لا تُسأل حرفيًا):
 {
+  "links": {
+    "playbooks": [
+      "playbooks/proposal-pricing.md"
+    ],
+    "tools": []
+  },
   "goal": "ما بند التسليم الثابت وما المستبعد من السعر؟",
   "acceptance": "ما شرط قبول الدفعة ومن يعتمدها؟"
 }
@@ -1819,6 +1879,12 @@ prompt-eval-package | prompt-engineering | صياغة برومبتات قابل�
 طبّق الحالات العملية وفق قرارات التعارض.
 قرارات المالك (بدائل سياقية لا تُسأل حرفيًا):
 {
+  "links": {
+    "playbooks": [
+      "playbooks/market-research.md"
+    ],
+    "tools": []
+  },
   "goal": "ما السوق الجغرافي والبديل الذي نقارنه بالمنتج؟",
   "acceptance": "ما وحدة السعر وتاريخ المقارنة، وهل لدينا سعر محقق أم معلن؟"
 }
@@ -2162,6 +2228,12 @@ prompt-eval-package | prompt-engineering | صياغة برومبتات قابل�
 - طبّق  فحص الأمان والتصحيح — Skill Security Vetting / Test-Case Grading  وسجّل الدليل والقيود قبل القبول.
 قرارات المالك (بدائل سياقية لا تُسأل حرفيًا):
 {
+  "links": {
+    "playbooks": [
+      "playbooks/extend-domain.md"
+    ],
+    "tools": []
+  },
   "goal": "ما فجوة التنفيذ التي لا تغطيها المهارات الحالية؟",
   "acceptance": "أي ترخيص أو تبعية يمنع اعتماد المصدر؟"
 }
@@ -2275,6 +2347,12 @@ prompt-eval-package | prompt-engineering | صياغة برومبتات قابل�
 - **طلب جدولة أو ردود آلية أو `DMs`:** يُحجب التنفيذ الحي وتُسلّم المسودات للمراجعة البشرية فقط.
 قرارات المالك (بدائل سياقية لا تُسأل حرفيًا):
 {
+  "links": {
+    "playbooks": [
+      "playbooks/social-reactivation.md"
+    ],
+    "tools": []
+  },
   "goal": "هل نريد عودة المتابعين أم تحويلًا من جمهور جديد؟",
   "acceptance": "ما خط الأساس ومقام التفاعل لكل قناة؟"
 }
@@ -2639,6 +2717,12 @@ prompt-eval-package | prompt-engineering | صياغة برومبتات قابل�
 - **شعار مركّب يتلاشى عند المقاس الصغير:** قدّم أيقونة مختزلة دون نصوص داخل `viewBox` مربع يقرأ بوضوح عند `16px`.
 قرارات المالك (بدائل سياقية لا تُسأل حرفيًا):
 {
+  "links": {
+    "playbooks": [
+      "playbooks/creative-direction.md"
+    ],
+    "tools": []
+  },
   "goal": "ما السمة التي يجب تمييزها من دون الشعار؟",
   "acceptance": "ما أصغر تطبيق وأصعب خلفية للهوية؟"
 }
@@ -2908,7 +2992,7 @@ prompt-eval-package | prompt-engineering | صياغة برومبتات قابل�
 ## 3. خوادم النماذج المحلية (`Ollama` و`vLLM`) وإدارة الرام
 
 1. احصر ربط Ollama في `127.0.0.1:11434` افتراضياً وارفض `0.0.0.0:11434` بلا وكيل ومصادقة؛ راجع نقاط النهاية في واجهة Ollama API.
-2. التزم بتشغيل النماذج عند الطلب فقط (مثل `scripts/with_ollama.sh`) وإيقافها بعد الانتهاء حتى لا تستهلك الرام في الخلفية.
+استخدم `agent_os_search(query, skill=owner)` ثم `agent_os_read(key, offset)`؛ لا بديل دلالي.
 3. في `vLLM` افحص `/health_generate` للتأكد من القدرة الفعلية على التوليد لا مجرد حياة العملية، وراقب `--gpu-memory-utilization`.
 4. أرفق لكل دليل أوامر تحقق طبقية (DNS، Proxy، صحة الحاوية، النموذج) وخطة تراجع كاملة، وشغّل فاحص الدليل واختباراته:
 
@@ -2935,6 +3019,12 @@ prompt-eval-package | prompt-engineering | صياغة برومبتات قابل�
 - **EN (On-demand AI):** “Configure local Ollama binding on 127.0.0.1 with automatic teardown so idle RAM usage stays zero.”
 قرارات المالك (بدائل سياقية لا تُسأل حرفيًا):
 {
+  "links": {
+    "playbooks": [],
+    "tools": [
+      "aria2c"
+    ]
+  },
   "goal": "ما الخدمة ونطاق التغيير ونافذة التوقف؟",
   "acceptance": "أي قراءة صحية تثبت التعافي بعد الرجوع؟"
 }
