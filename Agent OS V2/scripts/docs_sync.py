@@ -73,7 +73,7 @@ def inventory():
     ctx=agent_os_context()
     if ctx['routes']!=routes or not books<=set(ctx['documents']) or set(ctx['local_tools'])!=set(available) or 'agent_os_telemetry' not in TOOLS or 'query_expert_graph' in TOOLS:
         raise ValueError('MCP coverage')
-    stats=dict(skills=len(routes),upstream=upstream,sections=sections,files=files,p95=1.29,ram=26.6)
+    stats=dict(skills=len(routes),upstream=upstream,sections=sections,files=files)
     return sorted(skills,key=lambda x:(x['domain'],x['name'])),stats,books,tools
 
 
@@ -113,7 +113,14 @@ def sync(check=True,standalone=False):
             title,body=text.split('\n',1)
             pages.append(dict(slug=path.stem,title=title.removeprefix('# '),body=body))
     if len(pages)!=7:raise ValueError('الفصول السبعة')
-    site=BASE/'docs-site'
+    site=BASE/'docs'
+    if not (site/'.nojekyll').is_file():raise ValueError('docs/.nojekyll')
+    for asset in ('site.css','app.js','assets/agent-os.svg'):
+        if not (site/asset).is_file():raise ValueError(asset)
+    if 'https://ips0ten.github.io/agent-os/' not in outputs[BASE/'README.md'] or 'docs/index.html' not in outputs[BASE/'README.md']:
+        raise ValueError('README.md: روابط الموقع المحلي والمنشور')
+    if sorted(p['slug'][:2] for p in pages)!=[f'{i:02}' for i in range(1,8)]:
+        raise ValueError('ترقيم فصول docs')
     render=runpy.run_path(str(site/'build.py'))['render']
     outputs.update({site/name:body for name,body in render(skills,stats,pages).items()})
     stale=[]
@@ -137,7 +144,7 @@ if __name__=='__main__':
         import time
         def stamp():
             files=[BASE/'README.md',ROOT/'INDEX.md']
-            for folder in (ROOT/'skills',ROOT/'config',ROOT/'playbooks',BASE/'docs',BASE/'docs-site'):
+            for folder in (ROOT/'skills',ROOT/'config',ROOT/'playbooks',BASE/'docs'):
                 files.extend(p for p in folder.rglob('*') if p.is_file() and not p.is_symlink())
             return {str(p):p.stat().st_mtime_ns for p in files}
         last=stamp()

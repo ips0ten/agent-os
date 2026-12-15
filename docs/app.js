@@ -3,15 +3,26 @@
   const root = document.documentElement;
   const byId = id => document.getElementById(id);
   const prefs = new URLSearchParams(location.search);
-  // On project Pages only the generated site may have been published.
-  const owner = location.hostname.match(/^([\w-]+)\.github\.io$/)?.[1];
-  const repo = location.pathname.split('/')[1];
-  if (owner && repo && repo !== 'docs-site' && !repo.endsWith('.html')) {
-    document.querySelectorAll('a[href^="../"]').forEach(link => {
-      const path = link.getAttribute('href').slice(3);
-      const view = path.endsWith('/') ? 'tree' : 'blob';
-      link.href = `https://github.com/${owner}/${repo}/${view}/main/${path}`;
-    });
+  if (location.protocol === 'file:') {
+    const repository = /^https:\/\/github\.com\/ips0ten\/agent-os\/(?:blob|tree)\/main\//;
+    for (const link of document.links) {
+      if (repository.test(link.href)) link.href = link.href.replace(repository, '../');
+    }
+  }
+  const replay = byId('replay');
+  if (replay) {
+    const lines = [...document.querySelectorAll('#receipt li, #proof')];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    replay.onclick = async () => {
+      replay.disabled = true;
+      lines.forEach(line => line.classList.add('pending'));
+      for (const line of lines) {
+        await new Promise(resolve => setTimeout(resolve, reduced.matches ? 100 : 540));
+        line.classList.remove('pending');
+      }
+      replay.disabled = false;
+    };
+    if (!reduced.matches) replay.click();
   }
   function preference(key, fallback) {
     if (prefs.has(key)) return prefs.get(key);
@@ -22,6 +33,9 @@
     root.lang = lang === 'en' ? 'en' : 'ar';
     root.dir = root.lang === 'en' ? 'ltr' : 'rtl';
     root.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+    document.querySelectorAll('#domain option').forEach(option => {
+      option.textContent = option.dataset[root.lang];
+    });
     byId('language').textContent = root.lang === 'en' ? 'عربي' : 'EN';
     byId('theme').setAttribute('aria-pressed', String(theme === 'dark'));
     try {
@@ -39,7 +53,10 @@
     });
   }
   apply(preference('lang', 'ar'), preference('theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-  byId('language').onclick = () => apply(root.lang === 'ar' ? 'en' : 'ar', root.dataset.theme);
+  byId('language').onclick = () => {
+    apply(root.lang === 'ar' ? 'en' : 'ar', root.dataset.theme);
+    if (/^#(ar|en)-/.test(location.hash)) location.hash = 'main';
+  };
   byId('theme').onclick = () => apply(root.lang, root.dataset.theme === 'dark' ? 'light' : 'dark');
 
   const normalize = s => s.toLowerCase().normalize('NFKD').replace(/\p{M}|ـ/gu, '').replace(/[-_]/g, ' ');
@@ -84,11 +101,15 @@
     if (event.key === 'Escape') { event.preventDefault(); dialog.close(); }
   };
   byId('find').onclick = () => { search(); dialog.showModal(); input.select(); };
+  if (replay) byId('find').querySelector('kbd').hidden = true;
   byId('close').onclick = () => dialog.close();
   document.addEventListener('keydown', event => {
     if (event.key === '/' && !dialog.open && !event.target.matches('input,select,textarea')) {
       event.preventDefault();
-      byId('find').click();
+      if (field && replay) {
+        field.focus();
+        field.select();
+      } else byId('find').click();
     }
   });
 

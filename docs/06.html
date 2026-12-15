@@ -1,18 +1,19 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الإنتاج الإبداعي والأدوات المحلية / Creative production &amp; local tools · Agent OS V2</title><link rel="stylesheet" href="site.css"><script defer src="site.js"></script></head>
+<title>الإنتاج الإبداعي والأدوات المحلية / Creative production &amp; local tools · Agent OS V2</title><link rel="stylesheet" href="site.css"><link rel="canonical" href="https://ips0ten.github.io/agent-os/06.html"><link rel="icon" href="assets/agent-os.svg"><script defer src="search.js"></script><script defer src="app.js"></script></head>
 <body><a class="skip" href="#main"><span lang="ar">انتقل للمحتوى</span><span lang="en">Skip to content</span></a>
 <header><div><a class="brand" href="index.html" dir="ltr"><i></i>Agent OS <small>V2</small></a>
 <button id="find" aria-label="بحث / Search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><span lang="ar">بحث</span><span lang="en">Search</span> <kbd>/</kbd></button>
 <button id="language">EN</button><button id="theme" aria-label="المظهر / Theme">◐</button></div></header>
-<main id="main" class="reader"><aside><strong><span lang="ar">الفصول</span><span lang="en">Chapters</span></strong><nav><a href="01.html"><small>01</small><span lang="ar">الفكرة والقياسات</span><span lang="en">Overview &amp; philosophy</span></a>
+<main id="main" class="reader"><aside><nav><a href="index.html"><small>00</small><span lang="ar">الرئيسية</span><span lang="en">Overview</span></a>
+        <a href="01.html"><small>01</small><span lang="ar">الفكرة والقياسات</span><span lang="en">Overview &amp; philosophy</span></a>
 <a href="02.html"><small>02</small><span lang="ar">المعمارية</span><span lang="en">Architecture &amp; memory</span></a>
 <a href="03.html"><small>03</small><span lang="ar">دليل المهارات</span><span lang="en">Skills catalog</span></a>
 <a href="04.html"><small>04</small><span lang="ar">مسارات العمل والخطافات والمراجعة</span><span lang="en">Workflows, hooks &amp; review</span></a>
 <a href="05.html"><small>05</small><span lang="ar">الرصد داخل المحادثة وعقد MCP</span><span lang="en">Observability &amp; MCP</span></a>
 <a href="06.html" aria-current="page"><small>06</small><span lang="ar">الإنتاج الإبداعي والأدوات المحلية</span><span lang="en">Creative production &amp; local tools</span></a>
-<a href="07.html"><small>07</small><span lang="ar">التثبيت والمضيفون والتراجع</span><span lang="en">Hosts &amp; operations</span></a></nav></aside><article><small dir="ltr">AGENT OS / 06</small><h1><span lang="ar">الإنتاج الإبداعي والأدوات المحلية</span><span lang="en">Creative production &amp; local tools</span></h1><div lang="ar"><p>ابدأ بنوع الملف المطلوب لا باسم البرنامج. لقطة منتج واحدة تحتاج إلى <code>rendered-shot</code>، أما فيلم يجمع اللقطات والصوت والترجمة فيحتاج إلى <code>video-master</code>. إذا كان المطلوب لعبة، فمعيار القبول حلقة قابلة للعب لا تسجيل فيديو لها.</p>
-<h2 id="قبل-فتح-المشروع">قبل فتح المشروع</h2>
+<a href="07.html"><small>07</small><span lang="ar">التثبيت والمضيفون والتراجع</span><span lang="en">Hosts &amp; operations</span></a></nav><nav class="toc"><a lang="ar" href="#ar-قبل-فتح-المشروع">قبل فتح المشروع</a><a lang="ar" href="#ar-اختر-أصغر-تجربة-تحسم-القرار">اختر أصغر تجربة تحسم القرار</a><a lang="en" href="#en-check-availability-first">Check availability first</a><a lang="en" href="#en-choose-by-output">Choose by output</a></nav></aside><article><small dir="ltr">AGENT OS / 06</small><h1><span lang="ar">الإنتاج الإبداعي والأدوات المحلية</span><span lang="en">Creative production &amp; local tools</span></h1><div lang="ar"><p>ابدأ بنوع الملف المطلوب لا باسم البرنامج. لقطة منتج واحدة تحتاج إلى <code>rendered-shot</code>، أما فيلم يجمع اللقطات والصوت والترجمة فيحتاج إلى <code>video-master</code>. إذا كان المطلوب لعبة، فمعيار القبول حلقة قابلة للعب لا تسجيل فيديو لها.</p>
+<h2 id="ar-قبل-فتح-المشروع">قبل فتح المشروع</h2>
 <ol>
 <li>استخرج من الطلب الجمهور والهدف والمدة والأبعاد والأصول وحقوق استخدامها. أرسل التفاصيل الضرورية فقط إلى <code>agent_os_brief</code>، ثم راجع الموجز والشواهد.</li>
 <li>من جذر V2 شغّل <code>python3 -B scripts/local_tools.py</code>. يطبع مسارات الأدوات المكتشفة دون تشغيلها. لا يثبت وجود المسار صلاحية الترخيص أو دعم البطاقة الرسومية.</li>
@@ -27,7 +28,7 @@
   }
 }</code></pre>
 <p>احتفظ بالملف خارج المستودع، مملوكًا لحسابك وغير مرتبط رمزيًا أو قابل للكتابة من المجموعة والآخرين. افحص النسخة والمدخلات ومجلد الإخراج والإذن قبل تشغيل الأدوات. لا تنفّذ سكربتات مرفقة بمشروع مجهول.</p>
-<h2 id="اختر-أصغر-تجربة-تحسم-القرار">اختر أصغر تجربة تحسم القرار</h2>
+<h2 id="ar-اختر-أصغر-تجربة-تحسم-القرار">اختر أصغر تجربة تحسم القرار</h2>
 <div class="scroll"><table>
 <tr><th>مسار الإنتاج</th><th>تجربة القبول الأولى</th><th>قبل التسليم</th></tr>
 <tr><td>Blender · <code>blender-production</code></td><td>افحص الأجهزة المتاحة في Cycles. على جهاز متوافق اختبر OptiX بإطار ممثل وقارنه بـCUDA أو CPU بالإعدادات نفسها.</td><td>سجّل الجهاز الفعلي وزمن الإطار وذروة الذاكرة. راجع الضوضاء والانعكاسات وثبات الحركة في عيّنة متتابعة.</td></tr>
@@ -35,11 +36,11 @@
 <tr><td>Unreal Engine · <code>game-development</code></td><td>طابق إصدار <code>UnrealEditor</code> وملحقات المشروع، ثم اختبر الإدخال والهدف والنهاية وإعادة الجولة في نسخة عمل.</td><td>شغّل نسخة مبنية للمنصة المستهدفة إن أمكن. لا تسجّل نجاح المحرر كنجاح للحزمة.</td></tr>
 </table></div>
 <p>إذا لم يتوفر المحرك أو الأصل المرخّص، حدّد ما أمكن تحضيره وما بقي دون اختبار. الموجز ليس ملفًا نهائيًا، والفحص التقني لا يغني عن المراجعة البصرية والسمعية.</p>
-<p><a href="../Agent%20OS%20V2/playbooks/production-runtime.md">تشغيل الإنتاج</a> · <a href="../Agent%20OS%20V2/playbooks/creative-direction.md">الإخراج</a> · <a href="../Agent%20OS%20V2/playbooks/creative-post.md">ما بعد الإنتاج</a> · <a href="07.html">التشغيل والمضيفون</a></p></div><div lang="en"><h2 id="check-availability-first">Check availability first</h2>
+<p><a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/production-runtime.md">تشغيل الإنتاج</a> · <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/creative-direction.md">الإخراج</a> · <a href="https://github.com/ips0ten/agent-os/blob/main/Agent%20OS%20V2/playbooks/creative-post.md">ما بعد الإنتاج</a> · <a href="07.html">التشغيل والمضيفون</a></p></div><div lang="en"><h2 id="en-check-availability-first">Check availability first</h2>
 <p>From the <code>Agent OS V2</code> directory, inspect the local registry without launching a render:</p>
 <pre dir="ltr"><code>python3 -B scripts/local_tools.py</code></pre>
 <p><code>local-tools.json</code> describes candidates. Verify the executable, version, device, input rights and permission before using any of them. A registry entry alone proves none of these.</p>
-<h2 id="choose-by-output">Choose by output</h2>
+<h2 id="en-choose-by-output">Choose by output</h2>
 <ul>
 <li>For a rendered shot, verify Blender and the selected OptiX device with a small frame before scheduling the sequence. Check 3DGS support separately.</li>
 <li>For an interactive scene, test Three.js or Unreal Engine against the target hardware. For a timed composition, check Remotion frames at the delivery frame rate.</li>

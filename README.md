@@ -53,4 +53,4 @@ bash install.sh --preview
 | كيف أربط المضيف وأتراجع عن التثبيت؟ | [07 · التشغيل والمضيفون](docs/07-hosts-and-operations.md) |
 | لماذا أُلغي الاسترجاع الدلالي؟ | [ADR 001 · اعتماد FTS5](docs/adr/001-retire-rag-adopt-fts5.md) |
 
-[المساهمة](CONTRIBUTING.md) · [الأمان](SECURITY.md) · [موقع الدليل بالعربية والإنجليزية](docs-site/index.html) · [دليل العملاء](docs/clients.md) · [المرجع السابق](docs/system.md)
+[المساهمة](CONTRIBUTING.md) · [الأمان](SECURITY.md) · [الموقع بالعربية والإنجليزية](https://ips0ten.github.io/agent-os/) · [نسخة محلية](docs/index.html) · [دليل العملاء](docs/clients.md) · [المرجع السابق](docs/system.md)

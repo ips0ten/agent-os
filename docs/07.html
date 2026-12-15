@@ -1,24 +1,25 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>التثبيت والمضيفون والتراجع / Hosts &amp; operations · Agent OS V2</title><link rel="stylesheet" href="site.css"><script defer src="site.js"></script></head>
+<title>التثبيت والمضيفون والتراجع / Hosts &amp; operations · Agent OS V2</title><link rel="stylesheet" href="site.css"><link rel="canonical" href="https://ips0ten.github.io/agent-os/07.html"><link rel="icon" href="assets/agent-os.svg"><script defer src="search.js"></script><script defer src="app.js"></script></head>
 <body><a class="skip" href="#main"><span lang="ar">انتقل للمحتوى</span><span lang="en">Skip to content</span></a>
 <header><div><a class="brand" href="index.html" dir="ltr"><i></i>Agent OS <small>V2</small></a>
 <button id="find" aria-label="بحث / Search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><span lang="ar">بحث</span><span lang="en">Search</span> <kbd>/</kbd></button>
 <button id="language">EN</button><button id="theme" aria-label="المظهر / Theme">◐</button></div></header>
-<main id="main" class="reader"><aside><strong><span lang="ar">الفصول</span><span lang="en">Chapters</span></strong><nav><a href="01.html"><small>01</small><span lang="ar">الفكرة والقياسات</span><span lang="en">Overview &amp; philosophy</span></a>
+<main id="main" class="reader"><aside><nav><a href="index.html"><small>00</small><span lang="ar">الرئيسية</span><span lang="en">Overview</span></a>
+        <a href="01.html"><small>01</small><span lang="ar">الفكرة والقياسات</span><span lang="en">Overview &amp; philosophy</span></a>
 <a href="02.html"><small>02</small><span lang="ar">المعمارية</span><span lang="en">Architecture &amp; memory</span></a>
 <a href="03.html"><small>03</small><span lang="ar">دليل المهارات</span><span lang="en">Skills catalog</span></a>
 <a href="04.html"><small>04</small><span lang="ar">مسارات العمل والخطافات والمراجعة</span><span lang="en">Workflows, hooks &amp; review</span></a>
 <a href="05.html"><small>05</small><span lang="ar">الرصد داخل المحادثة وعقد MCP</span><span lang="en">Observability &amp; MCP</span></a>
 <a href="06.html"><small>06</small><span lang="ar">الإنتاج الإبداعي والأدوات المحلية</span><span lang="en">Creative production &amp; local tools</span></a>
-<a href="07.html" aria-current="page"><small>07</small><span lang="ar">التثبيت والمضيفون والتراجع</span><span lang="en">Hosts &amp; operations</span></a></nav></aside><article><small dir="ltr">AGENT OS / 07</small><h1><span lang="ar">التثبيت والمضيفون والتراجع</span><span lang="en">Hosts &amp; operations</span></h1><div lang="ar"><p>ثبّت الخادم على الجهاز الذي سيشغّل عملية MCP. في WSL والحاويات والعمل البعيد قد يختلف مجلد المستخدم ومسار Python عن الجهاز الذي يعرض المحادثة.</p>
-<h2 id="معاينة-دون-تغيير-إعدادات-العملاء">معاينة دون تغيير إعدادات العملاء</h2>
+<a href="07.html" aria-current="page"><small>07</small><span lang="ar">التثبيت والمضيفون والتراجع</span><span lang="en">Hosts &amp; operations</span></a></nav><nav class="toc"><a lang="ar" href="#ar-معاينة-دون-تغيير-إعدادات-العملاء">معاينة دون تغيير إعدادات العملاء</a><a lang="ar" href="#ar-اختر-طريقة-واحدة-للربط">اختر طريقة واحدة للربط</a><a lang="ar" href="#ar-اختبار-فعلي-من-جلسة-جديدة">اختبار فعلي من جلسة جديدة</a><a lang="ar" href="#ar-تشخيص-وتراجع">تشخيص وتراجع</a><a lang="ar" href="#ar-التشغيل-والقياس-من-جذر-المستودع">التشغيل والقياس من جذر المستودع</a><a lang="en" href="#en-first-run">First run</a><a lang="en" href="#en-confirm-host-access">Confirm host access</a><a lang="en" href="#en-maintain-the-documentation">Maintain the documentation</a></nav></aside><article><small dir="ltr">AGENT OS / 07</small><h1><span lang="ar">التثبيت والمضيفون والتراجع</span><span lang="en">Hosts &amp; operations</span></h1><div lang="ar"><p>ثبّت الخادم على الجهاز الذي سيشغّل عملية MCP. في WSL والحاويات والعمل البعيد قد يختلف مجلد المستخدم ومسار Python عن الجهاز الذي يعرض المحادثة.</p>
+<h2 id="ar-معاينة-دون-تغيير-إعدادات-العملاء">معاينة دون تغيير إعدادات العملاء</h2>
 <p>على Linux استخدم Bash وPython 3.11+ وSQLite مع FTS5. يلزم Git للاستنساخ فقط إذا لم تكن لديك نسخة محلية. من جذر المستودع:</p>
 <pre dir="ltr"><code>python3 -B -c &#x27;import sqlite3; sqlite3.connect(&quot;:memory:&quot;).execute(&quot;CREATE VIRTUAL TABLE probe USING fts5(body)&quot;); print(&quot;FTS5 OK&quot;)&#x27;
 bash install.sh --preview
 bash install.sh --stdio</code></pre>
 <p>يعرض <code>--preview</code> التغييرات المقترحة، ويطبع <code>--stdio</code> أمر الخادم ووسائطه للربط اليدوي. لا تلصق كائن JSON في الطرفية.</p>
-<h2 id="اختر-طريقة-واحدة-للربط">اختر طريقة واحدة للربط</h2>
+<h2 id="ar-اختر-طريقة-واحدة-للربط">اختر طريقة واحدة للربط</h2>
 <p><strong>تثبيت على مستوى المستخدم:</strong> راجع وجهات المعاينة، بما فيها عملاء لم تفتحهم بعد. أغلق العملاء، ثم شغّل <code>bash install.sh</code> دون <code>sudo</code>. احتفظ بمسار <code>backup</code> ولا تشاركه؛ قد يحتوي بيانات إعداد حساسة. لا يثبّت المثبّت التطبيقات نفسها ولا يسجل دخولك إليها.</p>
 <p><strong>ربط يدوي:</strong> أضف خادم <code>stdio</code> باسم <code>agent-os-v2</code> في واجهة المضيف. انسخ <code>command</code> كملف تنفيذي وكل عنصر من <code>args</code> كوسيط مستقل. حافظ على المسافات في مسار <code>Agent OS V2</code>.</p>
 <div class="scroll"><table>
@@ -28,35 +29,35 @@ bash install.sh --stdio</code></pre>
 <tr><td>T3 Code</td><td>من Settings → MCP أضف بيانات <code>--stdio</code> وفعّل الخادم للمشروع المناسب. لا يكفي وجوده في إعدادات Pi.</td></tr>
 <tr><td>Antigravity CLI</td><td><code>~/.gemini/config/mcp_config.json</code> ضمن <code>mcpServers</code>؛ افحص <code>agy mcp list</code> إن توفر. لا تفترض أن تطبيق سطح المكتب يقرأ الملف نفسه.</td></tr>
 </table></div>
-<h2 id="اختبار-فعلي-من-جلسة-جديدة">اختبار فعلي من جلسة جديدة</h2>
+<h2 id="ar-اختبار-فعلي-من-جلسة-جديدة">اختبار فعلي من جلسة جديدة</h2>
 <ol>
 <li>وافق على الثقة المحلية بعد مراجعة الأمر. تأكد أن المضيف يسرد أدوات الخادم.</li>
 <li>اطلب <code>agent_os_context(purpose=&quot;فحص اتصال المضيف&quot;)</code> وتحقق من <code>routes</code> و<code>revision</code>.</li>
 <li>اطلب <code>agent_os_read(key=&quot;software-delivery&quot;, purpose=&quot;مطابقة غلاف المالك&quot;)</code> وافحص <code>sha256</code>. قارنها عند الحاجة بنتيجة <code>sha256sum &#x27;Agent OS V2/skills/software-delivery/SKILL.md&#x27;</code> من جذر المستودع.</li>
 <li>اطلب <code>agent_os_telemetry(view=&quot;receipt&quot;)</code> وسجّل ما ظهر فعلًا. نجاح أمر الخادم، وظهور أدواته، وعرض بطاقة أصلية داخل العميل ثلاثة اختبارات منفصلة.</li>
 </ol>
-<h2 id="تشخيص-وتراجع">تشخيص وتراجع</h2>
+<h2 id="ar-تشخيص-وتراجع">تشخيص وتراجع</h2>
 <ul>
 <li><strong>الخادم غائب:</strong> قارن أمر العميل بنتيجة <code>--stdio</code> على الجهاز نفسه، وافحص الصلاحيات ومسار Python واسم الخادم المكرر. أعد فتح الجلسة بعد التصحيح.</li>
 <li><strong>الواجهة قديمة:</strong> افحص مسار النسخة التي يشغّلها العميل وأعد تحميل الاتصال. لا تستنتج من الإعداد وحده أن الأدوات الجديدة متاحة.</li>
 <li><strong>تثبيت جزئي أو نقل المجلد:</strong> أغلق العملاء ثم شغّل <code>bash install.sh --rollback PATH</code> بعد استبدال <code>PATH</code> بمجلد النسخة الاحتياطية المطبوع. ابدأ بأحدث تثبيت. قارن الإعدادات التي تغيّرت لاحقًا يدويًا بدل الكتابة فوقها. للربط اليدوي عطّل الإدخال الذي أضفته في المضيف نفسه.</li>
 </ul>
-<p><a href="../README.md">الرئيسية</a> · <a href="05.html">عقد أدوات MCP</a></p>
-<h2 id="التشغيل-والقياس-من-جذر-المستودع">التشغيل والقياس من جذر المستودع</h2>
+<p><a href="https://github.com/ips0ten/agent-os/blob/main/README.md">الرئيسية</a> · <a href="05.html">عقد أدوات MCP</a></p>
+<h2 id="ar-التشغيل-والقياس-من-جذر-المستودع">التشغيل والقياس من جذر المستودع</h2>
 <pre dir="ltr"><code>python3 -B scripts/sync_docs.py
 python3 -B &#x27;Agent OS V2/scripts/check.py&#x27; --check-docs
 python3 -B &#x27;Agent OS V2/scripts/check.py&#x27; --check-hosts
 python3 -B &#x27;Agent OS V2/adapters/inline/install.py&#x27; preview
 python3 -B &#x27;Agent OS V2/adapters/inline/install.py&#x27; apply
-xdg-open docs-site/index.html</code></pre>
+xdg-open docs/index.html</code></pre>
 <p>يولّد الأمر الأول المرفقات والجداول والموقع. يفشل <code>--check-docs</code> عند التقادم دون الكتابة. للتحديث المستمر أثناء التحرير شغّل <code>python3 -B scripts/sync_docs.py --watch</code> وأوقفه بـ Ctrl+C. لا تفعّل GitHub Pages لمستودع خاص دون تدقيق حقوق المصادر.</p>
-<p>يفحص <code>--check-hosts</code> العميلين Pi وOMP وتسجيل <code>agy</code> وأوامر stdio الثلاثة على الجهاز. في T3 Code راجع <code>agent-os-v2</code> من إعدادات MCP، أعد فتح الجلسة بعد تغيير المخطط، ثم قارن <code>routes</code> و<code>documents</code> و<code>local_tools</code> في <code>agent_os_context</code>. لا يكفي فحص العقد المحمول لإثبات عمل واجهة المضيف. للتراجع عن العرض شغّل <code>python3 -B &#x27;Agent OS V2/adapters/inline/install.py&#x27; rollback</code>؛ تراجع MCP منفصل.</p></div><div lang="en"><h2 id="first-run">First run</h2>
-<p>Start from a trusted checkout. Review the <a href="../README.md">installation instructions</a> before changing host settings. Test the core from the <code>Agent OS V2</code> directory:</p>
+<p>يفحص <code>--check-hosts</code> العميلين Pi وOMP وتسجيل <code>agy</code> وأوامر stdio الثلاثة على الجهاز. في T3 Code راجع <code>agent-os-v2</code> من إعدادات MCP، أعد فتح الجلسة بعد تغيير المخطط، ثم قارن <code>routes</code> و<code>documents</code> و<code>local_tools</code> في <code>agent_os_context</code>. لا يكفي فحص العقد المحمول لإثبات عمل واجهة المضيف. للتراجع عن العرض شغّل <code>python3 -B &#x27;Agent OS V2/adapters/inline/install.py&#x27; rollback</code>؛ تراجع MCP منفصل.</p></div><div lang="en"><h2 id="en-first-run">First run</h2>
+<p>Start from a trusted checkout. Review the <a href="https://github.com/ips0ten/agent-os/blob/main/README.md">installation instructions</a> before changing host settings. Test the core from the <code>Agent OS V2</code> directory:</p>
 <pre dir="ltr"><code>python3 -B scripts/check.py</code></pre>
-<h2 id="confirm-host-access">Confirm host access</h2>
+<h2 id="en-confirm-host-access">Confirm host access</h2>
 <p>In Pi, OMP, T3 Code or Antigravity, request <code>agent_os_context</code>, read <code>index</code>, then open a known owner. Compare the returned file path with the checkout. Verify the receipt in the same session. A successful command-line check does not establish that a host renderer is active.</p>
-<h2 id="maintain-the-documentation">Maintain the documentation</h2>
-<p>After changing a route, regenerate the guides from the repository root with <code>python3 -B scripts/sync_docs.py</code>. Review the diff, then run <code>python3 -B scripts/check.py --check-docs</code> from <code>Agent OS V2</code>. Open <code>docs-site/index.html</code> directly to test the offline site.</p></div></article></main>
+<h2 id="en-maintain-the-documentation">Maintain the documentation</h2>
+<p>After changing a route, regenerate the guides from the repository root with <code>python3 -B scripts/sync_docs.py</code>. Review the diff, then run <code>python3 -B scripts/check.py --check-docs</code> from <code>Agent OS V2</code>. Open <code>docs/index.html</code> directly to test the offline site.</p></div></article></main>
 <footer><a href="index.html" dir="ltr">Agent OS V2</a><a href="07.html"><span lang="ar">التشغيل والصيانة</span><span lang="en">Operations</span></a></footer>
 <dialog><div><label for="query"><span lang="ar">بحث في الدليل والمهارات</span><span lang="en">Search docs and skills</span></label><button id="close" aria-label="إغلاق / Close">×</button></div>
 <input id="query" type="search" dir="auto" autofocus><nav id="results" aria-live="polite"></nav></dialog></body></html>

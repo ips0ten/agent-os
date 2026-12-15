@@ -73,4 +73,4 @@ python3 -B scripts/check.py
 In Pi, OMP, T3 Code or Antigravity, request `agent_os_context`, read `index`, then open a known owner. Compare the returned file path with the checkout. Verify the receipt in the same session. A successful command-line check does not establish that a host renderer is active.
 
 ## Maintain the documentation
-After changing a route, regenerate the guides from the repository root with `python3 -B scripts/sync_docs.py`. Review the diff, then run `python3 -B scripts/check.py --check-docs` from `Agent OS V2`. Open `docs-site/index.html` directly to test the offline site.
+After changing a route, regenerate the guides from the repository root with `python3 -B scripts/sync_docs.py`. Review the diff, then run `python3 -B scripts/check.py --check-docs` from `Agent OS V2`. Open `docs/index.html` directly to test the offline site.

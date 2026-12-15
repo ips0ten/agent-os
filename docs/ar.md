@@ -8,7 +8,7 @@
 
 [العربية](ar.md) · [English](../README.md) · [Español](es.md) · [Français](fr.md) · [简体中文](zh.md) · [Português](pt.md)
 
-[اقرأ الدليل على الموقع](https://ips0ten.github.io/agent-os/ar.html) · [جرّب سيناريو دون تثبيت](https://ips0ten.github.io/agent-os/ar.html#example) · [نزّل إصدارًا](https://github.com/ips0ten/agent-os/releases/latest) · [اطرح سؤالًا](https://github.com/ips0ten/agent-os/discussions)
+[اقرأ الدليل على الموقع](https://ips0ten.github.io/agent-os/) · [جرّب سيناريو دون تثبيت](https://ips0ten.github.io/agent-os/#receipt) · [نزّل إصدارًا](https://github.com/ips0ten/agent-os/releases/latest) · [اطرح سؤالًا](https://github.com/ips0ten/agent-os/discussions)
 
 ## المكونات
 
