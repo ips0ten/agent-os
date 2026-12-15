@@ -10,21 +10,28 @@ try {
   page.setDefaultTimeout(6000);
   const errors = [], checked = new Set(), anchors = new Map(), fragments = new Set();
   page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => { if (message.type()==='error') errors.push(message.text()); });
   page.on('requestfailed', request => errors.push(request.url()));
   page.on('response', response => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
-  for (const width of [390,1280]) {
-    await page.setViewportSize({width,height:860});
+  for (const width of [390,1440]) {
+    await page.setViewportSize({width,height:width===390 ? 844 : 900});
     for (const file of ['index','01','02','03','04','05','06','07']) {
       await page.goto(new URL(`${file}.html`, base).href);
       anchors.set(new URL(page.url()).pathname, new Set(await page.locator('[id]').evaluateAll(nodes=>nodes.map(n=>n.id))));
-      assert.equal(await page.locator('aside nav:first-child a').count(),8);
+      if (file!=='index') assert.equal(await page.locator('aside nav:first-child a').count(),8);
+      else if (width===390) assert.equal(await page.getAttribute('html','data-theme'),'dark');
       for (const lang of ['ar','en']) {
         if (await page.getAttribute('html','lang') !== lang) await page.click('#language');
         assert.equal(await page.getAttribute('html','dir'),lang === 'ar' ? 'rtl' : 'ltr');
         for (const theme of ['light','dark']) {
           if (await page.getAttribute('html','data-theme') !== theme) await page.click('#theme');
           assert.equal(await page.getAttribute('html','data-theme'),theme);
+          await page.evaluate(()=>document.fonts.ready);
           assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${file}/${width}/${lang}/${theme}`);
+          if (process.env.SHOTS && ['index','03'].includes(file)) {
+            await page.evaluate(()=>window.scrollTo(0,0));
+            await page.screenshot({path:`${process.env.SHOTS}/${file}-${width}-${lang}-${theme}.png`,animations:'disabled'});
+          }
         }
         const links = await page.locator('a,script[src],link:not([rel=canonical])').evaluateAll(nodes => nodes.map(n=>n.href || n.src));
         for (const link of links) {
@@ -46,17 +53,21 @@ try {
           checked.add(url.pathname);
         }
         if (file==='index' || file==='03') {
-          await page.keyboard.press('/');
-          if (file==='index') assert.equal(await page.evaluate(()=>document.activeElement.id),'filter');
-          else await page.keyboard.press('Escape');
+          const total = await page.locator('.catalog section').count();
+          assert.ok(total>0);
+          assert.equal(await page.locator('.meta').count(),total);
+          await page.keyboard.press(lang==='ar' ? '/' : 'Control+k');
+          assert.equal(await page.evaluate(()=>document.activeElement.id),'query');
+          await page.keyboard.press('Escape');
           await page.fill('#filter','blender-production');
-          assert.equal(await page.textContent('#count'),'1 / 51');
+          assert.equal(await page.textContent('#count'),`1 / ${total}`);
           await page.selectOption('#domain','ai');
-          assert.equal(await page.textContent('#count'),'0 / 51');
+          assert.equal(await page.textContent('#count'),`0 / ${total}`);
+          assert.ok(await page.isVisible('#empty'));
           await page.fill('#filter','');
-          assert.equal(await page.textContent('#count'),'1 / 51');
+          assert.ok(await page.isVisible('#skill-prompt-engineering'));
           await page.click('#clear');
-          assert.equal(await page.locator('.catalog section:visible').count(),51);
+          assert.equal(await page.locator('.catalog section:visible').count(),total);
           await page.click('#find');
           await page.fill('#query','telemetry');
           assert.ok(await page.locator('#results a').count()>0);
@@ -67,7 +78,17 @@ try {
         await page.click('#replay');
         assert.ok(await page.locator('#proof.pending').count());
         await page.waitForSelector('#proof:not(.pending)');
-        assert.equal(await page.locator('.layers a').count(),5);
+        await page.emulateMedia({reducedMotion:'reduce'});
+        for (const scenario of await page.locator('[data-owner]').all()) {
+          await scenario.click();
+          assert.ok((await page.textContent('#proof')).includes(await scenario.getAttribute('data-owner')));
+        }
+        assert.equal(await page.locator('.layers button').count(),5);
+        for (const button of await page.locator('.layers button').all()) {
+          await button.click();
+          assert.ok(await page.isVisible('#'+await button.getAttribute('aria-controls')+' a'));
+        }
+        await page.emulateMedia({reducedMotion:'no-preference'});
       }
     }
   }

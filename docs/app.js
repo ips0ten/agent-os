@@ -10,20 +10,81 @@
     }
   }
   const replay = byId('replay');
-  if (replay) {
-    const lines = [...document.querySelectorAll('#receipt li, #proof')];
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    replay.onclick = async () => {
-      replay.disabled = true;
-      lines.forEach(line => line.classList.add('pending'));
-      for (const line of lines) {
-        await new Promise(resolve => setTimeout(resolve, reduced.matches ? 100 : 540));
-        line.classList.remove('pending');
-      }
-      replay.disabled = false;
-    };
-    if (!reduced.matches) replay.click();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function onView(element, callback) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      callback();
+    });
+    observer.observe(element);
   }
+  if (replay) {
+    const scenarios = [...document.querySelectorAll('[data-owner]')];
+    const lines = [...document.querySelectorAll('.terminal li span')];
+    const proof = byId('proof');
+    let active = scenarios[0], frame;
+    function play(button) {
+      cancelAnimationFrame(frame);
+      active = button;
+      scenarios.forEach(el => el.setAttribute('aria-pressed', String(el === active)));
+      const {owner, query, ms, ref, run} = active.dataset;
+      const steps = [owner, `${query} · ${ms} ms`, ref, run];
+      proof.textContent = '';
+      proof.classList.add('pending');
+      const start = performance.now();
+      function type(now) {
+        let cursor = reduced.matches ? Infinity : Math.floor((now - start) / 24);
+        lines.forEach((line, i) => {
+          line.textContent = steps[i].slice(0, Math.max(0, cursor));
+          cursor -= steps[i].length + 6;
+        });
+        if (cursor < 0) frame = requestAnimationFrame(type);
+        else {
+          proof.textContent = `✓ Agent OS Receipt · ${owner} · 1 lookup · 1 reference · ${run} OK`;
+          proof.classList.remove('pending');
+        }
+      }
+      type(start);
+    }
+    scenarios.forEach(el => el.onclick = () => play(el));
+    replay.onclick = () => play(active);
+    onView(byId('receipt'), () => play(active));
+    onView(document.querySelector('dl'), () => {
+      const counters = [...document.querySelectorAll('[data-value]')].map(el => {
+        const digits = el.dataset.value.split('.')[1]?.length || 0;
+        return [el, +el.dataset.value, new Intl.NumberFormat('en', {minimumFractionDigits:digits, maximumFractionDigits:digits})];
+      });
+      const start = performance.now();
+      function count(now) {
+        const t = reduced.matches ? 1 : Math.min(1, (now-start)/750);
+        counters.forEach(([el,value,format]) => el.textContent = format.format(value*(1-(1-t)**3)));
+        if (t < 1) requestAnimationFrame(count);
+      }
+      requestAnimationFrame(count);
+    });
+  }
+  const layers = [...document.querySelectorAll('.layers button')];
+  for (const layer of layers) {
+    const activate = () => layers.forEach(node => {
+      node.setAttribute('aria-pressed', String(layer === node));
+      byId(node.getAttribute('aria-controls')).hidden = layer !== node;
+    });
+    layer.onfocus = layer.onclick = layer.onmouseenter = activate;
+  }
+  function progress() {
+    const length = root.scrollHeight - innerHeight;
+    byId('progress').style.transform = `scaleX(${length > 0 ? scrollY / length : 0})`;
+  }
+  addEventListener('scroll', progress, {passive:true});
+  new ResizeObserver(progress).observe(document.body);
+  document.addEventListener('pointermove', event => {
+    const panel = event.target.closest('.glass');
+    if (!panel || reduced.matches || event.pointerType !== 'mouse') return;
+    const bounds = panel.getBoundingClientRect();
+    panel.style.setProperty('--x', `${event.clientX - bounds.left}px`);
+    panel.style.setProperty('--y', `${event.clientY - bounds.top}px`);
+  });
   function preference(key, fallback) {
     if (prefs.has(key)) return prefs.get(key);
     try { return localStorage.getItem('aos-' + key) || fallback; }
@@ -52,9 +113,18 @@
       link.setAttribute('href', path.split(/[?#]/)[0] + url.search + url.hash);
     });
   }
-  apply(preference('lang', 'ar'), preference('theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  apply(preference('lang', 'ar'), preference('theme', 'dark'));
+  function showChapter() {
+    const current = document.querySelector('aside [aria-current]');
+    if (!current || current.parentElement.scrollWidth <= current.parentElement.clientWidth) return;
+    const nav = current.parentElement;
+    const bounds = current.getBoundingClientRect();
+    nav.scrollBy({left: bounds.left - nav.getBoundingClientRect().left - (nav.clientWidth-bounds.width)/2});
+  }
+  document.fonts.ready.then(showChapter);
   byId('language').onclick = () => {
     apply(root.lang === 'ar' ? 'en' : 'ar', root.dataset.theme);
+    showChapter();
     if (/^#(ar|en)-/.test(location.hash)) location.hash = 'main';
   };
   byId('theme').onclick = () => apply(root.lang, root.dataset.theme === 'dark' ? 'light' : 'dark');
@@ -101,15 +171,20 @@
     if (event.key === 'Escape') { event.preventDefault(); dialog.close(); }
   };
   byId('find').onclick = () => { search(); dialog.showModal(); input.select(); };
-  if (replay) byId('find').querySelector('kbd').hidden = true;
+  dialog.addEventListener('keydown', event => {
+    if (!['ArrowUp','ArrowDown'].includes(event.key)) return;
+    event.preventDefault();
+    const options = [input, ...results.querySelectorAll('a')];
+    const next = options.indexOf(document.activeElement) + (event.key === 'ArrowUp' ? -1 : 1);
+    options[(next + options.length) % options.length].focus();
+  });
   byId('close').onclick = () => dialog.close();
   document.addEventListener('keydown', event => {
-    if (event.key === '/' && !dialog.open && !event.target.matches('input,select,textarea')) {
+    const slash = event.key === '/' && !event.target.matches('input,select,textarea');
+    const command = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
+    if ((slash || command) && !dialog.open) {
       event.preventDefault();
-      if (field && replay) {
-        field.focus();
-        field.select();
-      } else byId('find').click();
+      byId('find').click();
     }
   });
 
@@ -123,6 +198,7 @@
       el.hidden = !match(text) || (domain.value !== '' && domain.value !== el.dataset.domain);
       if (!el.hidden) count++;
     }
+    byId('empty').hidden = count !== 0;
     byId('count').textContent = `${count} / ${skills.length}`;
   }
   function reset() {
