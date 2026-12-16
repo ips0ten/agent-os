@@ -37,3 +37,5 @@
 
 ## Next Concrete Step
 1. Keep `AGENTS.md` under 150 lines and re-run `scripts/doctor.sh .` after any edit to agents or skills.
+
+- 2026-12-16 — [تدقيق النظام](AUDIT-2026-12-16.md) على `2193c09`. نجحت اختبارات التشغيل الـ75 والنقل والتراجع. الأولوية لفحص المصدر الفارغ واسترجاع الشواهد العربية وقياس اختيار المالك. لم تتغير آلية التشغيل.
