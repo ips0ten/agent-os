@@ -6,6 +6,10 @@ composition: upstream-first
 
 # لقطة Blender
 
+للتسليم السينمائي اختر [تطوير المظهر الواقعي](references/cinema-lookdev.md)، [التصوير السينمائي](references/cinema-cinematography.md)، [تصميم البيئات](references/cinema-environment.md)، [المحاكاة الفيزيائية](references/cinema-fx.md).
+
+لتحقيق واقعية الحركة والخامة اختبر [تجربة واقعية اللقطة](../blender-production/references/realism.md).
+
 لمطابقة صورة أو ضوء مرجعي اعزل [المنظور والخامة والتركيز](references/look-match.md). للتصوير الدرامي راجع [دافع الضوء ومكان الكاميرا](../../playbooks/creative-direction.md)، ولتبادل الأصول [فحص اللون والخامات](../../playbooks/creative-tools.md).
 
 المخرج `rendered-shot`. مثل «أخرج لقطة منتج بإضاءة جانبية» و«Render a calibrated product shot in Blender». إذا كان التسليم مشهدًا تفاعليًا داخل المتصفح فالمالك [web-3d](../web-3d/SKILL.md).

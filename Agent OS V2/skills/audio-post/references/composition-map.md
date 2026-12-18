@@ -20,3 +20,6 @@
 - خفض الموسيقى تحت الحوار بالضغط الجانبي (Sidechain Compression) ← `sidechaincompress`
 - إعادة أخذ العينات وتحويل المعدل ← `resampler` أو `aresample`
 - فحص رأس الملف الصوتي ومعدل العينات ← `soxi` أو `sample rate`
+
+## تخصصات السينما المحلية
+[تصميم الصوت](cinema-sound.md).

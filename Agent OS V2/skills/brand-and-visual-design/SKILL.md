@@ -6,6 +6,8 @@ composition: upstream-first
 
 # نظام الهوية البصرية وأصول العلامة (`brand-and-visual-design`)
 
+لضبط التكوين والقيم الضوئية عبر التتابع راجع [ورشة إخراج الفيلم](../video-production/references/film.md).
+
 في الهوية الحركية عيّن ثابتًا شكليًا وآخر زمنيًا، مثل انحناء مميز وإيقاع انكشافه. قارن نسختين بلغتين أو مقاسين مع إخفاء الشعار؛ إن ضاعت القرابة فصحّح الثوابت قبل إضافة مؤثر. لنقل الهوية إلى مشهد مولّد أو متحرك راجع [ضبط ثبات المنتج والشعار](../../playbooks/creative-tools.md).
 
 معرّف المخرج الرئيسي `brand-visual-system`. لا يملك بناء الواجهة التفاعلية ([frontend-design](../frontend-design/SKILL.md) / `interface-design`) ولا نص الحملة ([marketing-content](../marketing-content/SKILL.md) / `campaign-content-pack`) ولا تكييف السوشيال ميديا ([social-media](../social-media/SKILL.md) / `social-platform-growth-plan`) ولا المستندات المكتبية ([document-suite](../document-suite/SKILL.md) / `office-document`).

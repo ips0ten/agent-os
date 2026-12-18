@@ -8,3 +8,6 @@
 - [sample-plan.json](sample-plan.json) — أثر محلي للفحص أو بياناته.
 - [sources.lock.json](sources.lock.json) — التزام الناشر والبصمات.
 - [الحالات الحدية](local-additions.md) و[حدود التطبيق](conflict-resolution.md).
+
+## تخصصات السينما المحلية
+[إدارة الإنتاج السينمائي](cinema-production.md).

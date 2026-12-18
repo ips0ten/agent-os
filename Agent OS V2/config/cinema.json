@@ -1,0 +1,100 @@
+[
+  {
+    "id": "screenwriting",
+    "owner": "human-writing-and-comms",
+    "pattern": "سيناريو|كتابة سينمائية|screenplay|screenwriting",
+    "product": "معالجة وبطاقات مشاهد ومسودة حوار",
+    "question": "ما القرار الذي سيكلّف الشخصية شيئًا؟"
+  },
+  {
+    "id": "directing",
+    "owner": "video-production",
+    "pattern": "اخراج سينمائي|الاخراج السينمائي|اخرج فيلم|film direction|cinematic directing|direct a film",
+    "product": "معالجة إخراجية ومخطط حركة وتغطية",
+    "question": "مع من يتعاطف الجمهور ومتى يتغير موقعه؟"
+  },
+  {
+    "id": "acting",
+    "owner": "character-pipeline",
+    "pattern": "اداء تمثيلي|الاداء التمثيلي|تمثيل الشخصيات|character acting|body acting",
+    "product": "مخطط أداء وقيود تماس للشخصية",
+    "question": "ما الإشارة التي تغيّر نية الشخصية وأين يرتكز وزنها؟"
+  },
+  {
+    "id": "lookdev",
+    "owner": "blender-production",
+    "pattern": "تطوير المظهر|واقعية الخامات|خامات واقعية|lookdev|look development|photorealistic materials",
+    "product": "بطاقة خامة مع مقارنة تحت إضاءتين",
+    "question": "ما المقياس الحقيقي وما السمة المميزة للمادة تحت ضوء متحرك؟"
+  },
+  {
+    "id": "cinematography",
+    "owner": "blender-production",
+    "pattern": "تصوير سينمائي|التصوير السينمائي|حركة الكاميرا|cinematography|camera blocking|lens choice",
+    "product": "بطاقة كاميرا وخطة ضوء لكل إعداد",
+    "question": "ما الشيء الذي يجب أن يراه المشاهد أولًا وما الذي سيبقى خارج الكادر؟"
+  },
+  {
+    "id": "facial",
+    "owner": "character-pipeline",
+    "pattern": "تحريك الوجه|تعابير الوجه|مزامنة الشفاه|facial animation|lip sync|lip-sync",
+    "product": "خريطة أداء للوجه وتزامن النطق",
+    "question": "ما اللهجة وما نسخة الحوار التي ثُبّت توقيتها؟"
+  },
+  {
+    "id": "environment",
+    "owner": "blender-production",
+    "pattern": "تصميم البيئات|بناء بيئة|بيئة واقعية|environment art|set dressing",
+    "product": "خريطة موقع ومجموعة وحدات ومستويات تفاصيل",
+    "question": "كيف يستخدم السكان المكان وما مسار الكاميرا الأقصى؟"
+  },
+  {
+    "id": "fx",
+    "owner": "blender-production",
+    "pattern": "محاكاة فيزيائية|المحاكاة الفيزيائية|محاكاة السوائل|محاكاة الدخان|محاكاة القماش|fx simulation|cloth simulation|fluid simulation",
+    "product": "وصفة محاكاة وسجل تخزين واستعادة",
+    "question": "ما التفاعل المرئي المطلوب وما أول إطار يجب أن يكون مستقرًا؟"
+  },
+  {
+    "id": "compositing",
+    "owner": "video-production",
+    "pattern": "دمج بصري|الدمج البصري|تركيب المؤثرات|compositing|vfx composite",
+    "product": "مخطط تركيب ونسخة مقارنة وطبقات قابلة للفحص",
+    "question": "ما خصائص اللوحة الأصلية ومساحة اللون ونوع ألفا؟"
+  },
+  {
+    "id": "grading",
+    "owner": "video-production",
+    "pattern": "تلوين سينمائي|التلوين السينمائي|تصحيح الالوان|color grading|colour grading",
+    "product": "مرجع لوني وتطابق لقطات ونسخ عرض",
+    "question": "ما فضاء المصدر وما شاشة المشاهدة وتحويل التسليم المتفق عليه؟"
+  },
+  {
+    "id": "editing",
+    "owner": "video-production",
+    "pattern": "مونتاج درامي|المونتاج الدرامي|مونتاج الفيلم|مونتاج سينمائي|film editing|picture edit",
+    "product": "خريطة قطع وقائمة تغييرات وقفل صورة",
+    "question": "متى يجب أن يسبق المتفرج الشخصية إلى المعلومة؟"
+  },
+  {
+    "id": "sound",
+    "owner": "audio-post",
+    "pattern": "تصميم الصوت|تصميم صوتي|مؤثرات صوتية|sound design|foley",
+    "product": "خريطة أحداث ومزيج ومسارات منفصلة",
+    "question": "من أي نقطة نسمع المكان وما الإشارة التي تقود الانتباه؟"
+  },
+  {
+    "id": "production",
+    "owner": "project-operations",
+    "pattern": "ادارة الانتاج السينمائي|خطة انتاج فيلم|جدول انتاج الفيلم|film production management|film production plan",
+    "product": "سجل لقطات واعتماديات وجدول ومخاطر",
+    "question": "ما موعد القفل وما عنق الزجاجة في الأشخاص أو الأجهزة أو الحقوق؟"
+  },
+  {
+    "id": "review",
+    "owner": "video-production",
+    "pattern": "مراجعة الجودة البصرية|نقد بصري|مراجعة بصرية|فحص جودة الفيلم|visual quality review|visual qc",
+    "product": "تقرير عيوب مرتب بالأثر مع قرار مراجعة",
+    "question": "ما النسخة المعروضة وما الجوانب التي يمكن فحصها فعليًا؟"
+  }
+]

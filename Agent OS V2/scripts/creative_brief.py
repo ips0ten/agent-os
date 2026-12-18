@@ -51,11 +51,20 @@ def retrieve(query,skill=''):
     return agent_os_search(query,skill=skill,top_k=3)
 
 
+def film_request(q):
+    return bool(re.search(r'\b(?:(?:ال)?فيلما?|film|movie)\b',q))
+
+
 def identify(q):
     if re.search(r'تفاعلي|webgl|three\.js|interactive|web scene',q):return 'web-scene'
     if re.search(r'فيديو|موشن|مقطع|ريلز|ريل |انيميشن|video|motion graphic|animation|trailer|\breel\b',q):return 'video-master'
     if re.search(r'اعلان|ترويجي|promo|advert',q) and re.search(r'\d+\s*(ث|دق|sec|s\b|min)',q):return 'video-master'
-    if re.search(r'بلندر|blender|ثلاثي|\b3d\b|تصيير|رندر',q):return 'rendered-shot'
+    if film_request(q):
+        # قد يكون الفيلم سياقًا لأصل منفرد أو مزيج أو نص.
+        if re.search(r'^(?:اكتب|كتابه|سيناريو|نص|write|screenplay|script)\b',q):return None
+        if re.search(r'\b(?:مكساج|مزيج|موسيقي|موسيقى|music|صوت|audio|soundtrack|mix)\b',q) and not re.search(r'\b(?:مع|with)\b',q):return 'audio-master'
+        if not re.search(r'\b(?:لقطه|لقطة|shot|still|grain|ملصق|بوستر|poster|خامة|خامه|shader|texture|camera|كاميرا)\b',q):return 'video-master'
+    if re.search(r'بليندر|بلندر|blender|ثلاثي|\b3d\b|تصيير|رندر',q):return 'rendered-shot'
     if re.search(r'صوت|مكساج|موسيق|بودكاست|audio|podcast|music',q):return 'audio-master'
     return None
 
@@ -91,6 +100,11 @@ def brief(request,search,deliverable='',audience='',format_hint='',assets='',goa
     refs=[]
     if video:
         refs=['skills/video-production/references/motion-direction.md','playbooks/creative-post.md']
+        if film_request(q):
+            refs=['skills/video-production/references/film.md','playbooks/creative-direction.md','playbooks/creative-post.md']
+            plan='اكتب تحول كل مشهد واختبره في مونتاج تخطيطي بالصوت. ثبّت الاستمرارية وراجع أصعب لقطة متحركة قبل تعميم المظهر. '+plan
+            if re.search('بليندر|بلندر|blender',q):
+                refs.append('skills/blender-production/references/realism.md')
     if route=='rendered-shot':refs=['skills/blender-production/references/look-match.md']
     if re.search('واجهة|تطبيق|software|\bui\b|saas',q) and video:refs+=['SKILL.md','look.md']
     if 'remotion' in q:refs+=['timing.md','transitions.md']

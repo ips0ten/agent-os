@@ -4,6 +4,7 @@ import re
 import subprocess
 from creative_brief import brief, identify, retrieve as skill_evidence
 from creative_brief import ROOT, normalize
+from cinema import specialties, specialist_brief, reference, work_products
 
 RULES = {
     'prompt-eval-package': (r'برومبت|برومت|هندسة التلقين|system prompt|prompt engineering|prompt eval|(?:write|design|create|draft|generate) (?:an? )?(?:\w+ ){0,3}prompt\b|eval suite', 'صغ تعليمات وأمثلة قبول ورفض منفصلة عن البيانات، ثم اختبر حالتين أو ثلاثاً وسجّل الدرجات.', 'حالة مضادة تكشف إن كان النجاح مجرد تقليد للمثال.'),
@@ -62,8 +63,25 @@ def compile_prompt(request,search=None,*,deliverable='',goal='',audience='',form
     if not route and re.search(RULES['prompt-eval-package'][0],q):
         route='prompt-eval-package'
     if not route and re.search(r'\b(pdf|docx|pptx|xlsx|excel|powerpoint)\b|اكسل|شرائح|مستند',q):route='office-document'
-    if not route and re.search(r'مكساج|ماستر صوت|هندسة صوت|mix audio|audio mix',q):route='audio-master'
+    full = re.search(
+        r'^(?:(?:اريد |بدي )?(?:اخرج|انتج|اصنع|اعمل|صمم|انشئ) (?:لي )?(?:ال)?فيلما?\b'
+        r'|(?:اريد |بدي )?فيلما? (?:قصير|طويل|وثائقي|مع)\b'
+        r'|(?:make|create|produce|direct) (?:a |an |the )?(?:short |feature |animated |realistic )*(?:movie|film)\b'
+        r'|(?:اريد |بدي )?(?:(?:اخرج|انتج|اصنع|اعمل|صمم|انشئ) (?:لي )?)?(?:ال)?فيديو(?:ا)?\b'
+        r'|(?:(?:make|create|produce|direct) )?(?:a |an |the )?(?:short |animated |realistic )*video\b'
+        r'|(?:short|feature) film with\b)', q)
+    if full and re.match(r'\s+(?:poster|grain|shader|texture|review|script|plan|game|editing|player|tutorial course)\b', q[full.end():]):
+        full = None
+    if not route and not full and re.search(r'مكساج|ماستر صوت|هندسة صوت|mix audio|audio mix',q):route='audio-master'
     route=route or next((k for k in ('cloud-infrastructure-plan','analytics-bi-report','api-integration-evidence','privacy-compliance-assessment') if re.search(RULES[k][0],q)),None)
+    items = specialties(q)
+    # طلب فيلم كامل يستبقي الماستر؛ ظهور تخصص في وصفه لا يحوّله إلى أصل.
+    specialized = bool(items and not route and not full and not re.search(
+        r'تفاعلي|interactive|webgl|three\.js|دورة|course|سيناريو اختبار|test scenario', q))
+    if specialized:
+        route = next(k for k, name in owners.items() if name == items[0]['owner'])
+    elif full and not route and not re.search(r'تفاعلي|interactive',q):
+        route = 'video-master'
     route=route or identify(q) or next((k for k,v in RULES.items() if re.search(v[0],q)),None)
     if not route:
         return {'status':'clarify','questions':['ما المخرج الذي تريد استلامه؟']+([] if goal else ['ما الذي يتغير عند نجاحه؟']),'prompt':None}
@@ -77,7 +95,11 @@ def compile_prompt(request,search=None,*,deliverable='',goal='',audience='',form
         result['evidence']=[r for r in result.get('evidence',[]) if all(r.get(k) for k in ('uri','locator','quote'))][:3]
         result['state']='candidates' if result['evidence'] else ('unavailable' if result.get('unavailable') else 'no_evidence')
         return result
-    if route in CREATIVE:
+    if specialized:
+        out = specialist_brief(items, route, owner, request, retrieve, goal, audience, format_hint, assets)
+        why = 'حدّد موضع الخلل بتجربة واحدة وسجّل النسخة والدليل وحدود المراجعة.'
+        action = 'طبّق الاختبار التشخيصي لكل تخصص مطلوب، وسجّل غير المنفذ صراحةً.'
+    elif route in CREATIVE:
         out=brief(request,retrieve,route,audience,format_hint,assets,goal,decide=decisions)
         why=WHY[route]
         action='حضّر بروفة قصيرة وفق مواصفات المهارة، ثم افحص الملف الناتج نفسه.'
@@ -87,6 +109,15 @@ def compile_prompt(request,search=None,*,deliverable='',goal='',audience='',form
         evidence=retrieve(request[:500])
         body=[f'المخرج: {route} · {owner}',request,f'الهدف: {goal or "غير محسوم"} | الجمهور: {audience or "غير محدد"}',f'الأصول: {assets or "لا تفترض إذنًا"} | التسليم: {format_hint or "غير محدد"}',*questions]
         out=dict(owner=owner,deliverable=route,questions=questions,status='clarify' if questions else 'draft',retrieval=evidence,prompt='\n'.join(body))
+    if items and (specialized or route in CREATIVE):
+        out['specialties'] = [item['id'] for item in items]
+        out['work_products'] = work_products(items)
+        if specialized:
+            out['requested_output'] = items[0]['product']
+            acceptance = acceptance or out['work_products'][0]['acceptance']
+        if not specialized:
+            out['references'] = list(dict.fromkeys(out['references'] + [reference(i) for i in items]))
+            out['prompt'] += '\n' + '\n'.join(reference(i) for i in items)
     plan=['ثبّت النتيجة المطلوبة والقيود قبل البدء.',action,'قارن النتيجة بالمعيار وسلّم الدليل وما بقي غير محسوم.']
     limits=['لا تستخدم قالبًا عامًا بدل تفاصيل الطلب.','لا تختلق بيانات أو نتائج اختبار، ولا تنشر دون إذن.']
     if constraints:limits.append(constraints)
@@ -94,6 +125,8 @@ def compile_prompt(request,search=None,*,deliverable='',goal='',audience='',form
     evidence=out['retrieval']
     support=[f"{r['uri']} · {r['locator']}" for r in evidence['evidence']]
     out.update(plan=plan,negative_constraints=limits,expert_card=card,question_basis=f'قرارات المهارة: config/decision-forks.json · {owner}؛ الشواهد المسترجعة للمراجعة فقط.')
+    if specialized:
+        out['question_basis'] = 'مرجع القرار — config/cinema.json · ' + items[0]['id']
     out['prompt']+='\n'+'\n'.join(['الخطة:',*plan,'القيود:',*limits,'معيار القبول: '+(acceptance or 'يُحدّد قبل التنفيذ بأثر قابل للملاحظة.'),card,out['question_basis'],*support])
     if owner=='prompt-engineering':
         domains = [

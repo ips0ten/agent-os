@@ -18,3 +18,6 @@
 - هيكل التحريك البشري أو الميكانيكي ← `humanoid rig` أو `mechanical rig` أو `rigify`
 - ربط الشبكة ووضعيات الاختبار الحرجة ← `bind mesh` أو `stress poses` أو `rig check`
 
+
+## تخصصات السينما المحلية
+[الأداء التمثيلي](cinema-acting.md)، [تحريك الوجه](cinema-facial.md).
