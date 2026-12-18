@@ -1,12 +1,10 @@
 """مساعد للمضيف في اختيار المخرج؛ لا يحل محل فهمه للطلب أو موافقة المستخدم."""
 import json
-import os
 from pathlib import Path
 import re
-import shutil
 from hashlib import sha256
 from skill_knowledge import cache_file, normalize
-from local_tools import discover
+from local_tools import registry
 
 ROOT=Path(__file__).resolve().parents[1]
 INDEX=cache_file(ROOT)
@@ -24,12 +22,10 @@ def sources():
 
 
 def capabilities():
-    local=Path.home()/'.local/share/agent-os/production/blender-4.5.9-linux-x64/blender'
-    tools={k:shutil.which(k) for k in ('node','ffmpeg','ffprobe','google-chrome','blender')}
-    tools.update(discover())
-    if not tools['blender'] and os.access(local,os.X_OK):tools['blender']=str(local)
+    records = registry()
+    tools = {name: item.get('path') for name, item in records.items()}
     modules={m:(ROOT/'production/node_modules'/m/'package.json').is_file() for m in ('three','gsap','playwright-core')}
-    return {'paths':tools,'modules':modules,'render_entry':str(ROOT/'production/render.mjs'),
+    return {'paths':tools, 'capabilities':records,'modules':modules,'render_entry':str(ROOT/'production/render.mjs'),
             'index_present':INDEX.is_file(),'source_files':[name for name,_,_ in sources()],
             'note':'وجود الملف لا يثبت نجاح التصيير. لا تنفّذ ملفات العميل أو الأكواد المسترجعة تلقائيًا.'}
 
@@ -105,7 +101,16 @@ def brief(request,search,deliverable='',audience='',format_hint='',assets='',goa
             plan='اكتب تحول كل مشهد واختبره في مونتاج تخطيطي بالصوت. ثبّت الاستمرارية وراجع أصعب لقطة متحركة قبل تعميم المظهر. '+plan
             if re.search('بليندر|بلندر|blender',q):
                 refs.append('skills/blender-production/references/realism.md')
-    if route=='rendered-shot':refs=['skills/blender-production/references/look-match.md']
+        refs.append('skills/video-production/references/production-gates.md')
+        plan += ' افحص الماستر ذا الصوت عبر scripts/senses.py مع بيان الحقوق ولوحة الإطارات.'
+    if route=='rendered-shot':
+        refs=['skills/blender-production/references/look-match.md',
+              'skills/blender-production/references/production-gates.md']
+        plan += ' افحص المشهد عبر film_probe.py وقارن بالأصل. فحص inspect_shot.py يخص عينة SVG فقط.'
+    if route=='audio-master':
+        refs=['playbooks/creative-post.md', 'skills/audio-post/references/mix.md']
+    if route=='web-scene':
+        refs=['skills/web-3d/references/production-gates.md']
     if re.search('واجهة|تطبيق|software|\bui\b|saas',q) and video:refs+=['SKILL.md','look.md']
     if 'remotion' in q:refs+=['timing.md','transitions.md']
     citations=[f"[{i}] {r['uri']} · {r['locator']} — {r['quote'][:360]}" for i,r in enumerate(evidence['evidence'],1)]

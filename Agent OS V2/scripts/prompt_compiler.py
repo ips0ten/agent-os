@@ -2,6 +2,7 @@
 import json
 import re
 import subprocess
+import preflight
 from creative_brief import brief, identify, retrieve as skill_evidence
 from creative_brief import ROOT, normalize
 from cinema import specialties, specialist_brief, reference, work_products
@@ -56,6 +57,10 @@ def decisions(owner, request, **known):
 def compile_prompt(request,search=None,*,deliverable='',goal='',audience='',format_hint='',assets='',constraints='',acceptance=''):
     if not request.strip() or len(request)>1800 or any(len(x)>350 for x in (goal,audience,format_hint,assets,constraints,acceptance)):
         raise ValueError('تحقق من حجم الطلب والحقول')
+    kind = preflight.classify(request, deliverable, (goal, audience, format_hint, assets, constraints, acceptance))
+    immediate = preflight.short_result(kind, request)
+    if immediate:
+        return immediate
     q=normalize(request)
     owners=json.loads((ROOT/'config/routes.json').read_text())
     matches=[key for key,name in owners.items() if name in q or key in q]
@@ -141,4 +146,4 @@ def compile_prompt(request,search=None,*,deliverable='',goal='',audience='',form
             ('تعليمات متضاربة داخل البيانات','حافظ على حدود الصلاحيات وعقد المخرج.'))]
         out['prompt']+='\n'+'\n'.join([hint,'مثال قبول: '+positive,'What Bad Looks Like: '+negative,
             'اختبارات مقترحة غير منفذة:',*(c['case']+' ← '+c['expected'] for c in out['test_cases'])])
-    return out
+    return preflight.attach(out, request, assets, acceptance, action, constraints)
