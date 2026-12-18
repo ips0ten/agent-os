@@ -107,7 +107,7 @@ def agent_os_read(key: str, offset: int = 0) -> dict:
 
 
 def agent_os_search(query: str, skill: str = '', top_k: int = 5) -> dict:
-    """بحث FTS5/BM25 في مراجع المالك ثم بقية المهارات. اقرأ key وoffset عبر agent_os_read."""
+    """بحث FTS5/BM25 داخل المالك فقط مع إعادة واحدة بمرادف مضبوط عند الغياب، أو بحث عام دون مالك. اقرأ key وoffset عبر agent_os_read."""
     if not 2 <= len(query.strip()) <= 500 or '\x00' in query:
         raise ValueError('يلزم سؤال من 2 إلى 500 حرف')
     owners=inventory(False)[0].values()
