@@ -101,7 +101,16 @@ def brief(request,search,deliverable='',audience='',format_hint='',assets='',goa
             plan='اكتب تحول كل مشهد واختبره في مونتاج تخطيطي بالصوت. ثبّت الاستمرارية وراجع أصعب لقطة متحركة قبل تعميم المظهر. '+plan
             if re.search('بليندر|بلندر|blender',q):
                 refs.append('skills/blender-production/references/realism.md')
-    if route=='rendered-shot':refs=['skills/blender-production/references/look-match.md']
+        refs.append('skills/video-production/references/production-gates.md')
+        plan += ' افحص الماستر ذا الصوت عبر scripts/senses.py مع بيان الحقوق ولوحة الإطارات.'
+    if route=='rendered-shot':
+        refs=['skills/blender-production/references/look-match.md',
+              'skills/blender-production/references/production-gates.md']
+        plan += ' افحص المشهد عبر film_probe.py وقارن بالأصل. فحص inspect_shot.py يخص عينة SVG فقط.'
+    if route=='audio-master':
+        refs=['playbooks/creative-post.md', 'skills/audio-post/references/mix.md']
+    if route=='web-scene':
+        refs=['skills/web-3d/references/production-gates.md']
     if re.search('واجهة|تطبيق|software|\bui\b|saas',q) and video:refs+=['SKILL.md','look.md']
     if 'remotion' in q:refs+=['timing.md','transitions.md']
     citations=[f"[{i}] {r['uri']} · {r['locator']} — {r['quote'][:360]}" for i,r in enumerate(evidence['evidence'],1)]
