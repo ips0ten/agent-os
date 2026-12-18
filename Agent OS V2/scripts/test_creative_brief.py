@@ -16,6 +16,22 @@ class Production(unittest.TestCase):
         self.assertNotIn('isError',r)
         return json.loads(r['content'][-1]['text'])
 
+    def test_film_intent(self):
+        for query, expected in [
+            ('أخرج فيلمًا واقعيًا ببليندر','video-master'),
+            ('فيلم قصير','video-master'),('Make a short film in Blender','video-master'),
+            ('لقطة من فيلم في بليندر','rendered-shot'),
+            ('Blender film grain shader','rendered-shot'),
+            ('مكساج الفيلم','audio-master'),('اكتب سيناريو فيلم',None),
+            ('interactive film','web-scene')]:
+            with self.subTest(query=query):
+                self.assertEqual(creative_brief.identify(production_rag.normalize(query)),expected)
+        result=self.call('agent_os_brief',request='أخرج فيلمًا واقعيًا ببليندر')
+        self.assertEqual(result['owner'],'video-production')
+        self.assertIn('مونتاج تخطيطي',result['prompt'])
+        for ref in result['references']:
+            self.assertTrue((creative_brief.ROOT/ref).is_file(),ref)
+
     def test_live_protocol(self):
         messages=[{'id':1,'method':'initialize','params':{}},{'id':2,'method':'tools/list'}]
         p=subprocess.run([sys.executable,'-I','-B',str(Path(__file__).with_name('agent_os_mcp.py'))],input=''.join(json.dumps(m)+'\n' for m in messages),text=True,capture_output=True,timeout=12,check=True)

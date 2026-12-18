@@ -6,6 +6,8 @@ composition: upstream-first
 
 # شخصية جاهزة للتحريك
 
+لأداء اليد والعين وتماس الأشياء راجع [تجربة واقعية اللقطة](../blender-production/references/realism.md).
+
 عند الحاجة إلى أداء تمثيلي راجع [بروفة الشخصية وحالة الدخول والخروج](../../playbooks/creative-direction.md). عند تحريك الشخصية اختبر [الوزن والنظرة والتلامس والشفاه](references/acting.md) بمعزل عن سلامة المفاصل.
 
 المخرج `rigged-character`. مثل «سلّم شخصية موزونة مع اختبار ثني» و«Deliver a rigged character with a deformation clip». إذا كانت الشخصية جاهزة والمطلوب لقطة نهائية، فالمالك [blender-production](../blender-production/SKILL.md).
