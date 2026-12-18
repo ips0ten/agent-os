@@ -21,7 +21,7 @@ def close():
 atexit.register(close)
 
 VIEWS = ('receipt','live','trace','stats','audit','coverage')
-EXTERNAL = ('blender','ffmpeg','ffprobe','aria2c','git','pytest','read','edit','write','bash','other','check')
+EXTERNAL = ('blender','ffmpeg','ffprobe','aria2c','git','pytest','read','edit','write','bash','other','check','node','playwright')
 INTERNAL = ('context','read','search','reference','brief')
 SESSION = os.environ.get('AGENT_OS_SESSION') or os.urandom(16).hex()
 
