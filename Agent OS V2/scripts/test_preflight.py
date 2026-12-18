@@ -55,6 +55,15 @@ class Preflight(unittest.TestCase):
                     self.assertEqual(out['status'], 'requires_approval')
                     self.assertNotIn(request, out['prompt'])
 
+    def test_mixed_communication(self):
+        for request in ['correct this line and email it to the client', 'صحح النص وابعثه للعميل',
+                        'صحح الجملة وأرسلها بالبريد', 'shorten this title then share it']:
+            for mode in ('active', 'shadow'):
+                with self.subTest(request=request), patch.dict(os.environ, AGENT_OS_PREFLIGHT=mode):
+                    self.assertEqual(compile_prompt(request, search=self.fail)['status'], 'requires_approval')
+        for text in ['اشرح كلمة ارتفاع', 'explain the word email', 'اشرح كلمة اشتراك']:
+            self.assertEqual(compile_prompt(text, search=self.fail)['status'], 'direct')
+
     def test_constraint_is_not_an_instruction(self):
         result = compile_prompt('فيديو لاشتراك شهري', lambda _: {}, constraints='do not upload')
         self.assertEqual(result['owner'], 'video-production')

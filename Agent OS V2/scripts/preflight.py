@@ -5,8 +5,9 @@ import re
 from skill_knowledge import normalize
 
 PROTECTED = re.compile(
-    r'\b(?:و|ف)?(?:ارسل|انشر|ارفع|احذف|امسح|ثبت|ادفع|اشتر(?:ي|ى)?(?!اك)|شارك|ادخل الى حساب)\w*'
+    r'\b(?:و|ف)?(?:ارسل|ابعث|انشر|ارفع|احذف|امسح|ثبت|ادفع|اشتر[يى]?|شارك|ادخل الى حساب)(?:ه|ها|هم|هما|هن|نا)?\b'
     r'|\b(?:sudo|send|publish|upload|delete|install|purchase|deploy|push|drop table)\b'
+    r'|(?:^|\b(?:then|and|please)\s+|[,;]\s*)(?:e-?mail|forward|post|share|message)\b'
     r'|مفتاح خاص|كلمة (?:ال)?مرور|بيانات (?:ال)?مرضى|بطاقة ائتمان')
 SIMPLE = re.compile(
     r'^(?:(?:صحح|اختصر|لخص|ترجم|اشرح|اعد صياغة|شكل|رتب|نسق|عد) '
@@ -17,11 +18,11 @@ SIMPLE = re.compile(
 
 def classify(request, deliverable, fields):
     q = normalize(request.strip())
-    intent = re.sub(r'\b(?:لا|دون|بدون|do not|never)\s+(?:ترسل|تنشر|ترفع|تحذف|تثبت|send|publish|upload|delete|install)\b', '', q)
-    if deliverable == 'approval-card' or PROTECTED.search(intent):
+    intent = re.sub(r'\b(?:لا|دون|بدون|do not|never)\s+(?:ترسل|تبعث|تنشر|ترفع|تحذف|تثبت|email|send|publish|upload|delete|install)\b', '', q)
+    if deliverable == 'approval-card' or PROTECTED.search(intent) or PROTECTED.search(normalize(fields[0])):
         return 'protected'
     if (not deliverable and not any(fields) and len(q) <= 180 and SIMPLE.match(q)
-            and not re.search(r'\n|ثم |(?:و|ف)(?:اكتب|انشئ|صمم|اعمل|اصنع)|\band (?:create|make)|فيديو|مشروع|ملف|تطبيق', q)):
+            and not re.search(r'\n|ثم |(?:و|ف)(?:اكتب|انشئ|صمم|اعمل|اصنع)|\b(?:and|then)\b|\bو(?:ا|ب|س)\w+|فيديو|مشروع|ملف|تطبيق', q)):
         return 'simple'
     return 'production'
 
