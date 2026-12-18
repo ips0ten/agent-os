@@ -36,3 +36,6 @@
 - [John August، اختبار ضرورة المشهد](https://johnaugust.com/wp-content/uploads/2014/06/how-to-write-a-scene.pdf) و[ScreenSkills، مسؤول الاستمرارية](https://www.screenskills.com/job-profiles/browse/film-and-tv-drama/technical/script-supervisor-film-and-tv-drama/) و[Learn About Film، المحور والنظرة](https://learnaboutfilm.com/film-language/sequence/).
 - [Blender Studio، بناء اللقطات](https://studio.blender.org/tools/pipeline/project-workflow/usage-build-shot) و[مراجعة النسخ](https://studio.blender.org/tools/pipeline/project-workflow/usage-render-review) و[Flamenco، توزيع الإطارات](https://flamenco.blender.org/usage/job-types/builtin/).
 - [OpenTimelineIO، بنية الخط الزمني 0.12](https://opentimelineio.readthedocs.io/en/v0.12/tutorials/otio-timeline-structure.html) مرجع مفاهيمي فقط. [Netflix، إخراج الدبلجة](https://partnerhelp.netflixstudios.com/hc/en-us/articles/11220839130771-Dubbing-Creative-Guidelines-Films-Series-English) خاص بسياق الدبلجة. المثال والأزمنة والاختبارات أعلاه اقتراحات محلية.
+
+## تقسيم العمل
+راجع [التخصصات الأربعة عشر](cinema.md) حسب المرحلة.

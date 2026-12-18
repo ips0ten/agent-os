@@ -6,6 +6,8 @@ composition: upstream-first
 
 # ماستر فيديو من لوحة لقطات
 
+للتسليم السينمائي اختر [الإخراج السينمائي](references/cinema-directing.md)، [الدمج البصري](references/cinema-compositing.md)، [التلوين السينمائي](references/cinema-grading.md)، [المونتاج الدرامي](references/cinema-editing.md)، [مراجعة الجودة البصرية](references/cinema-review.md).
+
 للفيلم الدرامي ابدأ من [ورشة إخراج الفيلم](../video-production/references/film.md).
 
 عند مزج أصل ثابت بحركة مولّدة راجع [حصر التوليد وضبط الهوية](references/controlled-generation.md). للـMotion Graphics استخدم [إخراج الحركة](references/motion-direction.md) لاختيار ما يقود العين وكيف تسلّم الحركة بين اللقطات قبل اختيار محرك.

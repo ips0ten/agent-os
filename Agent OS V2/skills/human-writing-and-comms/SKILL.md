@@ -6,6 +6,8 @@ composition: upstream-first
 
 # الكتابة البشرية والمراسلات التنفيذية (`human-writing-and-comms`)
 
+للتسليم السينمائي اختر [كتابة السيناريو](references/cinema-screenwriting.md).
+
 لكتابة السيناريو اختبر ضرورة المشهد والنص الضمني في [ورشة إخراج الفيلم](../video-production/references/film.md).
 
 معرّف المخرج الرئيسي `executive-comms-draft`. لا يملك العرض التجاري ([sales-proposals](../sales-proposals/SKILL.md) / `commercial-proposal`)، ولا حملة التسويق ([marketing-content](../marketing-content/SKILL.md) / `campaign-content-pack`)، ولا توطين الواجهات ([localization](../localization/SKILL.md) / `bilingual-localization-pack`)، ولا تنسيق الملفات المكتبية ([document-suite](../document-suite/SKILL.md) / `office-document`).

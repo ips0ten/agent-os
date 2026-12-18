@@ -10,12 +10,12 @@
       "sha256": "858ee0c519e5f3c7f4177cd5863691b465e8142097043e6d3c20f78f394cb3d8"
     },
     "Agent-OS-V2.txt": {
-      "bytes": 368347,
-      "sha256": "cd94c98816ae0f10241e04dc55bd169e0876e599bc0321eb296dbb2d15bf1b29"
+      "bytes": 369084,
+      "sha256": "576d1f46cd60970af63cf5005a909f81fe42782551c6941abc920f424882f6e0"
     },
     "Playbooks.txt": {
-      "bytes": 482756,
-      "sha256": "aa788c827796dc938fbba7f103701da7511be18d8df9b4e12a075fa89b550820"
+      "bytes": 528188,
+      "sha256": "579982c7fa78c32c7b1508f3d647e3d66de9cde31d1aca2e71153cf655b5baa8"
     },
     "Knowledge-01.txt": {
       "bytes": 181580,

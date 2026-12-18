@@ -25,3 +25,6 @@
 - لغة عالمية وتنبيهات واضحة ← `voice and tone` أو `inclusive language` أو `alerts`
 
 - [أمثلة الرفض — What Bad Looks Like / AI Phrase Kill List](production-gates.md) — - اختبر الحشو على أمثلة قبل/بعد، ولا تستبدل احتمالًا بوعد أثناء الاختصار.
+
+## تخصصات السينما المحلية
+[كتابة السيناريو](cinema-screenwriting.md).

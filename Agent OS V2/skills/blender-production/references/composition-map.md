@@ -20,3 +20,6 @@
 
 
 - [مسار Blender 5.3 — bpy / Cycles / EEVEE / Gaussian Splatting](production-gates.md) — - اختبر جهاز الرندر والمواد واللون على عينة قبل دفعة الإطارات. لا تفترض توفر إضافات 3DGS.
+
+## تخصصات السينما المحلية
+[تطوير المظهر الواقعي](cinema-lookdev.md)، [التصوير السينمائي](cinema-cinematography.md)، [تصميم البيئات](cinema-environment.md)، [المحاكاة الفيزيائية](cinema-fx.md).

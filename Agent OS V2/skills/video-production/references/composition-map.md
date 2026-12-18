@@ -20,3 +20,6 @@
 
 
 - [الرندر المباشر والترقيع — Visual Anchors / Contact Sheets](production-gates.md) — - افتراضيًا رندر أصلي إطارًا بإطار، ولا تستخدم التوليد أو ترفع أصولًا دون طلب وإذن.
+
+## تخصصات السينما المحلية
+[الإخراج السينمائي](cinema-directing.md)، [الدمج البصري](cinema-compositing.md)، [التلوين السينمائي](cinema-grading.md)، [المونتاج الدرامي](cinema-editing.md)، [مراجعة الجودة البصرية](cinema-review.md).
