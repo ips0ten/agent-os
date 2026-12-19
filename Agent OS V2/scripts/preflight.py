@@ -19,6 +19,11 @@ SIMPLE = re.compile(
 def classify(request, deliverable, fields):
     q = normalize(request.strip())
     intent = re.sub(r'\b(?:لا|دون|بدون|do not|never)\s+(?:ترسل|تبعث|تنشر|ترفع|تحذف|تثبت|email|send|publish|upload|delete|install)\b', '', q)
+    # احذف اسم الأمر الموصوف وحده، وأبقِ أي إجراء تالٍ للفحص.
+    intent = re.sub(
+        r'\b(?:اشرح|يشرح|تشرح|شرح|ما معنى|explain|explains|explaining|what is)\s+'
+        r'(?:(?:مصطلح|امر|الامر|the command|the term)\s+)?[`«"]?(?:sudo|git\s+push)\b',
+        '', intent)
     if deliverable == 'approval-card' or PROTECTED.search(intent) or PROTECTED.search(normalize(fields[0])):
         return 'protected'
     if (not deliverable and not any(fields) and len(q) <= 180 and SIMPLE.match(q)

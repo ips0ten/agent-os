@@ -69,6 +69,12 @@ class Preflight(unittest.TestCase):
         self.assertEqual(result['owner'], 'video-production')
         self.assertIn('do not upload', result['prompt'])
 
+    def test_command_as_content(self):
+        for q in ('اشرح مصطلح sudo', 'اكتب برومبت فيديو يشرح git push', 'Explain git push'):
+            self.assertNotEqual(compile_prompt(q, lambda _: {})['status'], 'requires_approval')
+        for q in ('نفذ git push', 'اشرح مصطلح sudo ثم نفذ git push', 'Explain git push and deploy'):
+            self.assertEqual(compile_prompt(q, lambda _: {})['status'], 'requires_approval')
+
     def test_shadow(self):
         with patch.dict(os.environ, AGENT_OS_PREFLIGHT='shadow'):
             shadow = compile_prompt('landing page', lambda _: {})

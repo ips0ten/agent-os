@@ -51,7 +51,7 @@ try {
   const report={browser:browser.version(),zoom:'viewport+dpr',results,passed:results.every(r=>r.passed)};
   await writeFile(join(output,'ui.json'),JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify(report));
-  completed=true;
+  completed=report.passed;
   if(!report.passed) process.exitCode=1;
 } finally {
   await browser?.close();
