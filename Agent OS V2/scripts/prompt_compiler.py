@@ -72,8 +72,10 @@ def compile_prompt(request,search=None,*,deliverable='',goal='',audience='',form
         r'^(?:(?:اريد |بدي )?(?:اخرج|انتج|اصنع|اعمل|صمم|انشئ) (?:لي )?(?:ال)?فيلما?\b'
         r'|(?:اريد |بدي )?فيلما? (?:قصير|طويل|وثائقي|مع)\b'
         r'|(?:make|create|produce|direct) (?:a |an |the )?(?:short |feature |animated |realistic )*(?:movie|film)\b'
+        r'|(?:اريد |بدي )?(?:(?:اخرج|انتج|اصنع|اعمل|صمم|انشئ) (?:لي )?)?(?:ال)?فيديو(?:ا)?\b'
+        r'|(?:(?:make|create|produce|direct) )?(?:a |an |the )?(?:short |animated |realistic )*video\b'
         r'|(?:short|feature) film with\b)', q)
-    if full and re.match(r'\s+(?:poster|grain|shader|texture|review|script|plan)\b', q[full.end():]):
+    if full and re.match(r'\s+(?:poster|grain|shader|texture|review|script|plan|game|editing|player|tutorial course)\b', q[full.end():]):
         full = None
     if not route and not full and re.search(r'مكساج|ماستر صوت|هندسة صوت|mix audio|audio mix',q):route='audio-master'
     route=route or next((k for k in ('cloud-infrastructure-plan','analytics-bi-report','api-integration-evidence','privacy-compliance-assessment') if re.search(RULES[k][0],q)),None)
