@@ -62,7 +62,7 @@ def identify(q):
     if film_request(q):
         # قد يكون الفيلم سياقًا لأصل منفرد أو مزيج أو نص.
         if re.search(r'^(?:اكتب|كتابه|سيناريو|نص|write|screenplay|script)\b',q):return None
-        if re.search(r'\b(?:مكساج|مزيج|موسيقي|صوت|audio|soundtrack|mix)\b',q) and not re.search(r'\b(?:مع|with)\b',q):return 'audio-master'
+        if re.search(r'\b(?:مكساج|مزيج|موسيقي|موسيقى|music|صوت|audio|soundtrack|mix)\b',q) and not re.search(r'\b(?:مع|with)\b',q):return 'audio-master'
         if not re.search(r'\b(?:لقطه|لقطة|shot|still|grain|ملصق|بوستر|poster|خامة|خامه|shader|texture|camera|كاميرا)\b',q):return 'video-master'
     if re.search(r'بليندر|بلندر|blender|ثلاثي|\b3d\b|تصيير|رندر',q):return 'rendered-shot'
     if re.search(r'صوت|مكساج|موسيق|بودكاست|audio|podcast|music',q):return 'audio-master'

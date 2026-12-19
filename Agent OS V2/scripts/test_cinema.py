@@ -69,3 +69,9 @@ class CinemaTests(unittest.TestCase):
         override = compile_prompt('تصميم الصوت', lambda _: {}, deliverable='market-evidence-report')
         self.assertEqual(override['owner'], 'market-research')
         self.assertNotIn('specialties', override)
+
+    def test_primary_deliverable(self):
+        for q in ('Create a video with sound design', 'فيديو مع تصميم الصوت'):
+            self.assertEqual(compile_prompt(q, lambda _: {})['owner'], 'video-production')
+        for q in ('music for a film', 'موسيقى الفيلم', 'تصميم الصوت'):
+            self.assertEqual(compile_prompt(q, lambda _: {})['owner'], 'audio-post')
