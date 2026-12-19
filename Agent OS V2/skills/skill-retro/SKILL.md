@@ -52,6 +52,10 @@ composition: upstream-first
 - قبل القبول راجع المصدر والسلطات ودرّج حالتين أو ثلاثًا، ثم ثبّت التصحيح في Gotchas واختبار حتمي.
 - طبّق [ فحص الأمان والتصحيح — Skill Security Vetting / Test-Case Grading ](references/production-gates.md) وسجّل الدليل والقيود قبل القبول.
 
+## اختبار القبول المحلي
+
+استخدم retro في [مقارنة التجارب](../../scripts/skill_trials.py) على الأصل وجار وحالة مضادة. ثبّت المالك والنتيجة والأثر المسموح قبل المقارنة. أوقف الاقتراح عند غياب عيب سابق أو تراجع شاهد واحد أو صدور أثر غير مأذون. لا تعتمد التغيير آليًا. شغّل `python3 -B scripts/wave6c.py` من جذر V2.
+
 ## Merged Sources & Blind-Spots Added
 
 - أساس التصميم: `Agent OS V2/.ai/skill-audit/MASTER-PLAN.md`، القسم 6 (تصحيح منقح، سياق/مخرج/توقع/دليل/مالك، تعديل محدود قبل/بعد).

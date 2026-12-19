@@ -8,6 +8,8 @@ required = [
     "1) «تنتقل جميع الأعمال", "2) «يحافظ المزود", "5) «يطبق القانون المعمول به»",
 ]
 missing = [part for part in required if part not in skill]
-assert not missing, f"نواقص بنية المهارة: {missing}"
-assert "غموض نطاق/توقيت الملكية" in skill and "تحديد القانون/الاختصاص" in skill
+if missing:
+    raise ValueError(f"نواقص بنية المهارة: {missing}")
+if "غموض نطاق/توقيت الملكية" not in skill or "تحديد القانون/الاختصاص" not in skill:
+    raise ValueError("نقص في بنية المثال")
 print("PASS فحص بنية وصف المهارة فقط")

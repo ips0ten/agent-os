@@ -40,3 +40,14 @@ class ContractMemo(unittest.TestCase):
                     gate.assess(memo, clauses, facts)
                 memo.update(finding='حدثان مختلفان', impact='خلط المواعيد', refer='تحديد بداية كل مهلة')
             gate.assess(memo, clauses, facts)
+
+    def test_same_deadline_in_other_words(self):
+        clauses = {'ع': 'يخطر المورد العميل خلال أسبوع من الرصد.',
+                   'م': 'للمورد سبعة أيام من الرصد لإخطار العميل.'}
+        facts = {key: ('الرصد', 7) for key in clauses}
+        rows = [dict(id=k, quote=v, event='الرصد', days=7) for k, v in clauses.items()]
+        memo = {**self.memo, 'evidence': rows}
+        with self.assertRaises(ValueError):
+            gate.assess(memo, clauses, facts)
+        memo.update(finding='مهلتان متطابقتان', impact='لا اختلاف زمني ظاهر', refer='تأكيد نطاق التطبيق')
+        gate.assess(memo, clauses, facts)
