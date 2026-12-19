@@ -12,7 +12,7 @@ import telemetry
 TOOLS = ('blender', 'ffmpeg', 'ffprobe', 'aria2c', 'resolve', 'unreal')
 
 
-DETECT_ONLY = ('whisper-cli', 'bwrap', 'podman', 'craft-ai-mcp', 'node', 'google-chrome')
+DETECT_ONLY = ('gitleaks', 'semgrep', 'ast-grep', 'whisper-cli', 'bwrap', 'podman', 'craft-ai-mcp', 'node', 'google-chrome')
 DETECT_ONLY += tuple(name + 'craft-cli' for name in (
     'film', 'sound', 'light', 'texture', 'vector', 'photo', 'design', 'effect',
     'word', 'deck', 'grid', 'pdf'))
