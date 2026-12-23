@@ -83,6 +83,21 @@ def normalize(text):
     return MARKS.sub('',text.casefold()).translate(str.maketrans('أإآ','ااا'))
 
 
+def original_offset(text, normalized_offset):
+    """Map a normalized Unicode character position back to the original text."""
+    # Hamza translation is one-to-one; casefold can expand a character and
+    # MARKS can remove one. Neither change is represented in the stored original.
+    if not MARKS.search(text) and len(text.casefold()) == len(text):
+        return normalized_offset
+    for index, char in enumerate(text):
+        if MARKS.fullmatch(char):
+            continue
+        normalized_offset -= len(char.casefold())
+        if normalized_offset < 0:
+            return index
+    return 0
+
+
 def chunks(path):
     heading = HEADINGS.get(path.suffix[1:])
     start = pos = 0
@@ -185,11 +200,7 @@ def _lookup(root, owners, query, skill, top_k, baseline):
             for scope in ([skill,''] if baseline and skill else [skill]):
                 refresh(db,root,owners,scope)
                 for owner,key,pos,body,match in db.execute(sql,(expression,scope,scope,normalize(query.strip()),*words,top_k)):
-                    start=max(0,match-101)
-                    if start and MARKS.search(body):
-                        for mark in MARKS.finditer(body):
-                            if mark.start()>=start:break
-                            start+=1
+                    start=max(0,original_offset(body,match-1)-100) if match else 0
                     quote=body[start:start+400].strip()
                     hits.append(dict(key=key,offset=pos,domain=owner,uri=key,locator=f'offset:{pos}',
                                      quote=quote,external_data='/references/upstream/' in key))
