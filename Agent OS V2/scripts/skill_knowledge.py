@@ -83,6 +83,21 @@ def normalize(text):
     return MARKS.sub('',text.casefold()).translate(str.maketrans('أإآ','ااا'))
 
 
+def original_offset(text, normalized_offset):
+    """Map a normalized Unicode character position back to the original text."""
+    # Hamza translation is one-to-one; casefold can expand a character and
+    # MARKS can remove one. Neither change is represented in the stored original.
+    if not MARKS.search(text) and len(text.casefold()) == len(text):
+        return normalized_offset
+    for index, char in enumerate(text):
+        if MARKS.fullmatch(char):
+            continue
+        normalized_offset -= len(char.casefold())
+        if normalized_offset < 0:
+            return index
+    return 0
+
+
 def chunks(path):
     heading = HEADINGS.get(path.suffix[1:])
     start = pos = 0
@@ -154,7 +169,20 @@ def refresh(db,root,owners,scope):
         db.execute('INSERT INTO files VALUES (?,?,?,?,?)',(key,owner,stamp,first,last))
 
 
-def search(root, owners, query, skill, top_k):
+def search(root, owners, query, skill, top_k, *, baseline=False):
+    """المسار القديم للمقارنة المحلية فقط. لا يقبل MCP خيار baseline."""
+    key_query = normalize(query.strip()).strip('؟? ')
+    key_query = re.sub(r'^(?:كيف (?:افحص|اقيس|اكشف)|ما هو|ما هي|اريد) ', '', key_query)
+    alternative = None if baseline else ALIASES.get(skill, {}).get(key_query)
+    # نزيل بادئة السؤال فقط حين تكون العبارة الباقية مدخلاً معتمدًا.
+    result = _lookup(root, owners, key_query if alternative else query, skill, top_k, baseline)
+    if alternative and result['abstained']:
+        result = _lookup(root, owners, alternative, skill, top_k, False)
+        result.update(fallback=True, retry=alternative)
+    return result
+
+
+def _lookup(root, owners, query, skill, top_k, baseline):
     words=list(dict.fromkeys(w for w in re.findall(r'[^\W_]+',normalize(query)) if len(w)>1 and w not in STOP))
     hits=[]
     fallback=False
@@ -169,14 +197,10 @@ def search(root, owners, query, skill, top_k):
             sql=f'''SELECT owner,key,pos,original,instr(highlight(sections,1,char(1),char(2)),char(1))
                     FROM sections WHERE sections MATCH ? AND (?='' OR owner=?)
                     ORDER BY (title=?) DESC,(title IN ({marks})) DESC,bm25(sections,8,1),rowid LIMIT ?'''
-            for scope in ([skill,''] if skill else ['']):
+            for scope in ([skill,''] if baseline and skill else [skill]):
                 refresh(db,root,owners,scope)
                 for owner,key,pos,body,match in db.execute(sql,(expression,scope,scope,normalize(query.strip()),*words,top_k)):
-                    start=max(0,match-101)
-                    if start and MARKS.search(body):
-                        for mark in MARKS.finditer(body):
-                            if mark.start()>=start:break
-                            start+=1
+                    start=max(0,original_offset(body,match-1)-100) if match else 0
                     quote=body[start:start+400].strip()
                     hits.append(dict(key=key,offset=pos,domain=owner,uri=key,locator=f'offset:{pos}',
                                      quote=quote,external_data='/references/upstream/' in key))
@@ -185,3 +209,33 @@ def search(root, owners, query, skill, top_k):
                     break
     return dict(mode='fts5-bm25',skill=skill,fallback=fallback,evidence=hits,
                 status='ok' if hits else 'no_evidence',abstained=not hits)
+
+
+# حصر المرادفات بالمالك. لا نعيد تفسير كلمات مقتطعة من سؤال أطول.
+ALIASES = {
+    'video-production': {
+        'لقطة ثابتة': 'freezedetect', 'تجمد الصورة': 'freezedetect', 'freeze': 'freezedetect',
+        'لوحة الاطارات': 'contact sheets', 'اطار اسود': 'blackdetect',
+        'تجمد': 'freezedetect', 'التجمد': 'freezedetect', 'تجمد الفيديو': 'freezedetect',
+        'توقف حركة الكادر': 'freezedetect', 'سواد عابر وحيد': 'blackdetect',
+        'لوحة مصغرات اللقطات': 'contact sheets', 'ترقيع مشاهد منفصلة': 'patching',
+        'الفا مضروبة مسبقا': 'premultiplied', 'منظار متجهات اللون': 'vectorscope',
+        'تحرير القطع الدرامي': 'film editing', 'توجيه الممثلين سينمائيا': 'cinematic directing',
+        'مراجعة جودة المرئيات': 'visual quality review', 'تسليم وسيط المونتاج': 'dnxhr',
+    },
+    'audio-post': {
+        'قياس الجهارة': 'ebur128', 'كشف الصمت': 'silencedetect', 'ضجيج الصوت': 'afftdn',
+        'توحيد علو الصوت': 'loudnorm', 'مقياس الجهارة المتكامل': 'ebur128',
+        'رصد الصمت المديد': 'silencedetect', 'احصائيات عينات الصوت': 'astats',
+        'فلتر تمرير المنخفض': 'lowpass', 'مرشح تمرير المرتفع': 'highpass',
+        'مزج مسارات متعددة': 'amix', 'تقاطع تلاشي الصوت': 'acrossfade',
+        'تاخير قناة منفردة': 'adelay', 'ازالة ضجيج طيفي': 'afftdn',
+    },
+    'blender-production': {
+        'تكوين عدسة التصوير': 'cinematography', 'صياغة البيئة السينمائية': 'environment',
+        'محاكاة مؤثرات اللقطة': 'simulation', 'تطوير مظهر الخامات': 'look development',
+        'تصيير بتسريع انفيديا': 'optix', 'محرك العرض اللحظي': 'eevee',
+        'تناثر النقاط الغاوسية': 'gaussian splatting', 'منع التنفيذ التلقائي': 'disable-autoexec',
+        'اقنعة فصل المجسمات': 'cryptomatte', 'طبقات المجال الديناميكي': 'openexr',
+    },
+}

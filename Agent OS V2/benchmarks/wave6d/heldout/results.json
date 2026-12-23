@@ -1,0 +1,1297 @@
+{
+  "panel_sha256": "0e538273af77cd56ab17110a8aa26b3515a27746d34af2b4f1c85106e4f1945e",
+  "records": {
+    "historical_fallback": [
+      {
+        "owner": "seo",
+        "language": "en",
+        "query": "Which URL should be indexed when multiple pages contain the same content?",
+        "expected_suffix": "canonical/index.md",
+        "anchor": "canonical",
+        "rank": 1,
+        "file_rank": 1,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/seo/references/upstream/developer.chrome.com/site/en/docs/lighthouse/seo/canonical/index.md",
+            "domain": "seo",
+            "offset": 0,
+            "quote_sha256": "161041bd0fb861e039735ea04420e49eee2a40642cc3ad1a95bc3d5a171471b7"
+          },
+          {
+            "key": "skills/seo/references/upstream/developer.chrome.com/site/en/docs/lighthouse/seo/is-crawlable/index.md",
+            "domain": "seo",
+            "offset": 1659,
+            "quote_sha256": "4c1d08fd42c8f01bf812cf8fb8438714fd58d068a4ef5dcf79e7040359164f1f"
+          },
+          {
+            "key": "skills/seo/references/upstream/developer.chrome.com/site/en/docs/lighthouse/seo/is-crawlable/index.md",
+            "domain": "seo",
+            "offset": 0,
+            "quote_sha256": "8e5cebade405d77e528ceb07e22be4875a5f6eaf1a869294ea74846ce531ac4c"
+          }
+        ]
+      },
+      {
+        "owner": "seo",
+        "language": "ar",
+        "query": "كيف أوضح لمحرك البحث النسخ الإقليمية واللغوية البديلة للصفحة؟",
+        "expected_suffix": "hreflang/index.md",
+        "anchor": "hreflang",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/seo/references/composition-map.md",
+            "domain": "seo",
+            "offset": 1325,
+            "quote_sha256": "16aca1fccb1a19389cb91e5cf154398f239e276449c1f23375597730bacc8688"
+          },
+          {
+            "key": "seo",
+            "domain": "seo",
+            "offset": 4019,
+            "quote_sha256": "5d0d7b1d67695d23a8416b02c062ee84ad1f5e4c961b4b764548538034b1286e"
+          },
+          {
+            "key": "skills/seo/references/conflict-resolution.md",
+            "domain": "seo",
+            "offset": 0,
+            "quote_sha256": "9f0d15a487f346224203aac928c8a13120108450689fc7d1b73104d24a9fca41"
+          }
+        ]
+      },
+      {
+        "owner": "seo",
+        "language": "en",
+        "query": "How can the HTML meta element prevent a page from appearing in search results?",
+        "expected_suffix": "meta/name/robots/index.md",
+        "anchor": "noindex",
+        "rank": 0,
+        "file_rank": 2,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/seo/references/upstream/developer.chrome.com/site/en/docs/lighthouse/seo/is-crawlable/index.md",
+            "domain": "seo",
+            "offset": 1659,
+            "quote_sha256": "4799477f5ecf0129beeac315d11b9e6f8d9185c1cef716881dab44ba4b188e58"
+          },
+          {
+            "key": "skills/seo/references/upstream/content/files/en-us/web/html/reference/elements/meta/name/robots/index.md",
+            "domain": "seo",
+            "offset": 0,
+            "quote_sha256": "7320232e81bfa2091fddec58dd948e618e15f20b0befcd7f64a5e29fc61bf317"
+          },
+          {
+            "key": "skills/seo/references/upstream/content/files/en-us/web/http/reference/headers/x-robots-tag/index.md",
+            "domain": "seo",
+            "offset": 0,
+            "quote_sha256": "7152b3145d49b8eb82d4da73345e7ea098c04df939ca41712fb6f1977ac10c98"
+          }
+        ]
+      },
+      {
+        "owner": "localization",
+        "language": "ar",
+        "query": "كيف أعزل اسم مستخدم مجهول الاتجاه داخل جملة عربية؟",
+        "expected_suffix": "bdi/index.md",
+        "anchor": "isolate",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/localization/references/local-additions.md",
+            "domain": "localization",
+            "offset": 27,
+            "quote_sha256": "0b99b965074b200ed3b17fd502c1e654d58b6382872a1792dcad5827f4013b41"
+          },
+          {
+            "key": "localization",
+            "domain": "localization",
+            "offset": 0,
+            "quote_sha256": "9939456071036ff60148c427e764074d29fc7b3a20b40d7ae310b1e3837de90c"
+          },
+          {
+            "key": "localization",
+            "domain": "localization",
+            "offset": 1312,
+            "quote_sha256": "ab31c4808cd2bd9b1820392eb4ee565413f6fef034c901beffc5925e242bf643"
+          }
+        ]
+      },
+      {
+        "owner": "localization",
+        "language": "en",
+        "query": "Which JavaScript API chooses a plural category for a number in a locale?",
+        "expected_suffix": "pluralrules/index.md",
+        "anchor": "select",
+        "rank": 1,
+        "file_rank": 1,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/localization/references/upstream/content/files/en-us/web/javascript/reference/global_objects/intl/pluralrules/index.md",
+            "domain": "localization",
+            "offset": 4371,
+            "quote_sha256": "f4163bf868ef6e90e0050da53aaf6a85a75ad1c90d99bab5f50e52e54a2bcca1"
+          },
+          {
+            "key": "skills/localization/references/upstream/content/files/en-us/web/javascript/reference/global_objects/intl/pluralrules/index.md",
+            "domain": "localization",
+            "offset": 0,
+            "quote_sha256": "dffa489f56c0a779a54a844f0f4dfed0e865d748a490d2da0bdda3fd27a8cd51"
+          },
+          {
+            "key": "skills/localization/references/upstream/content/files/en-us/web/javascript/reference/global_objects/intl/pluralrules/index.md",
+            "domain": "localization",
+            "offset": 298,
+            "quote_sha256": "19572d2b0ffc38040f40b1d4bc64a14dd9493a298ae3ec8221ae2e271cdcc122"
+          }
+        ]
+      },
+      {
+        "owner": "localization",
+        "language": "ar",
+        "query": "كيف أجعل هوامش الواجهة تتكيف مع الاتجاه من اليمين لليسار؟",
+        "expected_suffix": "margins_borders_padding/index.md",
+        "anchor": "inline",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "localization",
+            "domain": "localization",
+            "offset": 4366,
+            "quote_sha256": "0bfa3dc9a1aad6ad2dc12685cff897c5d29a9cebc01418d2fff014bd344e581e"
+          },
+          {
+            "key": "skills/localization/references/composition-map.md",
+            "domain": "localization",
+            "offset": 0,
+            "quote_sha256": "f69febd4da4015e40703d28e1170e1ba11fb6d53772037db00c539785965baa5"
+          },
+          {
+            "key": "skills/localization/references/upstream/content/files/en-us/web/html/reference/global_attributes/dir/index.md",
+            "domain": "localization",
+            "offset": 0,
+            "quote_sha256": "69248bd8f35749be47dd5406893053811e05443d63198a2f783d44a1ba78c24c"
+          }
+        ]
+      },
+      {
+        "owner": "backend-and-database",
+        "language": "ar",
+        "query": "كيف أمنع الحقول الخاصة من الظهور في استجابة واجهة برمجية؟",
+        "expected_suffix": "response-model.md",
+        "anchor": "filter",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "backend-and-database",
+            "domain": "backend-and-database",
+            "offset": 0,
+            "quote_sha256": "ef209a521038127390c3cf35fe0e81bdec26ba3e64677afd7a6f2fdf12b07cec"
+          },
+          {
+            "key": "backend-and-database",
+            "domain": "backend-and-database",
+            "offset": 655,
+            "quote_sha256": "952e58d1880b7ba5c4ed819009fe6e29a38412094ff4a82eac4161cf7dd48bca"
+          },
+          {
+            "key": "skills/backend-and-database/references/composition-map.md",
+            "domain": "backend-and-database",
+            "offset": 161,
+            "quote_sha256": "74551b90863d59719bc1ca81e9d6016a17508a68858c3fb50bb68081ab6b9424"
+          }
+        ]
+      },
+      {
+        "owner": "backend-and-database",
+        "language": "en",
+        "query": "How does Supabase CLI confirm changes before pushing migrations to a hosted database?",
+        "expected_suffix": "push.md",
+        "anchor": "confirmation",
+        "rank": 0,
+        "file_rank": 1,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/backend-and-database/references/upstream/supabase-cli/apps/cli/docs/supabase/db/push.md",
+            "domain": "backend-and-database",
+            "offset": 0,
+            "quote_sha256": "8df6ed63f83c45d3c751e16ecdcbf9a4d0524d9f6c30400dedb61ff9126d0007"
+          },
+          {
+            "key": "skills/backend-and-database/references/upstream/supabase-cli/apps/cli/docs/supabase/db/reset.md",
+            "domain": "backend-and-database",
+            "offset": 0,
+            "quote_sha256": "e4dc69c2f9119927d7f98a8c069f1fb4b30bb36b27c329779c6d173790592a92"
+          },
+          {
+            "key": "skills/backend-and-database/references/upstream/supabase-cli/apps/cli/docs/supabase/db/diff.md",
+            "domain": "backend-and-database",
+            "offset": 2895,
+            "quote_sha256": "4e9af5cfa3e562c8b20efaf8c57fed29ac631152e85ec476a0237850fbdced01"
+          }
+        ]
+      },
+      {
+        "owner": "backend-and-database",
+        "language": "ar",
+        "query": "كيف أرجع خطأ للمستخدم من نقطة نهاية في الخادم؟",
+        "expected_suffix": "handling-errors.md",
+        "anchor": "HTTPException",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "backend-and-database",
+            "domain": "backend-and-database",
+            "offset": 2960,
+            "quote_sha256": "2be137262cbb89f2c2ffdcbe072214b2fc87c9383111cb1214538d699a070583"
+          },
+          {
+            "key": "skills/backend-and-database/references/local-additions.md",
+            "domain": "backend-and-database",
+            "offset": 0,
+            "quote_sha256": "c798d163dd4dbf9b8ccfa04052a67fdf6b5c605d0b6d17fd7af0ec45f543a7bf"
+          }
+        ]
+      },
+      {
+        "owner": "ai-agent-engineering",
+        "language": "en",
+        "query": "How can an agent pause and wait for human approval before a tool call?",
+        "expected_suffix": "human_in_the_loop.md",
+        "anchor": "approval",
+        "rank": 1,
+        "file_rank": 1,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/ai-agent-engineering/references/upstream/openai-agents/docs/human_in_the_loop.md",
+            "domain": "ai-agent-engineering",
+            "offset": 0,
+            "quote_sha256": "a88bdbd966a67369a1a04ada2cc0560ec15fb6ca68ab8f54e5864cf3a03bb9b7"
+          },
+          {
+            "key": "skills/ai-agent-engineering/references/upstream/openai-agents/docs/mcp.md",
+            "domain": "ai-agent-engineering",
+            "offset": 15502,
+            "quote_sha256": "de642d596be4cd1debb2d377c6794685f5b5972f32c03e14655d3c02e22ed92c"
+          },
+          {
+            "key": "skills/ai-agent-engineering/references/upstream/openai-agents/docs/human_in_the_loop.md",
+            "domain": "ai-agent-engineering",
+            "offset": 12024,
+            "quote_sha256": "7a6fe9311aaae58b7ad08d1b5acd0710052bf98bdb47dce5a16dfd16cc964789"
+          }
+        ]
+      },
+      {
+        "owner": "ai-agent-engineering",
+        "language": "ar",
+        "query": "كيف أحول المحادثة من وكيل إلى وكيل متخصص آخر؟",
+        "expected_suffix": "handoffs.md",
+        "anchor": "handoff",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/ai-agent-engineering/references/local-additions.md",
+            "domain": "ai-agent-engineering",
+            "offset": 1026,
+            "quote_sha256": "fc52c489832bd4bcfcf587655d997923d6cd81724c4262fac1c7c5dee70ef409"
+          },
+          {
+            "key": "ai-agent-engineering",
+            "domain": "ai-agent-engineering",
+            "offset": 0,
+            "quote_sha256": "947cde808ad11a66aa04bdc56490a74b6ce5e6bbdf45edc4a99e4d6c4e39bc06"
+          },
+          {
+            "key": "skills/ai-agent-engineering/references/composition-map.md",
+            "domain": "ai-agent-engineering",
+            "offset": 183,
+            "quote_sha256": "c432953df41738bc3a7234b32f201eac3e0d0c2cb60dc9fbbbbde180856d759b"
+          }
+        ]
+      },
+      {
+        "owner": "ai-agent-engineering",
+        "language": "en",
+        "query": "How do tool return type annotations define structured output?",
+        "expected_suffix": "servers/structured-output.md",
+        "anchor": "schema",
+        "rank": 2,
+        "file_rank": 1,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/ai-agent-engineering/references/upstream/mcp-python-sdk/docs/servers/structured-output.md",
+            "domain": "ai-agent-engineering",
+            "offset": 9513,
+            "quote_sha256": "0e996b10c9675e3f572e02c9ee2fcaebc0677026efd2026f78c77e381305e3de"
+          },
+          {
+            "key": "skills/ai-agent-engineering/references/upstream/mcp-python-sdk/docs/servers/structured-output.md",
+            "domain": "ai-agent-engineering",
+            "offset": 7901,
+            "quote_sha256": "92b5112cad575967343c4734e6a2fc5fd30300ea6654925eb4d34b1a9ccad8fb"
+          },
+          {
+            "key": "skills/ai-agent-engineering/references/upstream/mcp-python-sdk/docs/servers/structured-output.md",
+            "domain": "ai-agent-engineering",
+            "offset": 0,
+            "quote_sha256": "14bbdf7485ea662a9ed275aed45ecf2c0007da3b010d4ae232e2afee9bb15720"
+          }
+        ]
+      },
+      {
+        "owner": "data-engineering",
+        "language": "ar",
+        "query": "كيف أحفظ تاريخ تغيّر سجلات المصدر عبر الزمن؟",
+        "expected_suffix": "snapshots.md",
+        "anchor": "history",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "data-engineering",
+            "domain": "data-engineering",
+            "offset": 4540,
+            "quote_sha256": "29939a47f5372f6db21a436d906fe7e2e38cc9dc4cf9917c93b73a80681bbca1"
+          },
+          {
+            "key": "data-engineering",
+            "domain": "data-engineering",
+            "offset": 3005,
+            "quote_sha256": "6aeab4cc9d9b3d515fbd2cde2faa445551ddaaacacc7bd4991a25261a5046383"
+          },
+          {
+            "key": "skills/data-engineering/references/local-additions.md",
+            "domain": "data-engineering",
+            "offset": 1643,
+            "quote_sha256": "a779fb6c9bee018479b196781e79b3eff7e3fad83da5a5581484578a59e6f81b"
+          }
+        ]
+      },
+      {
+        "owner": "data-engineering",
+        "language": "en",
+        "query": "How can incremental tables update existing rows rather than only append them?",
+        "expected_suffix": "incremental-models.md",
+        "anchor": "unique_key",
+        "rank": 1,
+        "file_rank": 1,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/data-engineering/references/upstream/dbt-docs/website/docs/docs/build/incremental-models.md",
+            "domain": "data-engineering",
+            "offset": 7086,
+            "quote_sha256": "2f0794917385a337ec3449d8cfeb9c674cb6c36e3ad6f822a6c4489dafc61d7e"
+          },
+          {
+            "key": "skills/data-engineering/references/upstream/dbt-docs/website/docs/docs/build/incremental-models.md",
+            "domain": "data-engineering",
+            "offset": 4325,
+            "quote_sha256": "0a76c0214d6345df3c389db9d683b44d46473244fd3b3fc7bc060c6cc0c1225d"
+          },
+          {
+            "key": "skills/data-engineering/references/upstream/dbt-docs/website/docs/docs/build/incremental-models.md",
+            "domain": "data-engineering",
+            "offset": 0,
+            "quote_sha256": "b2201a9c7c1f826635790fc7a7d08b7fedd410a9d0edd464deb49cab128b4c06"
+          }
+        ]
+      },
+      {
+        "owner": "data-engineering",
+        "language": "ar",
+        "query": "كيف أفرض نوع البيانات المتوقع لكل عمود في النموذج؟",
+        "expected_suffix": "model-contracts.md",
+        "anchor": "data_type",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/data-engineering/references/local-additions.md",
+            "domain": "data-engineering",
+            "offset": 52,
+            "quote_sha256": "0f8f0f8b294d49f35f55fa479f50c7a7296e914981d2454bac97de18418a83a2"
+          },
+          {
+            "key": "skills/data-engineering/references/local-additions.md",
+            "domain": "data-engineering",
+            "offset": 844,
+            "quote_sha256": "f415c6d832459218495261f293c75885a23b1a2891d22d85ee2d8c7d570fcfd3"
+          },
+          {
+            "key": "data-engineering",
+            "domain": "data-engineering",
+            "offset": 188,
+            "quote_sha256": "3d0d3c78d334af432648178a8c37e9da44e24832721cf449fc379f8ee16b5a7b"
+          }
+        ]
+      },
+      {
+        "owner": "defensive-review",
+        "language": "en",
+        "query": "How can I pass user values to SQL without concatenating strings?",
+        "expected_suffix": "SQL_Injection_Prevention_Cheat_Sheet.md",
+        "anchor": "parameterized",
+        "rank": 1,
+        "file_rank": 1,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/defensive-review/references/upstream/owasp/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md",
+            "domain": "defensive-review",
+            "offset": 5679,
+            "quote_sha256": "4a1b1032665a10b11f794535ac2343dd06e4c179ca5419f0aabcc63be86376ec"
+          },
+          {
+            "key": "skills/defensive-review/references/upstream/owasp/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md",
+            "domain": "defensive-review",
+            "offset": 4373,
+            "quote_sha256": "bc9f042bf603a5677fc4706d67404dcfd0e32b77c0508315f643555f1baa1f87"
+          },
+          {
+            "key": "skills/defensive-review/references/upstream/owasp/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md",
+            "domain": "defensive-review",
+            "offset": 40,
+            "quote_sha256": "4b0d246b1da8e98dddef25d8c7b20a2e9a57762f97fbbf8e6b3e9adb0f43fbe3"
+          }
+        ]
+      },
+      {
+        "owner": "defensive-review",
+        "language": "ar",
+        "query": "كيف أمنع تنفيذ محتوى المستخدم كنص برمجي في المتصفح؟",
+        "expected_suffix": "Cross_Site_Scripting_Prevention_Cheat_Sheet.md",
+        "anchor": "encoding",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/defensive-review/references/composition-map.md",
+            "domain": "defensive-review",
+            "offset": 884,
+            "quote_sha256": "97db177488e9910c96ba083385a9c2e06713491da285557a2f9af5da2b9dcc26"
+          },
+          {
+            "key": "skills/defensive-review/references/local-additions.md",
+            "domain": "defensive-review",
+            "offset": 0,
+            "quote_sha256": "16127cae8d554ce2da5e22a85e9570226db7e12cac59b6478c0b4decfa3ff236"
+          },
+          {
+            "key": "skills/defensive-review/references/review-ledger.md",
+            "domain": "defensive-review",
+            "offset": 1068,
+            "quote_sha256": "28d5b5da5503a7f738fe10277431d384d90521340309e521107b2f36233dc0ea"
+          }
+        ]
+      },
+      {
+        "owner": "defensive-review",
+        "language": "en",
+        "query": "How can a web application distinguish a genuine form submission from a forged cross-site request?",
+        "expected_suffix": "Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+        "anchor": "token",
+        "rank": 0,
+        "file_rank": 1,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/defensive-review/references/upstream/owasp/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+            "domain": "defensive-review",
+            "offset": 53,
+            "quote_sha256": "16e5570f560848dc07766e8c85650253fc79e628deae59841bd4d4ad4a4ac52f"
+          },
+          {
+            "key": "skills/defensive-review/references/upstream/owasp/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+            "domain": "defensive-review",
+            "offset": 28353,
+            "quote_sha256": "253e019b8909b4f2d3b1c8db53cd30d0dd968dd27ed8ae9271c8f142b9d8b1ee"
+          },
+          {
+            "key": "skills/defensive-review/references/upstream/owasp/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+            "domain": "defensive-review",
+            "offset": 53413,
+            "quote_sha256": "2d31e8f3fe07fdd1d9784da1361cbf02d121b7fd65b67898ea33cbb21191251c"
+          }
+        ]
+      },
+      {
+        "owner": "seo",
+        "language": "negative",
+        "query": "quorvax nebularium xylobit",
+        "expected_suffix": "",
+        "anchor": "",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": true,
+        "fallback": false,
+        "hits": []
+      },
+      {
+        "owner": "localization",
+        "language": "negative",
+        "query": "زومكرفان تيلورنيف",
+        "expected_suffix": "",
+        "anchor": "",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": true,
+        "fallback": false,
+        "hits": []
+      },
+      {
+        "owner": "backend-and-database",
+        "language": "negative",
+        "query": "morvexal zephyrcode splindoor",
+        "expected_suffix": "",
+        "anchor": "",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": true,
+        "fallback": false,
+        "hits": []
+      },
+      {
+        "owner": "ai-agent-engineering",
+        "language": "negative",
+        "query": "تريوكلام زانفور",
+        "expected_suffix": "",
+        "anchor": "",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": true,
+        "fallback": false,
+        "hits": []
+      },
+      {
+        "owner": "data-engineering",
+        "language": "negative",
+        "query": "drimelok qantish franduvo",
+        "expected_suffix": "",
+        "anchor": "",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": true,
+        "fallback": false,
+        "hits": []
+      },
+      {
+        "owner": "defensive-review",
+        "language": "negative",
+        "query": "كويفامل غرونزيش",
+        "expected_suffix": "",
+        "anchor": "",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": true,
+        "fallback": false,
+        "hits": []
+      }
+    ],
+    "current_scoped": [
+      {
+        "owner": "seo",
+        "language": "en",
+        "query": "Which URL should be indexed when multiple pages contain the same content?",
+        "expected_suffix": "canonical/index.md",
+        "anchor": "canonical",
+        "rank": 1,
+        "file_rank": 1,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/seo/references/upstream/developer.chrome.com/site/en/docs/lighthouse/seo/canonical/index.md",
+            "domain": "seo",
+            "offset": 0,
+            "quote_sha256": "161041bd0fb861e039735ea04420e49eee2a40642cc3ad1a95bc3d5a171471b7"
+          },
+          {
+            "key": "skills/seo/references/upstream/developer.chrome.com/site/en/docs/lighthouse/seo/is-crawlable/index.md",
+            "domain": "seo",
+            "offset": 1659,
+            "quote_sha256": "4c1d08fd42c8f01bf812cf8fb8438714fd58d068a4ef5dcf79e7040359164f1f"
+          },
+          {
+            "key": "skills/seo/references/upstream/developer.chrome.com/site/en/docs/lighthouse/seo/is-crawlable/index.md",
+            "domain": "seo",
+            "offset": 0,
+            "quote_sha256": "8e5cebade405d77e528ceb07e22be4875a5f6eaf1a869294ea74846ce531ac4c"
+          }
+        ]
+      },
+      {
+        "owner": "seo",
+        "language": "ar",
+        "query": "كيف أوضح لمحرك البحث النسخ الإقليمية واللغوية البديلة للصفحة؟",
+        "expected_suffix": "hreflang/index.md",
+        "anchor": "hreflang",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/seo/references/composition-map.md",
+            "domain": "seo",
+            "offset": 1325,
+            "quote_sha256": "16aca1fccb1a19389cb91e5cf154398f239e276449c1f23375597730bacc8688"
+          },
+          {
+            "key": "seo",
+            "domain": "seo",
+            "offset": 4019,
+            "quote_sha256": "5d0d7b1d67695d23a8416b02c062ee84ad1f5e4c961b4b764548538034b1286e"
+          },
+          {
+            "key": "skills/seo/references/conflict-resolution.md",
+            "domain": "seo",
+            "offset": 0,
+            "quote_sha256": "9f0d15a487f346224203aac928c8a13120108450689fc7d1b73104d24a9fca41"
+          }
+        ]
+      },
+      {
+        "owner": "seo",
+        "language": "en",
+        "query": "How can the HTML meta element prevent a page from appearing in search results?",
+        "expected_suffix": "meta/name/robots/index.md",
+        "anchor": "noindex",
+        "rank": 0,
+        "file_rank": 2,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/seo/references/upstream/developer.chrome.com/site/en/docs/lighthouse/seo/is-crawlable/index.md",
+            "domain": "seo",
+            "offset": 1659,
+            "quote_sha256": "4799477f5ecf0129beeac315d11b9e6f8d9185c1cef716881dab44ba4b188e58"
+          },
+          {
+            "key": "skills/seo/references/upstream/content/files/en-us/web/html/reference/elements/meta/name/robots/index.md",
+            "domain": "seo",
+            "offset": 0,
+            "quote_sha256": "7320232e81bfa2091fddec58dd948e618e15f20b0befcd7f64a5e29fc61bf317"
+          },
+          {
+            "key": "skills/seo/references/upstream/content/files/en-us/web/http/reference/headers/x-robots-tag/index.md",
+            "domain": "seo",
+            "offset": 0,
+            "quote_sha256": "7152b3145d49b8eb82d4da73345e7ea098c04df939ca41712fb6f1977ac10c98"
+          }
+        ]
+      },
+      {
+        "owner": "localization",
+        "language": "ar",
+        "query": "كيف أعزل اسم مستخدم مجهول الاتجاه داخل جملة عربية؟",
+        "expected_suffix": "bdi/index.md",
+        "anchor": "isolate",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/localization/references/local-additions.md",
+            "domain": "localization",
+            "offset": 27,
+            "quote_sha256": "0b99b965074b200ed3b17fd502c1e654d58b6382872a1792dcad5827f4013b41"
+          },
+          {
+            "key": "localization",
+            "domain": "localization",
+            "offset": 0,
+            "quote_sha256": "9939456071036ff60148c427e764074d29fc7b3a20b40d7ae310b1e3837de90c"
+          },
+          {
+            "key": "localization",
+            "domain": "localization",
+            "offset": 1312,
+            "quote_sha256": "ab31c4808cd2bd9b1820392eb4ee565413f6fef034c901beffc5925e242bf643"
+          }
+        ]
+      },
+      {
+        "owner": "localization",
+        "language": "en",
+        "query": "Which JavaScript API chooses a plural category for a number in a locale?",
+        "expected_suffix": "pluralrules/index.md",
+        "anchor": "select",
+        "rank": 1,
+        "file_rank": 1,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/localization/references/upstream/content/files/en-us/web/javascript/reference/global_objects/intl/pluralrules/index.md",
+            "domain": "localization",
+            "offset": 4371,
+            "quote_sha256": "f4163bf868ef6e90e0050da53aaf6a85a75ad1c90d99bab5f50e52e54a2bcca1"
+          },
+          {
+            "key": "skills/localization/references/upstream/content/files/en-us/web/javascript/reference/global_objects/intl/pluralrules/index.md",
+            "domain": "localization",
+            "offset": 0,
+            "quote_sha256": "dffa489f56c0a779a54a844f0f4dfed0e865d748a490d2da0bdda3fd27a8cd51"
+          },
+          {
+            "key": "skills/localization/references/upstream/content/files/en-us/web/javascript/reference/global_objects/intl/pluralrules/index.md",
+            "domain": "localization",
+            "offset": 298,
+            "quote_sha256": "19572d2b0ffc38040f40b1d4bc64a14dd9493a298ae3ec8221ae2e271cdcc122"
+          }
+        ]
+      },
+      {
+        "owner": "localization",
+        "language": "ar",
+        "query": "كيف أجعل هوامش الواجهة تتكيف مع الاتجاه من اليمين لليسار؟",
+        "expected_suffix": "margins_borders_padding/index.md",
+        "anchor": "inline",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "localization",
+            "domain": "localization",
+            "offset": 4366,
+            "quote_sha256": "0bfa3dc9a1aad6ad2dc12685cff897c5d29a9cebc01418d2fff014bd344e581e"
+          },
+          {
+            "key": "skills/localization/references/composition-map.md",
+            "domain": "localization",
+            "offset": 0,
+            "quote_sha256": "f69febd4da4015e40703d28e1170e1ba11fb6d53772037db00c539785965baa5"
+          },
+          {
+            "key": "skills/localization/references/upstream/content/files/en-us/web/html/reference/global_attributes/dir/index.md",
+            "domain": "localization",
+            "offset": 0,
+            "quote_sha256": "69248bd8f35749be47dd5406893053811e05443d63198a2f783d44a1ba78c24c"
+          }
+        ]
+      },
+      {
+        "owner": "backend-and-database",
+        "language": "ar",
+        "query": "كيف أمنع الحقول الخاصة من الظهور في استجابة واجهة برمجية؟",
+        "expected_suffix": "response-model.md",
+        "anchor": "filter",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "backend-and-database",
+            "domain": "backend-and-database",
+            "offset": 0,
+            "quote_sha256": "ef209a521038127390c3cf35fe0e81bdec26ba3e64677afd7a6f2fdf12b07cec"
+          },
+          {
+            "key": "backend-and-database",
+            "domain": "backend-and-database",
+            "offset": 655,
+            "quote_sha256": "952e58d1880b7ba5c4ed819009fe6e29a38412094ff4a82eac4161cf7dd48bca"
+          },
+          {
+            "key": "skills/backend-and-database/references/composition-map.md",
+            "domain": "backend-and-database",
+            "offset": 161,
+            "quote_sha256": "74551b90863d59719bc1ca81e9d6016a17508a68858c3fb50bb68081ab6b9424"
+          }
+        ]
+      },
+      {
+        "owner": "backend-and-database",
+        "language": "en",
+        "query": "How does Supabase CLI confirm changes before pushing migrations to a hosted database?",
+        "expected_suffix": "push.md",
+        "anchor": "confirmation",
+        "rank": 0,
+        "file_rank": 1,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/backend-and-database/references/upstream/supabase-cli/apps/cli/docs/supabase/db/push.md",
+            "domain": "backend-and-database",
+            "offset": 0,
+            "quote_sha256": "8df6ed63f83c45d3c751e16ecdcbf9a4d0524d9f6c30400dedb61ff9126d0007"
+          },
+          {
+            "key": "skills/backend-and-database/references/upstream/supabase-cli/apps/cli/docs/supabase/db/reset.md",
+            "domain": "backend-and-database",
+            "offset": 0,
+            "quote_sha256": "e4dc69c2f9119927d7f98a8c069f1fb4b30bb36b27c329779c6d173790592a92"
+          },
+          {
+            "key": "skills/backend-and-database/references/upstream/supabase-cli/apps/cli/docs/supabase/db/diff.md",
+            "domain": "backend-and-database",
+            "offset": 2895,
+            "quote_sha256": "4e9af5cfa3e562c8b20efaf8c57fed29ac631152e85ec476a0237850fbdced01"
+          }
+        ]
+      },
+      {
+        "owner": "backend-and-database",
+        "language": "ar",
+        "query": "كيف أرجع خطأ للمستخدم من نقطة نهاية في الخادم؟",
+        "expected_suffix": "handling-errors.md",
+        "anchor": "HTTPException",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "backend-and-database",
+            "domain": "backend-and-database",
+            "offset": 2960,
+            "quote_sha256": "2be137262cbb89f2c2ffdcbe072214b2fc87c9383111cb1214538d699a070583"
+          },
+          {
+            "key": "skills/backend-and-database/references/local-additions.md",
+            "domain": "backend-and-database",
+            "offset": 0,
+            "quote_sha256": "c798d163dd4dbf9b8ccfa04052a67fdf6b5c605d0b6d17fd7af0ec45f543a7bf"
+          }
+        ]
+      },
+      {
+        "owner": "ai-agent-engineering",
+        "language": "en",
+        "query": "How can an agent pause and wait for human approval before a tool call?",
+        "expected_suffix": "human_in_the_loop.md",
+        "anchor": "approval",
+        "rank": 1,
+        "file_rank": 1,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/ai-agent-engineering/references/upstream/openai-agents/docs/human_in_the_loop.md",
+            "domain": "ai-agent-engineering",
+            "offset": 0,
+            "quote_sha256": "a88bdbd966a67369a1a04ada2cc0560ec15fb6ca68ab8f54e5864cf3a03bb9b7"
+          },
+          {
+            "key": "skills/ai-agent-engineering/references/upstream/openai-agents/docs/mcp.md",
+            "domain": "ai-agent-engineering",
+            "offset": 15502,
+            "quote_sha256": "de642d596be4cd1debb2d377c6794685f5b5972f32c03e14655d3c02e22ed92c"
+          },
+          {
+            "key": "skills/ai-agent-engineering/references/upstream/openai-agents/docs/human_in_the_loop.md",
+            "domain": "ai-agent-engineering",
+            "offset": 12024,
+            "quote_sha256": "7a6fe9311aaae58b7ad08d1b5acd0710052bf98bdb47dce5a16dfd16cc964789"
+          }
+        ]
+      },
+      {
+        "owner": "ai-agent-engineering",
+        "language": "ar",
+        "query": "كيف أحول المحادثة من وكيل إلى وكيل متخصص آخر؟",
+        "expected_suffix": "handoffs.md",
+        "anchor": "handoff",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/ai-agent-engineering/references/local-additions.md",
+            "domain": "ai-agent-engineering",
+            "offset": 1026,
+            "quote_sha256": "fc52c489832bd4bcfcf587655d997923d6cd81724c4262fac1c7c5dee70ef409"
+          },
+          {
+            "key": "ai-agent-engineering",
+            "domain": "ai-agent-engineering",
+            "offset": 0,
+            "quote_sha256": "947cde808ad11a66aa04bdc56490a74b6ce5e6bbdf45edc4a99e4d6c4e39bc06"
+          },
+          {
+            "key": "skills/ai-agent-engineering/references/composition-map.md",
+            "domain": "ai-agent-engineering",
+            "offset": 183,
+            "quote_sha256": "c432953df41738bc3a7234b32f201eac3e0d0c2cb60dc9fbbbbde180856d759b"
+          }
+        ]
+      },
+      {
+        "owner": "ai-agent-engineering",
+        "language": "en",
+        "query": "How do tool return type annotations define structured output?",
+        "expected_suffix": "servers/structured-output.md",
+        "anchor": "schema",
+        "rank": 2,
+        "file_rank": 1,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/ai-agent-engineering/references/upstream/mcp-python-sdk/docs/servers/structured-output.md",
+            "domain": "ai-agent-engineering",
+            "offset": 9513,
+            "quote_sha256": "0e996b10c9675e3f572e02c9ee2fcaebc0677026efd2026f78c77e381305e3de"
+          },
+          {
+            "key": "skills/ai-agent-engineering/references/upstream/mcp-python-sdk/docs/servers/structured-output.md",
+            "domain": "ai-agent-engineering",
+            "offset": 7901,
+            "quote_sha256": "92b5112cad575967343c4734e6a2fc5fd30300ea6654925eb4d34b1a9ccad8fb"
+          },
+          {
+            "key": "skills/ai-agent-engineering/references/upstream/mcp-python-sdk/docs/servers/structured-output.md",
+            "domain": "ai-agent-engineering",
+            "offset": 0,
+            "quote_sha256": "14bbdf7485ea662a9ed275aed45ecf2c0007da3b010d4ae232e2afee9bb15720"
+          }
+        ]
+      },
+      {
+        "owner": "data-engineering",
+        "language": "ar",
+        "query": "كيف أحفظ تاريخ تغيّر سجلات المصدر عبر الزمن؟",
+        "expected_suffix": "snapshots.md",
+        "anchor": "history",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "data-engineering",
+            "domain": "data-engineering",
+            "offset": 4540,
+            "quote_sha256": "29939a47f5372f6db21a436d906fe7e2e38cc9dc4cf9917c93b73a80681bbca1"
+          },
+          {
+            "key": "data-engineering",
+            "domain": "data-engineering",
+            "offset": 3005,
+            "quote_sha256": "6aeab4cc9d9b3d515fbd2cde2faa445551ddaaacacc7bd4991a25261a5046383"
+          },
+          {
+            "key": "skills/data-engineering/references/local-additions.md",
+            "domain": "data-engineering",
+            "offset": 1643,
+            "quote_sha256": "a779fb6c9bee018479b196781e79b3eff7e3fad83da5a5581484578a59e6f81b"
+          }
+        ]
+      },
+      {
+        "owner": "data-engineering",
+        "language": "en",
+        "query": "How can incremental tables update existing rows rather than only append them?",
+        "expected_suffix": "incremental-models.md",
+        "anchor": "unique_key",
+        "rank": 1,
+        "file_rank": 1,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/data-engineering/references/upstream/dbt-docs/website/docs/docs/build/incremental-models.md",
+            "domain": "data-engineering",
+            "offset": 7086,
+            "quote_sha256": "2f0794917385a337ec3449d8cfeb9c674cb6c36e3ad6f822a6c4489dafc61d7e"
+          },
+          {
+            "key": "skills/data-engineering/references/upstream/dbt-docs/website/docs/docs/build/incremental-models.md",
+            "domain": "data-engineering",
+            "offset": 4325,
+            "quote_sha256": "0a76c0214d6345df3c389db9d683b44d46473244fd3b3fc7bc060c6cc0c1225d"
+          },
+          {
+            "key": "skills/data-engineering/references/upstream/dbt-docs/website/docs/docs/build/incremental-models.md",
+            "domain": "data-engineering",
+            "offset": 0,
+            "quote_sha256": "b2201a9c7c1f826635790fc7a7d08b7fedd410a9d0edd464deb49cab128b4c06"
+          }
+        ]
+      },
+      {
+        "owner": "data-engineering",
+        "language": "ar",
+        "query": "كيف أفرض نوع البيانات المتوقع لكل عمود في النموذج؟",
+        "expected_suffix": "model-contracts.md",
+        "anchor": "data_type",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/data-engineering/references/local-additions.md",
+            "domain": "data-engineering",
+            "offset": 52,
+            "quote_sha256": "0f8f0f8b294d49f35f55fa479f50c7a7296e914981d2454bac97de18418a83a2"
+          },
+          {
+            "key": "skills/data-engineering/references/local-additions.md",
+            "domain": "data-engineering",
+            "offset": 844,
+            "quote_sha256": "f415c6d832459218495261f293c75885a23b1a2891d22d85ee2d8c7d570fcfd3"
+          },
+          {
+            "key": "data-engineering",
+            "domain": "data-engineering",
+            "offset": 188,
+            "quote_sha256": "3d0d3c78d334af432648178a8c37e9da44e24832721cf449fc379f8ee16b5a7b"
+          }
+        ]
+      },
+      {
+        "owner": "defensive-review",
+        "language": "en",
+        "query": "How can I pass user values to SQL without concatenating strings?",
+        "expected_suffix": "SQL_Injection_Prevention_Cheat_Sheet.md",
+        "anchor": "parameterized",
+        "rank": 1,
+        "file_rank": 1,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/defensive-review/references/upstream/owasp/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md",
+            "domain": "defensive-review",
+            "offset": 5679,
+            "quote_sha256": "4a1b1032665a10b11f794535ac2343dd06e4c179ca5419f0aabcc63be86376ec"
+          },
+          {
+            "key": "skills/defensive-review/references/upstream/owasp/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md",
+            "domain": "defensive-review",
+            "offset": 4373,
+            "quote_sha256": "bc9f042bf603a5677fc4706d67404dcfd0e32b77c0508315f643555f1baa1f87"
+          },
+          {
+            "key": "skills/defensive-review/references/upstream/owasp/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md",
+            "domain": "defensive-review",
+            "offset": 40,
+            "quote_sha256": "4b0d246b1da8e98dddef25d8c7b20a2e9a57762f97fbbf8e6b3e9adb0f43fbe3"
+          }
+        ]
+      },
+      {
+        "owner": "defensive-review",
+        "language": "ar",
+        "query": "كيف أمنع تنفيذ محتوى المستخدم كنص برمجي في المتصفح؟",
+        "expected_suffix": "Cross_Site_Scripting_Prevention_Cheat_Sheet.md",
+        "anchor": "encoding",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/defensive-review/references/composition-map.md",
+            "domain": "defensive-review",
+            "offset": 884,
+            "quote_sha256": "97db177488e9910c96ba083385a9c2e06713491da285557a2f9af5da2b9dcc26"
+          },
+          {
+            "key": "skills/defensive-review/references/local-additions.md",
+            "domain": "defensive-review",
+            "offset": 0,
+            "quote_sha256": "16127cae8d554ce2da5e22a85e9570226db7e12cac59b6478c0b4decfa3ff236"
+          },
+          {
+            "key": "skills/defensive-review/references/review-ledger.md",
+            "domain": "defensive-review",
+            "offset": 1068,
+            "quote_sha256": "28d5b5da5503a7f738fe10277431d384d90521340309e521107b2f36233dc0ea"
+          }
+        ]
+      },
+      {
+        "owner": "defensive-review",
+        "language": "en",
+        "query": "How can a web application distinguish a genuine form submission from a forged cross-site request?",
+        "expected_suffix": "Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+        "anchor": "token",
+        "rank": 0,
+        "file_rank": 1,
+        "abstained": false,
+        "fallback": false,
+        "hits": [
+          {
+            "key": "skills/defensive-review/references/upstream/owasp/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+            "domain": "defensive-review",
+            "offset": 53,
+            "quote_sha256": "16e5570f560848dc07766e8c85650253fc79e628deae59841bd4d4ad4a4ac52f"
+          },
+          {
+            "key": "skills/defensive-review/references/upstream/owasp/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+            "domain": "defensive-review",
+            "offset": 28353,
+            "quote_sha256": "253e019b8909b4f2d3b1c8db53cd30d0dd968dd27ed8ae9271c8f142b9d8b1ee"
+          },
+          {
+            "key": "skills/defensive-review/references/upstream/owasp/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+            "domain": "defensive-review",
+            "offset": 53413,
+            "quote_sha256": "2d31e8f3fe07fdd1d9784da1361cbf02d121b7fd65b67898ea33cbb21191251c"
+          }
+        ]
+      },
+      {
+        "owner": "seo",
+        "language": "negative",
+        "query": "quorvax nebularium xylobit",
+        "expected_suffix": "",
+        "anchor": "",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": true,
+        "fallback": false,
+        "hits": []
+      },
+      {
+        "owner": "localization",
+        "language": "negative",
+        "query": "زومكرفان تيلورنيف",
+        "expected_suffix": "",
+        "anchor": "",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": true,
+        "fallback": false,
+        "hits": []
+      },
+      {
+        "owner": "backend-and-database",
+        "language": "negative",
+        "query": "morvexal zephyrcode splindoor",
+        "expected_suffix": "",
+        "anchor": "",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": true,
+        "fallback": false,
+        "hits": []
+      },
+      {
+        "owner": "ai-agent-engineering",
+        "language": "negative",
+        "query": "تريوكلام زانفور",
+        "expected_suffix": "",
+        "anchor": "",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": true,
+        "fallback": false,
+        "hits": []
+      },
+      {
+        "owner": "data-engineering",
+        "language": "negative",
+        "query": "drimelok qantish franduvo",
+        "expected_suffix": "",
+        "anchor": "",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": true,
+        "fallback": false,
+        "hits": []
+      },
+      {
+        "owner": "defensive-review",
+        "language": "negative",
+        "query": "كويفامل غرونزيش",
+        "expected_suffix": "",
+        "anchor": "",
+        "rank": 0,
+        "file_rank": 0,
+        "abstained": true,
+        "fallback": false,
+        "hits": []
+      }
+    ]
+  },
+  "metrics": {
+    "historical_fallback": {
+      "ar": {
+        "exact_quote_recall3": 0,
+        "file_recall3": 0,
+        "MRR3": 0.0,
+        "n": 9
+      },
+      "en": {
+        "exact_quote_recall3": 6,
+        "file_recall3": 9,
+        "MRR3": 0.6111111111111112,
+        "n": 9
+      },
+      "negative": {
+        "abstain": 6,
+        "n": 6
+      },
+      "leaks": 0
+    },
+    "current_scoped": {
+      "ar": {
+        "exact_quote_recall3": 0,
+        "file_recall3": 0,
+        "MRR3": 0.0,
+        "n": 9
+      },
+      "en": {
+        "exact_quote_recall3": 6,
+        "file_recall3": 9,
+        "MRR3": 0.6111111111111112,
+        "n": 9
+      },
+      "negative": {
+        "abstain": 6,
+        "n": 6
+      },
+      "leaks": 0
+    }
+  }
+}

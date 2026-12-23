@@ -24,3 +24,9 @@ ffprobe -v error -show_streams -show_format edit-prores.mov
 ffmpeg -n -i master.mov -i patch.mov -filter_complex "[0:v]trim=end_frame=150,setpts=PTS-STARTPTS[a];[1:v]trim=end_frame=150,setpts=PTS-STARTPTS[b];[0:v]trim=start_frame=300,setpts=PTS-STARTPTS[c];[a][b][c]concat=n=3:v=1:a=0[v]" -map '[v]' -map '0:a?' -c:v prores_ks -profile:v 2 -c:a pcm_s24le patched.mov
 ```
 - افحص 149/150 و299/300 والتوقيت وعدد الإطارات بعد الوصل. إذا قصر البديل أو اختلف الإيقاع فلا تمدده صامتًا. احفظ الأصل وخريطة التغيير. لا تعتمد نسخة العرض المصغرة كنسخة نهائية.
+
+## تجمد الصورة | freezedetect
+شغّل FFmpeg على نسخة موثوقة بمرشح `freezedetect=n=-60dB:d=0.2` وسجّل بداية الثبات ومدته. قارنه بخطة اللقطة وراجع الإطار المجاور. لا ترفض بطاقة نهاية ثابتة تلقائيًا. راجع سجل الإطارات المنفردة عند البحث عن سواد عابر.
+
+## سواد الإطار | blackdetect
+عند 30fps قد يفوت حد 0.1 ثانية إطارًا أسود وحيدًا. طابق تحليل كل إطار مع التوقيت في تقرير senses، ثم عاين الجارين واستبعد الانتقال المقصود.

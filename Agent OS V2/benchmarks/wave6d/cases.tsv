@@ -1,0 +1,30 @@
+video-production	كيف أكشف تجمد الفيديو؟	freezedetect	production-gates.md
+video-production	سواد عابر وحيد	blackdetect	production-gates.md
+video-production	لوحة مصغرات اللقطات	contact sheets	production-gates.md
+video-production	ترقيع مشاهد منفصلة	patching	production-gates.md
+video-production	ألفا مضروبة مسبقا	premultiplied	cinema-compositing.md
+video-production	منظار متجهات اللون	vectorscope	cinema-grading.md
+video-production	المونتاج الدرامي	film editing	cinema-editing.md
+video-production	الإخراج السينمائي	cinematic directing	cinema-directing.md
+video-production	مراجعة الجودة البصرية	visual quality review	cinema-review.md
+video-production	تسليم وسيط المونتاج	dnxhr	production-gates.md
+audio-post	توحيد علو الصوت	loudnorm	filters.texi
+audio-post	مقياس الجهارة المتكامل	ebur128	filters.texi
+audio-post	رصد الصمت المديد	silencedetect	filters.texi
+audio-post	إحصائيات عينات الصوت	astats	filters.texi
+audio-post	فلتر تمرير المنخفض	lowpass	filters.texi
+audio-post	مرشح تمرير المرتفع	highpass	filters.texi
+audio-post	مزج مسارات متعددة	amix	filters.texi
+audio-post	تقاطع تلاشي الصوت	acrossfade	filters.texi
+audio-post	كيف أفحص تأخير قناة منفردة؟	adelay	filters.texi
+audio-post	إزالة ضجيج طيفي	afftdn	filters.texi
+blender-production	التصوير السينمائي	cinematography	cinema-cinematography.md
+blender-production	تصميم البيئات	environment	cinema-environment.md
+blender-production	المحاكاة الفيزيائية	simulation	cinema-fx.md
+blender-production	تطوير المظهر الواقعي	look development	cinema-lookdev.md
+blender-production	تصيير بتسريع إنفيديا	optix	production-gates.md
+blender-production	محرك العرض اللحظي	eevee	production-gates.md
+blender-production	تناثر النقاط الغاوسية	gaussian splatting	production-gates.md
+blender-production	منع التنفيذ التلقائي	disable-autoexec	production-gates.md
+blender-production	أقنعة فصل المجسمات	cryptomatte	realism.md
+blender-production	طبقات المجال الديناميكي	openexr	realism.md

@@ -1,0 +1,24 @@
+seo	en	Which URL should be indexed when multiple pages contain the same content?	canonical/index.md	canonical
+seo	ar	كيف أوضح لمحرك البحث النسخ الإقليمية واللغوية البديلة للصفحة؟	hreflang/index.md	hreflang
+seo	en	How can the HTML meta element prevent a page from appearing in search results?	meta/name/robots/index.md	noindex
+localization	ar	كيف أعزل اسم مستخدم مجهول الاتجاه داخل جملة عربية؟	bdi/index.md	isolate
+localization	en	Which JavaScript API chooses a plural category for a number in a locale?	pluralrules/index.md	select
+localization	ar	كيف أجعل هوامش الواجهة تتكيف مع الاتجاه من اليمين لليسار؟	margins_borders_padding/index.md	inline
+backend-and-database	ar	كيف أمنع الحقول الخاصة من الظهور في استجابة واجهة برمجية؟	response-model.md	filter
+backend-and-database	en	How does Supabase CLI confirm changes before pushing migrations to a hosted database?	push.md	confirmation
+backend-and-database	ar	كيف أرجع خطأ للمستخدم من نقطة نهاية في الخادم؟	handling-errors.md	HTTPException
+ai-agent-engineering	en	How can an agent pause and wait for human approval before a tool call?	human_in_the_loop.md	approval
+ai-agent-engineering	ar	كيف أحول المحادثة من وكيل إلى وكيل متخصص آخر؟	handoffs.md	handoff
+ai-agent-engineering	en	How do tool return type annotations define structured output?	servers/structured-output.md	schema
+data-engineering	ar	كيف أحفظ تاريخ تغيّر سجلات المصدر عبر الزمن؟	snapshots.md	history
+data-engineering	en	How can incremental tables update existing rows rather than only append them?	incremental-models.md	unique_key
+data-engineering	ar	كيف أفرض نوع البيانات المتوقع لكل عمود في النموذج؟	model-contracts.md	data_type
+defensive-review	en	How can I pass user values to SQL without concatenating strings?	SQL_Injection_Prevention_Cheat_Sheet.md	parameterized
+defensive-review	ar	كيف أمنع تنفيذ محتوى المستخدم كنص برمجي في المتصفح؟	Cross_Site_Scripting_Prevention_Cheat_Sheet.md	encoding
+defensive-review	en	How can a web application distinguish a genuine form submission from a forged cross-site request?	Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md	token
+seo	negative	quorvax nebularium xylobit		
+localization	negative	زومكرفان تيلورنيف		
+backend-and-database	negative	morvexal zephyrcode splindoor		
+ai-agent-engineering	negative	تريوكلام زانفور		
+data-engineering	negative	drimelok qantish franduvo		
+defensive-review	negative	كويفامل غرونزيش		

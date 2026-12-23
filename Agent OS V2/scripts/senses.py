@@ -97,6 +97,10 @@ def contact_sheet(source, indices, times, folder):
 
 def inspect_media(path, manifest, folder):
     path = Path(path).resolve(strict=True)
+    if 'media_sha256' in manifest:
+        with path.open('rb') as stream:
+            if hashlib.file_digest(stream, 'sha256').hexdigest() != manifest['media_sha256']:
+                raise ValueError('بصمة الماستر لا تطابق الدفتر')
     folder = Path(folder)
     folder.mkdir(parents=True)
     source = ['-protocol_whitelist', 'file', '-i', str(path)]
@@ -148,6 +152,9 @@ def inspect_media(path, manifest, folder):
     issues.extend(clips)
     with path.open('rb') as stream:
         digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+    if ('media_sha256' in manifest or 'frames' in manifest) and (
+            manifest.get('media_sha256') != digest or manifest.get('frames') != count):
+        issues.append(dict(kind='master_mismatch'))
     report = dict(media_sha256=digest, rights_sha256=hashlib.sha256(
                       json.dumps(manifest, sort_keys=True).encode()).hexdigest(),
                   visual_review='pending', listening='unobserved', frames=count, fps=fps, duration_s=round(duration, 5),
@@ -163,7 +170,15 @@ if __name__ == '__main__':
     parser.add_argument('media', type=Path)
     parser.add_argument('rights', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--master', help='معرّف الماستر عند تمرير دفتر أصول')
     args = parser.parse_args()
-    result = inspect_media(args.media, json.loads(args.rights.read_text()), args.output)
+    manifest = json.loads(args.rights.read_text())
+    if args.master is not None:
+        from asset_ledger import audit
+        ledger = audit(args.rights.parent, manifest)
+        if args.master not in ledger['manifests']:
+            raise SystemExit('الماستر مجهول أو متأثر بخلل في دفتر الأصول')
+        manifest = ledger['manifests'][args.master]
+    result = inspect_media(args.media, manifest, args.output)
     print(json.dumps(result, ensure_ascii=False))
     raise SystemExit(0 if result['passed'] else 1)

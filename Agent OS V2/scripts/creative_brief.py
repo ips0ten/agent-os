@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 import re
-from hashlib import sha256
+import creative_sources
 from skill_knowledge import cache_file, normalize
 from local_tools import registry
 
@@ -11,21 +11,15 @@ INDEX=cache_file(ROOT)
 
 
 def sources():
-    directory=ROOT/'.expert-graph/creative-sources'
-    for name,spec in json.loads((ROOT/'production/sources.lock.json').read_text()).items():
-        if not re.fullmatch(r'[\w-]+\.(md|txt|json)',name):raise ValueError(name)
-        path=directory/name
-        if path.resolve()!=path or not path.is_file():continue
-        data=path.read_bytes()
-        if sha256(data).hexdigest()!=spec['sha256']:raise ValueError(name)
-        yield name,spec,data.decode()
+    yield from creative_sources.sources(ROOT)
 
 
 def capabilities():
+    from isolated_tools import capabilities as isolated
     records = registry()
     tools = {name: item.get('path') for name, item in records.items()}
     modules={m:(ROOT/'production/node_modules'/m/'package.json').is_file() for m in ('three','gsap','playwright-core')}
-    return {'paths':tools, 'capabilities':records,'modules':modules,'render_entry':str(ROOT/'production/render.mjs'),
+    return {'paths':tools, 'isolated':isolated(), 'capabilities':records,'modules':modules,'render_entry':str(ROOT/'production/render.mjs'),
             'index_present':INDEX.is_file(),'source_files':[name for name,_,_ in sources()],
             'note':'وجود الملف لا يثبت نجاح التصيير. لا تنفّذ ملفات العميل أو الأكواد المسترجعة تلقائيًا.'}
 
