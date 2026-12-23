@@ -1,0 +1,18 @@
+1	seo	en	أي عنوان URL يجب أن يفهرسه محرك البحث عندما تحتوي صفحات متعددة على المحتوى نفسه؟	Which URL should be indexed when multiple pages contain the same content?	canonical/index.md	canonical
+2	seo	ar	كيف أوضح لمحرك البحث النسخ الإقليمية واللغوية البديلة للصفحة؟	How can I indicate alternative regional and language versions of a page to a search engine?	hreflang/index.md	hreflang
+3	seo	en	كيف يمكن لعنصر HTML meta منع ظهور صفحة في نتائج البحث؟	How can the HTML meta element prevent a page from appearing in search results?	meta/name/robots/index.md	noindex
+4	localization	ar	كيف أعزل اسم مستخدم مجهول الاتجاه داخل جملة عربية؟	How can I isolate a username of unknown text direction within an Arabic sentence?	bdi/index.md	isolate
+5	localization	en	أي واجهة JavaScript تختار فئة الجمع لعدد معين بناءً على اللغة المحلية؟	Which JavaScript API chooses a plural category for a number in a locale?	pluralrules/index.md	select
+6	localization	ar	كيف أجعل هوامش الواجهة تتكيف مع الاتجاه من اليمين لليسار؟	How can I make interface margins adapt to right-to-left direction?	margins_borders_padding/index.md	inline
+7	backend-and-database	ar	كيف أمنع الحقول الخاصة من الظهور في استجابة واجهة برمجية؟	How do I prevent private fields from appearing in an API response?	response-model.md	filter
+8	backend-and-database	en	كيف تتحقق أداة Supabase CLI من التغييرات قبل دفع ترحيلات قاعدة البيانات إلى الخادم المستضاف؟	How does Supabase CLI confirm changes before pushing migrations to a hosted database?	push.md	confirmation
+9	backend-and-database	ar	كيف أرجع خطأ للمستخدم من نقطة نهاية في الخادم؟	How do I return an error to the user from a server endpoint?	handling-errors.md	HTTPException
+10	ai-agent-engineering	en	كيف يمكن لوكيل أن يتوقف وينتظر موافقة بشرية قبل استدعاء أداة؟	How can an agent pause and wait for human approval before a tool call?	human_in_the_loop.md	approval
+11	ai-agent-engineering	ar	كيف أحول المحادثة من وكيل إلى وكيل متخصص آخر؟	How do I transfer a conversation from one agent to another specialized agent?	handoffs.md	handoff
+12	ai-agent-engineering	en	كيف تحدد تلميحات نوع القيمة المعادة من الأداة مخرجات مهيكلة؟	How do tool return type annotations define structured output?	servers/structured-output.md	schema
+13	data-engineering	ar	كيف أحفظ تاريخ تغيّر سجلات المصدر عبر الزمن؟	How do I retain the history of changes to source records over time?	snapshots.md	history
+14	data-engineering	en	كيف يمكن للجداول التزايدية تحديث الصفوف الموجودة بدلًا من الإضافة فقط؟	How can incremental tables update existing rows rather than only append them?	incremental-models.md	unique_key
+15	data-engineering	ar	كيف أفرض نوع البيانات المتوقع لكل عمود في النموذج؟	How can I enforce the expected data type for each column in a model?	model-contracts.md	data_type
+16	defensive-review	en	كيف أمرر قيم المستخدم إلى SQL دون دمج السلاسل النصية؟	How can I pass user values to SQL without concatenating strings?	SQL_Injection_Prevention_Cheat_Sheet.md	parameterized
+17	defensive-review	ar	كيف أمنع تنفيذ محتوى المستخدم كنص برمجي في المتصفح؟	How do I prevent user content from executing as script in a browser?	Cross_Site_Scripting_Prevention_Cheat_Sheet.md	encoding
+18	defensive-review	en	كيف يمكن لتطبيق ويب التمييز بين إرسال نموذج حقيقي وطلب مزور من موقع آخر؟	How can a web application distinguish a genuine form submission from a forged cross-site request?	Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md	token
