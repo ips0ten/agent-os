@@ -113,6 +113,13 @@
       link.setAttribute('href', path.split(/[?#]/)[0] + url.search + url.hash);
     });
   }
+  function saveViewUrl() {
+    const url = new URL(location.href);
+    url.searchParams.set('lang', root.lang);
+    url.searchParams.set('theme', root.dataset.theme);
+    try { history.replaceState(history.state, '', url); }
+    catch { /* Some file: or restricted contexts cannot replace the URL. */ }
+  }
   apply(preference('lang', 'ar'), preference('theme', 'dark'));
   function showChapter() {
     const current = document.querySelector('aside [aria-current]');
@@ -124,10 +131,14 @@
   document.fonts.ready.then(showChapter);
   byId('language').onclick = () => {
     apply(root.lang === 'ar' ? 'en' : 'ar', root.dataset.theme);
+    saveViewUrl();
     showChapter();
     if (/^#(ar|en)-/.test(location.hash)) location.hash = 'main';
   };
-  byId('theme').onclick = () => apply(root.lang, root.dataset.theme === 'dark' ? 'light' : 'dark');
+  byId('theme').onclick = () => {
+    apply(root.lang, root.dataset.theme === 'dark' ? 'light' : 'dark');
+    saveViewUrl();
+  };
 
   const normalize = s => s.toLowerCase().normalize('NFKD').replace(/\p{M}|ـ/gu, '').replace(/[-_]/g, ' ');
   const matcher = value => {
